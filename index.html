@@ -2646,6 +2646,19 @@ body.pgm-on .opc-wrap{z-index:360}
 .lv-bar span{flex:1;min-width:0}
 .lv-x{width:32px;height:32px;border:0;border-radius:10px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--mute)}
 .lv-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+.kx-sch{position:relative}
+.kx-shx{position:absolute;right:12px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 7px;border:0;border-radius:8px;background:var(--card2);color:var(--mute);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s}
+.kx-shx svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kx-shx span{display:none}
+.kx-sch:hover .kx-shx,.kx-shx:focus-visible,.kx-shx.arm{opacity:1}
+.kx-shx:hover{background:var(--badT);color:var(--bad)}
+.kx-shx.arm{background:var(--bad);color:#fff}
+.kx-shx.arm span{display:inline}
+.kx-shx:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+@media (pointer:coarse){.kx-shx{opacity:1}}
+.tu{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:600;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:#fff;color:var(--text);box-shadow:0 16px 36px rgba(21,32,43,.2),inset 0 0 0 1px var(--line);font-size:14px}
+.tu button{height:32px;padding:0 12px;border:0;border-radius:9px;background:var(--dataT);color:var(--data);font:inherit;font-weight:800;cursor:pointer}
 /* 투데이 패널 */
 .nt-p[hidden],.mts[hidden]{display:none!important}
 .nt-p.td{width:min(392px,calc(100vw - 24px));max-height:min(80vh,760px);padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,#fff 0,#fff 60%,#F7FAFB 100%);box-shadow:0 28px 60px rgba(21,32,43,.18),0 2px 6px rgba(21,32,43,.06)}
@@ -4866,7 +4879,7 @@ function kxDraw(anim,dir){
    <div class="kx-act"><button class="btn" type="button" id="kxCsv">${ic('dl')}엑셀 다운로드</button><button class="btn" type="button" id="kxItem">${ic('plus')}구성품 추가</button><button class="btn p" type="button" id="kxSch">${ic('plus')}학교 추가</button></div>
   </div>
   <div class="kx-mxw" tabindex="0" aria-label="구성품별 학교 수량 표"><table class="kx-mx">
-   <thead><tr><th class="kx-s0" scope="col">사용차시</th><th class="kx-s1" scope="col">구성품</th><th class="r" scope="col">단가</th><th class="r" scope="col">수량</th><th class="r kx-amt" scope="col">금액</th>${rows.map(k=>`<th class="kx-sch" scope="col"><button type="button" class="kx-sh" data-k="${k.id}" aria-label="${esc(k.org)} 엽서 열기"><span class="kx-shr">${esc(k.region)}</span><b>${esc(k.org)}</b><span class="kx-shm num">${k.cls}학급 · ${k.n}명 · ${k.ses}차시</span><span class="kx-shc num">${n(kitCost(k))}</span>${has?'':'<em>신청 금액</em>'}</button></th>`).join('')}<th class="kx-pad" aria-hidden="true"></th></tr></thead>
+   <thead><tr><th class="kx-s0" scope="col">사용차시</th><th class="kx-s1" scope="col">구성품</th><th class="r" scope="col">단가</th><th class="r" scope="col">수량</th><th class="r kx-amt" scope="col">금액</th>${rows.map(k=>`<th class="kx-sch" scope="col"><button type="button" class="kx-sh" data-k="${k.id}" aria-label="${esc(k.org)} 엽서 열기"><span class="kx-shr">${esc(k.region)}</span><b>${esc(k.org)}</b><span class="kx-shm num">${k.cls}학급 · ${k.n}명 · ${k.ses}차시</span><span class="kx-shc num">${n(kitCost(k))}</span>${has?'':'<em>신청 금액</em>'}</button><button type="button" class="kx-shx" data-del="${k.id}" aria-label="${esc(k.org)} 학교 지우기" title="학교 지우기">${ic('trash')}<span>지우기</span></button></th>`).join('')}<th class="kx-pad" aria-hidden="true"></th></tr></thead>
    <tbody>${has?items.map(it=>{ const q=qtot(it); return `<tr data-it="${it.id}"><td class="kx-s0"><span class="kx-ses num">${esc(it.ses||'공용')}</span></td><th class="kx-s1" scope="row"><button type="button" class="kx-in" data-ie="${it.id}">${esc(it.name)}</button></th><td class="r num">${n(it.unit)}</td><td class="r num">${q}</td><td class="r num kx-amt">${n(q*(+it.unit||0))}</td>${rows.map(k=>{ const v=kQty(k,it), ov=k.q&&k.q[it.id]!=null&&k.q[it.id]!==''; return `<td class="kx-q ${v?'':'z'} ${ov?'ov':''}" data-k="${k.id}" data-it="${it.id}" tabindex="0" title="${ov?'직접 입력한 수량':'차시에 맞춰 자동 계산'}">${v||''}</td>`; }).join('')}<td class="kx-pad"></td></tr>`; }).join('')
     :`<tr><td colspan="5" class="kx-empty"><b>구성품이 아직 없어요</b><span>구성품을 넣으면 학교마다 차시에 맞는 수량과 예산이 자동으로 채워져요</span><button class="btn sm" type="button" id="kxItem2">${ic('plus')}구성품 추가</button></td>${rows.map(()=>'<td class="kx-q z"></td>').join('')}<td class="kx-pad"></td></tr>`}</tbody>
    <tfoot><tr><th class="kx-s0 kx-fl" scope="row" colspan="2">학교별 예산</th><td></td><td class="r num">${has?items.reduce((s,it)=>s+qtot(it),0):''}</td><td class="r num kx-amt"><b>${n(cur.cost)}</b></td>${rows.map(k=>`<td class="r num"><b>${n(kitCost(k))}</b></td>`).join('')}<td class="kx-pad"></td></tr></tfoot>
@@ -4883,6 +4896,12 @@ function kxDraw(anim,dir){
  $('#kxItem').onclick=()=>compDialog(); $('#kxItem2')&&($('#kxItem2').onclick=()=>compDialog());
  $$('.kx-in',ws).forEach(b=>b.onclick=()=>compDialog(items.find(it=>it.id===b.dataset.ie)));
  $$('.kx-sh',ws).forEach(b=>b.onclick=()=>pcdOpen(DB.kit.find(k=>k.id===b.dataset.k),b));
+ $$('.kx-shx',ws).forEach(b=>{ let armed=0; b.onclick=e=>{ e.stopPropagation(); const k=DB.kit.find(x=>x.id===b.dataset.del); if(!k) return;
+  if(!armed){ armed=setTimeout(()=>{ armed=0; b.classList.remove('arm'); b.querySelector('span').textContent='지우기'; },3000); b.classList.add('arm'); b.querySelector('span').textContent='한 번 더 누르면 삭제'; b.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],springEase(320,14)); return; }
+  clearTimeout(armed); const th=b.closest('th'), i=DB.kit.indexOf(k), copy={...k};
+  th.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.94)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>{
+   DB.kit.splice(i,1); save(); kxDraw(); kxTop(); kxDeckRender&&kxDeckRender();
+   toastUndo(`${k.org} 교구 신청을 지웠어요`,()=>{ DB.kit.splice(Math.min(i,DB.kit.length),0,copy); save('되돌렸어요'); kxDraw(); kxTop(); kxDeckRender&&kxDeckRender(); }); }; }; });
  $$('td.kx-q[data-k]',ws).forEach(td=>{ td.onclick=()=>kxEdit(td); td.onkeydown=e=>{ if(e.target!==td) return; if(e.key==='Enter'||/^[0-9]$/.test(e.key)){ e.preventDefault(); kxEdit(td,/^[0-9]$/.test(e.key)?e.key:null); } }; });
  $('#kxCsv').onclick=()=>csv(`교구비_${KS.p}`,['사용차시','구성품','단가','수량','금액',...rows.map(k=>k.org)],[...items.map(it=>{ const q=qtot(it); return [it.ses,it.name,it.unit,q,q*it.unit,...rows.map(k=>kQty(k,it))]; }),['','학교별 예산','','',cur.cost,...rows.map(kitCost)]]);
  kxDragScroll(w); smoothWheel(w); kxScrub(w);
@@ -5065,6 +5084,9 @@ function pcdSave(){ if(PCD.busy) return; const d=PCD.d; d.org=String(d.org||'').
  pcdStamp(()=>{ kxDraw(); kxTop(); const h=$(`.kx-sh[data-k="${d.id}"]`), w=$('.kx-mxw');
   if(h&&w){ const hr=h.getBoundingClientRect(), wr=w.getBoundingClientRect(); if(hr.right>wr.right-10||hr.left<wr.left+260) w.scrollLeft+=hr.left-wr.left-300; h.classList.add('src'); }
   setTimeout(()=>pcdClose(false,null,true),200); }); }
+function toastUndo(msg,undo){ document.querySelector('.tu')?.remove(); document.body.insertAdjacentHTML('beforeend',`<div class="tu" role="status"><span>${esc(msg)}</span><button type="button">되돌리기</button></div>`); const t=document.querySelector('.tu');
+ t.animate([{opacity:0,transform:'translate(-50%,14px)'},{opacity:1,transform:'translate(-50%,0)'}],springEase(260,22)); const tm=setTimeout(()=>{ t.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>t.remove(); },6000);
+ t.querySelector('button').onclick=()=>{ clearTimeout(tm); t.remove(); undo(); }; }
 function pcdDelete(){ const d=PCD.d, i=DB.kit.findIndex(x=>x.id===d.id); if(i<0) return; DB.kit.splice(i,1); save(`${d.org} 교구를 삭제했어요`);
  const sec=$('#pcd'), wrap=$('#pcdW'); PCD.busy=true;
  $('#pcdDim').animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});

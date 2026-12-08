@@ -3344,6 +3344,7 @@ dialog.wide{width:min(1040px,calc(100vw - 32px))}
 .mt-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
 @media (max-width:1100px){.mt-g{grid-template-columns:1fr}.mt-l{position:static}.mt-list{max-height:360px}.mt-info{grid-template-columns:1fr}}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -6554,5 +6555,6 @@ let who=null; try{ who=sessionStorage.getItem('ican-ops-user'); }catch(e){}
 if(LIVE&&!liveToken()) who=null;
 if(who){ enter(who); try{ if(sessionStorage.getItem('ican-ops-fortune')){ sessionStorage.removeItem('ican-ops-fortune'); setTimeout(()=>fortuneShow(who),400); } }catch(e){} } else $('#lgName').focus();
 </script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

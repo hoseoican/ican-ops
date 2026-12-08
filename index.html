@@ -2695,6 +2695,20 @@ body.pgm-on .opc-wrap{z-index:360}
 .sx-pg:hover{background:#11788C;color:#fff}
 .sx::before{width:40px;background:linear-gradient(90deg,rgba(17,120,140,.12),transparent)}
 .sx::after{width:40px;background:linear-gradient(-90deg,rgba(17,120,140,.12),transparent)}
+
+.bd-g4{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.bd-g4.pay{grid-template-columns:1.2fr 1fr .8fr .8fr}
+.bd-g4 .bd-ses[hidden]{display:none}
+.bd-fx{margin:-2px 0 6px;font-size:12.5px;color:var(--mute);min-height:1em}
+.bd-fx b{color:var(--data)}
+.bd-sesb{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;background:var(--dataT);color:var(--data)}
+.fld label small{font-weight:600;color:var(--mute);font-size:11px;margin-left:4px}
+.dpk.multi{width:300px}
+.dpk.multi .dpk-f{display:flex;align-items:center;gap:6px}
+.dpk.multi .dpk-n{margin-right:auto;font-size:12.5px;color:var(--mute)}
+.dpk.multi .dpk-n b{color:var(--data);font-size:14px;margin-right:2px}
+.dpk.multi .ok{background:var(--ink);color:#fff;border-radius:8px;padding:4px 12px}
+@media (max-width:560px){.bd-g4,.bd-g4.pay{grid-template-columns:1fr 1fr}}
 /* 투데이 패널 */
 .nt-p[hidden],.mts[hidden]{display:none!important}
 .nt-p.td{width:min(392px,calc(100vw - 24px));max-height:min(80vh,760px);padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,#fff 0,#fff 60%,#F7FAFB 100%);box-shadow:0 28px 60px rgba(21,32,43,.18),0 2px 6px rgba(21,32,43,.06)}
@@ -5248,7 +5262,7 @@ VIEWS.budget=(el)=>{
  $('#bdAdd').onclick=()=>budDialog(null,null); $('#bdPlan').onclick=planDialog;
  segInit($('.bd-seg2',el),k=>{ BG.sec=k; bLog(); },'s');
  $('#bdQ').oninput=e=>{ BG.q=e.target.value; bLog(); };
- $('#bdCsv').onclick=()=>csv('예산_지출기록',['비목','구분','사용날짜','주요내용','입금자명','단가','횟수','지출금액','서류','완료','비고'],DB.budget.map(b=>{ const it=bmOf(b.bm); return [it?it.name:'',it?secOf(it.sec).s:'',b.when,b.desc,b.payee,b.unit,b.cnt,b.amt,b.doc?'O':'',b.done?'O':'',b.note]; }));
+ $('#bdCsv').onclick=()=>csv('예산_지출기록',['비목','구분','사용날짜','사용일수','주요내용','입금자명','단가','차시','횟수(인원)','지출금액','서류','완료','비고'],DB.budget.map(b=>{ const it=bmOf(b.bm); return [it?it.name:'',it?secOf(it.sec).s:'',bDays(b).join(', '),bDays(b).length,b.desc,b.payee,b.unit,+b.ses||'',b.cnt,b.amt,b.doc?'O':'',b.done?'O':'',b.note]; }));
  bLog(true);
  /* 방금 등록한 지출: 해당 비목 카드로 가서 금액이 빠져나가는 모습 */
  if(BG.last){ const L=BG.last; BG.last=null; const c=$(`.bd-card[data-bm="${L.bm}"]`,el); if(c){ setTimeout(()=>{ c.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>bDrop(c,L),650); },350); } }
@@ -5266,7 +5280,7 @@ function bDrop(c,L){ const it=bmOf(L.bm), st=bmStat(it); const chip=document.cre
  }
 function bLog(first){ const tb=$('#bdTb'); if(!tb) return; const q=BG.q.trim();
  const L=DB.budget.map((b,i)=>({...b,i})).filter(b=>{ const it=bmOf(b.bm); if(BG.sec!=='all'&&(!it||it.sec!==BG.sec)) return false; return !q||(b.desc+b.payee+b.note+(it?it.name:'')).includes(q); });
- tb.innerHTML=L.map((b,j)=>{ const it=bmOf(b.bm), sc=it?secOf(it.sec):null; return `<tr data-i="${b.i}"><td class="num">${b.i+1}</td><td>${it?`<span class="bd-tag" style="--c:${sc.c}">${esc(it.name)}</span>`:'<span class="bd-tag no">미지정</span>'}</td><td class="num">${esc(b.when)}</td><td class="wrap"><b>${esc(b.desc)}</b></td><td>${esc(mask(b.payee))}</td><td class="r num">${n(b.unit)}</td><td class="r num">${n(b.cnt)}</td><td class="r num"><b>${n(b.amt)}</b></td><td><label class="ck"><input type="checkbox" data-b="${b.i}" data-k="doc" ${b.doc?'checked':''} aria-label="서류 구비"><span></span></label></td><td><label class="ck"><input type="checkbox" data-b="${b.i}" data-k="done" ${b.done?'checked':''} aria-label="지출 완료"><span></span></label></td><td>${esc(b.note)}</td><td class="r bd-act">${b.auto?`<a class="btn sm ghost" href="#${b.auto==='kit'?'kit':'ipay'}" data-go="${esc(b.auto)}">${b.auto==='kit'?'교구비 화면':'강사비 화면'}</a>`:`<button class="btn sm ghost" type="button" data-e="${b.i}">수정</button><button class="btn sm ghost danger" type="button" data-x="${b.i}">삭제</button>`}</td></tr>`; }).join('')||`<tr><td colspan="12" class="empty">지출 기록이 없어요</td></tr>`;
+ tb.innerHTML=L.map((b,j)=>{ const it=bmOf(b.bm), sc=it?secOf(it.sec):null; return `<tr data-i="${b.i}"><td class="num">${b.i+1}</td><td>${it?`<span class="bd-tag" style="--c:${sc.c}">${esc(it.name)}</span>`:'<span class="bd-tag no">미지정</span>'}</td><td class="num">${esc(bWhen(b))}</td><td class="wrap"><b>${esc(b.desc)}</b>${+b.ses?`<small class="bd-sesb">${b.ses}차시</small>`:''}</td><td>${esc(mask(b.payee))}</td><td class="r num">${n(b.unit)}</td><td class="r num">${n(b.cnt)}</td><td class="r num"><b>${n(b.amt)}</b></td><td><label class="ck"><input type="checkbox" data-b="${b.i}" data-k="doc" ${b.doc?'checked':''} aria-label="서류 구비"><span></span></label></td><td><label class="ck"><input type="checkbox" data-b="${b.i}" data-k="done" ${b.done?'checked':''} aria-label="지출 완료"><span></span></label></td><td>${esc(b.note)}</td><td class="r bd-act">${b.auto?`<a class="btn sm ghost" href="#${b.auto==='kit'?'kit':'ipay'}" data-go="${esc(b.auto)}">${b.auto==='kit'?'교구비 화면':'강사비 화면'}</a>`:`<button class="btn sm ghost" type="button" data-e="${b.i}">수정</button><button class="btn sm ghost danger" type="button" data-x="${b.i}">삭제</button>`}</td></tr>`; }).join('')||`<tr><td colspan="12" class="empty">지출 기록이 없어요</td></tr>`;
  $$('tr[data-i]',tb).forEach((r,j)=>r.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(j,12)*35,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
  $$('[data-b]',tb).forEach(c=>c.onchange=()=>{ const b=DB.budget[c.dataset.b]; b[c.dataset.k]=c.checked; save(c.dataset.k==='done'?(c.checked?'지출 완료로 바꿨어요':'지출 예정으로 바꿨어요'):(c.checked?'서류 구비로 표시했어요':'서류 미구비로 바꿨어요')); if(c.dataset.k==='done') refresh(); });
  $$('[data-e]',tb).forEach(x=>x.onclick=()=>budDialog(+x.dataset.e));
@@ -5332,7 +5346,7 @@ function bMonthOpen(k,src){ if($('#bmW')) return; const first=bMonthsList()[0], 
   <div class="mo-k"><div><small>합계</small><b class="num">${n(tot)}</b></div><div><small>집행 완료</small><b class="num">${n(done)}</b></div><div><small>지출 예정</small><b class="num">${n(tot-done)}</b></div><div><small>건수</small><b class="num">${L.length}</b></div></div>
   <div class="bm-sec2"><h3>비목별</h3><div class="mo-bars">${rows.map(([id,v])=>{ const it=bmOf(id), c=it?secOf(it.sec).c:'#F07B57'; return `<div class="mo-r" style="--c:${c}"><span class="mo-n">${it?esc(it.name):'비목 미지정'}</span><span class="mo-t"><i style="--w:${v/mx*100}%"></i></span><b class="num">${n(v)}</b></div>`; }).join('')||'<p class="bm-none">이 달 지출이 없어요</p>'}</div></div>
   <div class="bm-sec2"><h3>지출 기록 <span class="num">${L.length}건</span><span class="sp"></span><button type="button" class="btn sm a" id="moAdd">${ic('plus')}이 달에 지출 등록</button></h3>
-   <ol class="bm-list">${L.map(b=>{ const it=bmOf(b.bm); return `<li><button type="button" data-e="${b.i}" data-auto="${esc(b.auto||'')}"><span class="num bm-w">${esc(b.when||'-')}</span><b>${esc(b.desc)}<small>${it?esc(it.name):'비목 미지정'}${b.payee?' · '+esc(b.payee):''}</small></b><span class="bm-k ${b.done?'dn':''}">${b.done?'집행':'예정'}</span><em class="num">${n(b.amt)}</em></button></li>`; }).join('')||'<li class="bm-none">아직 지출이 없어요</li>'}</ol></div></aside>`;
+   <ol class="bm-list">${L.map(b=>{ const it=bmOf(b.bm); return `<li><button type="button" data-e="${b.i}" data-auto="${esc(b.auto||'')}"><span class="num bm-w">${esc(bWhen(b)||'-')}</span><b>${esc(b.desc)}<small>${it?esc(it.name):'비목 미지정'}${b.payee?' · '+esc(b.payee):''}</small></b><span class="bm-k ${b.done?'dn':''}">${b.done?'집행':'예정'}</span><em class="num">${n(b.amt)}</em></button></li>`; }).join('')||'<li class="bm-none">아직 지출이 없어요</li>'}</ol></div></aside>`;
  document.body.appendChild(w); document.body.classList.add('opc-on');
  const sh=$('#bm'), sp=springEase(210,24); sh.animate([{transform:'translateX(105%)'},{transform:'none'}],{duration:sp.duration,easing:sp.easing}); $('#bmDim').animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});
  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.mo-t i',sh).forEach((x,i)=>{ x.style.transitionDelay=(200+i*60)+'ms'; x.style.width=x.style.getPropertyValue('--w'); })));
@@ -5353,7 +5367,7 @@ function bmOpen(id,src){ const it=bmOf(id); if(!it||$('#bmW')) return; const st=
    <div class="bm-left"><small>남은 금액</small><b class="num" id="bmLeft">${n(st.amt)}</b><em>원</em><dl><div><dt>편성</dt><dd class="num">${n(st.amt)}</dd></div><div><dt>집행 완료</dt><dd class="num">${n(st.done)}</dd></div><div><dt>지출 예정</dt><dd class="num">${n(st.plan)}</dd></div></dl></div></div>
   <div class="bm-sec2"><h3>산정 기준</h3><ul class="bm-basis">${(it.basis||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="bm-none">적어 둔 기준이 없어요</li>'}</ul></div>
   <div class="bm-sec2"><h3>지출 기록 <span class="num">${st.L.length}건</span><span class="sp"></span><button type="button" class="btn sm a" id="bmAdd">${ic('plus')}이 비목에 지출 등록</button></h3>
-   <ol class="bm-list">${st.L.map(b=>`<li><button type="button" data-e="${DB.budget.indexOf(b)}"><span class="num bm-w">${esc(b.when||'-')}</span><b>${esc(b.desc)}</b><span class="bm-k ${b.done?'dn':''}">${b.done?'집행':'예정'}</span><em class="num">${n(b.amt)}</em></button></li>`).join('')||'<li class="bm-none">아직 지출이 없어요</li>'}</ol></div>
+   <ol class="bm-list">${st.L.map(b=>`<li><button type="button" data-e="${DB.budget.indexOf(b)}"><span class="num bm-w">${esc(bWhen(b)||'-')}</span><b>${esc(b.desc)}</b><span class="bm-k ${b.done?'dn':''}">${b.done?'집행':'예정'}</span><em class="num">${n(b.amt)}</em></button></li>`).join('')||'<li class="bm-none">아직 지출이 없어요</li>'}</ol></div>
   ${it.id==='sup-mat'?`<p class="bm-ref">교구비 화면의 신청 합계는 <b class="num">${n(kitUsed())}</b>원이에요. 지출로 넣을 때 참고하세요.</p>`:''}
  </aside>`;
  document.body.appendChild(w); document.body.classList.add('opc-on');
@@ -5371,19 +5385,23 @@ addEventListener('hashchange',()=>{ if($('#bmW')){ $('#bmW').remove(); document.
 function bmOptions(sel){ return BSEC.map(s=>`<optgroup label="${esc(s.s)}">${DB.bplan.items.filter(x=>x.sec===s.k).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')+`<option value="" ${!sel?'selected':''}>비목 미지정</option>`; }
 function budDialog(i,bm,when){
  if(i!=null&&DB.budget[i]&&DB.budget[i].auto){ const a=DB.budget[i].auto; if(a.startsWith('ipay:')) IP.m=a.slice(5); location.hash=a==='kit'?'kit':'ipay'; return; }
- const isNew=i==null, b=isNew?{bm:bm||'',item:'',when:when||'',desc:'',payee:'',unit:0,cnt:1,amt:0,paid:'',doc:false,done:false,note:''}:DB.budget[i];
- openDlg(isNew?'지출 등록':'지출 수정',`<div class="grid2"><div class="fld"><label for="b-bm">비목</label><select id="b-bm">${bmOptions(b.bm)}</select></div><div class="fld"><label for="b-when">사용 날짜</label><input id="b-when" value="${esc(b.when)}" placeholder="날짜를 고르세요…" autocomplete="off"></div></div>
+ const isNew=i==null, b=isNew?{bm:bm||'',item:'',when:when||'',days:when?[when]:[],desc:'',payee:'',unit:0,cnt:1,ses:0,amt:0,paid:'',doc:false,done:false,note:''}:DB.budget[i];
+ openDlg(isNew?'지출 등록':'지출 수정',`<div class="grid2"><div class="fld"><label for="b-bm">비목</label><select id="b-bm">${bmOptions(b.bm)}</select></div><div class="fld"><label for="b-when">사용 날짜 <small>여러 날 고를 수 있어요</small></label><input id="b-when" placeholder="날짜를 고르세요…" autocomplete="off"></div></div>
   <div class="fld"><label for="b-desc">주요 내용</label><input id="b-desc" value="${esc(b.desc)}" autocomplete="off"></div>
-  <div class="grid3"><div class="fld"><label for="b-payee">입금자</label><input id="b-payee" value="${esc(b.payee)}" autocomplete="off"></div><div class="fld"><label for="b-unit">단가(원)</label><input id="b-unit" type="number" inputmode="numeric" value="${b.unit}"></div><div class="fld"><label for="b-cnt">횟수</label><input id="b-cnt" type="number" inputmode="numeric" value="${b.cnt}"></div></div>
+  <div class="bd-g4" id="bGrid"><div class="fld"><label for="b-payee">입금자</label><input id="b-payee" value="${esc(b.payee)}" autocomplete="off"></div><div class="fld"><label for="b-unit" id="b-unitL">단가(원)</label><input id="b-unit" type="number" inputmode="numeric" value="${b.unit}"></div><div class="fld bd-ses" id="b-sesW"><label for="b-ses">차시</label><input id="b-ses" type="number" inputmode="numeric" min="0" value="${+b.ses||0}"></div><div class="fld"><label for="b-cnt" id="b-cntL">횟수</label><input id="b-cnt" type="number" inputmode="numeric" value="${b.cnt}"></div></div><p class="bd-fx" id="bFx" aria-live="polite"></p>
   <div class="grid2"><div class="fld"><label for="b-amt">지출 금액(원)</label><input id="b-amt" type="number" inputmode="numeric" value="${b.amt}"></div><div class="fld"><label for="b-note">비고</label><input id="b-note" value="${esc(b.note)}" autocomplete="off"></div></div>
   <label class="bd-done"><input type="checkbox" id="b-done" ${b.done?'checked':''}><span>이미 지출을 마쳤어요 (집행 완료)</span></label>
   <div class="bd-prev" id="bPrev" aria-live="polite"></div><p class="dlg-err" id="dErr" role="alert"></p>`,
   `${isNew?'':`<button type="button" class="btn danger ghost left" id="dDel">${ic('trash')}삭제</button>`}<button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">${isNew?'등록':'저장'}</button>`);
  const prev=()=>{ const it=bmOf($('#b-bm').value), box=$('#bPrev'); if(!it){ box.innerHTML=''; return; } const st=bmStat(it), cur=isNew?0:(b.bm===it.id?+b.amt||0:0), after=st.left+cur-(+$('#b-amt').value||0), p=it.amt?(it.amt-after)/it.amt:0;
   box.innerHTML=`<div class="bd-pv ${bState(p)}"><span>등록하면 <b>${esc(it.name)}</b> 남은 금액</span><b class="num">${n(after)}원</b><span class="bd-pvb"><i style="width:${Math.min(100,Math.max(0,p*100))}%"></i></span></div>`; };
- datePick($('#b-when'));
- const calc=()=>{ $('#b-amt').value=(+$('#b-unit').value||0)*(+$('#b-cnt').value||0); prev(); }; $('#b-unit').oninput=calc; $('#b-cnt').oninput=calc; $('#b-amt').oninput=prev; $('#b-bm').onchange=prev; prev();
- $('#dOk').onclick=()=>{ const bmv=$('#b-bm').value, it=bmOf(bmv), v={bm:bmv,item:it?it.name:(b.item||''),when:$('#b-when').value.trim(),desc:$('#b-desc').value.trim(),payee:$('#b-payee').value.trim(),unit:+$('#b-unit').value||0,cnt:+$('#b-cnt').value||0,amt:+$('#b-amt').value||0,note:$('#b-note').value.trim(),done:$('#b-done').checked};
+ mdatePick($('#b-when'),bDays(b));
+ const pay=()=>isPayBm(bmOf($('#b-bm').value));
+ const mode=()=>{ const p=pay(); $('#bGrid').classList.toggle('pay',p); $('#b-unitL').textContent=p?'차시당 단가(원)':'단가(원)'; $('#b-cntL').textContent=p?'인원(명)':'횟수'; $('#b-sesW').hidden=!p; fx(); };
+ const fx=()=>{ const u=+$('#b-unit').value||0, c=+$('#b-cnt').value||0, sv=+$('#b-ses').value||0; $('#bFx').innerHTML=pay()?`<span class="num">${n(u)}원</span> × <span class="num">${sv}</span>차시 × <span class="num">${c}</span>명 = <b class="num">${n(u*sv*c)}원</b>`:(u&&c?`<span class="num">${n(u)}원</span> × <span class="num">${c}</span>회 = <b class="num">${n(u*c)}원</b>`:''); };
+ const calc=()=>{ const u=+$('#b-unit').value||0, c=+$('#b-cnt').value||0; $('#b-amt').value=pay()?u*(+$('#b-ses').value||0)*c:u*c; fx(); prev(); };
+ $('#b-unit').oninput=calc; $('#b-cnt').oninput=calc; $('#b-ses').oninput=calc; $('#b-amt').oninput=()=>{ fx(); prev(); }; $('#b-bm').onchange=()=>{ mode(); prev(); }; mode(); prev();
+ $('#dOk').onclick=()=>{ const bmv=$('#b-bm').value, it=bmOf(bmv), v={bm:bmv,item:it?it.name:(b.item||''),when:($('#b-when')._days||[])[0]||'',days:[...($('#b-when')._days||[])],ses:pay()?(+$('#b-ses').value||0):0,desc:$('#b-desc').value.trim(),payee:$('#b-payee').value.trim(),unit:+$('#b-unit').value||0,cnt:+$('#b-cnt').value||0,amt:+$('#b-amt').value||0,note:$('#b-note').value.trim(),done:$('#b-done').checked};
   if(!v.desc){ $('#dErr').textContent='주요 내용을 적어 주세요.'; $('#b-desc').focus(); return; }
   if(!v.amt){ $('#dErr').textContent='지출 금액을 적어 주세요.'; $('#b-amt').focus(); return; }
   const delta=isNew?v.amt:(v.bm===b.bm?v.amt-(+b.amt||0):v.amt);
@@ -5405,6 +5423,28 @@ function segInit(seg,fn,key){ if(!seg) return; requestAnimationFrame(()=>segThum
 /* ───────── 날짜 고르기: 입력칸 아래로 작은 달력이 열림 (YY.MM.DD 로 저장) ───────── */
 const dParse=v=>{ const m=String(v||'').match(/(\d{2,4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/); if(!m) return null; const y=m[1].length===2?2000+ +m[1]:+m[1]; return new Date(y,+m[2]-1,+(m[3]||1)); };
 const dFmt=d=>`${String(d.getFullYear()).slice(2)}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
+/* 지출 사용 날짜: 여러 날 고르기 */
+const bDays=b=>Array.isArray(b.days)&&b.days.length?b.days:(b.when?[b.when]:[]);
+const bWhen=b=>{ const d=bDays(b); return d.length>1?`${d[0]} 외 ${d.length-1}일`:(d[0]||''); };
+const isPayBm=it=>!!it&&/강사/.test(it.name||'');
+function mdatePick(inp,days,onChange){ inp.readOnly=true; inp._days=[...days]; const show=()=>{ const d=inp._days; inp.value=d.length?(d.length<=3?d.join(', '):`${d[0]} 외 ${d.length-1}일 (총 ${d.length}일)`):''; }; show();
+ const open=()=>{ if($('#dpk')) $('#dpk').remove(); const f0=dParse(inp._days[0]||'')||new Date(); let y=f0.getFullYear(), m=f0.getMonth();
+  const pk=document.createElement('div'); pk.className='dpk multi'; pk.id='dpk'; pk.setAttribute('role','dialog'); pk.setAttribute('aria-label','사용 날짜 여러 개 고르기');
+  const draw=()=>{ const f=new Date(y,m,1).getDay(), dn=new Date(y,m+1,0).getDate(), t=new Date(), cells=[]; for(let i=0;i<f;i++) cells.push('<i></i>');
+   for(let d=1;d<=dn;d++){ const k=dFmt(new Date(y,m,d)), on=inp._days.includes(k), td=t.getFullYear()===y&&t.getMonth()===m&&t.getDate()===d, wd=(f+d-1)%7; cells.push(`<button type="button" data-d="${d}" class="${on?'on':''} ${td?'td':''} ${wd===0?'sun':wd===6?'sat':''}" aria-pressed="${on}">${d}</button>`); }
+   pk.innerHTML=`<div class="dpk-h"><button type="button" data-n="-1" aria-label="이전 달">${ic('l')}</button><b>${y}년 ${m+1}월</b><button type="button" data-n="1" aria-label="다음 달">${ic('r')}</button></div><div class="dpk-w">${'일월화수목금토'.split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="dpk-g">${cells.join('')}</div><div class="dpk-f"><span class="dpk-n"><b class="num">${inp._days.length}</b>일 고름</span><button type="button" data-c>모두 지우기</button><button type="button" data-ok class="ok">완료</button></div>`;
+   $$('[data-n]',pk).forEach(b=>b.onclick=e=>{ e.stopPropagation(); m+=+b.dataset.n; if(m<0){m=11;y--;} if(m>11){m=0;y++;} draw(); pk.querySelector('.dpk-g').animate([{opacity:0,transform:`translateX(${b.dataset.n*16}px)`},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'}); });
+   $$('[data-d]',pk).forEach(b=>b.onclick=()=>{ const k=dFmt(new Date(y,m,+b.dataset.d)), i=inp._days.indexOf(k); if(i>=0) inp._days.splice(i,1); else inp._days.push(k); inp._days.sort(); show(); onChange&&onChange(inp._days); draw(); const nb=pk.querySelector(`[data-d="${b.dataset.d}"]`); nb&&nb.animate([{transform:'scale(.8)'},{transform:'scale(1)'}],springEase(340,14)); });
+   pk.querySelector('[data-c]').onclick=()=>{ inp._days=[]; show(); onChange&&onChange(inp._days); draw(); };
+   pk.querySelector('[data-ok]').onclick=close; };
+  draw(); (inp.closest('dialog')||document.body).appendChild(pk);
+  const r=inp.getBoundingClientRect(), host=inp.closest('dialog'), hr=host?host.getBoundingClientRect():{left:0,top:0};
+  pk.style.left=Math.min(r.left-hr.left,(host?host.clientWidth:innerWidth)-300)+'px'; pk.style.top=(r.bottom-hr.top+6+(host?0:scrollY))+'px'; pk.style.position='absolute';
+  pk.animate([{opacity:0,transform:'translateY(-6px) scale(.96)'},{opacity:1,transform:'none'}],springEase(260,22));
+  setTimeout(()=>document.addEventListener('pointerdown',out,true),0); };
+ const close=()=>{ const pk=$('#dpk'); document.removeEventListener('pointerdown',out,true); if(pk) pk.remove(); };
+ const out=e=>{ const pk=$('#dpk'); if(pk&&!pk.contains(e.target)&&e.target!==inp) close(); };
+ inp.addEventListener('click',()=>{ if(!$('#dpk')) open(); }); inp.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(!$('#dpk')) open(); } if(e.key==='Escape'&&$('#dpk')){ e.stopPropagation(); close(); } if(e.key==='Tab') close(); }); }
 function datePick(inp,onPick){ if(!inp) return; inp.setAttribute('autocomplete','off'); inp.readOnly=false;
  const open=()=>{ if($('#dpk')) $('#dpk').remove(); const sel=dParse(inp.value), base=sel||new Date(); let y=base.getFullYear(), m=base.getMonth();
   const pk=document.createElement('div'); pk.className='dpk'; pk.id='dpk'; pk.setAttribute('role','dialog'); pk.setAttribute('aria-label','날짜 고르기');

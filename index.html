@@ -3568,6 +3568,8 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pt .pt-m{top:12px;bottom:auto;left:14px;color:var(--pk);text-shadow:none}.pt .pt-m small{opacity:.8}
 .pc-art-t{top:26px;bottom:auto;left:30px;color:var(--pk);text-shadow:none}.pc-art-t b{font-size:96px}
 .pc-fr-tap{top:auto!important;bottom:16px;left:auto!important;right:18px!important}
+.ac svg.pc-scene,.ac svg.pt-pm{stroke:none;stroke-width:0}
+.pt-art,.pc-art{box-shadow:inset 0 0 0 1px rgba(30,60,90,.08)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6513,7 +6515,7 @@ async function rpHwpx(m,btn){ const lab=btn.innerHTML; btn.disabled=true; btn.in
  }catch(e){ console.error(e); toast('한글 파일을 만들지 못했어요. 다시 눌러 주세요'); } finally{ btn.disabled=false; btn.innerHTML=lab; } }
 
 /* ── 월별 현황: 월 엽서를 누르면 가운데로 날아와 뒤집히며 그달 데이터가 보임 ── */
-const PC_SEASON=k=>{ const m=+k.slice(5); return m===12||m<=2?{n:'겨울',a:'#CFE6F8',b:'#8FC1E8',c:'#1E5683',h:'#EAF4FC',h2:'#C9E1F4',s:'#FFF7E0'}:m<=5?{n:'봄',a:'#FFE1D6',b:'#FFB49C',c:'#A2412F',h:'#F7A08A',h2:'#E7826B',s:'#FFF4D6'}:m<=8?{n:'여름',a:'#CFF0F2',b:'#7FD3D8',c:'#13615F',h:'#6CC59A',h2:'#3FA77A',s:'#FFF1B8'}:{n:'가을',a:'#FFE7C2',b:'#FFC277',c:'#8A4F00',h:'#F2A54A',h2:'#D9822B',s:'#FFF6DA'}; };
+const PC_SEASON=k=>{ const m=+k.slice(5); return m===12||m<=2?{n:'겨울',a:'#DCEDFA',b:'#A9CDEB',c:'#1B4F7E'}:m<=5?{n:'봄',a:'#FFEEF2',b:'#FFD4DF',c:'#B0365C'}:m<=8?{n:'여름',a:'#C9EEFF',b:'#7FCDF3',c:'#0B5A86'}:{n:'가을',a:'#FFEBCB',b:'#FFC27E',c:'#9A3A0B'}; };
 function mcData(k){ const s=monthStat(k), R=DB.ipay.months[k]||[], ppl=ipPeople(R), rows=rpRows(k);
  const bm=new Map(); s.L.forEach(b=>{ const it=bmOf(b.bm), nm=it?it.name:'미지정'; bm.set(nm,(bm.get(nm)||0)+(+b.amt||0)); });
  const top=[...bm.entries()].sort((a,b)=>b[1]-a[1]);
@@ -6522,10 +6524,21 @@ function mcData(k){ const s=monthStat(k), R=DB.ipay.months[k]||[], ppl=ipPeople(
   orgs:new Set(rows.map(r=>r.org)).size,cls:rows.length,cum:rows.reduce((q,r)=>q+r.cumSes,0),stu:rows.reduce((q,r)=>q+r.n,0),top,ev:DB.events.filter(e=>evDays(e).some(d=>d.slice(0,7)===k)),
   total,usedTo,rate:total?usedTo/total:0,closed:DB.bclose[k],fut:k>ymd(TODAY).slice(0,7),iss:s.miss+(s.ipN-s.ipPd)+s.unconf}; }
 const pcStamp=(k,P)=>`<span class="pc-stamp" style="--sa:${P.a};--sb:${P.b};--sc:${P.c}"><span><small>${k.slice(0,4)}</small><b>${+k.slice(5)}</b><em>월</em></span></span>`;
-const pcHills=P=>`<svg class="pc-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="196" cy="62" r="20" fill="${P.s}" opacity=".95"/><g fill="#fff" opacity=".85"><ellipse cx="132" cy="40" rx="22" ry="7"/><ellipse cx="148" cy="35" rx="13" ry="8"/><ellipse cx="74" cy="100" rx="18" ry="5"/></g><path d="M0 128C46 98 92 100 136 116S226 140 320 102V180H0z" fill="${P.h}" opacity=".6"/><path d="M0 150C64 128 118 134 172 146S258 162 320 140V180H0z" fill="${P.h2}" opacity=".9"/></svg>`;
+const pcHills=P=>{ const rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(P.n.charCodeAt(0)), W='<svg class="pc-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+ if(P.n==='겨울'){ let f=''; for(let i=0;i<26;i++){ const x=(rnd()*320).toFixed(0), y=(rnd()*120).toFixed(0), r=(1.2+rnd()*2.2).toFixed(1); f+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${(.6+rnd()*.4).toFixed(2)}"/>`; }
+  const tree=(x,y,h)=>`<path d="M${x} ${y-h}L${x-h*.42} ${y}H${x+h*.42}Z" fill="#2F6E7E"/><path d="M${x} ${y-h}L${x-h*.2} ${y-h*.52}H${x+h*.2}Z" fill="#fff"/><rect x="${x-2}" y="${y}" width="4" height="${h*.16}" fill="#6B4E3A"/>`;
+  return W+`<path d="M0 124C50 102 96 104 140 116S230 136 320 104V180H0z" fill="#EEF6FC"/>${tree(176,122,36)}${tree(200,126,26)}${tree(286,112,32)}<path d="M0 146C64 126 122 132 174 144S262 160 320 138V180H0z" fill="#F6FAFE"/><path d="M0 146C64 126 122 132 174 144S262 160 320 138" fill="none" stroke="#C9DDEE" stroke-width="2"/>${f}</svg>`; }
+ if(P.n==='봄'){ let pt=''; for(let i=0;i<16;i++){ const x=(130+rnd()*190).toFixed(0), y=(20+rnd()*110).toFixed(0); pt+=`<ellipse cx="${x}" cy="${y}" rx="3.2" ry="2" fill="#FF9DB8" transform="rotate(${(rnd()*180).toFixed(0)} ${x} ${y})" opacity=".9"/>`; }
+  const bl=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFB7CB"/><circle cx="${x+r*.6}" cy="${y-r*.4}" r="${r*.75}" fill="#FFC9D7"/><circle cx="${x-r*.7}" cy="${y-r*.2}" r="${r*.7}" fill="#FFA9C0"/>`;
+  return W+`<path d="M0 126C50 104 96 106 140 118S230 138 320 106V180H0z" fill="#B9E3A0"/><path d="M196 140C198 118 194 104 186 92M196 118C206 108 214 104 224 102" stroke="#7A5A44" stroke-width="5" fill="none" stroke-linecap="round"/>${bl(186,86,18)}${bl(222,96,14)}<path d="M0 148C64 128 122 134 174 146S262 162 320 140V180H0z" fill="#8FCF7C"/>${pt}</svg>`; }
+ if(P.n==='여름'){ let rays=''; for(let i=0;i<12;i++){ const a=i*Math.PI/6, x1=(196+Math.cos(a)*30).toFixed(1), y1=(58+Math.sin(a)*30).toFixed(1), x2=(196+Math.cos(a)*40).toFixed(1), y2=(58+Math.sin(a)*40).toFixed(1); rays+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>`; }
+  return W+`${rays}<circle cx="196" cy="58" r="24" fill="#FFD23F"/><rect x="0" y="112" width="320" height="68" fill="#2E9FE0"/><path d="M0 122c20-6 40 6 60 0s40-6 60 0 40 6 60 0 40-6 60 0 40 6 80 0M0 134c20-6 40 6 60 0s40-6 60 0 40 6 60 0 40-6 60 0 40 6 80 0" stroke="#BFE6FF" stroke-width="2.5" fill="none" opacity=".9"/><path d="M0 152C60 140 110 142 160 150S260 166 320 150V180H0z" fill="#FFE3A3"/><path d="M262 150C262 128 266 116 274 106" stroke="#7A5A44" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M274 106c-14-4-24 2-28 10M274 106c12-6 24-2 30 6M274 106c-4-12 4-20 14-22M274 106c-12-10-24-8-30-2" stroke="#2F9E5C" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`; }
+ let lv=''; const C=['#E2572B','#F08A24','#C93A1C','#F2B035']; for(let i=0;i<14;i++){ const x=(120+rnd()*200).toFixed(0), y=(16+rnd()*110).toFixed(0); lv+=`<path d="M${x} ${y}l3 -5 3 5 -3 6z" fill="${C[i%4]}" transform="rotate(${(rnd()*360).toFixed(0)} ${x} ${y})"/>`; }
+ const tr=(x,y,r,c)=>`<rect x="${x-2.5}" y="${y}" width="5" height="${r*1.1}" fill="#7A4A2A"/><circle cx="${x}" cy="${y-r*.3}" r="${r}" fill="${c}"/><circle cx="${x+r*.5}" cy="${y-r*.7}" r="${r*.6}" fill="${c}" opacity=".85"/>`;
+ return W+`<path d="M0 124C50 102 96 104 140 116S230 136 320 104V180H0z" fill="#F2B56B"/>${tr(186,116,17,'#E2572B')}${tr(218,122,13,'#F08A24')}${tr(290,104,15,'#C93A1C')}<path d="M0 146C64 126 122 132 174 144S262 160 320 138V180H0z" fill="#D9792F"/>${lv}</svg>`; };
 VIEWS.close=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); if(bMigrate()) save();
- const ms=bMonthsList(), closedN=ms.filter(isClosed).length;
+ const ms=bMonthsList().filter(k=>k>='2027-01'), closedN=ms.filter(isClosed).length;
  el.innerHTML=`<div class="ac">
   <section class="card mc-top"><div class="mc-tl"><h2>정산보고</h2><p class="mc-d">비목별 집행 총괄, 세부 집행내역, 강사비 지급명세, 예산 변경 이력, 월별 집행 현황을 시트 5개짜리 엑셀 한 파일로 만들어요.</p></div><span class="sp"></span>
    <label class="mc-asof">기준일 <input id="mcAsof" value="${dFmt(new Date())}" class="num"></label><button class="btn xl" type="button" id="mcXl">${ic('dl')}정산보고 엑셀</button></section>
@@ -6549,7 +6562,7 @@ function pcFront(d){ const k=d.k, P=PC_SEASON(k), mm=+k.slice(5);
  return `<div class="pc-art">${pcHills(P)}<div class="pc-art-t"><span>${k.slice(0,4)} · ${P.n}</span><b>${mm}월</b></div>${pcStamp(k,P)}<svg class="pc-art-pm" viewBox="0 0 120 50" aria-hidden="true"><circle cx="30" cy="25" r="20" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><text x="30" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${k.slice(2).replace('-','.')}</text><path d="M54 14c10 6 20 6 30 0s20-6 30 0M54 25c10 6 20 6 30 0s20-6 30 0M54 36c10 6 20 6 30 0s20-6 30 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></svg><span class="pc-fr-tap">${ic('swap')}눌러서 뒤집기</span></div>
   <div class="pc-fr-b"><div class="pc-fr-amt"><span>${mm}월 지출 합계</span><b class="num">${n(d.s.amt)}<small>원</small></b></div><div class="pc-fr-c"><span><small>학급</small><b class="num">${d.cls}</b></span><span><small>강사비</small><b class="num">${man(d.ipTot)}</b></span><span><small>학생</small><b class="num">${n(d.stu)}</b></span><span class="${d.s.miss?'w':''}"><small>증빙 미비</small><b class="num">${d.s.miss}</b></span></div></div>`; }
 function pcOpen(k,tile){ document.querySelector('.pc-ov')?.remove(); let d=mcData(k), back=false, cur=k;
- const ms=bMonthsList();
+ const ms=bMonthsList().filter(x=>x>='2027-01');
  const ov=document.createElement('div'); ov.className='pc-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label',`${ymLabel(k)} 월별 현황`);
  ov.innerHTML=`<div class="pc-bg"></div><div class="pc-stage"><div class="pc-card" id="pcCard"><div class="pc-tilt" id="pcTilt"><div class="pc-flip" id="pcFlip"><div class="pc-face pc-front" id="pcFr"></div><div class="pc-face pc-back" id="pcBk"></div></div><i class="pc-sheen" id="pcSh"></i></div></div>
   <div class="pc-ctl"><button type="button" class="pc-b" id="pcPrev" aria-label="이전 달">${ic('l')}</button><button type="button" class="pc-b w" id="pcFlipB">${ic('swap')}뒤집기</button><button type="button" class="pc-b w" id="pcLock"></button><button type="button" class="pc-b" id="pcNext" aria-label="다음 달">${ic('r')}</button><button type="button" class="pc-b" id="pcX" aria-label="닫기">${ic('x')}</button></div></div>`;

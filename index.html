@@ -5985,18 +5985,17 @@ function vchDialog(i){ const b=DB.budget[i]; if(!b) return; const it=bmOf(b.bm),
 /* 지출결의서 인쇄: 숨은 틀에 양식을 그려 바로 인쇄 */
 function vchPrint(i){ const b=DB.budget[i], it=bmOf(b.bm), sc=it?secOf(it.sec):null, v=vendOf(b.vendor), req=bReq(b), ev=bEv(b);
  const row=(k,val)=>`<tr><th>${k}</th><td>${val}</td></tr>`;
- const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>지출결의서 ${esc(b.vno||'')}</title><style>
+ const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>지출결의서 ${esc(b.vno||'')}<\/title><style>
   @page{size:A4;margin:16mm}body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:#111;font-size:12.5px}
   h1{text-align:center;font-size:24px;letter-spacing:.5em;margin:0 0 6px}.sub{text-align:center;color:#444;margin:0 0 16px}
   table{width:100%;border-collapse:collapse;margin-bottom:12px}th,td{border:1px solid #333;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F1F3F6;width:22%;font-weight:700}
   .sign{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #333;margin:0 0 14px auto;width:60%}.sign div{border-left:1px solid #333;text-align:center}.sign div:first-child{border-left:0}.sign b{display:block;border-bottom:1px solid #333;padding:4px;background:#F1F3F6}.sign span{display:block;height:46px}
-  .amt{font-size:16px;font-weight:800}.ev li{margin:2px 0}.foot{margin-top:28px;text-align:center;font-size:14px}</style></head><body>
+  .amt{font-size:16px;font-weight:800}.ev li{margin:2px 0}.foot{margin-top:28px;text-align:center;font-size:14px}<\/style><\/head><body>
   <h1>지출결의서</h1><p class="sub">2027년 초등학교 방과후 프로그램 공급사업(소외지역형) · 호서대학교 산학협력단</p>
   <div class="sign"><div><b>담당</b><span></span></div><div><b>검토</b><span></span></div><div><b>책임자</b><span></span></div><div><b>산학협력단</b><span></span></div></div>
   <table>${row('결의번호',esc(b.vno||''))}${row('결의일자',esc(dFmt(new Date())))}${row('비목',esc(it?`${sc.g} › ${sc.s} › ${it.name}`:'미지정'))}${row('적요',esc(b.desc))}${row('사용 날짜',esc(bDays(b).join(', ')||'-'))}${row('지출 금액',`<span class="amt">${n(b.amt)}원</span> (금 ${numKo(b.amt)}원정)`)}${+b.unit?row('산출 내역',esc(+b.ses?`${n(b.unit)}원 × ${b.ses}차시 × ${b.cnt}명`:`${n(b.unit)}원 × ${b.cnt}회`)):''}${row('집행 방법',esc(bMethod(b)||'-'))}${row('거래처',esc(v?`${v.name}${v.bizno?` (사업자번호 ${v.bizno})`:''}`:'-'))}${row('받는 분',esc(b.payee||'-'))}${row('지급(예정)일',esc(b.pdate||'-'))}
   ${row('증빙 서류',`<ul class="ev">${[...req,...ev.filter(x=>!req.includes(x))].map(x=>`<li>${ev.includes(x)?'■':'□'} ${esc(x)}</li>`).join('')}</ul>`)}${b.note?row('비고',esc(b.note)):''}</table>
-  <p class="foot">위와 같이 지출하고자 합니다.<br><br>${new Date().getFullYear()}년 ${new Date().getMonth()+1}월 ${new Date().getDate()}일 &nbsp;&nbsp; 작성자 ${esc(ACC_ME()||'')} (인)</p><script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-</body></html>`;
+  <p class="foot">위와 같이 지출하고자 합니다.<br><br>${new Date().getFullYear()}년 ${new Date().getMonth()+1}월 ${new Date().getDate()}일 &nbsp;&nbsp; 작성자 ${esc(ACC_ME()||'')} (인)</p><\/body><\/html>`;
  const f=document.createElement('iframe'); f.style.cssText='position:fixed;width:0;height:0;border:0;left:-9999px'; document.body.appendChild(f);
  f.onload=()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ toast('인쇄 창을 열 수 없어요'); } setTimeout(()=>f.remove(),60000); }; f.srcdoc=html; }
 const numKo=v=>{ v=Math.round(+v||0); if(!v) return '영'; const D='영일이삼사오육칠팔구', U=['','십','백','천'], B=['','만','억','조']; let s='', g=0; while(v>0){ const p=v%10000; if(p){ let t=''; String(p).padStart(4,'0').split('').forEach((c,i)=>{ const d=+c; if(d) t+=(d===1&&i<3?'':D[d])+U[3-i]; }); s=t+B[g]+s; } v=Math.floor(v/10000); g++; } return s; };
@@ -6964,5 +6963,6 @@ let who=null; try{ who=sessionStorage.getItem('ican-ops-user'); }catch(e){}
 if(LIVE&&!liveToken()) who=null;
 if(who){ enter(who); try{ if(sessionStorage.getItem('ican-ops-fortune')){ sessionStorage.removeItem('ican-ops-fortune'); setTimeout(()=>fortuneShow(who),400); } }catch(e){} } else $('#lgName').focus();
 </script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

@@ -3612,6 +3612,154 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .xc-h4{margin:12px 0 6px;font-size:12.5px;color:var(--mute)}.xc-qa{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}.xc-ls .emo{margin-left:auto}
 .pr-l{display:grid;gap:8px}.pr-r{display:grid;grid-template-columns:150px 120px 100px 1fr;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2)}.pr-r .sel{height:36px}.pr-x{font-style:normal;font-size:12px;color:var(--mute);font-weight:600}
 @media (max-width:700px){.pr-r{grid-template-columns:1fr 1fr}.pr-x{grid-column:1/-1}}
+/* ───────── 소외지역형 현황 ───────── */
+.hs{--hs:#0091A8;--hsT:#E3F3F6;--hsP:#CDE9EE;--hsS:#3A7FD5}
+.hs-hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 20px}
+.hs-tt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.hs-tt b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.hs-sea{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:var(--hsT);color:#0B6E80;font-weight:800;font-size:13px}
+.hs-sy{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--mute)}
+.hs-sy i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--goodT)}
+.hs-sy.busy i{background:var(--hs);box-shadow:0 0 0 3px var(--hsT)}
+.hs-sy.bad{color:#9A4A00;border-color:#F2D9A8;background:var(--warnT)}.hs-sy.bad i{background:var(--warn);box-shadow:0 0 0 3px #FBE6B8}
+.hs-sy.demo i{background:var(--mute2);box-shadow:0 0 0 3px var(--card2)}
+.hs-acc{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 14px;border-radius:14px;background:var(--card2);cursor:default}
+.hs-acc>span{display:grid;line-height:1.15}
+.hs-acc small{font-size:11.5px;color:var(--mute);font-weight:700}
+.hs-acc b{font-size:20px;font-weight:600}
+.hs-acc em{font-style:normal;font-size:11.5px;color:#0B6E80;font-weight:700}
+.hs-hd .sp{flex:1}
+.hs-hd .btn.sm{height:36px;padding:0 13px;font-size:13px}
+.hs-tabs{position:relative;display:flex;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.hs-tabs::-webkit-scrollbar{display:none}
+.hs-tabs button{position:relative;z-index:1;height:36px;min-width:64px;padding:0 16px;font-size:14px;border-radius:10px;transition:color .2s;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.hs-tabs button small{font-size:10.5px;color:var(--mute2);font-weight:700}
+.hs-tabs button[aria-pressed=true]{background:none;box-shadow:none;color:#fff}
+.hs-tabs button[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.hs-tabs button:not([aria-pressed=true]):hover{color:var(--text)}
+.hs-ind{position:absolute;left:0;top:4px;height:36px;border-radius:10px;background:var(--hs);box-shadow:0 4px 12px rgba(0,145,168,.28);pointer-events:none}
+.hs-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.hs-kc{position:relative;display:grid;gap:6px;align-content:start;padding:16px 18px}
+.hs-kc small{font-size:13px;font-weight:700;color:var(--mute)}
+.hs-kc>b{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.hs-kc>b i{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin-left:4px;font-family:"Noto Sans KR",sans-serif}
+.hs-kc p{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);min-height:22px}
+.hs-kc p em{font-style:normal}
+.hs-kc p span.num{font-weight:700;color:var(--text)}
+.hs-ki{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--hsT);color:#0B6E80}
+.hs-ki svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hs-kc.stu .hs-ki{background:#E6EFFB;color:#2C66B0}
+.hs-kb{display:block;height:6px;border-radius:99px;background:var(--card2);overflow:hidden}
+.hs-kb i{display:block;height:100%;border-radius:99px;background:var(--hs);transform-origin:left;transform:scaleX(var(--w))}
+.hs-dl2{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:var(--card2);color:var(--mute);font-weight:800;font-family:var(--num)}
+.hs-dl2.hu{background:var(--hsT);color:#0B6E80}
+.hs-warn{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:99px;background:var(--warnT);color:#8A5A00;font-weight:700;font-size:12px;white-space:nowrap}
+.hs-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hs-g4{display:grid;grid-template-columns:1.15fr 1fr 1fr .95fr;gap:16px}
+.hs-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:700}
+.hs-key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:6px}
+.hs-key i.d{background:var(--hs)}.hs-key i.p{background:var(--hsP);outline:1px dashed #8CC8D3;outline-offset:-1px}
+.hs-key i.pl{height:0;width:16px;border-radius:0;border-top:2px dashed #8CC8D3}
+.hs-ch{min-height:150px}
+.hs-svg{display:block;overflow:visible;font-family:"Noto Sans KR",sans-serif}
+.hs-gl{stroke:#EEF0F5;stroke-width:1}
+.hs-base{stroke:#D5D8E5;stroke-width:1}
+.hs-ax{font-size:11px;fill:var(--mute2);font-family:var(--num)}
+.hs-xl{font-size:12.5px;fill:var(--mute);font-weight:700}
+.hs-yr{font-size:10px;fill:var(--mute2)}
+.hs-hit{fill:transparent;cursor:pointer}
+.hs-pill{fill:#F1F8FA;transition:opacity .2s}
+.hs-grow{transform-box:fill-box;transform-origin:50% 100%}
+.hs-plan{fill:var(--hsP)}
+.hs-plan.dash{fill:#E6F4F7;stroke:#8CC8D3;stroke-width:1.2;stroke-dasharray:3 3}
+.hs-done{fill:#7CC5D1;transition:fill .25s}
+.hs-col.on .hs-done{fill:var(--hs)}
+.hs-col:hover .hs-done{fill:#3FAFC0}.hs-col.on:hover .hs-done{fill:#00849A}
+.hs-vl{font-size:12.5px;font-weight:600;fill:var(--mute)}
+.hs-col.on .hs-vl{fill:var(--text);font-size:14px}
+.hs-col.on .hs-xl,.hs-pt.on .hs-xl{fill:var(--text)}
+.hs-goal{stroke:#B9C0CC;stroke-width:1;stroke-dasharray:4 4}
+.hs-gt{font-size:11.5px;fill:var(--mute);font-weight:700}.hs-gt .num{font-family:var(--num)}
+.hs-plp{fill:none;stroke:#8CC8D3;stroke-width:2;stroke-dasharray:5 5}
+.hs-dl{fill:none;stroke:var(--hs);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.hs-pp{fill:#fff;stroke:#8CC8D3;stroke-width:1.6}
+.hs-dp{fill:#fff;stroke:var(--hs);stroke-width:2.4}
+.hs-pt circle,.hs-call{transform-box:fill-box;transform-origin:center}
+.hs-pt.on .hs-dp{fill:var(--hs);stroke:#fff;stroke-width:2.4;filter:drop-shadow(0 2px 4px rgba(0,145,168,.35))}
+.hs-call text{font-size:16px;font-weight:600;fill:var(--text)}.hs-call .num{font-family:var(--num)}
+.hs-call .hs-cs{font-size:12px;fill:#0B6E80;font-weight:700}
+.hs-sv{font-size:11.5px;font-weight:600;fill:var(--mute)}.hs-sv.on{fill:var(--text);font-size:13.5px}
+.hs-pt{cursor:pointer}
+.hs-rg{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hs-rg li{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:10px;font-size:13px}
+.hs-rg li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink3);font-weight:600}
+.hs-rg b{text-align:right;font-weight:600}
+.hs-rt{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.hs-rt i{display:block;height:100%;border-radius:99px;background:var(--hs);transform-origin:left;transform:scaleX(var(--w))}
+.hs-rg li:first-child .hs-rt i{background:var(--hs)}.hs-rg li:not(:first-child) .hs-rt i{background:#5DB8C7}
+.hs-dn{display:flex;align-items:center;gap:14px}
+.hs-dn svg{flex:none;overflow:visible}
+.hs-trk{fill:none;stroke:var(--card2);stroke-width:16}
+.hs-seg{fill:none;stroke-width:16;stroke-linecap:butt}
+.hs-dnv{font-size:24px;font-weight:600;fill:var(--text)}
+.hs-dnl{font-size:11px;fill:var(--mute);font-weight:700}
+.hs-lg{list-style:none;margin:0;padding:0;display:grid;gap:7px;min-width:0;flex:1}
+.hs-lg li{display:grid;grid-template-columns:10px 1fr auto 36px;align-items:center;gap:7px;font-size:12.5px}
+.hs-lg i{width:10px;height:10px;border-radius:3px}
+.hs-lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink3);font-weight:600}
+.hs-lg b{font-weight:600}.hs-lg em{font-style:normal;color:var(--mute2);text-align:right;font-size:11.5px}
+.hs-wk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px}
+.hs-wk>div{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:6px;height:100%}
+.hs-wk b{font-size:12.5px;font-weight:600;color:var(--mute)}
+.hs-wt{width:100%;max-width:30px;border-radius:9px;background:var(--card2);display:flex;align-items:flex-end;overflow:hidden}
+.hs-wt i{display:block;width:100%;height:100%;border-radius:9px;background:#8CCFDA;transform-origin:bottom;transform:scaleY(var(--h))}
+.hs-wk .mx .hs-wt i{background:var(--hs)}.hs-wk .mx b{color:var(--text)}
+.hs-wk em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute)}
+.hs-cnt{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:99px;background:var(--hsT);color:#0B6E80;font-weight:700;font-size:13px}
+.hs-q{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);min-width:240px}
+.hs-q:focus-within{border-color:var(--hs);box-shadow:0 0 0 3px var(--hsT)}
+.hs-q svg{width:16px;height:16px;fill:none;stroke:var(--mute2);stroke-width:2;stroke-linecap:round}
+.hs-q input{border:0;outline:0;background:none;flex:1;min-width:0;font-size:14px}
+.hs-tw{overflow-x:auto;margin:0 -6px}
+.hs-tb{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.hs-tb th{position:sticky;top:0;background:var(--card2);color:var(--mute);font-size:12.5px;font-weight:800;text-align:left;padding:10px 10px;white-space:nowrap}
+.hs-tb th:first-child{border-radius:10px 0 0 10px}.hs-tb th:last-child{border-radius:0 10px 10px 0}
+.hs-tb td{padding:11px 10px;border-bottom:1px solid #F0F1F6;white-space:nowrap;vertical-align:middle}
+.hs-tb tr:hover td{background:#FAFBFD}
+.hs-tb .r{text-align:right}
+.hs-tb td.r b{font-weight:600}.hs-tb td.r span{color:var(--mute2)}
+.hs-tb sup{color:var(--warn);font-weight:800;margin-left:1px}
+.hs-sn{font-weight:800;font-size:15px}.hs-sn small{display:block;font-weight:600;font-size:11.5px;color:var(--mute2)}
+.hs-dt{color:var(--ink3);font-weight:600}
+.hs-pg{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,#fff);color:color-mix(in srgb,var(--c) 70%,#15202B);font-weight:700;font-size:13px}
+.hs-pg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hs-st{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--card2);color:var(--mute)}
+.hs-st.final{background:var(--hsT);color:#0B6E80}.hs-st.recruit{background:var(--warnT);color:#8A5A00}
+.hs-none{color:var(--mute2);text-align:center;padding:24px!important}
+.hs-tip{position:fixed;z-index:300;pointer-events:none;display:grid;gap:4px;min-width:150px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(21,32,43,.14);font-size:12.5px;color:var(--ink3);opacity:0;transition:opacity .12s}
+.hs-tip.on{opacity:1}
+.hs-tip b{color:var(--text)}.hs-tip>b{font-size:13.5px;margin-bottom:2px}
+.hs-tip span{display:flex;align-items:center;gap:6px}
+.hs-tip i{width:9px;height:9px;border-radius:3px;flex:none}
+.hs-tip .num{font-family:var(--num)}
+.hs-load{display:grid;gap:14px;padding:26px}
+.hs-skl{height:22px;border-radius:10px;background:linear-gradient(90deg,var(--card2),#fff,var(--card2));background-size:200% 100%;animation:hsSk 1.2s linear infinite}.hs-skl.s{width:60%}
+@keyframes hsSk{to{background-position:-200% 0}}
+.hs-set{max-width:720px;display:grid;gap:12px;padding:26px 28px}
+.hs-set h2{margin:0;font-size:19px}
+.hs-ki.big{position:static;width:44px;height:44px;border-radius:14px}
+.hs-set ol{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--ink3)}
+.hs-set dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--card2);font-size:13.5px}
+.hs-set dt{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#0B6E80}.hs-set dd{margin:0}
+.hs-set code{background:var(--card2);padding:1px 6px;border-radius:6px}
+.hs-set .btn{justify-self:start}
+.ac.hs svg.hs-svg,.ac.hs .hs-dn svg,.ac.hs .hs-spk{stroke:none;fill:none}
+.hs svg text,.hs .hs-hit,.hs .hs-pill{stroke:none}
+.hs-tabs button{border:0;background:none;font-weight:700;color:var(--mute)}
+.hs-g4 .hs-dn{flex-direction:column;align-items:stretch;gap:14px}.hs-g4 .hs-dn svg{align-self:center}
+@media (max-width:1280px){.hs-k{grid-template-columns:repeat(3,minmax(0,1fr))}.hs-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hs-g2{grid-template-columns:1fr}.hs-k{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-q{min-width:0;width:100%}}
+@media (max-width:560px){.hs-g4{grid-template-columns:1fr}.hs-k{grid-template-columns:1fr 1fr}.hs-kc>b{font-size:24px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -3781,6 +3929,7 @@ const ftag=f=>`<span class="ftag${f==='인문사회'?' lt':''}" style="--fb:${FI
 const SEQ=['#D4ECEF','#97D1D9','#3FA9BA','#11788C'];
 const CAL_SEQ=['#E6F5F7','#A3D9E0','#46ADBF','#13798D','#073F4B'];
 const ICON={
+ chart:'<path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/><path d="M4 8l6-4 6 5 5-3"/>',
  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
  store:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5.5 14v6h13v-6M10 20v-4h4v4"/>',
  swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
@@ -3840,6 +3989,7 @@ const ROUTES=[
  {id:'bchg',label:'예산 변경',icon:'swap',parent:'bud'},
  {id:'close',label:'월별 현황',icon:'lock',parent:'bud'},
  {id:'report',label:'월별 결과보고',icon:'doc',parent:'bud'},
+ {id:'hsync',label:'소외지역형 현황',icon:'chart'},
  {id:'cal',label:'수업 일정',icon:'cal'},
  {id:'insts',label:'강사 현황',icon:'inst'},
  {sep:true,label:'운영 자료'},
@@ -6693,6 +6843,282 @@ VIEWS.vouch=(el)=>{
  $('#xcAdd').onclick=()=>budDialog(null,null,k2b(XC.sel)); $('#xcSt').onclick=()=>staffDialog(null,XC.sel); $('#xcEv').onclick=()=>evDialog(null,XC.sel); $('#xcPr').onclick=prDialog;
  side();
 };
+/* ───────── 소외지역형 현황: 운영 관리(hoseo_ops) 자료 자동 연동 ─────────
+   서버(Code.gs hoseoData)가 운영 관리에서 초등방과후(소외지역형) 한 시기 학급만 읽어 와 저장(1시간마다 + 화면 열 때 10분 지났으면).
+   여기서는 그 자료로 월별 학교·학급·차시·학생을 계산해 그림. 연락처·주소는 서버에서 이미 뺌.
+   미리보기(LIVE 아님)는 예시 자료. */
+const HS_PAL=['#0091A8','#E2725B','#3A7FD5','#E3A21A','#4FA866'], HS_ETC='#A3ADB8', HS_STU='#3A7FD5';
+const HS_ST={final:'강사 배치 완료',recruit:'강사 모집 중',fixed:'운영 확정'};
+const HS={data:null,busy:false,err:'',errAt:'',scope:null,q:'',timer:0,tips:[]};
+const HS_KEY='ican-hs';
+const hsToday=()=>{ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const hsMd=d=>d?`${d.slice(5,7)}.${d.slice(8,10)}`:'';
+const hsML=m=>`${+m.slice(5)}월`;
+const HS_ERRS={NO_CONFIG:'운영 관리 연결 정보가 아직 없어요',NO_RURAL:'운영 관리에서 소외지역형 사업을 찾지 못했어요',NO_SEASON:'운영 관리에서 2026 2학기 시기를 찾지 못했어요',NOT_RURAL:'로그인한 관리자 계정이 소외지역형 사업이 아니에요'};
+const hsErrTxt=e=>HS_ERRS[e]||e;
+
+function hsDemo(){
+ let s=11; const R=()=>(s=(s*16807)%2147483647)/2147483647, pick=a=>a[Math.floor(R()*a.length)];
+ const RG=[['충남 청양군',5],['충남 서천군',4],['충남 태안군',4],['충남 예산군',3],['충남 공주시',3],['충북 괴산군',3],['충북 보은군',2],['충북 단양군',2],['대전 동구',2],['세종',1]];
+ const PG=[['AI 코딩','SW·AI'],['로봇 코딩','SW·AI'],['피지컬 컴퓨팅','SW·AI'],['드론 과학','과학'],['생태 탐구','과학'],['3D 메이커','메이커'],['미디어 아트','예술'],['보드게임 수학','수학']];
+ const SC='가람 나래 다온 라온 마루 바다 사랑 아라 자람 차오 하늘 한빛 새봄 솔빛 늘품 해솔 별빛 꽃뫼 들샘 누리 다솜 미르 보람 슬기 온새 은솔 이랑 가온 단비 여울'.split(' ');
+ const IN='김하늘 이도윤 박서연 최지호 정유나 강민재 윤서아 장하준 임채원 한지우 오세린 신우진 문가은 배준서'.split(' ');
+ const HOL=new Set(['2026-09-24','2026-09-25','2026-10-05','2026-10-09','2026-12-25','2027-01-01']);
+ const rows=[]; let k=0, id=0;
+ RG.forEach(([rg,ns])=>{ for(let i=0;i<ns;i++){ const sch=SC[k++%SC.length]+'초', nc=1+(R()<.45?1:0)+(R()<.15?1:0);
+  for(let c=0;c<nc;c++){ const p=pick(PG), late=R()<.18, st=new Date(Date.UTC(2026,8,1+Math.floor(R()*(late?70:30)))), w1=1+Math.floor(R()*5), wd=R()<.3?[w1,(w1%5)+1]:[w1];
+   const endD=R()<.25?'2027-01-15':`2026-12-${pad(10+Math.floor(R()*12))}`, days=[]; const t=new Date(st);
+   for(let g=0;g<200;g++){ const d=t.toISOString().slice(0,10); if(d>endD) break; if(wd.includes(t.getUTCDay())&&!HOL.has(d)) days.push(d); t.setUTCDate(t.getUTCDate()+1); }
+   const status=late&&R()<.6?'recruit':R()<.07?'fixed':R()<.03?'cancel':'final', n=8+Math.floor(R()*13);
+   rows.push({id:'d'+(++id),school:sch,region:rg,prog:p[0],field:p[1],status,grade:pick(['1~2학년','3~4학년','5~6학년','3~6학년']),perDay:2,n,exp:n,fin:R()<.6,days:status==='cancel'?[]:days,wd,ts:840+Math.floor(R()*3)*30,te:940+Math.floor(R()*3)*30,inst:status==='recruit'?'':pick(IN),asst:''}); } } });
+ const live=rows.filter(r=>r.status!=='cancel'), hist=[], d0=new Date(Date.UTC(2026,7,17)), today=hsToday();
+ for(let i=0;i<160;i++){ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); const iso=d.toISOString().slice(0,10); if(iso>today) break;
+  const f=Math.min(1,1/(1+Math.exp(-(i-24)/6))), m=Math.max(1,Math.round(live.length*f)), L=live.slice(0,m);
+  hist.push({d:iso,cls:L.length,sch:new Set(L.map(r=>r.school)).size,ses:L.reduce((a,r)=>a+r.days.length*r.perDay,0),stu:L.reduce((a,r)=>a+r.n,0)}); }
+ return {demo:true,at:`${today} ${pad(new Date().getHours())}:00`,biz:'초등방과후(소외지역형)',season:{k:'2026-2',name:'2026 2학기'},rows,hist};
+}
+
+function hsCalc(H){
+ const today=hsToday(), live=(H.rows||[]).filter(r=>r.status!=='cancel');
+ const ms=[...new Set(live.flatMap(r=>r.days.map(d=>d.slice(0,7))))].sort();
+ const M={}; ms.forEach(m=>M[m]={m,cls:0,sch:new Set(),ses:0,done:0,stu:0,rows:[]});
+ live.forEach(r=>{ const seen=new Set(); r.days.forEach(d=>{ const m=d.slice(0,7), x=M[m]; x.ses+=r.perDay; if(d<=today) x.done+=r.perDay; if(!seen.has(m)){ seen.add(m); x.cls++; x.sch.add(r.school); x.stu+=r.n; x.rows.push(r); } }); });
+ let cp=0,cd=0; ms.forEach(m=>{ const x=M[m]; cp+=x.ses; cd+=x.done; x.cumP=cp; x.cumD=cd; x.schN=x.sch.size; });
+ return {today,live,ms,M,total:cp,done:cd,cancel:(H.rows||[]).length-live.length};
+}
+function hsScope(C,sc){
+ const rows=sc?C.M[sc].rows:C.live, inM=d=>!sc||d.slice(0,7)===sc;
+ let ses=0,done=0; const wd=[0,0,0,0,0,0,0];
+ rows.forEach(r=>r.days.forEach(d=>{ if(!inM(d)) return; ses+=r.perDay; if(d<=C.today) done+=r.perDay; wd[new Date(d+'T00:00:00Z').getUTCDay()]++; }));
+ const grp=(f)=>{ const o={}; rows.forEach(r=>{ const k=f(r)||'미지정'; o[k]=(o[k]||0)+1; }); return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
+ return {rows,ses,done,wd,cls:rows.length,sch:new Set(rows.map(r=>r.school)).size,stu:rows.reduce((a,r)=>a+r.n,0),noInst:rows.filter(r=>!r.inst).length,
+  region:grp(r=>r.region),field:grp(r=>r.field||r.prog),status:grp(r=>HS_ST[r.status]||'확정 전')};
+}
+const hsNice=v=>{ if(v<=0) return 4; const p=Math.pow(10,Math.floor(Math.log10(v))), f=v/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; };
+const hsTip=html=>{ HS.tips.push(html); return HS.tips.length-1; };
+const hsBarP=(x,y,w,h,r)=>{ if(h<=0) return ''; r=Math.min(r,w/2,h); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; };
+
+/* 월별 차시: 계획(연한 막대) 위에 실시(진한 막대). 진행 중인 달은 남은 차시를 점선으로 */
+function hsBars(C,sel,W){
+ const H=230, L=34, Rr=8, T=26, B=34, cw=W-L-Rr, ch=H-T-B, ms=C.ms, cnt=ms.length||1, step=cw/cnt, bw=Math.min(54,step*.56);
+ const max=hsNice(Math.max(...ms.map(m=>C.M[m].ses),1)), y=v=>T+ch-(v/max)*ch;
+ const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-Rr}" y1="${y(max*f)}" y2="${y(max*f)}" class="hs-gl"/><text x="${L-8}" y="${y(max*f)+4}" class="hs-ax" text-anchor="end">${n(max*f)}</text>`).join('');
+ const si=Math.max(0,ms.indexOf(sel));
+ const cols=ms.map((m,i)=>{ const x=C.M[m], cx=L+step*i+step/2, x0=cx-bw/2, on=m===sel, cur=x.done>0&&x.done<x.ses, fut=!x.done;
+  const t=hsTip(`<b>${m.slice(0,4)}년 ${hsML(m)}</b><span><i style="background:#0091A8"></i>실시 <b class="num">${n(x.done)}</b>차시</span><span><i style="background:#BFE3E9"></i>계획 <b class="num">${n(x.ses)}</b>차시</span><span>학급 <b class="num">${x.cls}</b> · 학생 <b class="num">${n(x.stu)}</b>명</span>`);
+  return `<g class="hs-col ${on?'on':''}" data-m="${m}" data-ti="${t}"><rect class="hs-hit" x="${L+step*i}" y="${T-18}" width="${step}" height="${ch+18+B}"/>
+   <g class="hs-grow"><path class="hs-plan ${cur||fut?'dash':''}" d="${hsBarP(x0,y(x.ses),bw,y(0)-y(x.ses),5)}"/>${x.done?`<path class="hs-done" d="${hsBarP(x0,y(x.done),bw,y(0)-y(x.done),5)}"/>`:''}</g>
+   <text class="hs-vl num" x="${cx}" y="${y(x.ses)-8}" text-anchor="middle">${n(x.ses)}</text>
+   <text class="hs-xl" x="${cx}" y="${H-B+20}" text-anchor="middle">${hsML(m)}</text>${i===0||m.slice(5)==='01'?`<text class="hs-yr num" x="${cx}" y="${H-B+33}" text-anchor="middle">${m.slice(0,4)}</text>`:''}</g>`; }).join('');
+ return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="월별 계획·실시 차시"><rect class="hs-pill" x="${L+step*si+3}" y="${T-22}" width="${step-6}" height="${ch+22+B-2}" rx="12"/>${grid}<line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/>${cols}</svg>`;
+}
+/* 누적 차시: 계획 누적(점선) · 실시 누적(실선) · 전체 계획선 */
+function hsCum(C,sel,W){
+ const H=230, L=40, Rr=14, T=26, B=34, cw=W-L-Rr, ch=H-T-B, ms=C.ms, n_=ms.length||1, step=cw/n_;
+ const max=hsNice(C.total||1), x=i=>L+step*i+step/2, y=v=>T+ch-(v/max)*ch;
+ const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-Rr}" y1="${y(max*f)}" y2="${y(max*f)}" class="hs-gl"/><text x="${L-8}" y="${y(max*f)+4}" class="hs-ax" text-anchor="end">${n(max*f)}</text>`).join('');
+ const P=ms.map((m,i)=>[x(i),y(C.M[m].cumP)]), dn=ms.map((m,i)=>({i,m,v:C.M[m].cumD,live:C.M[m].done>0})).filter(p=>p.live), D=dn.map(p=>[x(p.i),y(p.v)]);
+ const line=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+ const area=D.length?line(D)+`L${D[D.length-1][0]},${y(0)}L${D[0][0]},${y(0)}Z`:'';
+ const last=dn[dn.length-1], pct=C.total?Math.round(C.done/C.total*100):0;
+ const pts=ms.map((m,i)=>{ const X=C.M[m], t=hsTip(`<b>${hsML(m)}까지 누적</b><span><i style="background:#0091A8"></i>실시 <b class="num">${n(X.cumD)}</b>차시</span><span><i style="background:#9CCFD9"></i>계획 <b class="num">${n(X.cumP)}</b>차시</span>`);
+  return `<g class="hs-pt ${m===sel?'on':''}" data-m="${m}" data-ti="${t}"><rect class="hs-hit" x="${L+step*i}" y="${T-18}" width="${step}" height="${ch+18+B}"/><circle class="hs-pp" cx="${x(i)}" cy="${y(X.cumP)}" r="3.5"/>${X.done?`<circle class="hs-dp" cx="${x(i)}" cy="${y(X.cumD)}" r="${m===sel?6:4.5}"/>`:''}<text class="hs-xl" x="${x(i)}" y="${H-B+20}" text-anchor="middle">${hsML(m)}</text></g>`; }).join('');
+ return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="누적 차시"><defs><linearGradient id="hsAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0091A8" stop-opacity=".22"/><stop offset="1" stop-color="#0091A8" stop-opacity="0"/></linearGradient></defs>${grid}
+  <line class="hs-goal" x1="${L}" x2="${W-Rr}" y1="${y(C.total)}" y2="${y(C.total)}"/><text class="hs-gt" x="${L+6}" y="${y(C.total)-7}" text-anchor="start">계획 <tspan class="num">${n(C.total)}</tspan></text>
+  <line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/>
+  <path class="hs-plp hs-fade" d="${line(P)}"/>${area?`<path class="hs-fade" d="${area}" fill="url(#hsAr)"/>`:''}${D.length?`<path class="hs-dl hs-ln" pathLength="1" d="${line(D)}"/>`:''}${pts}
+  ${last?`<g class="hs-call"><text x="${x(last.i)-10}" y="${y(last.v)+(y(last.v)-y(C.total)<34?26:-14)}" text-anchor="end"><tspan class="num">${n(C.done)}</tspan> <tspan class="hs-cs">· ${pct}%</tspan></text></g>`:''}</svg>`;
+}
+/* 작은 선 그래프 (학급 수 · 참여 학생) */
+function hsSmall(C,sel,W,key,color,unit){
+ const H=150, L=12, Rr=12, T=28, B=26, cw=W-L-Rr, ch=H-T-B, ms=C.ms, step=cw/(ms.length||1);
+ const vals=ms.map(m=>C.M[m][key]), max=Math.max(...vals,1)*1.15, x=i=>L+step*i+step/2, y=v=>T+ch-(v/max)*ch;
+ const d=vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(''), ar=vals.length?d+`L${x(vals.length-1)},${y(0)}L${x(0)},${y(0)}Z`:'', gid='hsG'+key;
+ return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="월별 ${key==='cls'?'운영 학급':'참여 학생'}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".18"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+  <line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/><path class="hs-fade" d="${ar}" fill="url(#${gid})"/><path class="hs-ln" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  ${ms.map((m,i)=>`<g class="hs-pt ${m===sel?'on':''}" data-m="${m}"><rect class="hs-hit" x="${L+step*i}" y="0" width="${step}" height="${H}"/><circle cx="${x(i)}" cy="${y(vals[i])}" r="${m===sel?5.5:3.5}" fill="#fff" stroke="${color}" stroke-width="2"/><text class="hs-sv num ${m===sel?'on':''}" x="${x(i)}" y="${y(vals[i])-11}" text-anchor="middle">${n(vals[i])}</text><text class="hs-xl" x="${x(i)}" y="${H-7}" text-anchor="middle">${hsML(m)}</text></g>`).join('')}</svg>`;
+}
+/* 도넛 + 범례 */
+function hsDonut(items,label,unit){
+ const tot=items.reduce((a,x)=>a+x[1],0)||1, top=items.slice(0,5), etc=items.slice(5).reduce((a,x)=>a+x[1],0), list=etc?[...top,['기타',etc]]:top;
+ const R=46, C2=2*Math.PI*R, gap=list.length>1?3:0; let off=0;
+ const segs=list.map((x,i)=>{ const len=x[1]/tot*C2, col=x[0]==='기타'?HS_ETC:HS_PAL[i%HS_PAL.length], s=`<circle class="hs-seg" r="${R}" cx="60" cy="60" stroke="${col}" stroke-dasharray="${Math.max(0,len-gap)} ${C2}" stroke-dashoffset="${-off}" style="--i:${i}"/>`; off+=len; return s; }).join('');
+ return `<div class="hs-dn"><svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true"><g transform="rotate(-90 60 60)"><circle r="${R}" cx="60" cy="60" class="hs-trk"/>${segs}</g><text x="60" y="60" text-anchor="middle" class="hs-dnv num">${n(tot===1&&!items.length?0:tot)}</text><text x="60" y="78" text-anchor="middle" class="hs-dnl">${label}</text></svg>
+  <ul class="hs-lg">${list.map((x,i)=>`<li><i style="background:${x[0]==='기타'?HS_ETC:HS_PAL[i%HS_PAL.length]}"></i><span>${esc(x[0])}</span><b class="num">${x[1]}</b><em class="num">${Math.round(x[1]/tot*100)}%</em></li>`).join('')}</ul></div>`;
+}
+function hsRegion(S){ const max=Math.max(...S.region.map(x=>x[1]),1), top=S.region.slice(0,8), etc=S.region.slice(8).reduce((a,x)=>a+x[1],0), list=etc?[...top,['기타',etc]]:top;
+ return `<ul class="hs-rg">${list.map(([k,v],i)=>`<li><span>${esc(k)}</span><span class="hs-rt"><i style="--w:${v/max};--d:${i}"></i></span><b class="num">${v}</b></li>`).join('')||'<li class="hs-none">—</li>'}</ul>`; }
+function hsWeek(S){ const lab=['일','월','화','수','목','금','토'], ord=[1,2,3,4,5,6], max=Math.max(...ord.map(i=>S.wd[i]),1), top=Math.max(...ord.map(i=>S.wd[i]));
+ return `<div class="hs-wk">${ord.map((i,k)=>`<div class="${S.wd[i]&&S.wd[i]===top?'mx':''}"><b class="num">${S.wd[i]}</b><span class="hs-wt"><i style="--h:${S.wd[i]/max};--d:${k}"></i></span><em>${lab[i]}</em></div>`).join('')}</div>`; }
+function hsSpark(hist){ if(!hist||hist.length<2) return ''; const W=120,H=34, v=hist.map(h=>h.cls), mx=Math.max(...v,1), mn=Math.min(...v), x=i=>i/(v.length-1)*W, y=a=>H-3-((a-mn)/((mx-mn)||1))*(H-8);
+ return `<svg class="hs-spk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${v.map((a,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(a).toFixed(1)).join('')}" fill="none" stroke="#0091A8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${W}" cy="${y(v[v.length-1])}" r="3" fill="#0091A8"/></svg>`; }
+
+function hsTable(C,sc,S){
+ const q=HS.q.trim(), inM=d=>!sc||d.slice(0,7)===sc;
+ const L=S.rows.map(r=>{ const ds=r.days.filter(inM), cum=r.days.filter(d=>d<=(sc?sc+'-31':'9999')&&d<=C.today).length*r.perDay; return {r,ds,ses:ds.length*r.perDay,done:ds.filter(d=>d<=C.today).length*r.perDay,cum}; })
+  .filter(x=>!q||[x.r.school,x.r.inst,x.r.prog,x.r.region].join(' ').includes(q)).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||'')||a.r.school.localeCompare(b.r.school));
+ const fi=Object.fromEntries(S.field.slice(0,5).map((x,i)=>[x[0],HS_PAL[i]]));
+ return `<table class="hs-tb"><thead><tr><th>순번</th><th>지역</th><th>학교명</th><th>프로그램</th><th>수업 일자</th><th class="r">${sc?hsML(sc)+' 차시':'차시'}</th><th class="r">누적 차시</th><th class="r">학생 수</th><th>강사</th><th>상태</th></tr></thead><tbody>
+  ${L.map((x,i)=>{ const r=x.r, col=fi[r.field||r.prog]||HS_ETC; return `<tr><td class="num">${i+1}</td><td>${esc(r.region)}</td><td class="hs-sn">${esc(r.school)}<small>${esc(r.grade||'')}</small></td><td><span class="hs-pg" style="--c:${col}"><i></i>${esc(r.prog)}</span></td><td class="num hs-dt">${x.ds.length?`${hsMd(x.ds[0])} ~ ${hsMd(x.ds[x.ds.length-1])}`:'—'}</td>
+   <td class="r num"><b>${x.done}</b><span>/${x.ses}</span></td><td class="r num">${x.cum}</td><td class="r num">${r.n}${r.fin?'':'<sup title="최종 인원 전 · 신청 인원">*</sup>'}</td><td>${r.inst?esc(r.inst):'<span class="hs-warn">미배치</span>'}</td><td><span class="hs-st ${r.status}">${HS_ST[r.status]||'확정 전'}</span></td></tr>`; }).join('')||`<tr><td colspan="10" class="hs-none">${q?'찾는 학급이 없어요':'이 달 수업이 없어요'}</td></tr>`}</tbody></table>`;
+}
+
+async function hsFetch(refresh){
+ if(!LIVE){ HS.data=HS.data||hsDemo(); return true; }
+ if(HS.busy) return false; HS.busy=true;
+ try{ const j=await opsApi({action:'hoseoData',refresh:!!refresh}); if(!j||!j.ok){ HS.err=j&&j.error?String(j.error):'서버에 연결하지 못했어요'; return false; }
+  HS.err=j.err||''; HS.errAt=j.errAt||''; const old=HS.data&&HS.data.at;
+  if(j.data){ HS.data=j.data; try{ localStorage.setItem(HS_KEY,JSON.stringify(j.data)); }catch(e){} }
+  return !!(j.data&&j.data.at!==old);
+ }finally{ HS.busy=false; }
+}
+
+VIEWS.hsync=(el)=>{
+ if(!HS.data){ if(!LIVE) HS.data=hsDemo(); else { try{ HS.data=JSON.parse(localStorage.getItem(HS_KEY)||'null'); }catch(e){} } }
+ clearInterval(HS.timer);
+ if(LIVE){ HS.timer=setInterval(()=>{ if(location.hash!=='#hsync'){ clearInterval(HS.timer); return; } hsFetch(false).then(ch=>{ if(ch&&location.hash==='#hsync'){ hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } }); },5*60000);
+  hsFetch(false).then(ch=>{ if(location.hash!=='#hsync') return; if(ch||!el.querySelector('.hs-k')) hsPaint(el,!el.querySelector('.hs-k')); else hsSync(el); }); }
+ hsPaint(el,true);
+};
+function hsSync(el){ const b=el.querySelector('.hs-sy'); if(!b) return; const H=HS.data||{};
+ b.outerHTML=hsSyncPill(H); }
+function hsSyncPill(H){ if(!LIVE) return `<span class="hs-sy demo"><i></i>미리보기 · 예시 자료</span>`;
+ if(HS.busy) return `<span class="hs-sy busy"><i></i>받는 중…</span>`;
+ if(HS.err) return `<span class="hs-sy bad" title="${esc(hsErrTxt(HS.err))}${HS.errAt?' · '+esc(HS.errAt):''}"><i></i>연동 확인 필요</span>`;
+ return `<span class="hs-sy"><i></i>자동 연동 · ${esc((H.at||'').slice(5).replace('-','.'))}</span>`; }
+
+function hsPaint(el,anim,bare){
+ const H=HS.data; HS.tips=[];
+ if(!H){ el.innerHTML=`<div class="ac hs">${HS.err==='NO_CONFIG'||(!HS.busy&&HS.err)?hsSetup():`<section class="card hs-load"><div class="hs-skl"></div><div class="hs-skl s"></div><div class="hs-skl"></div></section>`}</div>`;
+  const b=el.querySelector('#hsRe'); if(b) b.onclick=()=>{ b.disabled=true; b.textContent='확인 중…'; hsFetch(true).then(()=>hsPaint(el,true)); }; return; }
+ const C=hsCalc(H); if(HS.scope===null||(HS.scope&&!C.M[HS.scope])){ const cm=C.today.slice(0,7); HS.scope=C.M[cm]?cm:(C.ms.filter(m=>m<=cm).pop()||''); }
+ const sc=HS.scope, S=hsScope(C,sc), idx=C.ms.indexOf(sc), pv=idx>0?hsScope(C,C.ms[idx-1]):null;
+ const cumD=sc?C.M[sc].cumD:C.done, hist=H.hist||[], hL=hist[hist.length-1], h7=hist[Math.max(0,hist.length-8)];
+ const dl=(a,b,u)=>{ if(b==null) return ''; const d=a-b; return d?`<span class="hs-dl2 ${d>0?'hu':'hdn'}">${d>0?'+':''}${n(d)}${u}</span><em>전월</em>`:`<span class="hs-dl2">0</span><em>전월</em>`; };
+ const bar=(v,t)=>`<span class="hs-kb"><i style="--w:${t?Math.min(1,v/t):0}"></i></span>`;
+ el.innerHTML=`<div class="ac hs">
+ <section class="card hs-hd"><div class="hs-tt"><span class="hs-sea">${esc(H.season&&H.season.name||'')}</span><b>${esc(H.biz||'초등방과후(소외지역형)')}</b>${hsSyncPill(H)}</div>
+  ${hL?`<div class="hs-acc" data-ti="${hsTip(`<b>운영 관리에 등록된 학급</b><span>${esc(hist[0].d.slice(5).replace('-','.'))} ~ ${esc(hL.d.slice(5).replace('-','.'))} · 날마다 쌓인 값</span><span>학교 <b class="num">${hL.sch}</b> · 학급 <b class="num">${hL.cls}</b> · 학생 <b class="num">${n(hL.stu)}</b></span>`)}"><span><small>등록 학급</small><b class="num">${hL.cls}</b>${h7&&hL.cls-h7.cls?`<em class="num">+${hL.cls-h7.cls} · 7일</em>`:''}</span>${hsSpark(hist)}</div>`:''}
+  <span class="sp"></span>${LIVE?`<button class="btn sm" type="button" id="hsRe" ${HS.busy?'disabled':''}>${ic('swap')}새로 고침</button>`:''}<button class="btn xl sm" type="button" id="hsXl">${ic('dl')}엑셀</button></section>
+ <div class="hs-tabs" role="group" aria-label="월 선택"><span class="hs-ind" aria-hidden="true"></span>${['',...C.ms].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sc}">${m?hsML(m):'전체'}${m&&m.slice(5)==='01'?`<small class="num">${m.slice(2,4)}</small>`:''}</button>`).join('')}</div>
+ <div class="hs-k">
+  <article class="card hs-kc"><span class="hs-ki">${ic('home')}</span><small>운영 학교</small><b class="num">${S.sch}<i>개교</i></b><p>${sc?`<em>전체</em><span class="num">${new Set(C.live.map(r=>r.school)).size}개교</span>`:`<em>지역</em><span class="num">${S.region.length}곳</span>`}</p></article>
+  <article class="card hs-kc"><span class="hs-ki">${ic('list')}</span><small>운영 학급</small><b class="num">${S.cls}<i>학급</i></b><p>${S.noInst?`<span class="hs-warn" data-ti="${hsTip(`<b>강사 미배치</b>${S.rows.filter(r=>!r.inst).slice(0,8).map(r=>`<span>${esc(r.school)} · ${esc(r.prog)}</span>`).join('')}`)}">강사 미배치 <b class="num">${S.noInst}</b></span>`:pv?dl(S.cls,pv.cls,''):`<em>취소 제외</em><span class="num">${C.cancel}건</span>`}</p></article>
+  ${(()=>{ const cm=C.today.slice(0,7), k=sc||(C.M[cm]?cm:''), T=k?(k===sc?S:hsScope(C,k)):S; return `<article class="card hs-kc"><span class="hs-ki">${ic('cal')}</span><small>${k?hsML(k)+' 차시':'전체 차시'}</small><b class="num">${n(T.done)}<i>/ ${n(T.ses)}</i></b>${bar(T.done,T.ses)}<p><em>실시</em><span class="num">${T.ses?Math.round(T.done/T.ses*100):0}%</span></p></article>`; })()}
+  <article class="card hs-kc"><span class="hs-ki">${ic('check')}</span><small>누적 차시</small><b class="num">${n(cumD)}<i>/ ${n(C.total)}</i></b>${bar(cumD,C.total)}<p><em>남은 차시</em><span class="num">${n(C.total-cumD)}</span></p></article>
+  <article class="card hs-kc stu"><span class="hs-ki">${ic('inst')}</span><small>참여 학생</small><b class="num">${n(S.stu)}<i>명</i></b><p>${pv?dl(S.stu,pv.stu,''):`<em>학급당</em><span class="num">${S.cls?Math.round(S.stu/S.cls):0}명</span>`}</p></article>
+ </div>
+ <div class="hs-g2">
+  <section class="card"><div class="card-h"><h2>월별 차시</h2><span class="sp"></span><span class="hs-key"><i class="d"></i>실시<i class="p"></i>계획</span></div><div class="hs-ch" id="hsBars"></div></section>
+  <section class="card"><div class="card-h"><h2>누적 차시</h2><span class="sp"></span><span class="hs-key"><i class="d"></i>실시<i class="pl"></i>계획</span></div><div class="hs-ch" id="hsCum"></div></section>
+  <section class="card"><div class="card-h"><h2>월별 운영 학급</h2></div><div class="hs-ch" id="hsCls"></div></section>
+  <section class="card"><div class="card-h"><h2>월별 참여 학생</h2></div><div class="hs-ch" id="hsStu"></div></section>
+ </div>
+ <div class="hs-g4">
+  <section class="card"><div class="card-h"><h2>지역별 학급</h2></div><div id="hsRg">${hsRegion(S)}</div></section>
+  <section class="card"><div class="card-h"><h2>분야</h2></div><div id="hsFd">${hsDonut(S.field,'학급')}</div></section>
+  <section class="card"><div class="card-h"><h2>운영 상태</h2></div><div id="hsSt">${hsDonut(S.status,'학급')}</div></section>
+  <section class="card"><div class="card-h"><h2>요일별 수업</h2></div><div id="hsWk">${hsWeek(S)}</div></section>
+ </div>
+ <section class="card"><div class="card-h"><h2>${sc?`${hsML(sc)} 운영 학급`:'전체 운영 학급'}</h2><span class="hs-cnt num">${S.cls}</span><span class="sp"></span><label class="hs-q">${ic('list')}<input id="hsQ" type="search" placeholder="학교·강사·프로그램 검색…" value="${esc(HS.q)}" autocomplete="off" aria-label="학급 검색"></label></div><div class="hs-tw" id="hsTb">${hsTable(C,sc,S)}</div></section>
+ </div>`;
+ if(bare) return;
+ hsCharts(el,C,sc,anim);
+ hsWire(el,C,anim);
+ if(anim) hsEnter(el);
+}
+function hsCharts(el,C,sc,anim){
+ const w=id=>Math.max(260,(el.querySelector(id)||{}).clientWidth||600);
+ el.querySelector('#hsBars').innerHTML=hsBars(C,sc,w('#hsBars'));
+ el.querySelector('#hsCum').innerHTML=hsCum(C,sc,w('#hsCum'));
+ el.querySelector('#hsCls').innerHTML=hsSmall(C,sc,w('#hsCls'),'cls','#0091A8');
+ el.querySelector('#hsStu').innerHTML=hsSmall(C,sc,w('#hsStu'),'stu',HS_STU);
+ hsInd(el,false);
+ if(!anim) return;
+ const sp=springEase(190,17);
+ $$('#hsBars .hs-grow',el).forEach((g,i)=>g.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:120+i*60,fill:'backwards'}));
+ $$('#hsBars .hs-vl',el).forEach((t,i)=>t.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.23,1,.32,1)',delay:320+i*60,fill:'backwards'}));
+ $$('.hs-ln',el).forEach((g,i)=>g.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:950,easing:'cubic-bezier(.65,0,.35,1)',delay:220+i*90,fill:'backwards'}));
+ $$('.hs-fade',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out',delay:500+i*60,fill:'backwards'}));
+ $$('.hs-pt circle, .hs-call',el).forEach((c,i)=>c.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{...springEase(260,15),delay:500+Math.min(i,20)*25,fill:'backwards'}));
+}
+function hsInd(el,move){ const tb=el.querySelector('.hs-tabs'), on=tb&&tb.querySelector('[aria-pressed=true]'), ind=tb&&tb.querySelector('.hs-ind'); if(!on||!ind) return;
+ const prev=ind.getBoundingClientRect(); ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`;
+ if(move&&prev.width){ const now=ind.getBoundingClientRect(); const sp=springEase(320,24); ind.animate([{transform:`translateX(${on.offsetLeft+(prev.left-now.left)}px)`,width:prev.width+'px'},{transform:`translateX(${on.offsetLeft}px)`,width:on.offsetWidth+'px'}],{duration:sp.duration,easing:sp.easing}); } }
+function hsEnter(el){
+ const sp=springEase(210,20);
+ $$('.hs-hd, .hs-tabs',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*50,fill:'backwards'}));
+ $$('.hs-kc',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:80+i*55,fill:'backwards'}));
+ $$('.hs-kb i',el).forEach((c,i)=>c.animate([{transform:'scaleX(0)'},{transform:`scaleX(${getComputedStyle(c).getPropertyValue('--w')||0})`}],{...springEase(170,18),delay:380+i*80,fill:'backwards'}));
+ $$('.hs-g2>.card, .hs-g4>.card',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:160+i*45,fill:'backwards'}));
+ hsParts(el,260);
+}
+function hsParts(el,d0){
+ $$('.hs-rt i',el).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:`scaleX(${b.style.getPropertyValue('--w')})`}],{...springEase(180,19),delay:d0+i*40,fill:'backwards'}));
+ $$('.hs-wt i',el).forEach((b,i)=>b.animate([{transform:'scaleY(0)'},{transform:`scaleY(${b.style.getPropertyValue('--h')})`}],{...springEase(200,16),delay:d0+i*45,fill:'backwards'}));
+ $$('.hs-dn svg',el).forEach(s=>s.animate([{transform:'rotate(-70deg) scale(.82)',opacity:0},{transform:'none',opacity:1}],{...springEase(170,15),delay:d0,fill:'backwards'}));
+ $$('.hs-lg li',el).forEach((li,i)=>li.animate([{opacity:0,transform:'translateX(8px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)',delay:d0+120+(i%6)*40,fill:'backwards'}));
+}
+/* 달 바꾸기: 위 숫자·아래 표만 다시 그리고 막대 하이라이트는 미끄러지듯 옮김 */
+function hsPick(el,m){
+ if(m===HS.scope) return; const C=hsCalc(HS.data), pill=el.querySelector('#hsBars .hs-pill'), from=pill&&pill.getBoundingClientRect();
+ HS.scope=m; $$('.hs-tabs button',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m))); hsInd(el,true);
+ const S=hsScope(C,m), keepY=window.scrollY;
+ const tmp=document.createElement('div'); hsPaint(tmp,false,true);
+ ['.hs-k','#hsRg','#hsFd','#hsSt','#hsWk'].forEach(q=>{ const a=el.querySelector(q), b=tmp.querySelector(q); if(a&&b) a.innerHTML=b.innerHTML; });
+ const h2=el.querySelector('#hsTb').closest('.card').querySelector('h2'); h2.textContent=m?`${hsML(m)} 운영 학급`:'전체 운영 학급'; el.querySelector('.hs-cnt').textContent=S.cls;
+ el.querySelector('#hsTb').innerHTML=hsTable(C,m,S);
+ hsCharts(el,C,m,false); hsWire(el,C,false);
+ const np=el.querySelector('#hsBars .hs-pill');
+ if(np&&from&&from.width&&m){ const to=np.getBoundingClientRect(); const sp=springEase(300,24); np.animate([{transform:`translateX(${from.left-to.left}px)`},{transform:'none'}],{duration:sp.duration,easing:sp.easing}); }
+ else if(np&&!m){ np.style.opacity='0'; }
+ const sp=springEase(260,19);
+ $$('.hs-kc b',el).forEach((b,i)=>b.animate([{opacity:.2,transform:'translateY(8px) scale(.96)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*35}));
+ $$('.hs-kb i',el).forEach((c,i)=>c.animate([{transform:'scaleX(0)'},{transform:`scaleX(${c.style.getPropertyValue('--w')||0})`}],{...springEase(170,18),delay:60+i*60,fill:'backwards'}));
+ $$('#hsTb tbody tr',el).forEach((tr,i)=>i<14&&tr.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)',delay:i*18,fill:'backwards'}));
+ hsParts(el,40); window.scrollTo(0,keepY);
+}
+function hsWire(el,C,first){
+ $$('.hs-tabs button',el).forEach(b=>b.onclick=()=>hsPick(el,b.dataset.m));
+ $$('#hsBars .hs-col, #hsCum .hs-pt, #hsCls .hs-pt, #hsStu .hs-pt',el).forEach(g=>g.onclick=()=>hsPick(el,g.dataset.m));
+ const pill=el.querySelector('#hsBars .hs-pill'); if(pill&&!HS.scope) pill.style.opacity='0';
+ const q=el.querySelector('#hsQ'); if(q) q.oninput=()=>{ HS.q=q.value; el.querySelector('#hsTb').innerHTML=hsTable(C,HS.scope,hsScope(C,HS.scope)); };
+ const re=el.querySelector('#hsRe'); if(re) re.onclick=()=>{ re.disabled=true; hsSync(el); const ic0=re.querySelector('svg'); const a=ic0&&ic0.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:900,iterations:Infinity});
+  hsFetch(true).then(ch=>{ if(a) a.cancel(); if(location.hash!=='#hsync') return; if(ch) { hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } else { re.disabled=false; hsSync(el); toast(HS.err?hsErrTxt(HS.err):'바뀐 자료가 없어요'); } }); };
+ const xl=el.querySelector('#hsXl'); if(xl) xl.onclick=()=>hsXlsx(xl,C);
+ if(first||!el._hsTip){ el._hsTip=1; hsTipWire(el); }
+ if(!el._hsRo&&window.ResizeObserver){ let t=0, w0=el.clientWidth; el._hsRo=new ResizeObserver(()=>{ if(Math.abs(el.clientWidth-w0)<8||!el.querySelector('#hsBars')) return; w0=el.clientWidth; clearTimeout(t); t=setTimeout(()=>{ if(el.querySelector('#hsBars')) { hsCharts(el,hsCalc(HS.data),HS.scope,false); hsWire(el,hsCalc(HS.data),false); } },150); }); el._hsRo.observe(el); }
+}
+function hsTipWire(el){
+ let tip=document.querySelector('.hs-tip'); if(!tip){ tip=document.createElement('div'); tip.className='hs-tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); }
+ let cur=null;
+ el.addEventListener('pointermove',e=>{ const t=e.target.closest('[data-ti]'); if(!t||!el.contains(t)||location.hash!=='#hsync'){ if(cur){ cur=null; tip.classList.remove('on'); } return; }
+  if(t!==cur){ cur=t; tip.innerHTML=HS.tips[+t.dataset.ti]||''; tip.classList.add('on'); tip.animate([{opacity:0,transform:'translateY(4px) scale(.97)'},{opacity:1,transform:'none'}],{duration:160,easing:'cubic-bezier(.23,1,.32,1)'}); }
+  const r=tip.getBoundingClientRect(), x=Math.min(window.innerWidth-r.width-10,Math.max(10,e.clientX-r.width/2)), y=e.clientY-r.height-16<8?e.clientY+18:e.clientY-r.height-16;
+  tip.style.left=x+'px'; tip.style.top=y+'px'; });
+ el.addEventListener('pointerleave',()=>{ cur=null; tip.classList.remove('on'); });
+}
+function hsSetup(){
+ return `<section class="card hs-set"><span class="hs-ki big">${ic('link')}</span><h2>운영 관리 연동</h2>${HS.err&&HS.err!=='NO_CONFIG'?`<p class="hs-warn">${esc(hsErrTxt(HS.err))}${HS.errAt?` · ${esc(HS.errAt)}`:''}</p>`:''}
+  <ol><li>강사 지원센터 앱스 스크립트의 <b>Code.gs</b>를 최신 파일로 바꿔 붙여 넣기</li>
+  <li>프로젝트 설정 → 스크립트 속성에 직접 입력<dl><dt>HOSEO_LINK</dt><dd>운영 관리 주소의 <code>?a=</code> 뒤 값</dd><dt>HOSEO_PW</dt><dd>그 주소로 들어갈 때 쓰는 비밀번호</dd><dt>HOSEO_WHO</dt><dd>총괄 관리자면 비움 · 소외지역형 관리자면 <code>rural</code></dd><dt>HOSEO_NAME</dt><dd>소외지역형 관리자 이름 (총괄이면 비움)</dd><dt>HOSEO_SEASON</dt><dd>비우면 2026 2학기</dd></dl></li>
+  <li>편집기에서 <b>hoseoSetup</b> 실행 → 권한 허용</li><li>배포 관리 → 수정 → 새 버전으로 배포</li></ol>
+  <button class="btn" type="button" id="hsRe">${ic('swap')}다시 확인</button></section>`;
+}
+async function hsXlsx(btn,C){
+ btn.disabled=true; try{ const X=await xlLoad(), wb=new X.Workbook(), H=HS.data;
+  const head=(ws,cols)=>{ ws.columns=cols.map(([h,w])=>({header:h,width:w})); const r=ws.getRow(1); r.font={bold:true,color:{argb:'FFFFFFFF'}}; r.alignment={vertical:'middle',horizontal:'center'}; r.height=22; r.eachCell(c=>{ c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1D6F42'}}; }); ws.views=[{state:'frozen',ySplit:1}]; };
+  const a=wb.addWorksheet('월별 요약'); head(a,[['월',10],['운영 학교',11],['운영 학급',11],['계획 차시',11],['실시 차시',11],['누적 실시 차시',14],['누적 계획 차시',14],['참여 학생',11]]);
+  C.ms.forEach(m=>{ const x=C.M[m]; a.addRow([`${m.slice(0,4)}.${m.slice(5)}`,x.schN,x.cls,x.ses,x.done,x.cumD,x.cumP,x.stu]); });
+  a.addRow(['합계',new Set(C.live.map(r=>r.school)).size,C.live.length,C.total,C.done,C.done,C.total,C.live.reduce((s,r)=>s+r.n,0)]).font={bold:true};
+  const b=wb.addWorksheet('학급 목록'); head(b,[['순번',7],['지역',13],['학교명',16],['프로그램',18],['분야',10],['학년',10],['시작일',12],['종료일',12],['수업 일수',10],['하루 차시',10],['총 차시',9],['실시 차시',10],['학생 수',9],['강사',10],['상태',14]]);
+  [...C.live].sort((p,q)=>(p.days[0]||'').localeCompare(q.days[0]||'')).forEach((r,i)=>b.addRow([i+1,r.region,r.school,r.prog,r.field,r.grade,r.days[0]||'',r.days[r.days.length-1]||'',r.days.length,r.perDay,r.days.length*r.perDay,r.days.filter(d=>d<=C.today).length*r.perDay,r.n,r.inst||'미배치',HS_ST[r.status]||'확정 전']));
+  [a,b].forEach(ws=>ws.eachRow((row,i)=>{ if(i>1) row.eachCell(c=>{ c.border={bottom:{style:'thin',color:{argb:'FFE3E5EE'}}}; if(typeof c.value==='number') c.numFmt='#,##0'; }); }));
+  const buf=await wb.xlsx.writeBuffer(), el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  el.download=`소외지역형_${(H.season&&H.season.name||'').replace(/\s/g,'')}_월별현황_${C.today.replace(/-/g,'')}.xlsx`; el.click(); setTimeout(()=>URL.revokeObjectURL(el.href),4000); toast('엑셀을 내려받았어요');
+ }catch(e){ toast('엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; }
+}
+
 VIEWS.insts=(el)=>{
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length;
  if(LIVE) setTimeout(()=>instPull(),0);

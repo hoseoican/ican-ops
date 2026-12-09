@@ -3927,6 +3927,7 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .mz-y{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:99px;background:#E4F4EA;color:#1D7A4E;font-size:12px;font-weight:800}
 .mz-dup{margin-top:10px}.mz-dup summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--mute);padding:6px 0}
 .mz-bb{background:var(--dataT)!important}
+.mz-del{color:#B83A1B;border-color:#F2C2B5}.mz-del:hover{background:#FDECE7}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4120,7 +4121,10 @@ const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 /* ───────── 계산 (화면은 모두 여기서 다시 셈) ───────── */
 const F={region:'전체'};
-const opsF=()=>DB.ops.filter(o=>inF(o)&&(!OF.batch||OF.batch.includes(o.no)));
+/* 늘봄허브 엑셀을 올린 뒤에는 운영현황에 그 엑셀에 있는 학급만 보임 (숨긴 학급은 지우지 않음) */
+const rcIds=()=>DB.rc&&DB.rc.rows?new Set(DB.rc.rows.filter(r=>/신청완료|매칭확정/.test(r.st)).map(r=>r.id)):null;
+const rcIn=(o,S)=>!!(o.hub&&S.has(o.hub));
+const opsF=()=>{ const S=!OF.allRows&&rcIds(); return DB.ops.filter(o=>inF(o)&&(!OF.batch||OF.batch.includes(o.no))&&(!S||rcIn(o,S))); };
 function stats(list){
  const orgs=new Set(list.map(o=>o.org));
  const byR={}; GEO.regions.forEach(r=>byR[r.name]={cls:0,ses:0,n:0,orgs:new Set()});
@@ -4670,6 +4674,7 @@ function rcCalc(){
  ok.filter(r=>!hubIds.has(r.id)).forEach(r=>push('warn','운영현황에 없는 신청',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} (${r.id})`,r.id));
  ok.filter(r=>r.ses&&r.ses!==40).forEach(r=>push('info','차시가 40차시와 다름',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} · ${r.ses}차시`,r.id));
  ok.filter(r=>r.stu&&(r.stu<6||r.stu>25)).forEach(r=>push('info','학급당 학생 수 확인',`${r.school} · ${r.stu}명`,r.id));
+ ok.filter(r=>[...r.sched.matchAll(/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/g)].some(m=>{ const a_=+m[1]*60+ +m[2], b_=+m[3]*60+ +m[4]; return b_<=a_||a_<8*60||b_>20*60; })).forEach(r=>push('warn','세부 일정 시간 확인',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} · ${r.sched}`,r.id));
  ok.filter(r=>!r.sched).forEach(r=>push('warn','세부 일정 없음',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)}`,r.id));
  const dup={}; ok.forEach(r=>{ const k=r.school+'|'+r.no; (dup[k]=dup[k]||[]).push(r); }); Object.values(dup).filter(L=>L.length>1).forEach(L=>push('info','같은 학교 같은 프로그램 여러 번 신청',`${L[0].school} · ${rcName((S.progs.find(p=>p.no===L[0].no)||{}).name)} · ${L.length}건`));
  const slot=r=>[...r.sched.matchAll(/([월화수목금토일])\s*:\s*(\d{1,2}:\d{2})\s*~\s*(\d{1,2}:\d{2})/g)].map(m=>[m[1],m[2].padStart(5,'0'),m[3].padStart(5,'0')]);
@@ -4726,8 +4731,10 @@ VIEWS.ops=(el)=>{
  if(OF.tab==='직원') return opsStaff(el);
  if(OF.tab==='완료') return opsDone(el);
  const fields=[...new Set(DB.ops.map(o=>o.field).filter(Boolean))], progs=[...new Set(DB.ops.map(o=>o.prog).filter(Boolean))].sort();
- el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${DB.ops.filter(o=>inF(o,k)).length}</span></button>`).join('')}</div></div>
+ el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${(()=>{ const S=!OF.allRows&&rcIds(); return DB.ops.filter(o=>inF(o,k)&&(!S||rcIn(o,S))).length; })()}</span></button>`).join('')}</div></div>
  ${opsTabs()}
+ ${(()=>{ const S=rcIds(); if(!S) return ''; const out=DB.ops.filter(o=>!rcIn(o,S)).length; if(!out&&!OF.allRows) return ''; const d=DB.rc.at?new Date(DB.rc.at):null;
+   return `<div class="back-bar mz-bb" role="status"><span>${OF.allRows?`엑셀에 없는 학급 <b>${out}개</b>까지 모두 보고 있어요`:`늘봄허브 엑셀${d?`(${d.getMonth()+1}.${d.getDate()} 올림)`:''}에 있는 학급만 보고 있어요 · 엑셀에 없는 학급 <b>${out}개</b> 숨김`}</span><span class="sp"></span><button type="button" class="btn sm" id="mzShow">${OF.allRows?'엑셀 학급만 보기':'숨긴 학급 보기'}</button>${out?`<button type="button" class="btn sm mz-del" id="mzDel">엑셀에 없는 학급 삭제</button>`:''}</div>`; })()}
  ${OF.batch?`<div class="back-bar mz-bb" role="status"><span>방금 올린 엑셀에서 새로 들어온 <b>${OF.batch.length}학급</b>만 보고 있어요</span><span class="sp"></span><button type="button" class="btn sm" id="mzAll">전체 보기</button></div>`:''}
  ${OPS_BACK?`<div class="back-bar" role="status"><span>수업 일정에서 왔어요 · <b>${md(OPS_BACK.sel)}</b> ${esc(OPS_BACK.sch==='전체'?'전체 학교':shortOrg(OPS_BACK.sch))}</span><span class="sp"></span><button type="button" class="btn sm" id="backCal">${ic('cal')}수업 일정으로 돌아가기</button><button type="button" class="mnav" id="backX" aria-label="닫기">${ic('x')}</button></div>`:''}
  <div class="bar"><div class="seg vtog" id="oview" role="group" aria-label="보기 방식"><button type="button" data-v="card" aria-pressed="${OF.view==='card'}">학교 카드</button><button type="button" data-v="list" aria-pressed="${OF.view==='list'}">목록</button></div><label class="search"><span class="sr">검색</span>${ic('search')}<input id="oq" type="search" placeholder="기관명·프로그램 검색…" value="${esc(OF.q)}" autocomplete="off"></label>
@@ -4780,6 +4787,10 @@ VIEWS.ops=(el)=>{
  $$('#oview button').forEach(b=>b.onclick=()=>{ if(OF.view===b.dataset.v) return; OF.view=b.dataset.v; $$('#oview button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); const l=$('#olist'); l.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],springEase(260,24)); });
  $('#ohub').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f); };
  $('#mzAll')&&($('#mzAll').onclick=()=>{ OF.batch=null; refresh(); });
+ $('#mzShow')&&($('#mzShow').onclick=()=>{ OF.allRows=!OF.allRows; refresh(); });
+ $('#mzDel')&&($('#mzDel').onclick=()=>{ const S=rcIds(); const gone=DB.ops.filter(o=>!rcIn(o,S)); if(!gone.length) return; const keepO=DB.ops.slice(), keepH=(DB.hub||[]).slice();
+  DB.ops=DB.ops.filter(o=>rcIn(o,S)); DB.hub=(DB.hub||[]).filter(h=>S.has(h.id)||(DB.rc.rows||[]).some(r=>r.id===h.id)); OF.allRows=false; save(); refresh();
+  toastUndo(`엑셀에 없는 학급 ${gone.length}개를 삭제했어요`,()=>{ DB.ops=keepO; DB.hub=keepH; save('되돌렸어요'); refresh(); }); });
  bindOpsTabs(el);
  if(OPS_BACK){ $('#backCal').onclick=()=>{ const b=OPS_BACK; OPS_BACK=null; CALSCH=b.sch; CALSEL=b.sel; CALYM=b.ym; DECK_FOCUS=b.no; location.hash='cal'; }; $('#backX').onclick=()=>{ OPS_BACK=null; refresh(); }; }
  $('#ocsv').onclick=e=>perfXlsx(e.currentTarget);
@@ -4802,7 +4813,7 @@ function doneGroups(){
 function opsDone(el){
  const G=doneGroups().filter(x=>OF.df==='전체'||(OF.df==='서류 부족'?x.done<x.total:x.done===x.total)).sort((a,b)=>(b.total-b.done)-(a.total-a.done)||a.end.localeCompare(b.end)||a.org.localeCompare(b.org));
  const all=doneGroups(), cls=all.reduce((s,x)=>s+x.items.length,0), okS=all.filter(x=>x.done===x.total).length, missD=all.reduce((s,x)=>s+x.total-x.done,0);
- el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${DB.ops.filter(o=>inF(o,k)).length}</span></button>`).join('')}</div></div>
+ el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${(()=>{ const S=!OF.allRows&&rcIds(); return DB.ops.filter(o=>inF(o,k)&&(!S||rcIn(o,S))).length; })()}</span></button>`).join('')}</div></div>
  ${opsTabs()}
  ${OF.demo?`<div class="demo-bar" role="status"><b>예시 화면</b><span>1/30 기준으로 수업이 끝난 학급과 가짜 서류 제출 현황을 보여 드려요. 실제 자료에는 저장되지 않아요.</span><span class="sp"></span><button type="button" class="btn sm" id="demoX">예시 끄기</button></div>`:''}
  <div class="bar"><div class="seg sm" role="group" aria-label="서류 상태">${['전체','서류 부족','서류 완료'].map(f=>`<button type="button" class="seg-b" data-df="${f}" aria-selected="${OF.df===f}">${f}</button>`).join('')}</div>
@@ -5144,7 +5155,7 @@ VIEWS.cal=(el)=>{
  const allDays=new Set(all.flatMap(o=>o.dates||[]));
  const list=[{k:'전체',name:'전체 학교',rg:fLabel(F.region),col:'',c:all.length,d:allDays.size,n:all.reduce((s,o)=>s+(+o.n||0),0),f:allF},...schools.map(s=>({k:s.org,name:s.org,rg:SHORT(regionOf(s.city)),col:regionColor(s.city),c:s.c,d:s.days.size,n:s.n,f:s.f}))];
  const regs=[...new Map(schools.map(s=>[SHORT(regionOf(s.city)),regionColor(s.city)])).entries()];
- el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${DB.ops.filter(o=>inF(o,k)).length}</span></button>`).join('')}</div></div>
+ el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${(()=>{ const S=!OF.allRows&&rcIds(); return DB.ops.filter(o=>inF(o,k)&&(!S||rcIn(o,S))).length; })()}</span></button>`).join('')}</div></div>
  <section class="card sl-wrap" aria-labelledby="schH">
   <div class="cx-sh"><h2 id="schH">학교</h2><span class="cx-cnt num">${schools.length}곳</span><span class="sl-regs">${regs.map(([r,c])=>`<span><i style="background:${c}"></i>${esc(r)}</span>`).join('')}</span><span class="sp"></span><label class="search cx-q"><span class="sr">학교 검색</span>${ic('search')}<input id="schQ" type="search" placeholder="학교 이름 검색…" autocomplete="off"></label><button type="button" class="mnav" id="schL" aria-label="이전 학교">${ic('l')}</button><button type="button" class="mnav" id="schR" aria-label="다음 학교">${ic('r')}</button></div>
   <div class="sl" id="sl" tabindex="0" role="listbox" aria-label="학교 선택. 끌거나 화살표 키로 넘겨요" aria-activedescendant="">

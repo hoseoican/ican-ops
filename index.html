@@ -3815,6 +3815,65 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 @media (min-width:1600px){.is-pp{zoom:1.42}}
 .is-rd{max-width:230px}
 .is-rd text{font-size:9.5px}
+/* 강사 비교 */
+.cmp{position:sticky;bottom:12px;z-index:20;margin-top:14px;padding:12px 16px 14px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(21,32,43,.14),inset 0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.cmp.want{box-shadow:0 14px 36px rgba(17,120,140,.22),inset 0 0 0 2px var(--data);transform:translateY(-4px)}
+.cmp-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cmp-bar h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.02em}
+.cmp-bar label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--mute)}
+.cmp-bar .sel{height:36px;min-width:120px}
+.cmp-slots{display:grid;grid-template-columns:1fr 1fr .8fr;gap:10px}
+.cmp-slot{min-height:58px;border-radius:14px;border:2px dashed var(--line2);display:flex;align-items:center;padding:6px;transition:border-color .2s,background .2s}
+.cmp-slot.opt{opacity:.6}
+.cmp-slot.ov{border-color:var(--data);background:var(--dataT)}
+.cmp.want .cmp-slot:not(.on){border-color:#8FC9D3;background:#F3FAFB}
+.cmp-slot.on{border-style:solid;border-color:transparent;background:var(--card2)}
+.cmp-ph{display:grid;width:100%;text-align:center;font-size:14px;font-weight:800;color:var(--ink3)}
+.cmp-ph small{font-size:12px;font-weight:700;color:var(--mute2)}
+.cmp-chip{position:relative;display:grid;width:100%;padding:8px 40px 8px 14px;border-radius:10px;background:#fff;box-shadow:inset 4px 0 0 var(--fc),0 1px 3px rgba(21,32,43,.08)}
+.cmp-chip b{font-size:16px;font-weight:900}
+.cmp-chip small{font-size:12.5px;font-weight:700;color:var(--mute)}
+.cmp-chip button{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border:0;border-radius:8px;background:var(--card2);display:grid;place-items:center}
+.cmp-chip button svg{width:14px;height:14px;fill:none;stroke:var(--ink3);stroke-width:2.4;stroke-linecap:round}
+.cmp-ghost{position:fixed;left:-999px;top:0;padding:8px 14px;border-radius:99px;background:var(--data);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(17,120,140,.3)}
+#isBody tr[draggable=true]{cursor:grab}
+#isBody tr.drag{opacity:.45}
+.cmp-grip{display:inline-grid;grid-template-columns:repeat(3,3px);gap:2px;vertical-align:middle;margin-right:6px;padding:5px 4px;border:0;border-radius:6px;background:none;cursor:grab}
+.cmp-grip i{width:3px;height:3px;border-radius:50%;background:var(--mute2);box-shadow:0 5px 0 var(--mute2)}
+.cmp-grip:hover{background:var(--card2)}
+#cmpOut:empty{display:none}
+#cmpOut{margin-top:16px;scroll-margin-top:20px}
+.cmp-res{display:grid;gap:14px;padding:20px 22px 22px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+.cmp-v{display:flex;align-items:center;gap:14px}
+.cmp-crown{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--dataT);color:var(--data)}
+.cmp-crown svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cmp-v small{display:block;font-size:13.5px;font-weight:700;color:var(--mute)}
+.cmp-v b{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.cmp-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.cmp-col{display:grid;gap:10px;align-content:start;padding:16px 18px;border-radius:16px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+.cmp-col.win{background:#fff;box-shadow:0 0 0 2px rgba(17,120,140,.35)}
+.cmp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cmp-h b{font-size:20px;font-weight:900}
+.cmp-sc{font-size:34px;font-weight:600;color:var(--ink)}.cmp-sc i{font-style:normal;font-size:14px;margin-left:2px;color:var(--mute);font-family:"Noto Sans KR",sans-serif;font-weight:700}
+.cmp-col.win .cmp-sc{color:var(--data)}
+.cmp-tt{height:10px;border-radius:99px;background:#E6EAF0;overflow:hidden}
+.cmp-tt i{display:block;height:100%;border-radius:99px;background:var(--fc);transform-origin:left;transform:scaleX(var(--w))}
+.cmp-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cmp-col li{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:10px;font-size:14.5px;font-weight:700;color:var(--ink3)}
+.cmp-b{height:8px;border-radius:99px;background:#E6EAF0;overflow:hidden}
+.cmp-b i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--fc) 80%,#fff);transform-origin:left;transform:scaleX(var(--w))}
+.cmp-col li em{font-style:normal;text-align:right;font-size:15px;font-weight:600;color:var(--ink)}.cmp-col li em small{font-size:11.5px;color:var(--mute2)}
+.cmp-adj{margin:0;font-size:13px;font-weight:700;color:#0B6E80}
+.cmp-col dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:4px 0 0;padding-top:10px;border-top:1px dashed var(--line2);font-size:14px}
+.cmp-col dt{color:var(--mute);font-weight:700}.cmp-col dd{margin:0;font-weight:700;color:var(--ink2)}
+.cmp-why{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.cmp-why>div{padding:14px 16px;border-radius:14px;background:var(--card2)}
+.cmp-why h4{margin:0 0 8px;font-size:15px;font-weight:900}
+.cmp-why ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cmp-why li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--ink2)}
+.cmp-why li i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--fc)}
+.cmp-wn{background:var(--warnT)!important}.cmp-wn li{color:#7A5200}.cmp-wn li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--warn)}
+@media (max-width:900px){.cmp-slots{grid-template-columns:1fr 1fr}.cmp-slot.opt{display:none}.cmp-cols{grid-template-columns:1fr}.cmp-why{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6300,7 +6359,7 @@ if(!DB.insts){ const P=(f,i)=>(CATALOG.filter(p=>p.field===f&&p.cap1)[i]||{}).na
 /* 미리보기 예시: 몇몇 예시 강사에게 지난 배정 기록을 넣어 배정 횟수가 보이게 */
 if(!LIVE&&!DB.asgDemo&&(DB.insts||[]).length&&(DB.ops||[]).length&&!(DB.ops||[]).some(o=>(o.main||[]).length)){ const I=DB.insts, O=DB.ops, plan=[[0,[0,7,15],[23]],[1,[3,11],[]],[3,[19],[27,31]]];
  plan.forEach(([ii,ms,as])=>{ const x=I[ii]; if(!x) return; ms.forEach(k=>{ const o=O[k]; if(o){ o.main=[...(o.main||[]),x.id]; } }); as.forEach(k=>{ const o=O[k]; if(o){ o.asst=[...(o.asst||[]),x.id]; } }); }); DB.asgDemo=1; }
-const IS={st:'전체',f:'전체',q:'',rg:''};
+const IS={st:'전체',f:'전체',q:'',rg:'',cmp:[],cf:'',cp:'',cr:''};
 /* 활동 지역 → 시·군 이름 목록 ('천안, 아산' → ['천안','아산'], '충남 청양군' → ['청양']) */
 const isRgs=s=>String(s||'').split(/[,·\/]+/).map(t=>{ t=t.trim(); if(/^대전/.test(t)) return '대전'; if(/^세종/.test(t)) return '세종'; t=t.replace(/^(충청남도|충청북도|충남|충북)\s*/,''); return t.length>2?t.replace(/(시|군|구)$/,''):t; }).filter(Boolean);
 const IS_DOCS={'강의 전':['강사 서류','건강검진 확인서','잠복결핵 검사 결과서','행정정보 공동이용 동의서','성범죄 경력 조회 동의서']};
@@ -7363,6 +7422,98 @@ async function hsRawXlsx(btn){
   a.download=`소외지역형_전체데이터_${hsToday().replace(/-/g,'')}.xlsx`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('전체 데이터를 엑셀로 내려받았어요');
  }catch(e){ toast('엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; } }
 
+/* ───────── 강사 비교: 표에서 강사를 끌어다 놓으면, 고른 분야·프로그램·지역에 누가 더 맞는지 점수로 분석 ─────────
+   점수 = 분야 30 + 프로그램 20 + 경력 15 + 호서대 배정·실시 15 + 강의 전 서류 10 + 지역 10 (+상태·소외지역 가감) → 100점 만점 */
+const CMP_W=[['fit','분야 일치',30],['prog','프로그램',20],['yrs','경력',15],['exp','호서대 경험',15],['doc','강의 전 서류',10],['area','활동 지역',10]];
+function cmpScore(x,c){
+ const fs=x.fields||[], asg=[x.f1,x.f2].filter(Boolean), g=asgOf(x), ses=ipOfInst(x.name).reduce((s,m)=>s+m.ses,0), yrs=+x.years||0, docs=isDocN(x,'강의 전'), docT=IS_DOCS['강의 전'].length, rg=isRgs(x.area);
+ const P=c.p?[x.p1,x.p2].includes(c.p):false, W=c.p?String(x.wish||'').includes(c.p):false;
+ const fit=!c.f?(fs.length?.6:0):asg.includes(c.f)?1:fs.includes(c.f)?.75:0;
+ const prog=c.p?(P?1:W?.6:fit?.25:0):(c.f?(CATALOG.some(p=>p.field===c.f&&[x.p1,x.p2].includes(p.name))?1:fit*.5):((x.p1||x.p2)?.6:0));
+ const S={fit,prog,yrs:Math.min(1,yrs/8),exp:Math.min(1,g.n/5*.6+ses/60*.4),doc:docT?docs/docT:0,area:c.r?(rg.includes(c.r)?1:0):(rg.length?.6:0)};
+ let tot=CMP_W.reduce((a,[k,,w])=>a+S[k]*w,0); const adj=[];
+ if(x.status==='확정'){ tot+=3; adj.push(['확정 강사',3]); } if(x.status==='보류'){ tot-=12; adj.push(['보류 상태',-12]); }
+ if(x.rural&&c.rural){ tot+=3; adj.push(['소외지역 활동 가능',3]); }
+ return {x,S,tot:Math.max(0,Math.min(100,Math.round(tot))),adj,g,ses,yrs,docs,docT,P,W,rg};
+}
+function cmpWhy(A,B,c){
+ const name=r=>`${r.x.name} 선생님`, out=[], warn=[];
+ const fl=c.f||'고른 분야';
+ CMP_W.forEach(([k,l,w])=>{ const d=(A.S[k]-B.S[k])*w; if(Math.abs(d)<2) return;
+  const W_=d>0?A:B, L_=d>0?B:A;
+  const pgOf=r=>[r.x.p1,r.x.p2].filter(Boolean).find(n_=>CATALOG.some(q=>q.name===n_&&(!c.f||q.field===c.f)))||r.x.p1||'';
+  const t={fit:()=>`${name(W_)}은 운영 가능 분야에 ${fl}이 있어요${L_.S.fit?'':` · ${name(L_)}은 이 분야가 없어요`}`,
+   prog:()=>c.p?`${name(W_)}은 「${c.p}」를 ${W_.P?'운영 프로그램으로 맡고':'희망 프로그램으로 적어'} 있어요`:(pgOf(W_)?`${name(W_)}은 「${pgOf(W_)}」를 맡고 있어요`:`${name(W_)}은 ${fl} 프로그램 경험이 더 많아요`),
+   yrs:()=>`경력 ${W_.yrs}년 vs ${L_.yrs}년`, exp:()=>`호서대 배정 ${W_.g.n}회 · 실시 ${W_.ses}차시 (${name(L_)}은 ${L_.g.n}회 · ${L_.ses}차시)`,
+   doc:()=>`강의 전 서류 ${W_.docs}/${W_.docT} vs ${L_.docs}/${L_.docT}`, area:()=>c.r?`${name(W_)}은 ${c.r}에서 활동해요${L_.S.area?'':` · ${name(L_)}은 ${c.r}이 활동 지역에 없어요`}`:`활동 지역 ${W_.x.area||'—'}`}[k]();
+  out.push({d:Math.abs(d),t,w:W_===A?0:1}); });
+ [A,B].forEach(r=>{ if(r.docs<r.docT) warn.push(`${name(r)} 강의 전 서류 ${r.docT-r.docs}종 미제출`); if(r.x.status==='보류') warn.push(`${name(r)} 보류 상태`); if(c.f&&!r.S.fit) warn.push(`${name(r)} ${c.f} 분야 없음`); if(c.r&&!r.S.area) warn.push(`${name(r)} ${c.r} 활동 지역 아님`); });
+ return {why:out.sort((a,b)=>b.d-a.d).slice(0,4),warn};
+}
+function cmpDock(){
+ const C=IS.cmp||[], L=C.map(id=>DB.insts.find(x=>x.id===id)).filter(Boolean), f=IS.cf, ps=CATALOG.filter(p=>!f||p.field===f);
+ return `<section class="cmp" id="cmp" aria-label="강사 비교">
+  <div class="cmp-bar"><h3>강사 비교</h3>
+   <label>분야<select class="sel" id="cmpF"><option value="">전체</option>${FIELD_ORDER.map(x=>`<option ${f===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label>프로그램<select class="sel" id="cmpP"><option value="">고르지 않음</option>${ps.map(p=>`<option ${IS.cp===p.name?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+   <label>지역<select class="sel" id="cmpR"><option value="">고르지 않음</option>${[...new Set(DB.insts.flatMap(x=>isRgs(x.area)))].sort().map(r=>`<option ${IS.cr===r?'selected':''}>${esc(r)}</option>`).join('')}</select></label>
+   <span class="sp"></span>${L.length?`<button type="button" class="btn sm" id="cmpClr">비우기</button>`:''}</div>
+  <div class="cmp-slots">${[0,1,2].map(i=>{ const x=L[i]; return `<div class="cmp-slot ${x?'on':''} ${i===2&&L.length<2?'opt':''}" data-slot="${i}">${x?`<span class="cmp-chip" style="--fc:${isFC((x.fields||[])[0])}"><b>${esc(x.name)}</b><small>${esc((x.fields||[]).join(' · ')||'분야 미정')}</small><button type="button" data-rm="${x.id}" aria-label="${esc(x.name)} 빼기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`:`<span class="cmp-ph">${i<2?`강사 ${i+1}`:'강사 3 (선택)'}<small>표에서 끌어다 놓기</small></span>`}</div>`; }).join('')}</div></section>`;
+}
+const cmpOut=()=>{ const L=(IS.cmp||[]).map(id=>DB.insts.find(x=>x.id===id)).filter(Boolean); return L.length>=2?cmpResult(L):(L.length?'':''); };
+function cmpPaint(el,anim){ const b=$('#cmp',el); if(!b) return; b.outerHTML=cmpDock(); const o=$('#cmpOut',el); if(o) o.innerHTML=cmpOut(); cmpWire(el,anim); }
+function cmpResult(L){
+ const c={f:IS.cf,p:IS.cp,r:IS.cr,rural:true}, R=L.map(x=>cmpScore(x,c)).sort((a,b)=>b.tot-a.tot), top=R[0], gap=top.tot-R[1].tot, Y=cmpWhy(R[0],R[1],c);
+ const verdict=gap<5?`두 분이 비슷해요 · ${gap}점 차이`:`${top.x.name} 선생님이 더 적합해요`;
+ const cond=[c.f||'분야 전체',c.p,c.r].filter(Boolean).join(' · ');
+ return `<div class="cmp-res">
+  <div class="cmp-v"><span class="cmp-crown" aria-hidden="true">${ic('check')}</span><div><small>${esc(cond)} 기준</small><b>${esc(verdict)}</b></div></div>
+  <div class="cmp-cols" style="--n:${R.length}">${R.map((r,i)=>`<div class="cmp-col ${i===0&&gap>=5?'win':''}" style="--fc:${isFC((r.x.fields||[])[0])}">
+    <div class="cmp-h"><b>${esc(r.x.name)}</b><span class="cmp-sc num">${r.tot}<i>점</i></span></div>
+    <span class="cmp-tt"><i style="--w:${r.tot/100}"></i></span>
+    <ul>${CMP_W.map(([k,l,w])=>`<li><span>${l}</span><span class="cmp-b"><i style="--w:${r.S[k]}"></i></span><em class="num">${Math.round(r.S[k]*w)}<small>/${w}</small></em></li>`).join('')}</ul>
+    ${r.adj.length?`<p class="cmp-adj">${r.adj.map(([t,v])=>`${esc(t)} ${v>0?'+':''}${v}`).join(' · ')}</p>`:''}
+    <dl><dt>경력</dt><dd>${r.yrs}년</dd><dt>호서대 배정</dt><dd>${r.g.n}회 · ${r.ses}차시</dd><dt>서류</dt><dd>${r.docs}/${r.docT}</dd><dt>활동 지역</dt><dd>${esc(r.x.area||'—')}</dd><dt>프로그램</dt><dd>${esc([r.x.p1,r.x.p2].filter(Boolean).join(', ')||'—')}</dd></dl></div>`).join('')}</div>
+  <div class="cmp-why"><div><h4>이유</h4><ul>${Y.why.map(w=>`<li><i style="--fc:${isFC(((R[w.w].x.fields)||[])[0])}"></i>${esc(w.t)}</li>`).join('')||'<li>조건별 차이가 거의 없어요</li>'}</ul></div>
+   ${Y.warn.length?`<div class="cmp-wn"><h4>확인할 점</h4><ul>${Y.warn.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}</div></div>`;
+}
+function cmpWire(el,anim){
+ const box=$('#cmp',el); if(!box) return;
+ const re=a=>cmpPaint(el,a);
+ $('#cmpF',box).onchange=e=>{ IS.cf=e.target.value; if(IS.cp&&!CATALOG.some(p=>p.name===IS.cp&&(!IS.cf||p.field===IS.cf))) IS.cp=''; re(true); };
+ $('#cmpP',box).onchange=e=>{ IS.cp=e.target.value; re(true); };
+ $('#cmpR',box).onchange=e=>{ IS.cr=e.target.value; re(true); };
+ const clr=$('#cmpClr',box); if(clr) clr.onclick=()=>{ IS.cmp=[]; re(false); };
+ $$('[data-rm]',box).forEach(b=>b.onclick=()=>{ IS.cmp=(IS.cmp||[]).filter(id=>id!==b.dataset.rm); re(true); });
+ $$('.cmp-slot',box).forEach(s=>{ s.ondragover=e=>{ e.preventDefault(); s.classList.add('ov'); }; s.ondragleave=()=>s.classList.remove('ov');
+  s.ondrop=e=>{ e.preventDefault(); s.classList.remove('ov'); const id=e.dataTransfer.getData('text/ican-inst'); if(id) cmpAdd(el,id,+s.dataset.slot); }; });
+ box.ondragover=e=>{ if(e.dataTransfer.types.includes('text/ican-inst')) e.preventDefault(); };
+ box.ondrop=e=>{ if(e.target.closest('.cmp-slot')) return; e.preventDefault(); const id=e.dataTransfer.getData('text/ican-inst'); if(id) cmpAdd(el,id); };
+ const out=$('#cmpOut',el); if(anim&&out){ const box=out, sp=springEase(200,17);
+  $$('.cmp-col',box).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*70,fill:'backwards'}));
+  $$('.cmp-tt i, .cmp-b i',box).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:`scaleX(${b.style.getPropertyValue('--w')})`}],{...springEase(170,18),delay:120+(i%7)*45,fill:'backwards'}));
+  const v=$('.cmp-v',box); if(v) v.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing});
+  const cr=$('.cmp-crown',box); if(cr) cr.animate([{transform:'scale(.3) rotate(-30deg)'},{transform:'none'}],{...springEase(300,12),delay:200,fill:'backwards'});
+  const w=$('.cmp-col.win',box); if(w) w.animate([{boxShadow:'0 0 0 0 rgba(17,120,140,0)'},{boxShadow:'0 0 0 6px rgba(17,120,140,.18)'},{boxShadow:'0 0 0 2px rgba(17,120,140,.35)'}],{duration:900,delay:400,fill:'forwards'}); }
+}
+function cmpAdd(el,id,slot){
+ const C=(IS.cmp=IS.cmp||[]).filter(x=>x!==id); if(slot!=null&&slot<=C.length) C.splice(slot,C[slot]?1:0,id); else C.push(id); IS.cmp=C.slice(0,3);
+ if(!IS.cf&&IS.f!=='전체') IS.cf=IS.f; if(!IS.cr&&IS.rg&&IS.rg!=='미정') IS.cr=IS.rg;
+ cmpPaint(el,IS.cmp.length>=2);
+ const chip=el.querySelector(`#cmp [data-rm="${CSS.escape(id)}"]`); if(chip){ const c=chip.closest('.cmp-chip'); c.animate([{transform:'translateY(-26px) scale(.8)',opacity:0},{transform:'none',opacity:1}],springEase(300,15)); }
+ if(IS.cmp.length===1) toast('한 명 더 끌어다 놓으면 비교해요');
+}
+/* 표의 줄을 끌 수 있게 (+ 끌기 손잡이를 누르면 비교함에 바로 담김: 키보드·터치용) */
+function cmpRows(el){
+ $$('#isBody tr[data-id]',el).forEach(tr=>{ tr.draggable=true;
+  tr.ondragstart=e=>{ if(e.target.closest('select,input')){ e.preventDefault(); return; } e.dataTransfer.setData('text/ican-inst',tr.dataset.id); e.dataTransfer.effectAllowed='copy'; const x=DB.insts.find(y=>y.id===tr.dataset.id);
+   const g=document.createElement('div'); g.className='cmp-ghost'; g.textContent=x?x.name:''; document.body.appendChild(g); e.dataTransfer.setDragImage(g,20,18); setTimeout(()=>g.remove(),0);
+   tr.classList.add('drag'); $('#cmp',el)?.classList.add('want'); };
+  tr.ondragend=()=>{ tr.classList.remove('drag'); $('#cmp',el)?.classList.remove('want'); };
+  const td=tr.children[1]; if(td&&!td.querySelector('.cmp-grip')){ td.insertAdjacentHTML('afterbegin',`<button type="button" class="cmp-grip" aria-label="비교함에 담기" title="끌어서 비교 · 눌러서 담기"><i></i><i></i><i></i></button>`); td.querySelector('.cmp-grip').onclick=e=>{ e.stopPropagation(); cmpAdd(el,tr.dataset.id); if(IS.cmp.length>=2) $('#cmpOut',el)?.scrollIntoView({behavior:'smooth',block:'start'}); }; }
+ });
+}
+
 VIEWS.insts=(el)=>{
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length;
  if(LIVE) setTimeout(()=>instPull(),0);
@@ -7376,10 +7527,10 @@ VIEWS.insts=(el)=>{
   <button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><button type="button" class="btn sm p" id="isAdd">${ic('plus')}강사 등록</button></div>
  ${(()=>{ const C={}; A.forEach(x=>{ const r=isRgs(x.area); (r.length?r:['미정']).forEach(k=>C[k]=(C[k]||0)+1); }); const L=Object.entries(C).sort((a,b)=>(a[0]==='미정')-(b[0]==='미정')||b[1]-a[1]||a[0].localeCompare(b[0]));
    return `<div class="is-rg" role="group" aria-label="활동 지역">${[['','전체',A.length],...L.map(([k,v])=>[k,k==='미정'?'지역 미정':k,v])].map(([k,l,v])=>`<button type="button" data-rg="${esc(k)}" aria-pressed="${IS.rg===k}">${esc(l)}<em class="num">${v}</em></button>`).join('')}</div>`; })()}
- <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th><th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th>소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>`;
+ <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th><th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th>소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
  const body=$('#isBody',el);
  const progOpts=(f,sel)=>`<option value="">—</option>${FIELD_ORDER.map(ff=>{ const ps=CATALOG.filter(p=>p.field===ff); return ps.length?`<optgroup label="${ff}">${ps.map(p=>`<option ${p.name===sel?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''; }).join('')}`;
- const draw=()=>{ const L=isList();
+ const draw=()=>{ setTimeout(()=>cmpRows(el),0); const L=isList();
   body.innerHTML=L.length?L.map((x,i)=>`<tr data-id="${x.id}"><td class="num">${DB.insts.indexOf(x)+1}</td>
    <td><button type="button" class="is-nm" data-open="${x.id}">${esc(x.name)}${x.demo?'<i>예시</i>':''}</button></td>
    <td><select class="sel is-ss is-s-${({신청:'new',검토:'rev',확정:'ok',보류:'hold'})[x.status]}" data-k="status" aria-label="상태">${IS_ST.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
@@ -7409,7 +7560,7 @@ VIEWS.insts=(el)=>{
  let qt; $('#isQ',el).oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ IS.q=e.target.value.trim(); draw(); },150); };
  $('#isAdd',el).onclick=()=>isEdit(null); $('#isXls',el).onclick=e=>isXlsx(e.currentTarget); $('#isImp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) isImport(f); };
  $('[data-ipm2]',el)&&($('[data-ipm2]',el).onclick=e=>{ IP.m=e.currentTarget.dataset.ipm2; });
- draw();
+ draw(); cmpWire(el,false);
 };
 /* 강사 활동 지도: 충청권 입체 지도 위에서 체스 말이 활동 지역을 오감 */
 let IS_TW={raf:0,timer:0};

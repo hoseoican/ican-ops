@@ -3874,6 +3874,49 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .cmp-why li i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--fc)}
 .cmp-wn{background:var(--warnT)!important}.cmp-wn li{color:#7A5200}.cmp-wn li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--warn)}
 @media (max-width:900px){.cmp-slots{grid-template-columns:1fr 1fr}.cmp-slot.opt{display:none}.cmp-cols{grid-template-columns:1fr}.cmp-why{grid-template-columns:1fr}}
+
+/* 운영현황 · 모집 점검 */
+.mz{display:grid;gap:16px;margin-top:14px}
+.mz-empty{display:grid;justify-items:start;gap:10px;max-width:720px;margin-top:14px;padding:26px 28px}
+.mz-empty h2{margin:0;font-size:19px}.mz-empty p{margin:0;color:var(--ink3);line-height:1.6}
+.mz-ei{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--dataT);color:var(--data)}.mz-ei svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mz-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px}
+.mz-hd small{font-size:13px;font-weight:800;color:#0B6E80}.mz-hd h2{margin:2px 0;font-size:21px;font-weight:900;letter-spacing:-.02em}.mz-meta{margin:0;font-size:12.5px;color:var(--mute);font-weight:600}
+.mz-goal{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink3)}.mz-goal input{width:64px;height:36px;border:1px solid var(--line2);border-radius:10px;padding:0 8px;text-align:right;font-size:15px}
+.mz-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mz-k .card{display:grid;gap:6px;padding:16px 18px}
+.mz-k small{font-size:13.5px;font-weight:800;color:var(--mute)}
+.mz-k b{font-size:30px;font-weight:600;line-height:1.1}.mz-k b i{font-style:normal;font-size:15px;color:var(--mute);margin-left:4px;font-family:"Noto Sans KR",sans-serif;font-weight:700}
+.mz-k p{margin:0;font-size:13px;color:var(--mute);font-weight:600}.mz-k p b{font-size:13px}
+.mz-k .ok b{color:#1D7A4E}.mz-k .bad{box-shadow:var(--sh),inset 0 0 0 2px #F2C46B}.mz-k .bad>b{color:#B5651D}
+.mz-bar{position:relative;display:block;height:8px;border-radius:99px;background:var(--card2);overflow:visible}
+.mz-bar i{display:block;height:100%;border-radius:99px;background:var(--data);transform-origin:left;transform:scaleX(var(--w))}
+.mz-bar.rr i{background:#2E9E62}.mz-k .bad .mz-bar.rr i{background:#E0A43A}
+.mz-bar em{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ink3);border-radius:2px}
+.mz-g{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.mz-pt td,.mz-pt th{font-size:14px}.mz-pt td.b{font-weight:800}
+.mz-f{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:99px;font-size:12px;font-weight:800;color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,#fff)}
+.mz-cap{color:var(--mute)}
+.mz-pw{display:flex;align-items:center;gap:8px;min-width:150px}
+.mz-pb{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}.mz-pb i{display:block;height:100%;border-radius:99px;background:var(--data);transform-origin:left;transform:scaleX(var(--w))}
+.mz-pb.low i{background:#E0A43A}.mz-pb.over i{background:#2E9E62}
+.mz-pt em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink3);min-width:38px;text-align:right}
+.mz-lo{color:#B5651D;font-weight:800}
+.mz-key{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--mute)}.mz-key i{width:11px;height:11px;border-radius:3px;margin-left:6px}.mz-key .y,.mz-st .y{background:#2E9E62}.mz-key .n,.mz-st .n{background:#C9D3DB}
+.mz-ar{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mz-ar li{display:grid;grid-template-columns:64px 1fr 52px 40px;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.mz-st{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;transform-origin:left;transform:scaleX(var(--t))}.mz-st i{display:block;height:100%}
+.mz-ar b{text-align:right;font-weight:600}.mz-ar em{font-style:normal;font-size:12.5px;color:var(--mute);text-align:right}
+.mz-is{display:grid;gap:8px}
+.mz-ig{border-radius:14px;background:var(--card2);padding:0 14px}
+.mz-ig summary{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;list-style:none;font-size:15px}
+.mz-ig summary::-webkit-details-marker{display:none}
+.mz-ig summary em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:#fff;color:var(--ink3)}
+.mz-lv{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:#fff;color:var(--mute)}
+.mz-ig.bad{background:#FDECE7}.mz-ig.bad .mz-lv{color:#B83A1B}.mz-ig.warn{background:var(--warnT)}.mz-ig.warn .mz-lv{color:#8A5A00}
+.mz-ig ul{margin:0;padding:0 0 12px 18px;display:grid;gap:5px;font-size:14px;color:var(--ink2)}
+.mz-none{color:var(--mute);font-weight:700}
+@media (max-width:1100px){.mz-k{grid-template-columns:repeat(3,minmax(0,1fr))}.mz-g{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4523,8 +4566,8 @@ function drawRecent(){ const box=$('#recent'); if(!box) return; const L=rcItems(
 setInterval(()=>{ if(!document.hidden&&$('#recent')) drawRecent(); },30000);
 
 /* ───────── 운영현황 ───────── */
-const tabCount=t=>t==='수업'?opsF().filter(o=>!isOver(o)).length:t==='완료'?opsF().filter(isOver).length:t==='행사'?DB.events.length:DB.staff.length;
-const opsTabs=()=>{ const miss=opsF().filter(o=>isOver(o)&&docsDone(o)<DOC_LIST.length).length; return `<div class="seg" role="tablist" aria-label="운영현황 구분">${['수업','완료','행사','직원'].map(t=>`<button type="button" role="tab" class="seg-b" data-tab="${t}" aria-selected="${OF.tab===t}">${t==='수업'?'수업 신청':t==='완료'?'수업 완료':t==='행사'?'행사':'직원 일정'}<span class="num" data-cnt="${t}">${tabCount(t)}</span>${t==='완료'&&miss?`<em class="seg-miss" title="서류가 부족한 학급">${miss}</em>`:''}</button>`).join('')}</div>`; };
+const tabCount=t=>t==='점검'?rcIssN():t==='수업'?opsF().filter(o=>!isOver(o)).length:t==='완료'?opsF().filter(isOver).length:t==='행사'?DB.events.length:DB.staff.length;
+const opsTabs=()=>{ const miss=opsF().filter(o=>isOver(o)&&docsDone(o)<DOC_LIST.length).length; return `<div class="seg" role="tablist" aria-label="운영현황 구분">${['수업','완료','점검','행사','직원'].map(t=>`<button type="button" role="tab" class="seg-b" data-tab="${t}" aria-selected="${OF.tab===t}">${t==='수업'?'수업 신청':t==='완료'?'수업 완료':t==='점검'?'모집 점검':t==='행사'?'행사':'직원 일정'}<span class="num" data-cnt="${t}">${tabCount(t)}</span>${t==='완료'&&miss?`<em class="seg-miss" title="서류가 부족한 학급">${miss}</em>`:''}</button>`).join('')}</div>`; };
 const updTabs=el=>{ ['수업','완료'].forEach(t=>{ const n_=$(`[data-cnt="${t}"]`,el); if(n_) n_.textContent=tabCount(t); }); const b=$('[data-tab="완료"]',el); if(b){ const miss=opsF().filter(o=>isOver(o)&&docsDone(o)<DOC_LIST.length).length; let m=b.querySelector('.seg-miss'); if(miss){ if(!m){ m=document.createElement('em'); m.className='seg-miss'; b.appendChild(m); } m.textContent=miss; } else m?.remove(); } };
 /* 끝난 줄이 「수업 완료」 탭으로 쏙 들어가요 */
 function flyToDone(list){
@@ -4585,7 +4628,84 @@ function opsEvents(el){
  $('#eadd').onclick=()=>evDialog(null,''); $$('[data-ee]',el).forEach(b=>{ b.onclick=()=>evDialog(DB.events.find(x=>x.id==b.dataset.ee)); if(b.tagName!=='BUTTON') b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); b.click(); } }; });
 }
 const OF={view:'card',q:'',sch:'전체',field:'전체',prog:'전체',sent:'전체',tab:'수업',st:'전체',asof:'',demo:false,df:'전체'};
+/* ───────── 운영현황 · 모집 점검: 늘봄허브 'My 프로그램 모집 현황' 엑셀로 프로그램별 모집·소외지역 비율·운영현황 대조 ─────────
+   엑셀을 올리면 hubImport가 DB.rc에 전체 신청(취소 포함)과 프로그램 목표를 남기고, 여기서 점검함 */
+const RC_FM={'교과교육':'교과교육','체육':'체육','창의·과학':'창의과학','문화·예술':'문화예술','기후·환경':'기후환경','인문·사회':'인문사회','학교적응·정서':'학교적응정서'};
+const rcName=s=>String(s||'').replace(/^\[[^\]]*\]\s*/,'');
+function rcSnap(rows,hi,fileName){
+ const H=rows[hi], H2=rows[hi+1]||[], c=n=>H.indexOf(n), cl=(n,k=0)=>{ let i=-1,j=0; H.forEach((h,ix)=>{ if(h===n){ if(j===k) i=ix; j++; } }); return i; }, c2=n=>H2.indexOf(n);
+ const iRun=c('모집학급'), P={}, R=[];
+ rows.slice(hi+2).forEach(r=>{ const g=i=>i>=0?String(r[i]||'').trim():''; const no=g(c('프로그램 번호')); if(!no) return; const cat=g(c('분류'));
+  if(!P[no]) P[no]={no,name:g(c('프로그램명')),field:RC_FM[cat.split('>')[0]]||cat.split('>')[0],sub:cat.split('>').pop(),target:+g(iRun)||0,cap:+g(iRun+1)||0,applied:+g(iRun+2)||0,state:g(cl('상태',0)),period:g(c('모집기간')),term:g(c('프로그램 운영 기간'))};
+  const id=g(c('신청번호')); if(!id) return;
+  const rural=g(c('소외지역 여부'))||g(c('도서벽지여부'));
+  R.push({id,no,school:g(cl('학교')),type:g(cl('구분',1)),area:g(c('교육지원청')),sido:g(c('시도교육청')),rural:rural==='Y',ruralRaw:rural,kind:g(c('운영학급분류')),mode:g(c('운영유형')),cls:+g(c('신청인원(학급수)'))||1,stu:+g(c('신청인원(학급당학생수)'))||0,ses:+g(c('운영차시'))||0,
+   sched:g(c('세부일정')).replace(/\s*\/\s*\n?/g,' / ').replace(/\n/g,' ').trim(),place:g(c('장소')),req:g(c('요청사항')).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'').replace(/0\d{1,2}[-\s]?\d{3,4}[-\s]?\d{4}/g,'').trim(),st:g(cl('상태',1)),at:g(c('신청일시')).slice(0,16),grade:g(c2('대상학년'))}); });
+ return {at:new Date().toISOString(),file:fileName||'',progs:Object.values(P),rows:R};
+}
+function rcCalc(){
+ const S=DB.rc; if(!S) return null; const ok=S.rows.filter(r=>/신청완료|매칭확정/.test(r.st)), cx=S.rows.filter(r=>/취소/.test(r.st));
+ const P=S.progs.map(p=>{ const L=ok.filter(r=>r.no===p.no), cls=L.reduce((a,r)=>a+r.cls,0), ru=L.filter(r=>r.rural).reduce((a,r)=>a+r.cls,0); return {...p,L,cls,ru,rate:p.target?cls/p.target:0,rr:cls?ru/cls:0,cx:cx.filter(r=>r.no===p.no).length}; });
+ const cls=ok.reduce((a,r)=>a+r.cls,0), ru=ok.filter(r=>r.rural).reduce((a,r)=>a+r.cls,0), target=S.progs.reduce((a,p)=>a+p.target,0);
+ const A={}; ok.forEach(r=>{ const k=r.area||'미정'; const o=A[k]=A[k]||{k,y:0,n:0,sch:new Set()}; o[r.rural?'y':'n']+=r.cls; o.sch.add(r.school); });
+ /* 점검 항목 */
+ const iss=[]; const push=(lv,t,d,id)=>iss.push({lv,t,d,id});
+ const goal=+((DB.rcCfg||{}).rural||50);
+ if(cls&&ru/cls*100<=goal) push('bad','소외지역 비율 기준 미달',`신청 학급 ${cls}개 중 소외지역 ${ru}개 (${(ru/cls*100).toFixed(1)}%) · 기준 ${goal}% 초과`);
+ P.filter(p=>!p.cls).forEach(p=>push('warn','신청 없는 프로그램',`${rcName(p.name)} · 운영 ${p.target}학급`));
+ P.filter(p=>p.cls&&p.rate<.5).forEach(p=>push('warn','모집 미달',`${rcName(p.name)} · ${p.cls}/${p.target}학급 (${Math.round(p.rate*100)}%)`));
+ P.filter(p=>p.cls>p.target).forEach(p=>push('info','운영 학급보다 신청이 많음',`${rcName(p.name)} · 신청 ${p.cls} / 운영 ${p.target}학급 · 선정 필요`));
+ const hubIds=new Set((DB.hub||[]).filter(h=>opsOfHub(h).length).map(h=>h.id));
+ cx.filter(r=>hubIds.has(r.id)).forEach(r=>push('bad','취소됐는데 운영현황에 남아 있음',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} (${r.id})`,r.id));
+ ok.filter(r=>!hubIds.has(r.id)).forEach(r=>push('warn','운영현황에 없는 신청',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} (${r.id})`,r.id));
+ ok.filter(r=>r.ses&&r.ses!==40).forEach(r=>push('info','차시가 40차시와 다름',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)} · ${r.ses}차시`,r.id));
+ ok.filter(r=>r.stu&&(r.stu<6||r.stu>25)).forEach(r=>push('info','학급당 학생 수 확인',`${r.school} · ${r.stu}명`,r.id));
+ ok.filter(r=>!r.sched).forEach(r=>push('warn','세부 일정 없음',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)}`,r.id));
+ const dup={}; ok.forEach(r=>{ const k=r.school+'|'+r.no; (dup[k]=dup[k]||[]).push(r); }); Object.values(dup).filter(L=>L.length>1).forEach(L=>push('info','같은 학교 같은 프로그램 여러 번 신청',`${L[0].school} · ${rcName((S.progs.find(p=>p.no===L[0].no)||{}).name)} · ${L.length}건`));
+ const slot=r=>[...r.sched.matchAll(/([월화수목금토일])\s*:\s*(\d{1,2}:\d{2})\s*~\s*(\d{1,2}:\d{2})/g)].map(m=>[m[1],m[2].padStart(5,'0'),m[3].padStart(5,'0')]);
+ const bySch={}; ok.forEach(r=>(bySch[r.school]=bySch[r.school]||[]).push(r));
+ Object.values(bySch).forEach(L=>{ for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const a=slot(L[i]), b=slot(L[j]); if(a.some(x=>b.some(y=>x[0]===y[0]&&x[1]<y[2]&&y[1]<x[2]))) push('info','같은 학교 같은 시간 수업',`${L[i].school} · ${rcName((S.progs.find(p=>p.no===L[i].no)||{}).name)} ↔ ${rcName((S.progs.find(p=>p.no===L[j].no)||{}).name)}`); } });
+ (S.diff||[]).forEach(d=>push('info','지난번과 달라진 신청',`${d.school} · ${d.t}`,d.id));
+ ok.filter(r=>r.kind==='특수학급').forEach(r=>push('info','특수학급',`${r.school} · ${rcName((S.progs.find(p=>p.no===r.no)||{}).name)}`,r.id));
+ return {S,ok,cx,P,cls,ru,target,A:Object.values(A).sort((a,b)=>(b.y+b.n)-(a.y+a.n)),iss,goal,sch:new Set(ok.map(r=>r.school)).size};
+}
+const rcIssN=()=>{ try{ const C=rcCalc(); return C?C.iss.filter(i=>i.lv!=='info').length:0; }catch(e){ return 0; } };
+function opsCheck(el){
+ const C=rcCalc();
+ const up=`<label class="btn xl" for="rcUp">${ic('up')}모집 현황 엑셀 올리기<input id="rcUp" type="file" accept=".xlsx" hidden></label>`;
+ if(!C){ el.innerHTML=`${opsTabs()}<section class="card mz-empty"><span class="mz-ei">${ic('list')}</span><h2>늘봄허브 모집 현황 점검</h2><p>늘봄허브 「My 프로그램 모집 현황」에서 내려받은 엑셀을 올리면 프로그램별 모집, 소외지역 비율, 운영현황과 다른 점을 점검해요.</p>${up}</section>`;
+  bindOpsTabs(el); $('#rcUp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f,true); }; return; }
+ const {S,P,cls,ru,target,A,iss,goal}=C, rr=cls?ru/cls*100:0, pass=rr>goal, LV={bad:'확인 필요',warn:'주의',info:'참고'};
+ const grp={}; iss.forEach(i=>(grp[i.t]=grp[i.t]||{lv:i.lv,L:[]}).L.push(i)); const G=Object.entries(grp).sort((a,b)=>({bad:0,warn:1,info:2})[a[1].lv]-({bad:0,warn:1,info:2})[b[1].lv]);
+ const term=(S.progs[0]||{}).term||'', per=(S.progs[0]||{}).period||'';
+ el.innerHTML=`${opsTabs()}<div class="mz">
+  <section class="card mz-hd"><div><small>${esc(term)} · 모집기간 ${esc(per)}</small><h2>모집 현황 점검</h2><p class="mz-meta">${esc(S.file||'늘봄허브 엑셀')} · ${esc(new Date(S.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} 올림</p></div><span class="sp"></span>
+   <label class="mz-goal">소외지역 기준 <input id="rcGoal" type="number" min="0" max="100" value="${goal}" class="num">% 초과</label>${up}</section>
+  <div class="mz-k">
+   <article class="card"><small>신청 학급 / 운영 학급</small><b class="num">${cls}<i>/ ${target}</i></b><span class="mz-bar"><i style="--w:${target?Math.min(1,cls/target):0}"></i></span><p>운영 학급 대비 <b class="num">${target?Math.round(cls/target*100):0}%</b></p></article>
+   <article class="card ${pass?'ok':'bad'}"><small>소외지역 학급 비율</small><b class="num">${rr.toFixed(1)}<i>%</i></b><span class="mz-bar rr"><i style="--w:${rr/100}"></i><em style="left:${goal}%"></em></span><p>${ru}학급 · 기준 ${goal}% ${pass?'초과 달성':'미달'}</p></article>
+   <article class="card"><small>신청 학교</small><b class="num">${C.sch}<i>개교</i></b><p>신청 ${C.ok.length}건 · 취소 ${C.cx.length}건</p></article>
+   <article class="card"><small>프로그램</small><b class="num">${P.filter(p=>p.cls).length}<i>/ ${P.length}</i></b><p>신청 있는 프로그램</p></article>
+   <article class="card ${G.some(g=>g[1].lv==='bad')?'bad':''}"><small>점검 항목</small><b class="num">${iss.filter(i=>i.lv!=='info').length}<i>건</i></b><p>참고 ${iss.filter(i=>i.lv==='info').length}건</p></article></div>
+  <div class="mz-g">
+   <section class="card"><div class="card-h"><h2>프로그램별 모집</h2></div><table class="t mz-pt"><thead><tr><th>프로그램</th><th>분야</th><th class="r">신청 / 운영</th><th class="r">모집 한도</th><th>달성</th><th class="r">소외지역</th><th class="r">취소</th></tr></thead><tbody>
+    ${P.sort((a,b)=>b.rate-a.rate).map(p=>`<tr><td class="b">${esc(rcName(p.name))}</td><td><span class="mz-f" style="--fc:${isFC(p.field)}">${esc(p.field)}</span></td><td class="r num"><b>${p.cls}</b> / ${p.target}</td><td class="r num mz-cap ${p.cap&&p.cls>p.cap?'mz-lo':''}">${p.cap||'—'}</td>
+     <td><span class="mz-pw"><span class="mz-pb ${p.cls>p.target?'over':p.rate<.5?'low':''}"><i style="--w:${Math.min(1,p.rate)}"></i></span><em class="num">${Math.round(p.rate*100)}%</em></span></td><td class="r num ${p.cls&&p.rr*100<=goal?'mz-lo':''}">${p.cls?Math.round(p.rr*100)+'%':'—'}</td><td class="r num">${p.cx||''}</td></tr>`).join('')}</tbody></table></section>
+   <section class="card"><div class="card-h"><h2>지역별 소외지역 학급</h2><span class="sp"></span><span class="mz-key"><i class="y"></i>소외지역<i class="n"></i>그 외</span></div><ul class="mz-ar">${A.map(a=>{ const t=a.y+a.n, mx=Math.max(...A.map(b=>b.y+b.n),1); return `<li><span>${esc(a.k)}</span><span class="mz-st" style="--t:${t/mx}"><i class="y" style="flex:${a.y}"></i><i class="n" style="flex:${a.n}"></i></span><b class="num">${a.y}/${t}</b><em class="num">${a.sch.size}교</em></li>`; }).join('')}</ul></section></div>
+  <section class="card"><div class="card-h"><h2>점검 항목</h2><span class="sp"></span></div><div class="mz-is">${G.map(([t,g])=>`<details class="mz-ig ${g.lv}" ${g.lv!=='info'?'open':''}><summary><span class="mz-lv">${LV[g.lv]}</span><b>${esc(t)}</b><em class="num">${g.L.length}</em></summary><ul>${g.L.map(i=>`<li>${esc(i.d)}${i.id&&/운영현황에 남아/.test(t)?` <button type="button" class="lnk" data-rcgo="${esc(i.id)}">운영현황에서 보기</button>`:''}</li>`).join('')}</ul></details>`).join('')||'<p class="mz-none">점검할 항목이 없어요</p>'}</div></section></div>`;
+ bindOpsTabs(el);
+ $('#rcUp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f,true); };
+ $('#rcGoal',el).onchange=e=>{ DB.rcCfg={...(DB.rcCfg||{}),rural:Math.max(0,Math.min(100,+e.target.value||50))}; save('소외지역 기준을 바꿨어요'); refresh(); };
+ $$('[data-rcgo]',el).forEach(b=>b.onclick=()=>{ const h=(DB.hub||[]).find(x=>x.id===b.dataset.rcgo), o=h&&opsOfHub(h)[0]; OF.tab='수업'; if(o){ OF.q=o.org; } refresh(); });
+ const sp=springEase(210,19);
+ $$('.mz-k .card',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*55,fill:'backwards'}));
+ $$('.mz-bar i, .mz-pb i',el).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:`scaleX(${b.style.getPropertyValue('--w')})`}],{...springEase(170,18),delay:200+Math.min(i,20)*35,fill:'backwards'}));
+ $$('.mz-st',el).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:`scaleX(${b.style.getPropertyValue('--t')})`}],{...springEase(170,18),delay:260+i*45,fill:'backwards'}));
+ $$('.mz-ig',el).forEach((g,i)=>g.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.23,1,.32,1)',delay:300+i*40,fill:'backwards'}));
+}
+
 VIEWS.ops=(el)=>{
+ if(OF.tab==='점검') return opsCheck(el);
  if(OF.tab==='행사') return opsEvents(el);
  if(OF.tab==='직원') return opsStaff(el);
  if(OF.tab==='완료') return opsDone(el);
@@ -7992,18 +8112,19 @@ VIEWS.match=(el)=>{
 };
 hubLinkOps();
 /* 늘봄허브 'My 프로그램 모집 현황' 엑셀 → 모집 학급 (신청번호로 갱신) */
-async function hubImport(file){ try{ const EJ=await xlLoad(), wb=new EJ.Workbook(); await wb.xlsx.load(await file.arrayBuffer()); const ws=wb.worksheets[0]; const rows=[]; ws.eachRow({includeEmpty:true},r=>rows.push(r.values.slice(1).map(v=>v==null?'':v.text||v.richText?(v.text||v.richText.map(t=>t.text).join('')):v instanceof Date?v.toISOString():String(v))));
+async function hubImport(file,toCheck){ try{ const EJ=await xlLoad(), wb=new EJ.Workbook(); await wb.xlsx.load(await file.arrayBuffer()); const ws=wb.worksheets[0]; const rows=[]; ws.eachRow({includeEmpty:true},r=>rows.push(r.values.slice(1).map(v=>v==null?'':v.text||v.richText?(v.text||v.richText.map(t=>t.text).join('')):v instanceof Date?v.toISOString():String(v))));
   const hi=rows.findIndex(r=>r.includes('신청번호')); if(hi<0){ toast('늘봄허브 모집 현황 파일이 아니에요'); return; } const H=rows[hi], c=n=>H.indexOf(n), cl=(n,k=0)=>{ let i=-1,j=0; H.forEach((h,ix)=>{ if(h===n){ if(j===k) i=ix; j++; } }); return i; };
   const FM={'교과교육':'교과교육','체육':'체육','창의·과학':'창의과학','문화·예술':'문화예술','기후·환경':'기후환경','인문·사회':'인문사회','학교적응·정서':'학교적응정서'};
-  let add=0, upd=0; const H2=rows[hi+1]||[], c2=n=>H2.indexOf(n);
+  let add=0, upd=0; const DIFF=[]; const H2=rows[hi+1]||[], c2=n=>H2.indexOf(n);
   rows.slice(hi+2).forEach(r=>{ const g=i=>i>=0?String(r[i]||'').trim():''; const id=g(c('신청번호')); if(!id) return; const st=g(cl('상태',1)); if(!/신청완료|매칭확정/.test(st)) return;
    const sched=[...g(c('세부일정')).matchAll(/([월화수목금토일])\s*:\s*(\d{1,2}:\d{2})\s*~\s*(\d{1,2}:\d{2})/g)].map(m=>[m[1],m[2].padStart(5,'0'),m[3].padStart(5,'0')]);
    const req=g(c('요청사항')), ct=g(c('담당자 연락처')), cat=g(c('분류'));
-   const rec={id,school:g(cl('학교')),type:g(cl('구분',1)),area:g(c('교육지원청')),addr:g(c('주소')),rural:g(c('도서벽지여부'))==='Y',prog:g(c('프로그램명')),field:FM[cat.split('>')[0]]||cat.split('>')[0],sub:cat.split('>').pop(),ncls:+g(c('신청인원(학급수)'))||1,n:+g(c('신청인원(학급당학생수)'))||0,ses:+g(c('운영차시'))||0,sched,place:g(c('장소')),reqRaw:req,req,hub:st,at:g(c('신청일시')).slice(0,16),schoolTel:g(c('전화번호')),tel:(ct.match(/전화번호\s*:\s*([\d-]+)/)||[])[1]||'',mobile:(ct.match(/휴대전화번호\s*:\s*([\d-]+)/)||[])[1]||'',email:(req.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0]};
+   const rec={id,school:g(cl('학교')),type:g(cl('구분',1)),area:g(c('교육지원청')),addr:g(c('주소')),rural:(g(c('소외지역 여부'))||g(c('도서벽지여부')))==='Y',prog:g(c('프로그램명')),field:FM[cat.split('>')[0]]||cat.split('>')[0],sub:cat.split('>').pop(),ncls:+g(c('신청인원(학급수)'))||1,n:+g(c('신청인원(학급당학생수)'))||0,ses:+g(c('운영차시'))||0,sched,place:g(c('장소')),reqRaw:req,req,hub:st,at:g(c('신청일시')).slice(0,16),schoolTel:g(c('전화번호')),tel:(ct.match(/전화번호\s*:\s*([\d-]+)/)||[])[1]||'',mobile:(ct.match(/휴대전화번호\s*:\s*([\d-]+)/)||[])[1]||'',email:(req.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0]};
    const gs=g(c2('운영기간(시작일)')).slice(0,10), ge=g(c2('운영기간(종료일)')).slice(0,10), gr=g(c2('대상학년')); if(/^\d{4}-\d{2}-\d{2}$/.test(gs)&&/^\d{4}-\d{2}-\d{2}$/.test(ge)){ rec.s=gs; rec.e=ge; } if(gr) rec.grade=hubGrade(gr+'학년')||gr; if(!rec.s){ const p=hubPeriod(req); if(p){ rec.s=p[0]; rec.e=p[1]; } }
-   const old=DB.hub.find(h=>h.id===id); if(old){ Object.assign(old,{...rec,s:rec.s||old.s||'',e:rec.e||old.e||''}); upd++; } else { DB.hub.push({...rec,s:rec.s||'',e:rec.e||''}); add++; } });
+   const old=DB.hub.find(h=>h.id===id); if(old){ const ch=[]; if(+old.ncls!==rec.ncls) ch.push(`학급 ${old.ncls}→${rec.ncls}`); if(+old.n!==rec.n) ch.push(`학생 ${old.n}→${rec.n}명`); if(+old.ses!==rec.ses) ch.push(`차시 ${old.ses}→${rec.ses}`); if(JSON.stringify(old.sched||[])!==JSON.stringify(rec.sched)) ch.push('일정 변경'); if(ch.length) DIFF.push({id,school:rec.school,t:ch.join(' · ')}); Object.assign(old,{...rec,s:rec.s||old.s||'',e:rec.e||old.e||''}); upd++; } else { DB.hub.push({...rec,s:rec.s||'',e:rec.e||''}); add++; } });
+  try{ DB.rc={...rcSnap(rows,hi,file.name),diff:DIFF}; }catch(e){}
   const elig=(DB.hub||[]).filter(h=>/신청완료|매칭확정/.test(h.hub||'신청완료')).length; const made=hubApplyOps(); const np=new Set(made.map(n=>(DB.ops.find(o=>o.no===n)||{}).hub)).size, skip=elig-np; HUB_LAST={add,upd,ops:made.length,at:new Date().toISOString()}; hubPush();
-  save(made.length?`운영현황에 신규 신청 ${np}건(${made.length}학급)을 넣었어요${skip?` · 이미 있는 ${skip}건은 겹치지 않게 건너뛰었어요`:''}`:`새로 들어온 신청이 없어요 · 이미 있는 ${skip}건은 그대로 두었어요`); refresh(); if(made.length&&location.hash.slice(1)==='ops') made.slice(0,12).forEach((n,i)=>setTimeout(()=>flashRow(n),300+i*90)); }catch(e){ toast('파일을 읽지 못했어요. 늘봄허브에서 받은 xlsx인지 확인해 주세요'); } }
+  save(made.length?`운영현황에 신규 신청 ${np}건(${made.length}학급)을 넣었어요${skip?` · 이미 있는 ${skip}건은 겹치지 않게 건너뛰었어요`:''}`:`새로 들어온 신청이 없어요 · 이미 있는 ${skip}건은 그대로 두었어요`); if(toCheck) OF.tab='점검'; refresh(); if(made.length&&location.hash.slice(1)==='ops') made.slice(0,12).forEach((n,i)=>setTimeout(()=>flashRow(n),300+i*90)); }catch(e){ toast('파일을 읽지 못했어요. 늘봄허브에서 받은 xlsx인지 확인해 주세요'); } }
 /* 강사 지원센터 '수업신청' 시트 → 지원 목록 (강사명+수업ID로 겹침 확인) */
 async function mappImport(file){ try{ let rows=[]; if(/\.csv$/i.test(file.name)){ rows=(await file.text()).replace(/^﻿/,'').split(/\r?\n/).filter(Boolean).map(l=>l.split(',')); } else { const EJ=await xlLoad(), wb=new EJ.Workbook(); await wb.xlsx.load(await file.arrayBuffer()); const ws=wb.getWorksheet('수업신청')||wb.worksheets[0]; ws.eachRow(r=>rows.push(r.values.slice(1).map(v=>v instanceof Date?v.toISOString().replace('T',' ').slice(0,16):v==null?'':String(v.text||v)))); }
   const H=rows[0].map(s=>String(s).trim()), c=n=>H.indexOf(n); let add=0;

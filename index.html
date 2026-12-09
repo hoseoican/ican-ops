@@ -3753,6 +3753,16 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .hs-set dt{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#0B6E80}.hs-set dd{margin:0}
 .hs-set code{background:var(--card2);padding:1px 6px;border-radius:6px}
 .hs-set .btn{justify-self:start}
+.hs-lf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.hs-lf label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.hs-lf select,.hs-lf input{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font-size:14.5px;color:var(--text)}
+.hs-lf select:focus,.hs-lf input:focus{outline:0;border-color:var(--hs);box-shadow:0 0 0 3px var(--hsT)}
+.hs-lf label[hidden]{display:none}
+.hs-lf .btn{height:42px;background:var(--hs);border-color:var(--hs);color:#fff}.hs-lf .btn svg{stroke:#fff}
+.hs-msg{grid-column:1/-1;margin:0;color:var(--bad);font-size:13px;font-weight:700;min-height:0}.hs-msg:empty{display:none}
+.hs-out{color:var(--mute)}
+.hs-dlg{position:fixed;inset:0;z-index:250;display:grid;place-items:center;background:rgba(21,32,43,.28);padding:20px}
+.hs-dlgb{--hs:#0091A8;--hsT:#E3F3F6;width:min(640px,100%);background:var(--card);border-radius:var(--r);box-shadow:var(--sh2);padding:20px 22px}
 .ac.hs svg.hs-svg,.ac.hs .hs-dn svg,.ac.hs .hs-spk{stroke:none;fill:none}
 .hs svg text,.hs .hs-hit,.hs .hs-pill{stroke:none}
 .hs-tabs button{border:0;background:none;font-weight:700;color:var(--mute)}
@@ -6854,7 +6864,7 @@ const HS_KEY='ican-hs';
 const hsToday=()=>{ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const hsMd=d=>d?`${d.slice(5,7)}.${d.slice(8,10)}`:'';
 const hsML=m=>`${+m.slice(5)}월`;
-const HS_ERRS={NO_CONFIG:'운영 관리 연결 정보가 아직 없어요',NO_RURAL:'운영 관리에서 소외지역형 사업을 찾지 못했어요',NO_SEASON:'운영 관리에서 2026 2학기 시기를 찾지 못했어요',NOT_RURAL:'로그인한 관리자 계정이 소외지역형 사업이 아니에요'};
+const HS_ERRS={NO_LOGIN:'운영 관리에 로그인해 주세요',NO_RURAL:'운영 관리에서 소외지역형 사업을 찾지 못했어요',NO_SEASON:'운영 관리에서 2026 2학기 시기를 찾지 못했어요',NOT_RURAL:'로그인한 관리자 계정이 소외지역형 사업이 아니에요'};
 const hsErrTxt=e=>HS_ERRS[e]||e;
 
 function hsDemo(){
@@ -6963,34 +6973,76 @@ function hsTable(C,sc,S){
    <td class="r num"><b>${x.done}</b><span>/${x.ses}</span></td><td class="r num">${x.cum}</td><td class="r num">${r.n}${r.fin?'':'<sup title="최종 인원 전 · 신청 인원">*</sup>'}</td><td>${r.inst?esc(r.inst):'<span class="hs-warn">미배치</span>'}</td><td><span class="hs-st ${r.status}">${HS_ST[r.status]||'확정 전'}</span></td></tr>`; }).join('')||`<tr><td colspan="10" class="hs-none">${q?'찾는 학급이 없어요':'이 달 수업이 없어요'}</td></tr>`}</tbody></table>`;
 }
 
-async function hsFetch(refresh){
+/* hoseo_ops 서버에 브라우저에서 바로 읽기 요청 (운영 관리 사이트와 같은 방식). 비밀번호는 저장하지 않고 로그인 열쇠(key)만 이 브라우저 탭에 둠 */
+const HS_API='https://script.google.com/macros/s/AKfycbySuMOCurcKf5oXuuJYWScUaW3IDyyOivoHLhOyJMXxyHkF2EhQy07Fa1sWE8MxcUpU5A/exec', HS_SEASON='2026 2학기', HS_SK='ican-hs-key';
+async function hsRpc(fn,...args){
+ let r; try{ r=await fetch(HS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args}),redirect:'follow'}); }catch(e){ throw new Error('운영 관리 서버에 연결하지 못했어요'); }
+ let j; try{ j=JSON.parse(await r.text()); }catch(e){ throw new Error('운영 관리 서버 응답을 읽지 못했어요'); }
+ if(!j.ok) throw new Error(String(j.error||'운영 관리 서버가 요청을 처리하지 못했어요').replace(/^Exception:\s*/,'')); return j.r; }
+const hsKeyGet=()=>{ try{ return JSON.parse(sessionStorage.getItem(HS_SK)||'null'); }catch(e){ return null; } };
+const hsKeySet=v=>{ try{ v?sessionStorage.setItem(HS_SK,JSON.stringify(v)):sessionStorage.removeItem(HS_SK); }catch(e){} };
+const hsNorm=s=>String(s||'').replace(/\s|년|학년도/g,'');
+function hsPickSeason(list,want){ const w=hsNorm(want), yr=(w.match(/20\d\d/)||[''])[0], term=(w.match(/[12]학기/)||[''])[0]; let best=null,bs=0;
+ (list||[]).forEach(x=>{ const nm=hsNorm(x.name), k=hsNorm(x.k), all=nm+'|'+k; let sc=(nm===w||k===w)?9:0; if(!sc&&term&&all.includes(term)) sc=3+(yr&&all.includes(yr)?3:0); if(sc>bs){ bs=sc; best=x; } }); return best; }
+const HS_DO={'충청남도':'충남','충남':'충남','충청북도':'충북','충북':'충북','대전광역시':'대전','대전':'대전','세종특별자치시':'세종','세종':'세종'};
+function hsRegionOf(r,c){ if(c&&c.addrSi&&HS_DO[c.addrDo]) return HS_DO[c.addrDo]+' '+c.addrSi;
+ const a=String((c&&c.addr)||r.addr||r.region||''), m=a.match(/(충청남도|충청북도|대전광역시|세종특별자치시|충남|충북|대전|세종)\s*([가-힣]+(?:시|군|구))?/);
+ if(m) return HS_DO[m[1]]+(m[1].includes('세종')||!m[2]?'':' '+m[2]); return String(r.region||'').trim()||'미지정'; }
+function hsDaysOf(r,hol){ const sc=r.sc||{}, off=new Set(sc.off||[]); if(r.daysList&&r.daysList.length) return r.daysList.filter(d=>!off.has(d));
+ const out=[]; if(!r.start||!r.end||r.end<r.start||!(r.days||[]).length) return out; const H=new Set(hol||[]), t=new Date(r.start+'T00:00:00Z');
+ for(let k=0;k<200;k++){ const d=t.toISOString().slice(0,10); if(d>r.end) break; if(r.days.includes(t.getUTCDay())&&!H.has(d)&&!off.has(d)) out.push(d); t.setUTCDate(t.getUTCDate()+1); } return out; }
+/* 받은 학급에서 필요한 값만 남김 (연락처·주소·메모는 버림) */
+function hsClean(rows,set,contacts,insts){ const P={}; (set.programs||[]).forEach(p=>P[p.key]=p); const I={}; (insts||[]).forEach(t=>I[t.id]=t.name||'');
+ return rows.map(r=>{ const sc=r.sc||{}, p=P[r.prog]||{}, fin=r.fin&&r.fin.n!=null&&r.fin.n!==''?+r.fin.n:null, n_=fin!=null?fin:(sc.count!==''&&sc.count!=null?+sc.count:+r.expected||0);
+  return {id:r.id==null?'':String(r.id),school:String(r.school||''),region:hsRegionOf(r,(contacts||{})[r.school]),prog:String(p.name||r.prog||''),field:String(p.field||''),status:String(r.status||''),grade:String(r.grade||sc.gk||''),
+   perDay:+r.perDay||1,n:n_||0,exp:+r.expected||0,fin:fin!=null,days:r.status==='cancel'?[]:hsDaysOf(r,set.holidays||[]),wd:r.days||[],inst:I[r.inst]||'',asst:I[r.asst]||''}; }); }
+async function hsCollect(key){
+ let ctx=null; const loadCtx=async()=>ctx||(ctx=await hsRpc('adminLoad',key,true));
+ const fromCtx=async k=>{ const d=await loadCtx(), set=d.settings||{}; if((d.biz||'anchor')!=='rural') throw new Error('NOT_RURAL');
+  return {rows:(d.rows||[]).filter(r=>(!r.biz||r.biz==='rural')&&(r.season||set.season)===k),settings:set,contacts:d.contacts,instructors:d.instructors}; };
+ let list=null; try{ list=await hsRpc('adminAllBiz',key,{list:true}); }catch(e){ if(/만료|로그인/.test(e.message)) throw e; list=null; }
+ let src,season,biz='초등방과후(소외지역형)';
+ if(list&&list.length){ const b=list.find(x=>x.biz==='rural'); if(!b) throw new Error('NO_RURAL'); biz=b.name||biz; season=hsPickSeason(b.seasons,HS_SEASON); if(!season) throw new Error('NO_SEASON');
+  const it=((await hsRpc('adminAllBiz',key,{sel:[{biz:'rural',seasons:[season.k]}]}))||[])[0]||{};
+  src=it.cur||!it.rows?await fromCtx(season.k):{rows:it.rows.filter(r=>!r.biz||r.biz==='rural'),settings:it.settings||{},contacts:it.contacts,instructors:it.instructors};
+  season={k:season.k,name:it.seasonName||season.name}; }
+ else { const d=await loadCtx(), set=d.settings||{}; season=hsPickSeason(set.seasons||[{k:set.season,name:set.season}],HS_SEASON)||{k:set.season,name:set.season}; src=await fromCtx(season.k); }
+ const d=new Date();
+ return {at:`${hsToday()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,biz,season,rows:hsClean(src.rows,src.settings||{},src.contacts,src.instructors)}; }
+/* 날마다 등록 학급·차시·학생 합계를 하나씩 쌓아 둠 (운영센터 자료에 저장 → 팀이 같이 봄) */
+function hsHistPush(H){ const live=H.rows.filter(r=>r.status!=='cancel'), day=H.at.slice(0,10);
+ const pt={d:day,cls:live.length,sch:new Set(live.map(r=>r.school)).size,ses:live.reduce((a,r)=>a+r.days.length*r.perDay,0),stu:live.reduce((a,r)=>a+r.n,0)};
+ const L=(DB.hsHist&&DB.hsHist.k===H.season.k)?DB.hsHist.list:[], i=L.findIndex(x=>x.d===day), old=i>=0?JSON.stringify(L[i]):'';
+ if(i>=0) L[i]=pt; else L.push(pt); DB.hsHist={k:H.season.k,list:L.slice(-400)}; if(old!==JSON.stringify(pt)) save(); H.hist=DB.hsHist.list; }
+async function hsFetch(){
  if(!LIVE){ HS.data=HS.data||hsDemo(); return true; }
+ const K=hsKey(); if(!K){ HS.err='NO_LOGIN'; return false; }
  if(HS.busy) return false; HS.busy=true;
- try{ const j=await opsApi({action:'hoseoData',refresh:!!refresh}); if(!j||!j.ok){ HS.err=j&&j.error?String(j.error):'서버에 연결하지 못했어요'; return false; }
-  HS.err=j.err||''; HS.errAt=j.errAt||''; const old=HS.data&&HS.data.at;
-  if(j.data){ HS.data=j.data; try{ localStorage.setItem(HS_KEY,JSON.stringify(j.data)); }catch(e){} }
-  return !!(j.data&&j.data.at!==old);
- }finally{ HS.busy=false; }
-}
+ try{ const H=await hsCollect(K.key), old=HS.data?JSON.stringify(HS.data.rows):''; hsHistPush(H); HS.err=''; HS.data=H; try{ localStorage.setItem(HS_KEY,JSON.stringify(H)); }catch(e){}
+  return JSON.stringify(H.rows)!==old; }
+ catch(e){ const m=e.message||String(e); if(/만료|로그인|key|열쇠/i.test(m)){ hsKeySet(null); HS.err='NO_LOGIN'; } else HS.err=m; HS.errAt=hsToday(); return false; }
+ finally{ HS.busy=false; } }
+const hsKey=hsKeyGet;
 
 VIEWS.hsync=(el)=>{
- if(!HS.data){ if(!LIVE) HS.data=hsDemo(); else { try{ HS.data=JSON.parse(localStorage.getItem(HS_KEY)||'null'); }catch(e){} } }
+ if(!HS.data){ if(!LIVE) HS.data=hsDemo(); else { try{ HS.data=JSON.parse(localStorage.getItem(HS_KEY)||'null'); if(HS.data&&DB.hsHist&&DB.hsHist.k===(HS.data.season||{}).k) HS.data.hist=DB.hsHist.list; }catch(e){} } }
  clearInterval(HS.timer);
- if(LIVE){ HS.timer=setInterval(()=>{ if(location.hash!=='#hsync'){ clearInterval(HS.timer); return; } hsFetch(false).then(ch=>{ if(ch&&location.hash==='#hsync'){ hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } }); },5*60000);
-  hsFetch(false).then(ch=>{ if(location.hash!=='#hsync') return; if(ch||!el.querySelector('.hs-k')) hsPaint(el,!el.querySelector('.hs-k')); else hsSync(el); }); }
+ if(LIVE){ if(!hsKey()) HS.err='NO_LOGIN';
+  else { HS.timer=setInterval(()=>{ if(location.hash!=='#hsync'){ clearInterval(HS.timer); return; } hsFetch().then(ch=>{ if(location.hash!=='#hsync') return; if(ch){ hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } else hsSync(el); }); },3*60000);
+   hsFetch().then(ch=>{ if(location.hash!=='#hsync') return; if(ch||!el.querySelector('.hs-k')||HS.err==='NO_LOGIN') hsPaint(el,!el.querySelector('.hs-k')); else hsSync(el); }); } }
  hsPaint(el,true);
 };
 function hsSync(el){ const b=el.querySelector('.hs-sy'); if(!b) return; const H=HS.data||{};
  b.outerHTML=hsSyncPill(H); }
 function hsSyncPill(H){ if(!LIVE) return `<span class="hs-sy demo"><i></i>미리보기 · 예시 자료</span>`;
  if(HS.busy) return `<span class="hs-sy busy"><i></i>받는 중…</span>`;
- if(HS.err) return `<span class="hs-sy bad" title="${esc(hsErrTxt(HS.err))}${HS.errAt?' · '+esc(HS.errAt):''}"><i></i>연동 확인 필요</span>`;
- return `<span class="hs-sy"><i></i>자동 연동 · ${esc((H.at||'').slice(5).replace('-','.'))}</span>`; }
-
+ if(HS.err==='NO_LOGIN') return `<span class="hs-sy bad"><i></i>운영 관리 로그인 필요 · ${esc((H.at||'').slice(5).replace('-','.'))} 자료</span>`;
+ if(HS.err) return `<span class="hs-sy bad" title="${esc(hsErrTxt(HS.err))}"><i></i>연동 확인 필요</span>`;
+ return `<span class="hs-sy"><i></i>운영 관리 연동 · ${esc((H.at||'').slice(5).replace('-','.'))}</span>`; }
 function hsPaint(el,anim,bare){
  const H=HS.data; HS.tips=[];
- if(!H){ el.innerHTML=`<div class="ac hs">${HS.err==='NO_CONFIG'||(!HS.busy&&HS.err)?hsSetup():`<section class="card hs-load"><div class="hs-skl"></div><div class="hs-skl s"></div><div class="hs-skl"></div></section>`}</div>`;
-  const b=el.querySelector('#hsRe'); if(b) b.onclick=()=>{ b.disabled=true; b.textContent='확인 중…'; hsFetch(true).then(()=>hsPaint(el,true)); }; return; }
+ if(!H){ el.innerHTML=`<div class="ac hs">${HS.err&&!HS.busy?hsSetup():`<section class="card hs-load"><div class="hs-skl"></div><div class="hs-skl s"></div><div class="hs-skl"></div></section>`}</div>`;
+  hsLoginWire(el); return; }
  const C=hsCalc(H); if(HS.scope===null||(HS.scope&&!C.M[HS.scope])){ const cm=C.today.slice(0,7); HS.scope=C.M[cm]?cm:(C.ms.filter(m=>m<=cm).pop()||''); }
  const sc=HS.scope, S=hsScope(C,sc), idx=C.ms.indexOf(sc), pv=idx>0?hsScope(C,C.ms[idx-1]):null;
  const cumD=sc?C.M[sc].cumD:C.done, hist=H.hist||[], hL=hist[hist.length-1], h7=hist[Math.max(0,hist.length-8)];
@@ -6999,7 +7051,7 @@ function hsPaint(el,anim,bare){
  el.innerHTML=`<div class="ac hs">
  <section class="card hs-hd"><div class="hs-tt"><span class="hs-sea">${esc(H.season&&H.season.name||'')}</span><b>${esc(H.biz||'초등방과후(소외지역형)')}</b>${hsSyncPill(H)}</div>
   ${hL?`<div class="hs-acc" data-ti="${hsTip(`<b>운영 관리에 등록된 학급</b><span>${esc(hist[0].d.slice(5).replace('-','.'))} ~ ${esc(hL.d.slice(5).replace('-','.'))} · 날마다 쌓인 값</span><span>학교 <b class="num">${hL.sch}</b> · 학급 <b class="num">${hL.cls}</b> · 학생 <b class="num">${n(hL.stu)}</b></span>`)}"><span><small>등록 학급</small><b class="num">${hL.cls}</b>${h7&&hL.cls-h7.cls?`<em class="num">+${hL.cls-h7.cls} · 7일</em>`:''}</span>${hsSpark(hist)}</div>`:''}
-  <span class="sp"></span>${LIVE?`<button class="btn sm" type="button" id="hsRe" ${HS.busy?'disabled':''}>${ic('swap')}새로 고침</button>`:''}<button class="btn xl sm" type="button" id="hsXl">${ic('dl')}엑셀</button></section>
+  <span class="sp"></span>${LIVE?(HS.err==='NO_LOGIN'?`<button class="btn sm" type="button" id="hsIn">${ic('link')}운영 관리 로그인</button>`:`<button class="btn sm" type="button" id="hsRe" ${HS.busy?'disabled':''}>${ic('swap')}새로 고침</button><button class="btn sm hs-out" type="button" id="hsOut">연결 해제</button>`):''}<button class="btn xl sm" type="button" id="hsXl">${ic('dl')}엑셀</button></section>
  <div class="hs-tabs" role="group" aria-label="월 선택"><span class="hs-ind" aria-hidden="true"></span>${['',...C.ms].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sc}">${m?hsML(m):'전체'}${m&&m.slice(5)==='01'?`<small class="num">${m.slice(2,4)}</small>`:''}</button>`).join('')}</div>
  <div class="hs-k">
   <article class="card hs-kc"><span class="hs-ki">${ic('home')}</span><small>운영 학교</small><b class="num">${S.sch}<i>개교</i></b><p>${sc?`<em>전체</em><span class="num">${new Set(C.live.map(r=>r.school)).size}개교</span>`:`<em>지역</em><span class="num">${S.region.length}곳</span>`}</p></article>
@@ -7084,8 +7136,10 @@ function hsWire(el,C,first){
  const pill=el.querySelector('#hsBars .hs-pill'); if(pill&&!HS.scope) pill.style.opacity='0';
  const q=el.querySelector('#hsQ'); if(q) q.oninput=()=>{ HS.q=q.value; el.querySelector('#hsTb').innerHTML=hsTable(C,HS.scope,hsScope(C,HS.scope)); };
  const re=el.querySelector('#hsRe'); if(re) re.onclick=()=>{ re.disabled=true; hsSync(el); const ic0=re.querySelector('svg'); const a=ic0&&ic0.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:900,iterations:Infinity});
-  hsFetch(true).then(ch=>{ if(a) a.cancel(); if(location.hash!=='#hsync') return; if(ch) { hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } else { re.disabled=false; hsSync(el); toast(HS.err?hsErrTxt(HS.err):'바뀐 자료가 없어요'); } }); };
+  hsFetch().then(ch=>{ if(a) a.cancel(); if(location.hash!=='#hsync') return; if(ch) { hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } else { re.disabled=false; hsSync(el); toast(HS.err?hsErrTxt(HS.err):'바뀐 자료가 없어요'); } }); };
  const xl=el.querySelector('#hsXl'); if(xl) xl.onclick=()=>hsXlsx(xl,C);
+ const hi=el.querySelector('#hsIn'); if(hi) hi.onclick=()=>hsLoginDlg(el);
+ const ho=el.querySelector('#hsOut'); if(ho) ho.onclick=()=>{ hsKeySet(null); HS.err='NO_LOGIN'; clearInterval(HS.timer); hsPaint(el,false); toast('운영 관리 연결을 해제했어요'); };
  if(first||!el._hsTip){ el._hsTip=1; hsTipWire(el); }
  if(!el._hsRo&&window.ResizeObserver){ let t=0, w0=el.clientWidth; el._hsRo=new ResizeObserver(()=>{ if(Math.abs(el.clientWidth-w0)<8||!el.querySelector('#hsBars')) return; w0=el.clientWidth; clearTimeout(t); t=setTimeout(()=>{ if(el.querySelector('#hsBars')) { hsCharts(el,hsCalc(HS.data),HS.scope,false); hsWire(el,hsCalc(HS.data),false); } },150); }); el._hsRo.observe(el); }
 }
@@ -7098,12 +7152,37 @@ function hsTipWire(el){
   tip.style.left=x+'px'; tip.style.top=y+'px'; });
  el.addEventListener('pointerleave',()=>{ cur=null; tip.classList.remove('on'); });
 }
+function hsLoginForm(){
+ return `<form class="hs-lf" id="hsLf" autocomplete="off"><label>접속 구분<select id="hsWho"><option value="">총괄 관리자</option><option value="rural">소외지역형 관리자</option></select></label>
+  <label id="hsNmL" hidden>관리자<select id="hsNm"></select></label>
+  <label>비밀번호<input type="password" id="hsPw" autocomplete="current-password" required></label>
+  <button class="btn pri" type="submit">${ic('link')}연결</button><p class="hs-msg" id="hsMsg" role="alert"></p></form>`; }
 function hsSetup(){
- return `<section class="card hs-set"><span class="hs-ki big">${ic('link')}</span><h2>운영 관리 연동</h2>${HS.err&&HS.err!=='NO_CONFIG'?`<p class="hs-warn">${esc(hsErrTxt(HS.err))}${HS.errAt?` · ${esc(HS.errAt)}`:''}</p>`:''}
-  <ol><li>강사 지원센터 앱스 스크립트의 <b>Code.gs</b>를 최신 파일로 바꿔 붙여 넣기</li>
-  <li>프로젝트 설정 → 스크립트 속성에 직접 입력<dl><dt>HOSEO_LINK</dt><dd>운영 관리 주소의 <code>?a=</code> 뒤 값</dd><dt>HOSEO_PW</dt><dd>그 주소로 들어갈 때 쓰는 비밀번호</dd><dt>HOSEO_WHO</dt><dd>총괄 관리자면 비움 · 소외지역형 관리자면 <code>rural</code></dd><dt>HOSEO_NAME</dt><dd>소외지역형 관리자 이름 (총괄이면 비움)</dd><dt>HOSEO_SEASON</dt><dd>비우면 2026 2학기</dd></dl></li>
-  <li>편집기에서 <b>hoseoSetup</b> 실행 → 권한 허용</li><li>배포 관리 → 수정 → 새 버전으로 배포</li></ol>
-  <button class="btn" type="button" id="hsRe">${ic('swap')}다시 확인</button></section>`;
+ return `<section class="card hs-set"><span class="hs-ki big">${ic('link')}</span><h2>운영 관리 연결</h2>
+  ${HS.err&&HS.err!=='NO_LOGIN'?`<p class="hs-warn">${esc(hsErrTxt(HS.err))}</p>`:''}${hsLoginForm()}</section>`; }
+let HS_GATE=null;
+function hsLoginWire(root,done){
+ const f=root.querySelector('#hsLf'); if(!f) return; const who=f.querySelector('#hsWho'), nmL=f.querySelector('#hsNmL'), nm=f.querySelector('#hsNm'), pw=f.querySelector('#hsPw'), msg=f.querySelector('#hsMsg'), btn=f.querySelector('button[type=submit]');
+ try{ const w=localStorage.getItem('ican-hs-who'); if(w!=null) who.value=w; }catch(e){}
+ const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k==='rural'); const L=b?b.admins||[]:[]; nmL.hidden=who.value!=='rural'; nm.innerHTML=L.map(n=>`<option>${esc(n)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
+ who.onchange=names; names();
+ if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
+ setTimeout(()=>pw.focus(),60);
+ f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; btn.disabled=true; btn.lastChild.textContent='확인 중…';
+  try{ const r=await hsRpc('adminLoginLoad','',pw.value,who.value,who.value==='rural'?nm.value:'');
+   if(r&&r.mustPw) throw new Error('운영 관리 사이트에서 비밀번호를 먼저 바꿔 주세요');
+   hsKeySet({key:r.key,who:who.value}); try{ localStorage.setItem('ican-hs-who',who.value); if(who.value==='rural') localStorage.setItem('ican-hs-name',nm.value); }catch(e){}
+   pw.value=''; HS.err=''; if(done) done(); location.hash==='#hsync'&&VIEWS.hsync($('#view')); toast('운영 관리에 연결했어요');
+  }catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); btn.disabled=false; btn.lastChild.textContent='연결'; pw.select(); } };
+}
+function hsLoginDlg(el){
+ document.querySelector('.hs-dlg')?.remove();
+ const w=document.createElement('div'); w.className='hs-dlg'; w.innerHTML=`<div class="hs-dlgb" role="dialog" aria-modal="true" aria-label="운영 관리 연결"><div class="card-h"><h2>운영 관리 연결</h2><span class="sp"></span><button type="button" class="btn sm" id="hsX">닫기</button></div>${hsLoginForm()}</div>`;
+ document.body.appendChild(w); const bx=w.querySelector('.hs-dlgb');
+ w.animate([{opacity:0},{opacity:1}],{duration:200,fill:'backwards'}); bx.animate([{opacity:0,transform:'translateY(14px) scale(.96)'},{opacity:1,transform:'none'}],springEase(260,22));
+ const close=()=>{ w.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>w.remove(); };
+ w.querySelector('#hsX').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; w.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+ hsLoginWire(w,close);
 }
 async function hsXlsx(btn,C){
  btn.disabled=true; try{ const X=await xlLoad(), wb=new X.Workbook(), H=HS.data;

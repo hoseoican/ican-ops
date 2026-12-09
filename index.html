@@ -3917,6 +3917,16 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .mz-ig ul{margin:0;padding:0 0 12px 18px;display:grid;gap:5px;font-size:14px;color:var(--ink2)}
 .mz-none{color:var(--mute);font-weight:700}
 @media (max-width:1100px){.mz-k{grid-template-columns:repeat(3,minmax(0,1fr))}.mz-g{grid-template-columns:1fr}}
+
+.mz-out .card-h{flex-wrap:wrap}
+.mz-oc{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:700;color:var(--ink3)}
+.mz-oc b{font-size:14px}.mz-oc.ok{background:#E4F4EA;color:#1D7A4E}.mz-oc.cx{background:#FDECE7;color:#B83A1B}
+.mz-otw{overflow:auto;max-height:520px;border-radius:12px}
+.mz-ot td,.mz-ot th{font-size:13.5px;white-space:nowrap}.mz-ot td.b{font-weight:800}
+.mz-sd{white-space:normal!important;min-width:180px;color:var(--ink3)}
+.mz-y{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:99px;background:#E4F4EA;color:#1D7A4E;font-size:12px;font-weight:800}
+.mz-dup{margin-top:10px}.mz-dup summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--mute);padding:6px 0}
+.mz-bb{background:var(--dataT)!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4110,7 +4120,7 @@ const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 /* ───────── 계산 (화면은 모두 여기서 다시 셈) ───────── */
 const F={region:'전체'};
-const opsF=()=>DB.ops.filter(o=>inF(o));
+const opsF=()=>DB.ops.filter(o=>inF(o)&&(!OF.batch||OF.batch.includes(o.no)));
 function stats(list){
  const orgs=new Set(list.map(o=>o.org));
  const byR={}; GEO.regions.forEach(r=>byR[r.name]={cls:0,ses:0,n:0,orgs:new Set()});
@@ -4678,9 +4688,14 @@ function opsCheck(el){
  const {S,P,cls,ru,target,A,iss,goal}=C, rr=cls?ru/cls*100:0, pass=rr>goal, LV={bad:'확인 필요',warn:'주의',info:'참고'};
  const grp={}; iss.forEach(i=>(grp[i.t]=grp[i.t]||{lv:i.lv,L:[]}).L.push(i)); const G=Object.entries(grp).sort((a,b)=>({bad:0,warn:1,info:2})[a[1].lv]-({bad:0,warn:1,info:2})[b[1].lv]);
  const term=(S.progs[0]||{}).term||'', per=(S.progs[0]||{}).period||'';
+ const RS=S.res, P0=Object.fromEntries(S.progs.map(p=>[p.no,p])), nw=RS?S.rows.filter(r=>RS.newIds.includes(r.id)):[], dp=RS?S.rows.filter(r=>RS.dupIds.includes(r.id)):[], cx0=S.rows.filter(r=>/취소/.test(r.st));
+ const rowT=(L,kind)=>`<table class="t mz-ot"><thead><tr><th>신청번호</th><th>학교</th><th>지역</th><th>프로그램</th><th class="r">학급</th><th class="r">학생</th><th class="r">차시</th><th>세부 일정</th><th>소외지역</th><th>신청일시</th></tr></thead><tbody>${L.map(r=>`<tr><td class="num">${esc(r.id)}</td><td class="b">${esc(r.school)}</td><td>${esc(r.area)}</td><td>${esc(rcName((P0[r.no]||{}).name))}</td><td class="r num">${r.cls}</td><td class="r num">${r.stu}</td><td class="r num">${r.ses}</td><td class="mz-sd">${esc(r.sched||'—')}</td><td>${r.rural?'<span class="mz-y">소외</span>':'—'}</td><td class="num">${esc(r.at.slice(5))}</td></tr>`).join('')||`<tr><td colspan="10" class="mz-none">${kind==='new'?'새로 들어온 신청이 없어요':'없어요'}</td></tr>`}</tbody></table>`;
+ const outS=RS?`<section class="card mz-out"><div class="card-h"><h2>이번 엑셀 결과</h2><span class="mz-oc ok">새로 추가 <b class="num">${nw.length}</b>건 · ${RS.made.length}학급</span><span class="mz-oc">기존과 중복 제외 <b class="num">${dp.length}</b>건</span>${cx0.length?`<span class="mz-oc cx">신청 취소 <b class="num">${cx0.length}</b>건</span>`:''}<span class="sp"></span>${RS.made.length?`<button type="button" class="btn sm" id="mzOnly">${ic('list')}운영현황에서 이 학급만 보기</button>`:''}</div>
+  <div class="mz-otw">${rowT(nw,'new')}</div>${dp.length?`<details class="mz-dup"><summary>중복이라 뺀 ${dp.length}건 보기</summary><div class="mz-otw">${rowT(dp,'dup')}</div></details>`:''}</section>`:'';
  el.innerHTML=`${opsTabs()}<div class="mz">
   <section class="card mz-hd"><div><small>${esc(term)} · 모집기간 ${esc(per)}</small><h2>모집 현황 점검</h2><p class="mz-meta">${esc(S.file||'늘봄허브 엑셀')} · ${esc(new Date(S.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} 올림</p></div><span class="sp"></span>
    <label class="mz-goal">소외지역 기준 <input id="rcGoal" type="number" min="0" max="100" value="${goal}" class="num">% 초과</label>${up}</section>
+  ${outS}
   <div class="mz-k">
    <article class="card"><small>신청 학급 / 운영 학급</small><b class="num">${cls}<i>/ ${target}</i></b><span class="mz-bar"><i style="--w:${target?Math.min(1,cls/target):0}"></i></span><p>운영 학급 대비 <b class="num">${target?Math.round(cls/target*100):0}%</b></p></article>
    <article class="card ${pass?'ok':'bad'}"><small>소외지역 학급 비율</small><b class="num">${rr.toFixed(1)}<i>%</i></b><span class="mz-bar rr"><i style="--w:${rr/100}"></i><em style="left:${goal}%"></em></span><p>${ru}학급 · 기준 ${goal}% ${pass?'초과 달성':'미달'}</p></article>
@@ -4695,6 +4710,7 @@ function opsCheck(el){
   <section class="card"><div class="card-h"><h2>점검 항목</h2><span class="sp"></span></div><div class="mz-is">${G.map(([t,g])=>`<details class="mz-ig ${g.lv}" ${g.lv!=='info'?'open':''}><summary><span class="mz-lv">${LV[g.lv]}</span><b>${esc(t)}</b><em class="num">${g.L.length}</em></summary><ul>${g.L.map(i=>`<li>${esc(i.d)}${i.id&&/운영현황에 남아/.test(t)?` <button type="button" class="lnk" data-rcgo="${esc(i.id)}">운영현황에서 보기</button>`:''}</li>`).join('')}</ul></details>`).join('')||'<p class="mz-none">점검할 항목이 없어요</p>'}</div></section></div>`;
  bindOpsTabs(el);
  $('#rcUp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f,true); };
+ $('#mzOnly',el)&&($('#mzOnly',el).onclick=()=>{ OF.batch=[...(S.res.made||[])]; OF.tab='수업'; refresh(); });
  $('#rcGoal',el).onchange=e=>{ DB.rcCfg={...(DB.rcCfg||{}),rural:Math.max(0,Math.min(100,+e.target.value||50))}; save('소외지역 기준을 바꿨어요'); refresh(); };
  $$('[data-rcgo]',el).forEach(b=>b.onclick=()=>{ const h=(DB.hub||[]).find(x=>x.id===b.dataset.rcgo), o=h&&opsOfHub(h)[0]; OF.tab='수업'; if(o){ OF.q=o.org; } refresh(); });
  const sp=springEase(210,19);
@@ -4712,6 +4728,7 @@ VIEWS.ops=(el)=>{
  const fields=[...new Set(DB.ops.map(o=>o.field).filter(Boolean))], progs=[...new Set(DB.ops.map(o=>o.prog).filter(Boolean))].sort();
  el.innerHTML=`<div class="filters" role="group" aria-label="지역 필터"><span class="lb">지역</span><div class="chips">${chipKeys().map(k=>`<button type="button" class="chip" data-r="${esc(k)}" aria-pressed="${F.region===k}">${REGION_COL[chipLabel(k)]?`<i class="rg-dot" style="background:${REGION_COL[chipLabel(k)]}"></i>`:''}${esc(chipLabel(k))}<span class="n">${DB.ops.filter(o=>inF(o,k)).length}</span></button>`).join('')}</div></div>
  ${opsTabs()}
+ ${OF.batch?`<div class="back-bar mz-bb" role="status"><span>방금 올린 엑셀에서 새로 들어온 <b>${OF.batch.length}학급</b>만 보고 있어요</span><span class="sp"></span><button type="button" class="btn sm" id="mzAll">전체 보기</button></div>`:''}
  ${OPS_BACK?`<div class="back-bar" role="status"><span>수업 일정에서 왔어요 · <b>${md(OPS_BACK.sel)}</b> ${esc(OPS_BACK.sch==='전체'?'전체 학교':shortOrg(OPS_BACK.sch))}</span><span class="sp"></span><button type="button" class="btn sm" id="backCal">${ic('cal')}수업 일정으로 돌아가기</button><button type="button" class="mnav" id="backX" aria-label="닫기">${ic('x')}</button></div>`:''}
  <div class="bar"><div class="seg vtog" id="oview" role="group" aria-label="보기 방식"><button type="button" data-v="card" aria-pressed="${OF.view==='card'}">학교 카드</button><button type="button" data-v="list" aria-pressed="${OF.view==='list'}">목록</button></div><label class="search"><span class="sr">검색</span>${ic('search')}<input id="oq" type="search" placeholder="기관명·프로그램 검색…" value="${esc(OF.q)}" autocomplete="off"></label>
   <label><span class="sr">학교</span><select class="sel" id="osch">${['전체',...[...new Set(opsF().map(o=>o.org))].sort((a,b)=>a.localeCompare(b,'ko'))].map(f=>`<option value="${esc(f)}" ${OF.sch===f?'selected':''}>${f==='전체'?'학교 전체':esc(f)}</option>`).join('')}</select></label>
@@ -4762,6 +4779,7 @@ VIEWS.ops=(el)=>{
  $('#oadd').onclick=()=>opDialog();
  $$('#oview button').forEach(b=>b.onclick=()=>{ if(OF.view===b.dataset.v) return; OF.view=b.dataset.v; $$('#oview button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); const l=$('#olist'); l.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],springEase(260,24)); });
  $('#ohub').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f); };
+ $('#mzAll')&&($('#mzAll').onclick=()=>{ OF.batch=null; refresh(); });
  bindOpsTabs(el);
  if(OPS_BACK){ $('#backCal').onclick=()=>{ const b=OPS_BACK; OPS_BACK=null; CALSCH=b.sch; CALSEL=b.sel; CALYM=b.ym; DECK_FOCUS=b.no; location.hash='cal'; }; $('#backX').onclick=()=>{ OPS_BACK=null; refresh(); }; }
  $('#ocsv').onclick=e=>perfXlsx(e.currentTarget);
@@ -7950,7 +7968,12 @@ function hubToOps(h){ if(!h.s){ const p=hubPeriod(h.reqRaw||h.req); if(p){ h.s=p
  for(let i=0;i<Math.max(1,+h.ncls||1);i++){ const o={no:++no,sent:false,memo:'',applied:hubApplied(h.at),city:hubCity(h.addr),org:h.school,contact:'',tel:h.schoolTel||h.tel||'',mobile:h.mobile||'',email:h.email||'',notes:[...(()=>{ const t=String(h.reqRaw||'').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'').trim(); return t?[{cat:'기타',text:t,src:'학교'}]:[]; })(),...(h.place?[{cat:'수업 장소',text:h.place,src:'학교'}]:[])],field:h.field,prog:h.prog,grade:h.grade||hubGrade(h.reqRaw),n:+h.n||0,ses:+h.ses||ds.length,days:days.join(', '),start:h.s||'',end:h.e||'',t1:sl[1],t2:sl[2],per,dates:ds,main:[],asst:[],inst:'',hub:h.id,cls:i+1,fromHub:true};
   DB.ops.push(o); made.push(o.no); }
  hubSyncOps(h); return made; }
-function hubApplyOps(){ hubLinkOps(); const made=[]; (DB.hub||[]).filter(h=>/신청완료|매칭확정/.test(h.hub||'신청완료')&&!opsOfHub(h).length).forEach(h=>made.push(...hubToOps(h))); return made; }
+/* 같은 학교 · 같은 프로그램 · 같은 요일·시작 시각 학급이 이미 운영현황에 있으면 중복 (신청번호가 없던 기존 자료와도 겹침 확인) */
+const hubNk=x=>String(x||'').replace(/^\[[^\]]*\]\s*/,'').replace(/[\s·()]/g,'');
+function hubDup(h){ const days=[...new Set((h.sched||[]).map(x=>x[0]))].join(','), t1=((h.sched||[])[0]||[])[1]||'';
+ return (DB.ops||[]).find(o=>o.hub!==h.id&&o.org===h.school&&hubNk(o.prog)===hubNk(h.prog)&&(!o.days||!days||String(o.days).replace(/\s/g,'')===days)&&(!o.t1||!t1||o.t1===t1)); }
+function hubApplyOps(ids){ hubLinkOps(); const made=[];
+ (DB.hub||[]).filter(h=>/신청완료|매칭확정/.test(h.hub||'신청완료')&&!opsOfHub(h).length&&(!ids||ids.has(h.id))&&!(ids&&hubDup(h))).forEach(h=>made.push(...hubToOps(h))); return made; }
 
 /* 강사 지원센터 연동 (Apps Script): 모집 학급 올리기 · 강사 지원 받아오기 · 배정 결과 돌려주기 */
 let HUB_LAST=null;
@@ -8123,8 +8146,10 @@ async function hubImport(file,toCheck){ try{ const EJ=await xlLoad(), wb=new EJ.
    const gs=g(c2('운영기간(시작일)')).slice(0,10), ge=g(c2('운영기간(종료일)')).slice(0,10), gr=g(c2('대상학년')); if(/^\d{4}-\d{2}-\d{2}$/.test(gs)&&/^\d{4}-\d{2}-\d{2}$/.test(ge)){ rec.s=gs; rec.e=ge; } if(gr) rec.grade=hubGrade(gr+'학년')||gr; if(!rec.s){ const p=hubPeriod(req); if(p){ rec.s=p[0]; rec.e=p[1]; } }
    const old=DB.hub.find(h=>h.id===id); if(old){ const ch=[]; if(+old.ncls!==rec.ncls) ch.push(`학급 ${old.ncls}→${rec.ncls}`); if(+old.n!==rec.n) ch.push(`학생 ${old.n}→${rec.n}명`); if(+old.ses!==rec.ses) ch.push(`차시 ${old.ses}→${rec.ses}`); if(JSON.stringify(old.sched||[])!==JSON.stringify(rec.sched)) ch.push('일정 변경'); if(ch.length) DIFF.push({id,school:rec.school,t:ch.join(' · ')}); Object.assign(old,{...rec,s:rec.s||old.s||'',e:rec.e||old.e||''}); upd++; } else { DB.hub.push({...rec,s:rec.s||'',e:rec.e||''}); add++; } });
   try{ DB.rc={...rcSnap(rows,hi,file.name),diff:DIFF}; }catch(e){}
-  const elig=(DB.hub||[]).filter(h=>/신청완료|매칭확정/.test(h.hub||'신청완료')).length; const made=hubApplyOps(); const np=new Set(made.map(n=>(DB.ops.find(o=>o.no===n)||{}).hub)).size, skip=elig-np; HUB_LAST={add,upd,ops:made.length,at:new Date().toISOString()}; hubPush();
-  save(made.length?`운영현황에 신규 신청 ${np}건(${made.length}학급)을 넣었어요${skip?` · 이미 있는 ${skip}건은 겹치지 않게 건너뛰었어요`:''}`:`새로 들어온 신청이 없어요 · 이미 있는 ${skip}건은 그대로 두었어요`); if(toCheck) OF.tab='점검'; refresh(); if(made.length&&location.hash.slice(1)==='ops') made.slice(0,12).forEach((n,i)=>setTimeout(()=>flashRow(n),300+i*90)); }catch(e){ toast('파일을 읽지 못했어요. 늘봄허브에서 받은 xlsx인지 확인해 주세요'); } }
+  const okIds=new Set(((DB.rc&&DB.rc.rows)||[]).filter(r=>/신청완료|매칭확정/.test(r.st)).map(r=>r.id)), had=new Set([...okIds].filter(id=>{ const h=DB.hub.find(x=>x.id===id); return h&&(opsOfHub(h).length||hubDup(h)); }));
+  const made=hubApplyOps(okIds); const np=new Set(made.map(n=>(DB.ops.find(o=>o.no===n)||{}).hub)).size, skip=had.size, elig=okIds.size;
+  if(DB.rc){ const newIds=new Set(made.map(n=>(DB.ops.find(o=>o.no===n)||{}).hub)); DB.rc.res={made,newIds:[...newIds],dupIds:[...had]}; } HUB_LAST={add,upd,ops:made.length,at:new Date().toISOString()}; hubPush();
+  save(made.length?`엑셀에서 새 신청 ${np}건(${made.length}학급)을 넣었어요${skip?` · 기존과 겹치는 ${skip}건은 뺐어요`:''}`:`새로 들어온 신청이 없어요 · 기존과 겹치는 ${skip}건은 뺐어요`); OF.tab='점검'; refresh(); if(made.length&&location.hash.slice(1)==='ops') made.slice(0,12).forEach((n,i)=>setTimeout(()=>flashRow(n),300+i*90)); }catch(e){ toast('파일을 읽지 못했어요. 늘봄허브에서 받은 xlsx인지 확인해 주세요'); } }
 /* 강사 지원센터 '수업신청' 시트 → 지원 목록 (강사명+수업ID로 겹침 확인) */
 async function mappImport(file){ try{ let rows=[]; if(/\.csv$/i.test(file.name)){ rows=(await file.text()).replace(/^﻿/,'').split(/\r?\n/).filter(Boolean).map(l=>l.split(',')); } else { const EJ=await xlLoad(), wb=new EJ.Workbook(); await wb.xlsx.load(await file.arrayBuffer()); const ws=wb.getWorksheet('수업신청')||wb.worksheets[0]; ws.eachRow(r=>rows.push(r.values.slice(1).map(v=>v instanceof Date?v.toISOString().replace('T',' ').slice(0,16):v==null?'':String(v.text||v)))); }
   const H=rows[0].map(s=>String(s).trim()), c=n=>H.indexOf(n); let add=0;

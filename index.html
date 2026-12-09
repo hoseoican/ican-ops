@@ -3803,46 +3803,39 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 @media (max-width:1280px){.hs-k{grid-template-columns:repeat(3,minmax(0,1fr))}.hs-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.hs-g2{grid-template-columns:1fr}.hs-k{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-q{min-width:0;width:100%}}
 @media (max-width:560px){.hs-g4{grid-template-columns:1fr}.hs-k{grid-template-columns:1fr 1fr}.hs-kc>b{font-size:24px}}
-/* ───────── 강사 명찰 ───────── */
-.bdv{display:grid;gap:18px}
-.bd-tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.bd-tb .seg em{font-style:normal;font-size:11.5px;margin-left:5px;color:var(--mute2);font-family:var(--num)}
-.bd-tb .is-q{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);min-width:240px}
-.bd-tb .is-q svg{width:16px;height:16px;fill:none;stroke:var(--mute2);stroke-width:2;stroke-linecap:round}
-.bd-tb .is-q input{border:0;outline:0;background:none;flex:1;min-width:0}
-.bd-rail{position:relative;padding:30px 22px 34px;border-radius:var(--r);background:#F6F8FB radial-gradient(#DCE2EA 1.2px,transparent 1.4px) 0 0/22px 22px;box-shadow:inset 0 0 0 1px var(--line)}
-.bd-strap{position:relative}.bd-strap::before{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFFFF,#C9D1DB 70%);box-shadow:0 1px 3px rgba(21,32,43,.2)}
-.bd-g{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:26px 22px;justify-items:center}
-.bd-none{grid-column:1/-1;color:var(--mute);font-weight:700;padding:60px 0 30px}
-.bd{position:relative;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;width:100%;max-width:232px;transform-origin:50% 0;transform:rotate(var(--rot));cursor:pointer;-webkit-tap-highlight-color:transparent}
-.bd:focus-visible{outline:none}.bd:focus-visible .bd-card{outline:3px solid var(--lime);outline-offset:3px}
-.bd-strap{width:20px;height:40px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--fc) 80%,#fff) 0 6px,var(--fc) 6px 12px);border-radius:3px 3px 0 0;box-shadow:inset 2px 0 0 rgba(255,255,255,.35),inset -2px 0 0 rgba(0,0,0,.06)}
-.bd-clip{position:relative;width:34px;height:18px;margin-top:-2px;border-radius:6px 6px 9px 9px;background:linear-gradient(180deg,#DCE2E8,#AFB8C2);box-shadow:0 2px 3px rgba(21,32,43,.18),inset 0 1px 0 #fff;z-index:2}
-.bd-clip i{position:absolute;left:50%;bottom:-9px;width:8px;height:14px;margin-left:-4px;border-radius:3px;background:linear-gradient(180deg,#D6DCE2,#AEB6BF)}
-.bd-card{position:relative;margin-top:2px;align-self:stretch;display:grid;grid-template-columns:1fr 34px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(21,32,43,.06),0 14px 30px rgba(21,32,43,.12);border:1px solid #E6E9F0;text-align:left;transition:box-shadow .25s}
-.bd:hover .bd-card{box-shadow:0 2px 4px rgba(21,32,43,.06),0 22px 44px rgba(21,32,43,.16)}
-.bd-card::before{content:"";position:absolute;left:calc(50% - 17px - 15px);top:9px;width:30px;height:7px;border-radius:99px;background:#EEF1F5;box-shadow:inset 0 1px 2px rgba(21,32,43,.12)}
-.bd-main{display:grid;gap:9px;padding:24px 13px 12px 14px;min-width:0}
-.bd-photo{position:relative;display:block;aspect-ratio:4/4.6;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--fc) 16%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 22%,#fff)}
-.bd-photo svg{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:auto}
-.bd-photo em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:11px;font-weight:800;color:#8A5A00;background:var(--warnT);padding:2px 8px;border-radius:99px}
-.bd-nm,.bd-id{display:grid}
-.bd-nm b{font-size:20px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bd-id b{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:.02em}
-.bd-nm small,.bd-id small{margin-top:3px;padding-top:3px;border-top:1px solid #D9DDE5;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--mute2);font-family:var(--num)}
-.bd-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:2px}
-.bd-ft>span{display:grid;line-height:1.05}
-.bd-ft b{font-size:20px;font-weight:700;color:var(--ink)}
-.bd-ft em{font-style:normal;font-size:12px;font-weight:800;color:color-mix(in srgb,var(--fc) 75%,#15202B);margin-top:3px}
-.bd-seal{width:46px;height:46px;flex:none;color:color-mix(in srgb,var(--fc) 60%,#8A99A3);opacity:.85}
-.bd-side{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;background:var(--fc);color:#fff;writing-mode:vertical-rl;padding:16px 0}
-.bd-side b{font-size:14px;font-weight:900;letter-spacing:.04em}
-.bd-side span{font-family:var(--num);font-size:13px;font-weight:600;letter-spacing:.22em;opacity:.9}
-.bd-st{position:absolute;left:10px;top:20px;display:none}
-.bd-st.s-new,.bd-st.s-rev,.bd-st.s-hold{display:inline-flex;left:22px;top:30px;height:22px;align-items:center;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:#fff;box-shadow:0 1px 3px rgba(21,32,43,.14);color:var(--mute)}
-.bd-st.s-new{color:#2C66B0}.bd-st.s-rev{color:#8A5A00}
+/* ───────── 강사 명함 ───────── */
+.ncv{display:grid;gap:18px}
+.nc-tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nc-tb .seg em{font-style:normal;font-size:11.5px;margin-left:5px;color:var(--mute2);font-family:var(--num)}
+.nc-tb .is-q{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);min-width:240px}
+.nc-tb .is-q svg{width:16px;height:16px;fill:none;stroke:var(--mute2);stroke-width:2;stroke-linecap:round}
+.nc-tb .is-q input{border:0;outline:0;background:none;flex:1;min-width:0}
+.nc-desk{position:relative;padding:26px 24px 30px;border-radius:var(--r);background:#F6F8FB radial-gradient(#DCE2EA 1.2px,transparent 1.4px) 0 0/22px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.nc-g{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:24px}
+.nc-none{grid-column:1/-1;color:var(--mute);font-weight:700;padding:60px 0 30px;text-align:center}
+.nc{position:relative;display:block;border:0;background:none;padding:0;width:100%;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.nc:focus-visible{outline:none}.nc:focus-visible .nc-card{outline:3px solid var(--lime);outline-offset:3px}
+.nc-card{position:relative;display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:1.72;min-height:228px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(21,32,43,.06),0 12px 28px rgba(21,32,43,.10);border:1px solid #E6E9F0;transition:box-shadow .25s}
+.nc:hover .nc-card{box-shadow:0 2px 4px rgba(21,32,43,.06),0 22px 44px rgba(21,32,43,.15)}
+.nc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 10px;background:linear-gradient(100deg,var(--fc),color-mix(in srgb,var(--fc) 70%,#fff))}
+.nc-logo{font-size:30px;font-weight:700;color:#fff;letter-spacing:.02em;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.nc-ttl{font-size:11.5px;font-weight:700;color:#fff;line-height:1.15;text-align:right;letter-spacing:.06em;margin-right:58px}
+.nc-bd{position:relative;display:grid;grid-template-columns:30% 1fr 1fr;gap:14px;padding:14px 18px 8px;min-height:0}
+.nc-photo{position:relative;display:block;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--fc) 18%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 26%,#fff);min-height:120px}
+.nc-photo svg{position:absolute;left:2%;right:2%;bottom:-2px;width:96%;height:auto}
+.nc-c{display:grid;align-content:start;gap:9px;min-width:0}
+.nc-c>span{display:grid;gap:1px;min-width:0}
+.nc-c small{font-size:11.5px;font-weight:800;color:var(--ink3)}
+.nc-c b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc-c b.w{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.35;font-weight:600}
+.nc-c b.nm{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.nc-c b.q{display:inline-block;justify-self:start;font-size:12px;font-weight:800;color:#8A5A00;background:var(--warnT);padding:1px 8px;border-radius:99px}
+.nc-seal{position:absolute;right:16px;bottom:4px;width:50px;height:50px;color:color-mix(in srgb,var(--fc) 60%,#8A99A3);opacity:.8}
+.nc-fn{padding:6px 18px 11px;font-size:11px;font-weight:600;color:color-mix(in srgb,var(--fc) 70%,#15202B);opacity:.85}
+.nc-st{position:absolute;right:14px;top:12px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.92);color:var(--ink3)}
+.nc-st.s-ok{color:#1D7A4E}.nc-st.s-new{color:#2C66B0}.nc-st.s-rev{color:#8A5A00}
 .bc{display:block}
-/* 명찰 펼침: KNOW ABOUT ME */
+/* 명함 펼침: KNOW ABOUT ME */
 .kp-w{position:fixed;inset:0;z-index:240;display:grid;place-items:center;padding:20px;perspective:1600px}
 .kp-bg{position:absolute;inset:0;background:rgba(236,238,244,.72);backdrop-filter:blur(6px)}
 .kp{position:relative;width:min(960px,100%);max-height:calc(100vh - 40px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:22px;box-shadow:var(--sh2);border:1.5px solid #D5D8E5;display:grid;--ln:1.5px solid #D5D8E5;--pen:color-mix(in srgb,var(--fc) 72%,#15202B)}
@@ -4140,7 +4133,7 @@ const ROUTES=[
  {id:'hsync',label:'소외지역형 현황',icon:'chart'},
  {id:'cal',label:'수업 일정',icon:'cal'},
  {id:'insts',label:'강사 현황',icon:'inst'},
- {id:'badge',label:'강사 명찰',icon:'inst'},
+ {id:'badge',label:'강사 명함',icon:'inst'},
  {sep:true,label:'운영 자료'},
  {id:'ops',label:'운영현황',icon:'list'},
  {id:'prog',label:'프로그램',icon:'box'},
@@ -7455,7 +7448,7 @@ async function hsRawXlsx(btn){
   a.download=`소외지역형_전체데이터_${hsToday().replace(/-/g,'')}.xlsx`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('전체 데이터를 엑셀로 내려받았어요');
  }catch(e){ toast('엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; } }
 
-/* ───────── 강사 명찰: 강사 한 명 한 명을 명찰 카드로 보고 바로 관리 ─────────
+/* ───────── 강사 명함: 강사 한 명 한 명을 등록 카드(명함)로 보고 바로 관리 ─────────
    성별은 직접 고르거나 주민등록번호로 확인 (번호는 성별만 읽고 바로 지움 · 저장·전송하지 않음) */
 const BD={st:'전체',sx:'',q:''};
 const BD_HAIR=['#6B4A3A','#4E3B33','#8A6048','#5A4640','#7B5A4A'];
@@ -7477,30 +7470,30 @@ function bdChar(x,big){
   <path d="M33 58 Q29 24 60 23 Q91 24 87 58 Q85 46 79 42 Q72 47 62 40 Q52 47 42 42 Q36 47 33 58 Z" fill="${hair}"/><path d="M58 24 Q66 15 74 22 Q66 22 62 27 Z" fill="${hair}"/></svg>`;
  return `<svg class="bc nx" viewBox="0 0 120 140" aria-hidden="true"><rect x="52.5" y="82" width="15" height="18" rx="5" fill="#DDE6EA"/><path d="M14 142 Q16 106 42 99 L60 114 L78 99 Q104 106 106 142 Z" fill="#CFDCE1"/><ellipse cx="60" cy="60" rx="25" ry="27.5" fill="#E5ECEF"/><text x="60" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="#9FB1B9" font-family="Fredoka,sans-serif">?</text></svg>`;
 }
-function bdSeal(){ return `<svg class="bd-seal" viewBox="0 0 60 60" aria-hidden="true"><defs><path id="bdSp" d="M30 30 m-21 0 a21 21 0 1 1 42 0 a21 21 0 1 1 -42 0"/></defs><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="30" cy="30" r="15" fill="none" stroke="currentColor" stroke-width=".8"/>
+function bdSeal(){ return `<svg class="nc-seal" viewBox="0 0 60 60" aria-hidden="true"><defs><path id="bdSp" d="M30 30 m-21 0 a21 21 0 1 1 42 0 a21 21 0 1 1 -42 0"/></defs><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="30" cy="30" r="15" fill="none" stroke="currentColor" stroke-width=".8"/>
  <text font-size="6.4" font-weight="700" letter-spacing="1.3" fill="currentColor"><textPath href="#bdSp">HOSEO · AI SW EDU CENTER · </textPath></text><text x="30" y="33.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" font-family="Fredoka,sans-serif">I CAN</text></svg>`; }
 function bdBadge(x,i){
- const f=bdF(x), c=isFC(f)||'#5FA8B8', rot=((bdHash(x.id)%7)-3)*.6;
- return `<button type="button" class="bd" data-id="${esc(x.id)}" style="--fc:${c};--rot:${rot}deg" aria-label="${esc(x.name)} 명찰 열기">
-  <span class="bd-strap" aria-hidden="true"></span><span class="bd-clip" aria-hidden="true"><i></i></span>
-  <span class="bd-card"><span class="bd-main"><span class="bd-photo">${bdChar(x)}${x.sex?'':'<em>성별 확인</em>'}</span>
-   <span class="bd-nm"><b>${esc(x.name||'')}</b><small>NAME</small></span>
-   <span class="bd-id"><b class="num">ICAN-${bdSeq(x)}${x.sex?`(${x.sex})`:''}</b><small>INSTRUCTOR ID</small></span>
-   <span class="bd-ft"><span><b class="num">2027</b><em>${esc(f||'분야 미정')}</em></span>${bdSeal()}</span></span>
-   <span class="bd-side"><b>I CAN 해요</b><span>INSTRUCTOR</span></span>
-   <span class="bd-st s-${({확정:'ok',검토:'rev',신청:'new',보류:'hold'})[x.status]||'new'}">${esc(x.status||'신청')}</span></span></button>`;
+ const f=bdF(x), c=isFC(f)||'#5FA8B8', sxL={F:'여성',M:'남성'}[x.sex];
+ return `<button type="button" class="nc" data-id="${esc(x.id)}" style="--fc:${c}" aria-label="${esc(x.name)} 명함 열기">
+  <span class="nc-card"><span class="nc-hd"><b class="nc-logo num">I CAN</b><span class="nc-ttl num">INSTRUCTOR<br>REGISTRATION CARD</span></span>
+   <span class="nc-bd"><span class="nc-photo">${bdChar(x)}</span>
+    <span class="nc-c"><span><small>등록번호</small><b class="num">ICAN-${bdSeq(x)}</b></span><span><small>등록일</small><b class="num">${esc(String(x.at||'').slice(0,10).replace(/-/g,'.')||'—')}</b></span><span><small>운영 분야</small><b class="w">${esc(f||'미정')}${x.p1?`, ${esc(x.p1)}`:''}</b></span></span>
+    <span class="nc-c"><span><small>이름</small><b class="nm">${esc(x.name||'')}</b></span><span><small>성별</small>${sxL?`<b>${sxL}</b>`:'<b class="q">확인 필요</b>'}</span><span><small>활동 지역</small><b class="w">${esc(x.area||'—')}</b></span></span>
+    ${bdSeal()}</span>
+   <span class="nc-fn">호서대학교 AI·SW교육센터 · 2027 초등방과후 프로그램 강사 등록</span>
+   <span class="nc-st s-${({확정:'ok',검토:'rev',신청:'new',보류:'hold'})[x.status]||'new'}">${esc(x.status||'신청')}</span></span></button>`;
 }
 function bdList(){ const q=BD.q.trim();
  return DB.insts.filter(x=>(BD.st==='전체'||x.status===BD.st)&&(!BD.sx||(BD.sx==='?'?!x.sex:x.sex===BD.sx))&&(!q||[x.name,x.major,x.area,x.p1,x.p2,(x.fields||[]).join(' ')].join(' ').includes(q))); }
 VIEWS.badge=(el)=>{
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length, sxN=k=>A.filter(x=>k==='?'?!x.sex:x.sex===k).length;
- el.innerHTML=`<div class="bdv">
-  <div class="bd-tb"><div class="seg" role="group" aria-label="상태">${['전체',...IS_ST].map(s=>`<button type="button" data-st="${s}" aria-pressed="${BD.st===s}">${s}<em class="num">${s==='전체'?A.length:cnt(s)}</em></button>`).join('')}</div>
+ el.innerHTML=`<div class="ncv">
+  <div class="nc-tb"><div class="seg" role="group" aria-label="상태">${['전체',...IS_ST].map(s=>`<button type="button" data-st="${s}" aria-pressed="${BD.st===s}">${s}<em class="num">${s==='전체'?A.length:cnt(s)}</em></button>`).join('')}</div>
    <div class="seg" role="group" aria-label="성별">${[['','전체'],['F','여'],['M','남'],['?','미확인']].map(([k,l])=>`<button type="button" data-sx="${k}" aria-pressed="${BD.sx===k}">${l}<em class="num">${k?sxN(k):A.length}</em></button>`).join('')}</div>
    <label class="is-q">${ic('search')}<input id="bdQ" type="search" placeholder="이름·전공·지역·프로그램…" value="${esc(BD.q)}" autocomplete="off" aria-label="강사 찾기"></label><span class="sp"></span>
    <button class="btn" type="button" id="bdNew">${ic('plus')}강사 등록</button></div>
-  <section class="bd-rail"><div class="bd-g" id="bdG">${bdList().map(bdBadge).join('')||'<p class="bd-none">조건에 맞는 강사가 없어요</p>'}</div></section></div>`;
- const draw=()=>{ const g=$('#bdG',el); g.innerHTML=bdList().map(bdBadge).join('')||'<p class="bd-none">조건에 맞는 강사가 없어요</p>'; bdWire(el,true); };
+  <section class="nc-desk"><div class="nc-g" id="bdG">${bdList().map(bdBadge).join('')||'<p class="nc-none">조건에 맞는 강사가 없어요</p>'}</div></section></div>`;
+ const draw=()=>{ const g=$('#bdG',el); g.innerHTML=bdList().map(bdBadge).join('')||'<p class="nc-none">조건에 맞는 강사가 없어요</p>'; bdWire(el,true); };
  $$('[data-st]',el).forEach(b=>b.onclick=()=>{ BD.st=b.dataset.st; $$('[data-st]',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); });
  $$('[data-sx]',el).forEach(b=>b.onclick=()=>{ BD.sx=b.dataset.sx; $$('[data-sx]',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); });
  $('#bdQ',el).oninput=e=>{ BD.q=e.target.value; draw(); };
@@ -7508,10 +7501,11 @@ VIEWS.badge=(el)=>{
  bdWire(el,true);
 };
 function bdWire(el,enter){
- $$('.bd',el).forEach((b,i)=>{
-  if(enter){ const sp=springEase(150,7); b.animate([{transform:'translateY(-120px) rotate(0deg)',opacity:0},{transform:`translateY(0) rotate(var(--rot))`,opacity:1,offset:.25},{transform:'rotate(calc(var(--rot) * -3))',offset:.55},{transform:'rotate(calc(var(--rot) * 1.6))',offset:.8},{transform:'rotate(var(--rot))'}],{duration:1100,delay:Math.min(i,16)*55,easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'}); }
-  let sw=null; b.onpointerenter=()=>{ if(sw) sw.cancel(); const s=springEase(160,6); sw=b.animate([{transform:'rotate(var(--rot))'},{transform:'rotate(calc(var(--rot) + 5deg)) translateY(-4px)'}],{duration:s.duration,easing:s.easing,fill:'forwards'}); };
-  b.onpointerleave=()=>{ if(sw) sw.cancel(); const s=springEase(140,5); sw=b.animate([{transform:'rotate(calc(var(--rot) + 5deg)) translateY(-4px)'},{transform:'rotate(var(--rot))'}],{duration:s.duration,easing:s.easing}); };
+ $$('.nc',el).forEach((b,i)=>{
+  if(enter){ const sp=springEase(170,15); b.animate([{transform:`translateY(46px) rotate(${i%2?3:-3}deg) scale(.94)`,opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:Math.min(i,16)*60,fill:'backwards'}); }
+  let sw=null; const card=b.querySelector('.nc-card');
+  b.onpointerenter=()=>{ if(sw) sw.cancel(); const s=springEase(260,16); sw=card.animate([{transform:'none'},{transform:'translateY(-6px) rotate(-.8deg)'}],{duration:s.duration,easing:s.easing,fill:'forwards'}); };
+  b.onpointerleave=()=>{ if(sw) sw.cancel(); const s=springEase(240,15); sw=card.animate([{transform:'translateY(-6px) rotate(-.8deg)'},{transform:'none'}],{duration:s.duration,easing:s.easing}); };
   b.onclick=()=>bdOpen(b.dataset.id,b);
  });
 }
@@ -7547,7 +7541,7 @@ function bdSheet(x){
 }
 function bdOpen(id,from){
  const x=DB.insts.find(y=>y.id===id); if(!x) return;
- const w=document.createElement('div'); w.className='kp-w'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',`${x.name} 강사 명찰`);
+ const w=document.createElement('div'); w.className='kp-w'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',`${x.name} 강사 명함`);
  w.innerHTML=`<div class="kp-bg"></div>${bdSheet(x)}`; document.body.appendChild(w);
  const kp=$('.kp',w), bg=$('.kp-bg',w), fr=from&&from.getBoundingClientRect(), pr=kp.getBoundingClientRect(), sp=springEase(180,17);
  bg.animate([{opacity:0},{opacity:1}],{duration:240});
@@ -7564,7 +7558,7 @@ function bdOpen(id,from){
  const setSx=(k,how)=>{ if(x.sex===k){ toast(`${x.name} 선생님은 이미 ${BD_SX[k]}으로 되어 있어요`); return; } x.sex=k; save(`${x.name} 선생님 성별을 ${BD_SX[k]}${how?` (${how})`:''}로 저장했어요`);
   $$('.kp-sx [data-sx]',w).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sx===k)));
   const pf=$('.kp-pf',w); pf.animate([{transform:'none'},{transform:'rotateY(90deg)'}],{duration:180,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=()=>{ pf.innerHTML=bdChar(x,true); pf.animate([{transform:'rotateY(-90deg)'},{transform:'none'}],springEase(260,14)); $('.kp-id',w).textContent=`ICAN-${bdSeq(x)}`; };
-  const card=document.querySelector(`.bd[data-id="${CSS.escape(x.id)}"]`); if(card){ const t=document.createElement('div'); t.innerHTML=bdBadge(x); const nb=t.firstElementChild; card.replaceWith(nb); from=nb; bdWire(nb.parentElement,false); } };
+  const card=document.querySelector(`.nc[data-id="${CSS.escape(x.id)}"]`); if(card){ const t=document.createElement('div'); t.innerHTML=bdBadge(x); const nb=t.firstElementChild; card.replaceWith(nb); from=nb; bdWire(nb.parentElement,false); } };
  $$('.kp-sx [data-sx]',w).forEach(b=>b.onclick=()=>setSx(b.dataset.sx));
  const rb=$('#kpRrnB',w), rw=$('#kpRrnW',w), ri=$('#kpRrn',w);
  rb.onclick=()=>{ rw.hidden=!rw.hidden; if(!rw.hidden){ rw.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],springEase(300,22)); ri.value=''; ri.focus(); } };

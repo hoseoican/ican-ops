@@ -3980,6 +3980,21 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .mg-qr::-webkit-scrollbar{display:none}
 .mg-qr button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid #E3DED3;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink2);transition:background .2s}
 .mg-qr button:hover{background:#F3F0EA}.mg-qr button:active{transform:scale(.96)}
+
+.map-pv{margin-right:8px}.map-pv button{min-width:52px}
+/* 강사 이력서 카드: 넓은 화면에서는 가로로 펼침 */
+@media (min-width:1200px){
+ .is-pp{zoom:1.12;width:min(1440px,calc((100vw - 56px) / 1.12));display:grid;grid-template-columns:320px minmax(0,1.05fr) minmax(0,1fr);column-gap:18px;align-items:start;
+  grid-template-areas:"ph ph ph" "g1 sec sec" "g1 g2 g2" "cr pay dc" "pf pf pf"}
+ .is-ph{grid-area:ph}.is-g1{grid-area:g1;grid-template-columns:1fr;gap:14px;padding:18px 0 0}.is-sec{grid-area:sec;margin-top:18px}.is-g2{grid-area:g2}
+ .is-pay{grid-area:pay;margin-top:12px}.is-dc{grid-area:dc;margin-top:12px}.is-cr2{grid-area:cr;margin-top:12px}.is-pf{grid-area:pf}
+ .is-mono{aspect-ratio:auto;height:104px;grid-auto-flow:column;justify-content:start;align-items:center;gap:16px;padding:0 20px}
+ .is-mono span{font-size:52px}.is-mono small{font-size:15px}
+ .is-cv{padding:12px 16px}
+ .is-g1 .is-rows div.h{grid-column:1/-1;grid-template-columns:118px minmax(0,1fr)}
+ .is-g1 .is-stamp{top:28px;right:16px;bottom:auto}
+}
+@media (min-width:1600px){.is-pp{zoom:1.22;width:min(1500px,calc((100vw - 56px) / 1.22))}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4253,7 +4268,7 @@ VIEWS.dash=(el)=>{
    ${kpi('ppl','참여 인원',S.ppl,'명',`학급당 평균 ${S.cls?Math.round(S.ppl/S.cls):0}명`)}
   </div>
   <section class="card c-map" aria-labelledby="mapTitle">
-   <div class="card-h map-h"><div><h2 class="morph" id="mapTitle" aria-live="polite"></h2><div class="map-sub" id="mapSub"></div></div><span class="sp"></span><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-m="2d" aria-pressed="${mapMode==='2d'}">평면</button><button type="button" data-m="3d" aria-pressed="${mapMode==='3d'}">입체</button></div></div>
+   <div class="card-h map-h"><div><h2 class="morph" id="mapTitle" aria-live="polite"></h2><div class="map-sub" id="mapSub"></div></div><span class="sp"></span><div class="seg map-pv" role="group" aria-label="권역 나누기">${[['전체','충청권'],['충남','충남'],['충북','충북'],['대전','대전'],['세종','세종']].map(([k,l])=>`<button type="button" data-pv="${k}" aria-pressed="${F.region===k}">${l}</button>`).join('')}</div><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-m="2d" aria-pressed="${mapMode==='2d'}">평면</button><button type="button" data-m="3d" aria-pressed="${mapMode==='3d'}">입체</button></div></div>
    <div class="map-stage" id="mapStage"><div class="plane" id="plane"></div><div class="map-tip" id="mapTip" role="tooltip"></div>
     <div class="legend-seq map-leg" title="학급 수"><i style="background:#E7ECEF"></i>0 ${SEQ.map(c=>`<i style="background:${c}"></i>`).join('')} 많음</div><div class="map-ctl" role="group" aria-label="지도 조작"><button type="button" data-z="in" aria-label="확대" title="확대"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" data-z="out" aria-label="축소" title="축소"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><button type="button" data-z="reset" aria-label="처음 위치" title="처음 위치"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.3"/><path d="M3 2.5v3h3"/></svg></button></div></div>
    <div class="rc" id="rc" role="group" aria-label="지역 카드: 끌어서 돌리고 눌러서 고르기"><div class="rc-ring" id="rcRing"></div></div>
@@ -4282,8 +4297,9 @@ VIEWS.dash=(el)=>{
  $$('.chip[data-r]',el).forEach(b=>b.onclick=()=>{ F.region=b.dataset.r; refresh(); });
  drawMap(all); drawRing(); morphText($('#mapTitle'),fLabel(F.region)); $('#mapSub').innerHTML=`<b class="num">${S.cls}</b>학급 · <b class="num">${S.orgs}</b>곳 · <b class="num">${n(S.ses)}</b>차시`; drawHeat(S); drawCharts(L,S); drawDue(); drawRecent(L); totDraw(el); $$('.odo',el).forEach(o=>odometer(o,+o.dataset.v));
  $('#regAll')&&($('#regAll').onclick=()=>{ F.region='전체'; refresh(); });
+ $$('.map-pv [data-pv]',el).forEach(b=>b.onclick=()=>{ if(F.region===b.dataset.pv) return; F.region=b.dataset.pv; refresh(); });
  $('#addTaskQ').onclick=()=>taskDialog();
- $$('.seg button',el).forEach(b=>b.onclick=()=>{ mapMode=b.dataset.m; $$('.seg button',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const st=$('#mapStage'); st.classList.remove('mlive'); st.classList.toggle('is3d',mapMode==='3d'); mvApply(st); });
+ $$('.map-h [data-m]',el).forEach(b=>b.onclick=()=>{ mapMode=b.dataset.m; $$('.map-h [data-m]',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const st=$('#mapStage'); st.classList.remove('mlive'); st.classList.toggle('is3d',mapMode==='3d'); mvApply(st); });
 };
 
 /* 현황 요약: 전체 예산 — 누적 지출 선(스프링) + 비목별 세로 막대 */

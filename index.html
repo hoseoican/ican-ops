@@ -4023,6 +4023,11 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
  .is-pay .is-pk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}.is-pay .is-pk b{font-size:15px}
  .is-pay .is-pt{width:100%;table-layout:auto}.is-pay .is-pt th,.is-pay .is-pt td{padding:7px 4px;font-size:12.5px;white-space:nowrap}.is-pay .is-pt td.wrap{white-space:normal;min-width:120px}
 }
+
+.ia-mv{pointer-events:none}.ia-mv .ia-c{pointer-events:auto}
+.ia-tr{fill:none;stroke:#0B6E80;stroke-width:1;stroke-dasharray:2.4 2;stroke-linecap:round;opacity:.75;pointer-events:none}
+.ia-tp{fill:#fff;stroke:#0B6E80;stroke-width:.8;pointer-events:none}
+.ia-tip em{font-style:normal;font-size:11.5px;font-weight:800;color:#0B6E80}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7791,14 +7796,30 @@ function iaDraw(el,L,anim){
  Object.values(by).forEach(({r,L:R})=>{ if(!R.length) return; const sp=Math.max(5.2,8.4-R.length/40), P=hex(R.length,sp);
   R.forEach((x,i)=>pts.push({x,X:+r.cx+P[i][0],Y:+r.cy+P[i][1]+4}));
   const top=Math.min(...P.map(p=>p[1])); lab.push({t:IA_RG(r.name),n:R.length,X:+r.cx,Y:+r.cy+top-9}); });
- pts.sort((a,b)=>a.Y-b.Y);
- $('#iaChar',el).innerHTML=pts.map((p,i)=>{ const x=p.x, h=bdHashI(x.id||x.name), sp=IA_SP[h%IA_SP.length], fur=IA_FUR[sp][(h>>>3)%IA_FUR[sp].length], f=(x.fields||[])[0]||x.f1||'';
-  return `<use href="#ia-${sp}" class="ia-c" data-id="${esc(x.id)}" x="${(p.X-5).toFixed(1)}" y="${(p.Y-12).toFixed(1)}" width="10" height="12" style="--a:${fur};--s:${isFC(f)};--d:${Math.min(i,240)}"/>`; }).join('');
+ /* 활동 지역이 두 곳 이상인 강사: 캐릭터 하나가 그 지역들의 자리를 오가며 걸어 다님 (각 지역에 자리는 잡아 둠) */
+ const mv={}; pts.forEach(p=>{ (mv[p.x.id]=mv[p.x.id]||[]).push(p); });
+ const one=Object.values(mv).map(P=>P[0]).sort((a,b)=>a.Y-b.Y);
+ IA.mv=Object.fromEntries(Object.entries(mv).filter(([,P])=>P.length>1).map(([id,P])=>[id,P.map(p=>[p.X,p.Y])]));
+ $('#iaChar',el).innerHTML=`<g id="iaTrail"></g>`+one.map((p,i)=>{ const x=p.x, h=bdHashI(x.id||x.name), sp=IA_SP[h%IA_SP.length], fur=IA_FUR[sp][(h>>>3)%IA_FUR[sp].length], f=(x.fields||[])[0]||x.f1||'';
+  const u=`<use href="#ia-${sp}" class="ia-c" data-id="${esc(x.id)}" x="${(p.X-5).toFixed(1)}" y="${(p.Y-12).toFixed(1)}" width="10" height="12" style="--a:${fur};--s:${isFC(f)};--d:${Math.min(i,240)}"/>`;
+  return IA.mv[x.id]?`<g class="ia-mv" data-mv="${esc(x.id)}">${u}</g>`:u; }).join('');
+ iaWalk(el);
  $('#iaLab',el).innerHTML=lab.map(l=>`<g class="ia-lb" transform="translate(${l.X.toFixed(1)} ${l.Y.toFixed(1)})"><rect x="${-(l.t.length*4.2+8+String(l.n).length*3.4)/2}" y="-6" width="${l.t.length*4.2+8+String(l.n).length*3.4}" height="11" rx="5.5"/><text y="2.2" text-anchor="middle">${esc(l.t)} <tspan>${l.n}</tspan></text></g>`).join('');
  $('#iaSum',el).innerHTML=`<b>${L.length}</b>명${none?` · 지역 미정 ${none}명`:''}`;
  iaView(el);
  if(anim){ const sp=springEase(220,14); $$('.ia-c',el).forEach((u,i)=>u.animate([{transform:'translateY(-14px) scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:120+Math.min(i,240)*6,fill:'backwards'}));
   $$('.ia-lb',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:300,delay:300+i*30,fill:'backwards'})); }
+}
+function iaWalk(el){
+ $$('.ia-mv',el).forEach(g=>{ const P=IA.mv[g.dataset.mv]; if(!P) return; const x0=P[0][0], y0=P[0][1], seq=[...P,P[0]], hold=2400, kf=[], segs=[]; let T=0;
+  for(let i=0;i<seq.length-1;i++){ const a=seq[i], b=seq[i+1], d=Math.hypot(b[0]-a[0],b[1]-a[1]), tr=Math.max(1400,Math.min(4200,d*26)); segs.push({a,b,t0:T+hold,tr}); T+=hold+tr; }
+  const at=(t,dx,dy,lift)=>kf.push({offset:t/T,transform:`translate(${(dx-x0).toFixed(2)}px,${(dy-y0-(lift||0)).toFixed(2)}px)`,easing:'linear'});
+  segs.forEach(sg=>{ at(sg.t0-hold,sg.a[0],sg.a[1]); at(sg.t0,sg.a[0],sg.a[1]); const hops=Math.max(3,Math.round(sg.tr/260));
+   for(let k=1;k<hops;k++){ const f=k/hops, e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; at(sg.t0+sg.tr*f,sg.a[0]+(sg.b[0]-sg.a[0])*e,sg.a[1]+(sg.b[1]-sg.a[1])*e,k%2?1.4:0); } });
+  at(T,x0,y0); kf[0].offset=0; kf[kf.length-1].offset=1;
+  for(let i=1;i<kf.length;i++) if(kf[i].offset<kf[i-1].offset) kf[i].offset=kf[i-1].offset;
+  const ph=(bdHashI(g.dataset.mv)%1000)/1000*T;
+  g._wk=g.animate(kf,{duration:T,iterations:Infinity,delay:-ph}); });
 }
 const bdHashI=s=>{ let h=7; String(s||'').split('').forEach(c=>h=(h*31+c.charCodeAt(0))>>>0); return h; };
 function iaView(el){ const svg=$('#iaSvg',el); if(!svg) return; const W=GEO.W/IA.z, H=GEO.H/IA.z; IA.x=Math.max(0,Math.min(GEO.W-W,IA.x)); IA.y=Math.max(0,Math.min(GEO.H-H,IA.y)); svg.setAttribute('viewBox',`${IA.x.toFixed(1)} ${IA.y.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`); svg.classList.toggle('zm',IA.z>1.2); }
@@ -7812,13 +7833,15 @@ function iaWire(el,redraw){
  let drag=null, moved=0;
  st.onpointerdown=e=>{ if(e.target.closest('.ia-ctl')) return; drag={x:e.clientX,y:e.clientY,ix:IA.x,iy:IA.y}; moved=0; };
  st.onpointermove=e=>{ if(drag){ const r=svg.getBoundingClientRect(), k=GEO.W/IA.z/r.width; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy)); if(IA.z>1&&moved>3){ st.classList.add('grab'); IA.x=drag.ix-dx*k; IA.y=drag.iy-dy*k; iaView(el); } }
-  const u=e.target.closest('.ia-c'); if(u&&!drag){ const x=DB.insts.find(y=>y.id===u.dataset.id); if(!x) return; const r=st.getBoundingClientRect(), ur=u.getBoundingClientRect();
-   tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'')} · ${esc(x.status||'')}</span>`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; }
+  const u=e.target.closest('.ia-c'); if(u!==st._hv){ if(st._hv){ const g0=st._hv.closest('.ia-mv'); g0&&g0._wk&&g0._wk.play(); $('#iaTrail',el)&&($('#iaTrail',el).innerHTML=''); } st._hv=u||null;
+   if(u){ const g=u.closest('.ia-mv'); if(g&&g._wk){ g._wk.pause(); const P=IA.mv[g.dataset.mv]; $('#iaTrail',el).innerHTML=`<path class="ia-tr" d="M${[...P,P[0]].map(p=>p[0].toFixed(1)+','+(p[1]-3).toFixed(1)).join('L')}"/>${P.map(p=>`<circle class="ia-tp" cx="${p[0].toFixed(1)}" cy="${(p[1]-3).toFixed(1)}" r="1.6"/>`).join('')}`; } } }
+  if(u&&!drag){ const x=DB.insts.find(y=>y.id===u.dataset.id); if(!x) return; const r=st.getBoundingClientRect(), ur=u.getBoundingClientRect();
+   tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'')} · ${esc(x.status||'')}</span>${IA.mv[x.id]?`<em>${IA.mv[x.id].length}곳을 오가며 활동</em>`:''}`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; }
   else if(!u) tip.classList.remove('on'); };
  st.onpointerup=e=>{ st.classList.remove('grab'); const was=moved>4; drag=null; if(was) return;
   const u=e.target.closest('.ia-c'); if(u){ u.animate([{transform:'none'},{transform:'translateY(-4px) scale(1.25)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.6,.5,1)'}); setTimeout(()=>isCard(u.dataset.id,u),120); return; }
   const p=e.target.closest('[data-rg]'); if(p){ const k=p.dataset.rg; IS.rg=IS.rg===k?'':k; $$('.is-rg button',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rg===IS.rg))); redraw(); } };
- st.onpointerleave=()=>{ drag=null; st.classList.remove('grab'); tip.classList.remove('on'); };
+ st.onpointerleave=()=>{ drag=null; st.classList.remove('grab'); tip.classList.remove('on'); if(st._hv){ const g0=st._hv.closest('.ia-mv'); g0&&g0._wk&&g0._wk.play(); st._hv=null; $('#iaTrail',el)&&($('#iaTrail',el).innerHTML=''); } };
 }
 
 VIEWS.insts=(el)=>{

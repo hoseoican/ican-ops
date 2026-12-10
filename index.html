@@ -4052,6 +4052,12 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .ia-q.q-hold .ia-sc{opacity:.7}
 .ia-none{font-size:12.5px;color:var(--mute2);font-weight:700;padding:4px 0}
 @media (max-width:1000px){.ia-st{grid-template-columns:1fr}.ia-side{padding:0 14px 14px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pi-note{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#FFF7E6;color:#7A5200;font-size:13px;line-height:1.5}
+#piF{grid-template-columns:repeat(2,minmax(0,1fr))}
+#piF .pi-acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+#piF .btn.xl{background:#1D6F42;border-color:#1D6F42}
+#piF .btn.pi-b{background:var(--card);border-color:var(--line2);color:var(--text)}
+#piF .hs-msg{grid-column:1/-1;margin:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6934,6 +6940,70 @@ async function rpSteps(m){ const R=rpM(m), rows=rpRows(m), progs=rpProgs(m), ms=
   {k:'ph',l:'현장 사진',ok:ph>=2,v:`${ph}장`,go:'#rpS4'},
   {k:'ev',l:'지출 증빙',ok:!ms.miss,v:ms.miss?`미비 ${ms.miss}건`:'모두 갖춤',go:'#rpS5'}]; }
 
+/* ───────── 강사비 지급 명세(엑셀): 주민번호·주소·계좌는 서류 작성(강사서류)에서 만들 때만 불러옴. 메모리에만 두고 15분 뒤 비움 ───────── */
+const DOCS_API='https://script.google.com/macros/s/AKfycby5iQBKK3NIYigURP54G6ri-Do76lYIQVnflA2lqmpBLYkPZhN-g0ZflYaZFsT4ClDOMg/exec';
+let PII=null, PII_T=0;
+const piiClear=()=>{ PII=null; clearTimeout(PII_T); };
+const dgt=s=>String(s||'').replace(/\D/g,'');
+async function docsCall(code,action,extra){ let r; try{ r=await fetch(DOCS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code,action},extra||{})),redirect:'follow'}); }catch(e){ throw new Error('서류 작성 서버에 연결하지 못했어요'); }
+ let j; try{ j=JSON.parse(await r.text()); }catch(e){ throw new Error('서류 작성 서버 응답을 읽지 못했어요'); }
+ if(!j.ok) throw new Error(String(j.message||j.error||'서류 작성 서버가 처리하지 못했어요')); return j; }
+async function piiLoad(pw,who,adm){ const g=await hsRpc('docsLogin',pw,who,adm), code=g&&g.code; if(!code) throw new Error('서류 작성 접근 코드를 받지 못했어요');
+ const s=await docsCall(code,'sync',{since:0}), L=[];
+ (s.people||[]).forEach(x=>{ if(!x||x.deleted) return; const p=x.data||x; if(!p||!String(p.name||'').trim()) return;
+  L.push({name:String(p.name).trim(),phone:dgt(p.phone),rrn:p.noRrn?'':String(p.rrn||'').trim(),addr:String(p.address||'').trim(),bank:String(p.bankName||'').trim(),acct:String(p.acctNo||'').trim(),holder:String(p.acctHolder||'').trim()}); });
+ PII={L}; clearTimeout(PII_T); PII_T=setTimeout(piiClear,15*60*1000); return L.length; }
+function piiOf(name,phone){ if(!PII) return null; const nm=String(name||'').trim(), L=PII.L.filter(x=>x.name===nm); if(L.length<2) return L[0]||null; const ph=dgt(phone); return L.find(x=>ph&&x.phone===ph)||L[0]; }
+const fmtRrn=s=>{ const d=dgt(s); return d.length===13?`${d.slice(0,6)}-${d.slice(6)}`:String(s||''); };
+const fmtTel=s=>{ const d=dgt(s); return d.length===11?`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`:d.length===10?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`:String(s||''); };
+function payRows(m){ const C=DB.rpt.cfg||{}, yr=m.slice(0,4), biz=String(C.biz||'').replace(/^\s*\d{4}\s*년?\s*/,'');
+ return (DB.ipay.months[m]||[]).filter(r=>ipAmt(r)>0).slice().sort((a,b)=>String(a.org||'').localeCompare(String(b.org||''),'ko')||(a.role==='보조강사')-(b.role==='보조강사')||String(a.name||'').localeCompare(String(b.name||''),'ko')).map(r=>{
+  const ins=(DB.insts||[]).find(y=>y.name===r.name), ph=ins&&ins.phone||'', P=piiOf(r.name,ph), role=r.role||'주강사', dn=(r.days||[]).length, amt=ipAmt(r);
+  const calc=dn?`${role} : ${n(+r.unit||0)}원*${+r.per||1}차시*${dn}일 = ${n(amt)}원`:`${role} : ${n(+r.unit||0)}원*${ipSes(r)}차시 = ${n(amt)}원`;
+  return {org:r.org||'',name:r.name||'',rrn:P?fmtRrn(P.rrn):'',tel:fmtTel(P&&P.phone||ph),addr:P?P.addr:'',what:`${yr}년 ${biz}\n[${String(r.prog||'').replace(/^\s*\[[^\]]*\]\s*/,'')}] ${role} 활동`,calc,amt,bank:P?P.bank:'',acct:P?P.acct:'',holder:P?(P.holder||(P.acct?r.name:'')):'',got:!!P}; }); }
+async function payBuild(m){ const EJ=await xlLoad(), wb=new EJ.Workbook(), ws=wb.addWorksheet('강사비 지급 명세'); wb.creator='I CAN 해요 운영센터';
+ const F='맑은 고딕', thin={style:'thin',color:{argb:'FF000000'}}, B4={top:thin,left:thin,bottom:thin,right:thin}, R=payRows(m);
+ const W=[6,16,9,17,15,30,40,36,9,20,9]; W.forEach((w,i)=>ws.getColumn(i+1).width=w);
+ ws.mergeCells(1,1,1,11); const t=ws.getCell(1,1); t.value=`${m.slice(0,4)}년 ${+m.slice(5)}월 강사비 지급 명세`; t.font={name:F,size:15,bold:true}; t.alignment={horizontal:'center',vertical:'middle'}; ws.getRow(1).height=32;
+ const H=['연번','학교명','성명','주민등록번호','연락처','주소','내역','산출내역','은행','계좌번호','예금주'];
+ H.forEach((h,i)=>{ const c=ws.getCell(2,i+1); c.value=h; c.font={name:F,size:11,bold:true}; c.alignment={horizontal:'center',vertical:'middle'}; c.border=B4; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFDEEBF7'}}; }); ws.getRow(2).height=26;
+ R.forEach((x,i)=>{ const r=3+i, v=[i+1,x.org,x.name,x.rrn,x.tel,x.addr,x.what,x.calc,x.bank,x.acct,x.holder];
+  v.forEach((val,j)=>{ const c=ws.getCell(r,j+1); c.value=val===''?null:val; c.font={name:F,size:10.5}; c.border=B4; c.alignment={horizontal:[5,6,7].includes(j)?'left':'center',vertical:'middle',wrapText:true}; if([3,4,9].includes(j)) c.numFmt='@'; });
+  ws.getRow(r).height=36; });
+ const e=3+R.length; ws.mergeCells(e,1,e,7); const s=ws.getCell(e,1); s.value='합계'; s.font={name:F,size:11,bold:true}; s.alignment={horizontal:'center',vertical:'middle'};
+ const sc=ws.getCell(e,8); sc.value=R.reduce((a,x)=>a+x.amt,0); sc.numFmt='#,##0"원"'; sc.font={name:F,size:11,bold:true}; sc.alignment={horizontal:'right',vertical:'middle'};
+ for(let j=1;j<=11;j++){ const c=ws.getCell(e,j); c.border=B4; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE2EFDA'}}; } ws.getRow(e).height=26;
+ ws.views=[{state:'frozen',ySplit:2}]; ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+ return {buf:await wb.xlsx.writeBuffer(),R}; }
+async function paySave(m,btn){ const lab=btn.innerHTML; btn.disabled=true; btn.innerHTML='엑셀 만드는 중…';
+ try{ const {buf,R}=await payBuild(m), name=`${m.slice(0,4)}년_${+m.slice(5)}월_강사비_지급명세.xlsx`, miss=PII?R.filter(x=>!x.got||!x.rrn||!x.acct).map(x=>x.name):[];
+  const d=await dlNS(); if(d){ await d.save({filename:name,data:new Blob([buf])}); }
+  else { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  toast(!PII?'주민번호·계좌는 빈칸으로 저장했어요':miss.length?`저장했어요 · 서류 작성에 빈 정보: ${[...new Set(miss)].slice(0,4).join(', ')}${new Set(miss).size>4?` 외 ${new Set(miss).size-4}명`:''}`:'저장했어요');
+ }catch(e){ toast(e&&e.code==='declined'?'저장을 취소했어요':'엑셀을 만들지 못했어요. 다시 눌러 주세요'); }
+ finally{ btn.disabled=false; btn.innerHTML=lab; } }
+function payOpen(m,btn){ if(!(DB.ipay.months[m]||[]).some(r=>ipAmt(r)>0)){ toast('이 달은 강사비 줄이 없어요'); return; }
+ if(PII){ paySave(m,btn); return; }
+ document.querySelector('.hs-dlg')?.remove();
+ const w=document.createElement('div'); w.className='hs-dlg'; w.innerHTML=`<div class="hs-dlgb" role="dialog" aria-modal="true" aria-labelledby="piH"><div class="card-h"><h2 id="piH">강사비 지급 명세</h2><span class="sp"></span><button type="button" class="btn sm" id="piX">닫기</button></div>
+  <p class="pi-note">주민등록번호·주소·계좌는 서류 작성에서 이번에만 불러오고, 이 사이트에는 저장하지 않아요.</p>
+  <form class="hs-lf" id="piF" autocomplete="off"><label>접속 구분<select id="piWho"><option value="">총괄 관리자</option><option value="rural">소외지역형 관리자</option></select></label>
+  <label id="piNmL" hidden>관리자<select id="piNm"></select></label>
+  <label>비밀번호<input type="password" id="piPw" autocomplete="current-password" required></label>
+  <p class="hs-msg" id="piMsg" role="alert"></p><div class="pi-acts"><button class="btn pi-b" type="button" id="piBlank">빈칸으로 만들기</button><button class="btn xl" type="submit">${ic('dl')}<span>불러와서 엑셀 만들기</span></button></div></form></div>`;
+ document.body.appendChild(w); const bx=w.querySelector('.hs-dlgb');
+ w.animate([{opacity:0},{opacity:1}],{duration:200,fill:'backwards'}); bx.animate([{opacity:0,transform:'translateY(14px) scale(.96)'},{opacity:1,transform:'none'}],springEase(260,22));
+ const close=()=>{ w.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>w.remove(); };
+ w.querySelector('#piX').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; w.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+ const f=w.querySelector('#piF'), who=f.querySelector('#piWho'), nmL=f.querySelector('#piNmL'), nm=f.querySelector('#piNm'), pw=f.querySelector('#piPw'), msg=f.querySelector('#piMsg'), sub=f.querySelector('button[type=submit]');
+ try{ const v=localStorage.getItem('ican-hs-who'); if(v!=null) who.value=v; }catch(e){}
+ const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k==='rural'), L=b?b.admins||[]:[]; nmL.hidden=who.value!=='rural'; nm.innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
+ who.onchange=names; names(); if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
+ setTimeout(()=>pw.focus(),60);
+ w.querySelector('#piBlank').onclick=()=>{ close(); paySave(m,btn); };
+ f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; sub.disabled=true; sub.lastChild.textContent='불러오는 중…';
+  try{ const k=await piiLoad(pw.value,who.value,who.value==='rural'?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); paySave(m,btn); }
+  catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); sub.disabled=false; sub.lastChild.textContent='불러와서 엑셀 만들기'; pw.value=''; pw.focus(); } }; }
 VIEWS.report=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); bMigrate();
  const ms=bMonthsList(), now=ymd(TODAY).slice(0,7); if(!RP.m||!ms.includes(RP.m)) RP.m=[...ms].reverse().find(k=>k<now&&rpRows(k).length)||ms.find(k=>rpRows(k).length)||ms[0];
@@ -6957,7 +7027,7 @@ function rpDraw(anim){ const box=$('#rpBody'); if(!box) return; const m=RP.m, mm
  const uq=D.rows.filter(r=>r.unconf).length, noInst=D.rows.filter(r=>!r.inst).length;
  box.innerHTML=`
   <section class="rp-head card"><div class="rp-ht"><small>${esc(C.org)} 제출</small><h2>${mm}월 운영 결과보고</h2><p class="rp-sum">${esc(C.biz)}</p></div><span class="sp"></span>
-   <div class="rp-acts"><button class="btn" type="button" id="rpCfg">${ic('edit')}성과 목표</button><button class="btn" type="button" id="rpAc">${ic('edit')}계정과목 연결</button><button class="btn hw" type="button" id="rpHw">${ic('dl')}한글 파일</button><button class="btn xl" type="button" id="rpXl">${ic('dl')}엑셀</button><button class="btn a" type="button" id="rpPv">${ic('doc')}보고서 미리보기</button></div></section>
+   <div class="rp-acts"><button class="btn" type="button" id="rpCfg">${ic('edit')}성과 목표</button><button class="btn" type="button" id="rpAc">${ic('edit')}계정과목 연결</button><button class="btn hw" type="button" id="rpHw">${ic('dl')}한글 파일</button><button class="btn xl" type="button" id="rpXl">${ic('dl')}엑셀</button><button class="btn xl" type="button" id="rpPay">${ic('dl')}강사비 지급 명세</button><button class="btn a" type="button" id="rpPv">${ic('doc')}보고서 미리보기</button></div></section>
   ${uq||noInst?`<p class="rq-warn">${ic('cal')}<span>${uq?`<b>${uq}학급</b>은 지난 수업 중 실시 확인 전인 날이 있어요. `:''}${noInst?`<b>${noInst}학급</b>은 강사가 비어 있어요. `:''}수업 일정·운영현황에서 채우면 여기 바로 반영돼요.</span><a href="#cal">수업 일정으로</a></p>`:''}
   ${sec('rq3','1','운영대상','운영현황 · 수업 일정',`<div class="rq-kp">
     <div class="rq-k c1"><i>${ic('home')}</i><span>학교</span><b class="num">${D.orgs}<small>개교</small></b></div>
@@ -6976,7 +7046,7 @@ function rpDraw(anim){ const box=$('#rpBody'); if(!box) return; const m=RP.m, mm
  $$('.rq-k',box).forEach((k,i)=>{ k.onmouseenter=()=>k.querySelector('i').animate([{transform:'none'},{transform:'translateY(-4px) rotate(-8deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.3,1.4,.5,1)'}); });
  $$('[data-cp]',box).forEach(b=>b.onclick=()=>rpCopy($('#'+b.dataset.cp+' table'),b));
  $('#rpAc').onclick=rpAcctDialog; $('#rpCfg').onclick=rpCfgDialog;
- $('#rpPv').onclick=()=>rpPreview(m); $('#rpXl').onclick=e=>rpXlsx(m,e.currentTarget); $('#rpHw').onclick=e=>rpHwpx(m,e.currentTarget); $('#rpHw2').onclick=e=>rpHwpx(m,e.currentTarget);
+ $('#rpPv').onclick=()=>rpPreview(m); $('#rpXl').onclick=e=>rpXlsx(m,e.currentTarget); $('#rpPay').onclick=e=>payOpen(m,e.currentTarget); $('#rpHw').onclick=e=>rpHwpx(m,e.currentTarget); $('#rpHw2').onclick=e=>rpHwpx(m,e.currentTarget);
 }
 /* 표 하나를 한글에 붙여 넣기 좋게 복사 (테두리 있는 표로) */
 async function rpCopy(tbl,btn){ if(!tbl) return; const c=tbl.cloneNode(true); c.querySelectorAll('small').forEach(s=>s.remove()); c.querySelectorAll('.rq-pg').forEach(s=>s.replaceWith(document.createTextNode(s.textContent)));

@@ -585,9 +585,10 @@ dialog[open]{animation:dlgin .32s var(--ease-out)}
 .dn-l b{font-weight:600}
 .dn-l em{font-style:normal;font-size:13.5px;color:var(--mute);text-align:right}
 .pb{display:grid;gap:10px}
-.pb-r{display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr) 30px 54px;align-items:center;gap:10px;font-size:15px;cursor:default}
+.pb-r{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 30px 54px;align-items:center;gap:10px;font-size:15px;cursor:default}
 .pb-n{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-n i{flex:none;width:8px;height:8px;border-radius:50%}
+.pb-nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb-t{height:14px;border-radius:0 6px 6px 0;background:var(--card2);position:relative}
 .pb-t i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 6px 6px 0;background:var(--data);transition:width .8s var(--ease-out);transition-delay:var(--d)}
 .c-reg.go .pb-t i{width:var(--w)}
@@ -1660,7 +1661,7 @@ body.pg-dragging{cursor:grabbing;user-select:none}
 .map-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* 학년별 참여 인원: 눈금이 있는 세로 막대 */
-.gch{display:grid;grid-template-rows:200px auto;gap:8px;padding-left:38px;margin-top:6px}
+.gch{display:grid;grid-template-rows:200px auto;gap:8px;padding-left:38px;margin-top:22px}
 .gch-plot{position:relative;border-bottom:1.5px solid var(--line2)}
 .gch-tk{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line)}
 .gch-tk:first-child{border-top:0}
@@ -4608,7 +4609,7 @@ function drawCharts(L,S){
  const g=[0,0,0,0,0,0], gc=[0,0,0,0,0,0];
  L.forEach(o=>{ const gs=String(o.grade).split(/[^0-9]+/).map(Number).filter(x=>x>=1&&x<=6); if(!gs.length) return; gs.forEach(x=>{ g[x-1]+=(+o.n||0)/gs.length; gc[x-1]++; }); });
  const gm=Math.max(1,...g);
- const gstep=(()=>{ const raw=gm/4, p=10**Math.floor(Math.log10(raw||1)), f=raw/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; })(), gtop=Math.max(gstep,Math.ceil(gm/gstep)*gstep), ticks=[]; for(let t=0;t<=gtop+1e-9;t+=gstep) ticks.push(t);
+ const gstep=(()=>{ const raw=gm/4, p=10**Math.floor(Math.log10(raw||1)), f=raw/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; })(), gtop=(t=>gm/t>0.84?t+gstep:t)(Math.max(gstep,Math.ceil(gm/gstep)*gstep)), ticks=[]; for(let t=0;t<=gtop+1e-9;t+=gstep) ticks.push(t);
  const gi=g.indexOf(Math.max(...g));
  $('#gradeChart').innerHTML=`<div class="gch-plot">${ticks.map(t=>`<div class="gch-tk" style="bottom:${t/gtop*100}%"><span class="num">${n(t)}</span></div>`).join('')}
   <div class="gch-bars">${g.map((v,i)=>`<div class="gch-c" data-i="${i}"><div class="gch-b ${i===gi&&v>0?'gch-mx':''}" style="height:${v/gtop*100}%"><b class="num">${n(v)}</b><i></i></div></div>`).join('')}</div></div>
@@ -4635,7 +4636,7 @@ function drawCharts(L,S){
  PROG_ALL={list:arr.slice(),region:fLabel(F.region),cls:L.length,n:L.reduce((s,o)=>s+(+o.n||0),0)};
  if(arr.length>8){ const rest=arr.slice(7); arr=arr.slice(0,7).concat([[`그 밖의 ${rest.length}개`,{c:rest.reduce((s,x)=>s+x[1].c,0),n:rest.reduce((s,x)=>s+x[1].n,0),f:''}]]); }
  const pm=Math.max(1,...arr.map(x=>x[1].c));
- $('#progChart').innerHTML=arr.map(([p,v],i)=>`<div class="pb-r"><span class="pb-n"><i style="background:${FIELD_LINE[v.f]||'#B9C5CC'}"></i>${esc(p)}</span><span class="pb-t"><i class="${v.f?"":"etc"}" style="--w:${v.c/pm*100}%;--d:${i*50}ms"></i></span><b class="num">${v.c}</b><em class="num">${n(v.n)}명</em></div>`).join('')||'<p class="empty">운영이 없어요</p>';
+ $('#progChart').innerHTML=arr.map(([p,v],i)=>`<div class="pb-r"><span class="pb-n"><i style="background:${FIELD_LINE[v.f]||'#B9C5CC'}"></i><span class="pb-nt">${esc(String(p).replace(/^\s*\[[^\]]*\]\s*/,''))}</span></span><span class="pb-t"><i class="${v.f?"":"etc"}" style="--w:${v.c/pm*100}%;--d:${i*50}ms"></i></span><b class="num">${v.c}</b><em class="num">${n(v.n)}명</em></div>`).join('')||'<p class="empty">운영이 없어요</p>';
  $('#progMore').addEventListener('click',e=>islOpen(e.currentTarget));
  $$('#progChart .pb-r').forEach((r,i)=>{ if(!arr[i][1].f){ r.classList.add('pb-etc'); r.tabIndex=0; r.setAttribute('role','button'); r.addEventListener('click',()=>islOpen($('#progMore'))); r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); islOpen($('#progMore')); } }); } });
  $$('#progChart .pb-r').forEach((r,i)=>chartTip(r,`<b>${esc(arr[i][0])}</b><div><span>학급</span>${arr[i][1].c}</div><div><span>인원</span>${n(arr[i][1].n)}명</div>${arr[i][1].f?`<div><span>분야</span>${esc(arr[i][1].f)}</div>`:''}`));

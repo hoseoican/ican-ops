@@ -4066,6 +4066,11 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pi-rows{gap:6px}.pi-rows div{grid-template-columns:96px minmax(0,1fr)!important;align-items:start}.pi-rows dt{padding-top:2px}
 .pi-v{font-variant-numeric:tabular-nums;word-break:break-all}
 .hs-dlg.pi-top{z-index:300}
+
+.is-pic{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px}.is-pic b{color:var(--text)}
+.is-t td.pi-ad{min-width:200px;white-space:normal}
+.is-t td.pi-no{color:var(--mute2);font-size:12.5px}
+.pi-e{color:var(--mute2)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6950,17 +6955,24 @@ async function rpSteps(m){ const R=rpM(m), rows=rpRows(m), progs=rpProgs(m), ms=
 
 /* ───────── 강사비 지급 명세(엑셀): 주민번호·주소·계좌는 서류 작성(강사서류)에서 만들 때만 불러옴. 메모리에만 두고 15분 뒤 비움 ───────── */
 const DOCS_API='https://script.google.com/macros/s/AKfycby5iQBKK3NIYigURP54G6ri-Do76lYIQVnflA2lqmpBLYkPZhN-g0ZflYaZFsT4ClDOMg/exec';
-let PII=null, PII_T=0;
-const piiClear=()=>{ PII=null; clearTimeout(PII_T); };
+let PII=null, PII_T=0, PII_ON=false;
+const PI_SK='ican-pi-code', piCode=()=>{ try{ return sessionStorage.getItem(PI_SK)||''; }catch(e){ return ''; } };
+const piiClear=()=>{ PII=null; clearTimeout(PII_T); try{ sessionStorage.removeItem(PI_SK); }catch(e){} };
+const PREVIEW=location.protocol!=='file:'&&!/github\.io$/.test(location.hostname);
+const piNet=m=>PREVIEW&&/연결하지 못했/.test(m)?'미리보기 화면에서는 서버 연결이 막혀 있어요. 운영센터 사이트(hoseoican.github.io/ican-ops)에서 열어 주세요':m;
 const dgt=s=>String(s||'').replace(/\D/g,'');
 async function docsCall(code,action,extra){ let r; try{ r=await fetch(DOCS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code,action},extra||{})),redirect:'follow'}); }catch(e){ throw new Error('서류 작성 서버에 연결하지 못했어요'); }
  let j; try{ j=JSON.parse(await r.text()); }catch(e){ throw new Error('서류 작성 서버 응답을 읽지 못했어요'); }
  if(!j.ok) throw new Error(String(j.message||j.error||'서류 작성 서버가 처리하지 못했어요')); return j; }
 async function piiLoad(pw,who,adm){ const g=await hsRpc('docsLogin',pw,who,adm), code=g&&g.code; if(!code) throw new Error('서류 작성 접근 코드를 받지 못했어요');
- const s=await docsCall(code,'sync',{since:0}), L=[];
+ const k=await piiFetch(code); try{ sessionStorage.setItem(PI_SK,code); }catch(e){} return k; }
+async function piiFetch(code){ const s=await docsCall(code,'sync',{since:0}), L=[];
  (s.people||[]).forEach(x=>{ if(!x||x.deleted) return; const p=x.data||x; if(!p||!String(p.name||'').trim()) return;
   L.push({name:String(p.name).trim(),phone:dgt(p.phone),rrn:p.noRrn?'':String(p.rrn||'').trim(),addr:String(p.address||'').trim(),bank:String(p.bankName||'').trim(),acct:String(p.acctNo||'').trim(),holder:String(p.acctHolder||'').trim()}); });
- PII={L}; clearTimeout(PII_T); PII_T=setTimeout(piiClear,15*60*1000); return L.length; }
+ PII={L}; return L.length; }
+/* 새로고침해도 이 탭에서는 다시 로그인하지 않고 받아 옴 */
+function piiResume(){ const c=piCode(); if(!c||PII||PII_ON) return; PII_ON=true; piiFetch(c).then(()=>{ if(location.hash==='#insts') refresh(); }).catch(()=>{ try{ sessionStorage.removeItem(PI_SK); }catch(e){} }).finally(()=>PII_ON=false); }
+setTimeout(piiResume,1200);
 function piiOf(name,phone){ if(!PII) return null; const nm=String(name||'').trim(), L=PII.L.filter(x=>x.name===nm); if(L.length<2) return L[0]||null; const ph=dgt(phone); return L.find(x=>ph&&x.phone===ph)||L[0]; }
 const fmtRrn=s=>{ const d=dgt(s); return d.length===13?`${d.slice(0,6)}-${d.slice(6)}`:String(s||''); };
 const fmtTel=s=>{ const d=dgt(s); return d.length===11?`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`:d.length===10?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`:String(s||''); };
@@ -7013,7 +7025,7 @@ function piiDlg(o){
  w.querySelector('#piBlank')&&(w.querySelector('#piBlank').onclick=()=>{ close(); o.skip&&o.skip(); });
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; sub.disabled=true; sub.lastChild.textContent='불러오는 중…';
   try{ const k=await piiLoad(pw.value,who.value,who.value==='rural'?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); }
-  catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); sub.disabled=false; sub.lastChild.textContent=o.go; pw.value=''; pw.focus(); } }; }
+  catch(e){ msg.textContent=piNet(hsErrTxt(e.message||String(e))); sub.disabled=false; sub.lastChild.textContent=o.go; pw.value=''; pw.focus(); } }; }
 VIEWS.report=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); bMigrate();
  const ms=bMonthsList(), now=ymd(TODAY).slice(0,7); if(!RP.m||!ms.includes(RP.m)) RP.m=[...ms].reverse().find(k=>k<now&&rpRows(k).length)||ms.find(k=>rpRows(k).length)||ms[0];
@@ -7630,10 +7642,12 @@ function hsLoginWire(root,done){
  if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
  setTimeout(()=>pw.focus(),60);
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; btn.disabled=true; btn.lastChild.textContent='확인 중…';
+  const pw0=pw.value, who0=who.value, nm0=who.value==='rural'?nm.value:'';
   try{ const r=await hsRpc('adminLoginLoad','',pw.value,who.value,who.value==='rural'?nm.value:'');
    if(r&&r.mustPw) throw new Error('운영 관리 사이트에서 비밀번호를 먼저 바꿔 주세요');
    hsKeySet({key:r.key,who:who.value}); try{ localStorage.setItem('ican-hs-who',who.value); if(who.value==='rural') localStorage.setItem('ican-hs-name',nm.value); }catch(e){}
    pw.value=''; HS.err=''; if(done) done(); location.hash==='#hsync'&&VIEWS.hsync($('#view')); toast('운영 관리에 연결했어요');
+   if(!PII) piiLoad(pw0,who0,nm0).then(k=>{ toast(`강사 ${k}명 인적사항도 함께 불러왔어요`); if(location.hash==='#insts') refresh(); }).catch(()=>{});
   }catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); btn.disabled=false; btn.lastChild.textContent='연결'; pw.select(); } };
 }
 function hsLoginDlg(el){
@@ -7966,11 +7980,11 @@ VIEWS.insts=(el)=>{
   <select class="sel" id="isF" aria-label="분야"><option>전체</option>${FIELD_ORDER.map(f=>`<option ${IS.f===f?'selected':''}>${f}</option>`).join('')}</select>
   <label class="is-q">${ic('search')}<input id="isQ" type="search" placeholder="이름·전공·프로그램 찾기…" value="${esc(IS.q)}" autocomplete="off" aria-label="강사 찾기"></label><span class="sp"></span>
   ${LIVE?`<span class="is-live" title="강사 지원센터에서 신청하면 30초 안에 자동으로 명단에 들어와요"><i></i>강사 신청 자동 반영</span>`:''}<label class="btn sm" for="isImp" ${LIVE?'hidden':''}>신청 불러오기<input id="isImp" type="file" accept=".xlsx,.csv" hidden></label>
-  <button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><button type="button" class="btn sm p" id="isAdd">${ic('plus')}강사 등록</button></div>
+  ${PII?`<span class="is-pic">인적사항 <b class="num">${PII.L.length}</b>명</span><button type="button" class="btn sm" id="isPiV" aria-pressed="${!!IS.piShow}">${IS.piShow?'가리기':'전체 보기'}</button><button type="button" class="btn sm" id="isPiX">지우기</button>`:`<button type="button" class="btn sm" id="isPi">${ic('link')}인적사항 불러오기</button>`}<button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><button type="button" class="btn sm p" id="isAdd">${ic('plus')}강사 등록</button></div>
  ${(()=>{ const C={}; A.forEach(x=>{ const r=isRgs(x.area); (r.length?r:['미정']).forEach(k=>C[k]=(C[k]||0)+1); }); const L=Object.entries(C).sort((a,b)=>(a[0]==='미정')-(b[0]==='미정')||b[1]-a[1]||a[0].localeCompare(b[0]));
    return `<div class="is-rg" role="group" aria-label="활동 지역">${[['','전체',A.length],...L.map(([k,v])=>[k,k==='미정'?'지역 미정':k,v])].map(([k,l,v])=>`<button type="button" data-rg="${esc(k)}" aria-pressed="${IS.rg===k}">${esc(l)}<em class="num">${v}</em></button>`).join('')}</div>`; })()}
  ${iaHtml()}
- <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th><th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th>소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
+ <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th>${PII?'<th>주민등록번호</th><th>주소</th><th>은행</th><th>계좌번호</th><th>예금주</th>':''}<th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th>소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
  const body=$('#isBody',el);
  const progOpts=(f,sel)=>`<option value="">—</option>${FIELD_ORDER.map(ff=>{ const ps=CATALOG.filter(p=>p.field===ff); return ps.length?`<optgroup label="${ff}">${ps.map(p=>`<option ${p.name===sel?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''; }).join('')}`;
  let iaFirst=true; const draw=()=>{ setTimeout(()=>cmpRows(el),0); const L=isList(); { const r0=IS.rg; IS.rg=''; const LM=isList(); IS.rg=r0; iaDraw(el,LM,iaFirst); iaFirst=false; }
@@ -7981,7 +7995,7 @@ VIEWS.insts=(el)=>{
    <td class="r num">${(()=>{ const P=ipOfInst(x.name), t=P.reduce((s,m)=>s+m.tot,0); return t?`<b>${n(t)}</b><small class="is-ses">${P.reduce((s,m)=>s+m.ses,0)}차시</small>`:'—'; })()}</td>
    <td><span class="is-tx">${TAX_K[DB.ipay.tax[x.name]||'biz'].replace(' ','<br>')}</span></td>
    <td>${(()=>{ const n=isDocN(x,'강의 전'), t=IS_DOCS['강의 전'].length; return `<span class="is-dn${n===t?' ok':''}"><span class="is-db"><i style="width:${n/t*100}%"></i></span><b class="num">${n}/${t}</b></span>`; })()}</td>
-   <td class="num">${esc(x.phone)}</td><td>${esc(x.major)}</td><td>${esc(x.degree)}</td>
+   <td class="num">${esc(x.phone)}</td>${PII?piCells(x):''}<td>${esc(x.major)}</td><td>${esc(x.degree)}</td>
    <td><span class="is-fc">${(x.fields||[]).map(f=>`<i style="--fc:${isFC(f)}">${esc(f)}</i>`).join('')}</span></td>
    <td><select class="sel is-ps" data-k="p1" aria-label="프로그램 1">${progOpts(x.f1,x.p1)}</select></td>
    <td><select class="sel is-ps" data-k="p2" aria-label="프로그램 2">${progOpts(x.f2,x.p2)}</select></td>
@@ -8001,7 +8015,10 @@ VIEWS.insts=(el)=>{
  $('#isF',el).onchange=e=>{ IS.f=e.target.value; draw(); };
  $$('.is-rg button',el).forEach(b=>b.onclick=()=>{ IS.rg=b.dataset.rg; $$('.is-rg button',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); $$('#isBody tr',el).forEach((tr,i)=>i<20&&tr.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,delay:i*20,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})); });
  let qt; $('#isQ',el).oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ IS.q=e.target.value.trim(); draw(); },150); };
- $('#isAdd',el).onclick=()=>isEdit(null); $('#isXls',el).onclick=e=>isXlsx(e.currentTarget); $('#isImp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) isImport(f); };
+ $('#isAdd',el).onclick=()=>isEdit(null); $('#isXls',el).onclick=e=>isXlsx(e.currentTarget);
+ $('#isPi',el)&&($('#isPi',el).onclick=()=>piiDlg({title:'인적사항 불러오기',go:'불러오기',done:()=>refresh()}));
+ $('#isPiV',el)&&($('#isPiV',el).onclick=()=>{ IS.piShow=!IS.piShow; refresh(); });
+ $('#isPiX',el)&&($('#isPiX',el).onclick=()=>{ piiClear(); IS.piShow=false; toast('불러온 인적사항을 지웠어요'); refresh(); }); $('#isImp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) isImport(f); };
  $('[data-ipm2]',el)&&($('[data-ipm2]',el).onclick=e=>{ IP.m=e.currentTarget.dataset.ipm2; });
  draw(); cmpWire(el,false); iaWire(el,draw);
 };
@@ -8086,6 +8103,9 @@ function piBox(x){ if(!PII) return `<div class="is-bx is-pi"><h4>인적사항</h
  const rr=fmtRrn(P.rrn), rw=(t,full,mask)=>`<div><dt>${t}</dt><dd class="hw sm">${full?`<span class="pi-v" data-full="${esc(full)}">${esc(mask)}</span>`:'—'}</dd></div>`;
  return `<div class="is-bx is-pi"><h4>인적사항 <span class="sp"></span><button type="button" class="lnk" id="piShow" aria-pressed="false">보기</button><button type="button" class="lnk" id="piDrop">화면에서 지우기</button></h4><dl class="is-rows pi-rows">
   ${rw('주민등록번호',rr,rr.slice(0,8)+'******')}${rw('주소',P.addr,P.addr)}${rw('은행',P.bank,P.bank)}${rw('계좌번호',P.acct,piMask(P.acct,4))}${rw('예금주',P.holder||(P.acct?x.name:''),P.holder||(P.acct?x.name:''))}</dl></div>`; }
+function piCells(x){ const P=piiOf(x.name,x.phone); if(!P) return '<td class="pi-no" colspan="5">서류 작성에 없음</td>';
+ const sh=!!IS.piShow, rr=fmtRrn(P.rrn), td=(v,m,c)=>`<td class="${c||''}">${v?esc(sh?v:m):'<span class="pi-e">—</span>'}</td>`;
+ return td(rr,rr.slice(0,8)+'******','num')+td(P.addr,P.addr,'pi-ad')+td(P.bank,P.bank)+td(P.acct,piMask(P.acct,4),'num')+td(P.holder||(P.acct?x.name:''),P.holder||(P.acct?x.name:'')); }
 function isCard(id,from){
  const x=DB.insts.find(y=>y.id===id); if(!x) return; const L=isList(), idx=L.findIndex(y=>y.id===id);
  const yrs=+x.years||0, all=FIELD_ORDER, fs=x.fields||[], asg=[x.f1,x.f2].filter(Boolean);

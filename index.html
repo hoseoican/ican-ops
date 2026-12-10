@@ -4028,6 +4028,25 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .ia-tr{fill:none;stroke:#0B6E80;stroke-width:1;stroke-dasharray:2.4 2;stroke-linecap:round;opacity:.75;pointer-events:none}
 .ia-tp{fill:#fff;stroke:#0B6E80;stroke-width:.8;pointer-events:none}
 .ia-tip em{font-style:normal;font-size:11.5px;font-weight:800;color:#0B6E80}
+
+/* 강사 활동 지도: 지도는 작게 + 옆에 확정 전 강사 줄 */
+.ia-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);align-items:stretch}
+.ia-mw{position:relative;min-width:0;display:flex;align-items:center;justify-content:center}
+#iaSvg{max-width:600px;max-height:380px;margin:6px 0}
+.ia-line:has(.ia-none){background:none}
+.ia-side{display:grid;align-content:start;gap:10px;padding:14px 14px 14px 0}
+.ia-q{padding:10px 12px 8px;border-radius:14px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(21,32,43,.06)}
+.ia-q h4{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13.5px;font-weight:900}
+.ia-q h4 em{font-style:normal;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--card2);color:var(--ink3)}
+.ia-q.q-new h4{color:#2C66B0}.ia-q.q-rev h4{color:#8A5A00}.ia-q.q-hold h4{color:#6B7A84}
+.ia-line{display:flex;flex-wrap:wrap;gap:1px 0;padding-bottom:4px;background:linear-gradient(transparent calc(100% - 3px),#D9E2E7 calc(100% - 3px)) bottom/100% 25px repeat-y}
+.ia-sc{width:20px;height:25px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 .6px .4px rgba(21,32,43,.25))}
+.ia-sc svg{display:block;width:20px;height:24px}
+.ia-sc:hover{filter:drop-shadow(0 0 1.4px #0B6E80)}
+.ia-sc:focus-visible{outline:2px solid var(--data);outline-offset:1px;border-radius:4px}
+.ia-q.q-hold .ia-sc{opacity:.7}
+.ia-none{font-size:12.5px;color:var(--mute2);font-weight:700;padding:4px 0}
+@media (max-width:1000px){.ia-st{grid-template-columns:1fr}.ia-side{padding:0 14px 14px;grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7781,13 +7800,17 @@ const IA_DEFS=`<defs>
 const IA={z:1,x:0,y:0};
 const IA_RG=n=>{ const t=String(n||'').replace(/(특별자치시|광역시)$/,''); return t.length>2?t.replace(/(시|군)$/,''):t; };
 function iaHtml(){
- return `<section class="card ia" aria-labelledby="iaH"><div class="card-h"><h2 id="iaH">강사 활동 지도</h2><span class="ia-sum num" id="iaSum"></span><span class="sp"></span><span class="ia-key">캐릭터 한 명 = 강사 한 명 · 옷 색 = 대표 분야</span></div>
-  <div class="ia-st" id="iaSt"><svg id="iaSvg" viewBox="0 0 ${GEO.W} ${GEO.H}" role="img" aria-label="충청권 강사 활동 지도">${IA_DEFS}<g id="iaMapG"></g><g id="iaChar"></g><g id="iaLab"></g></svg>
-   <div class="ia-tip" id="iaTip" role="tooltip"></div>
-   <div class="map-ctl ia-ctl" role="group" aria-label="지도 조작"><button type="button" data-z="1.4" aria-label="확대">+</button><button type="button" data-z=".7" aria-label="축소">−</button><button type="button" data-z="0" aria-label="처음 크기">↺</button></div></div></section>`;
+ return `<section class="card ia" aria-labelledby="iaH"><div class="card-h"><h2 id="iaH">강사 활동 지도</h2><span class="ia-sum num" id="iaSum"></span><span class="sp"></span><span class="ia-key">지도 위 = 확정 강사 · 옆 = 확정 전 강사 · 옷 색 = 대표 분야</span></div>
+  <div class="ia-st" id="iaSt"><div class="ia-mw"><svg id="iaSvg" viewBox="0 0 ${GEO.W} ${GEO.H}" role="img" aria-label="충청권 강사 활동 지도 (확정 강사)">${IA_DEFS}<g id="iaMapG"></g><g id="iaChar"></g><g id="iaLab"></g></svg>
+   <div class="map-ctl ia-ctl" role="group" aria-label="지도 조작"><button type="button" data-z="1.4" aria-label="확대">+</button><button type="button" data-z=".7" aria-label="축소">−</button><button type="button" data-z="0" aria-label="처음 크기">↺</button></div></div>
+   <aside class="ia-side" id="iaSide" aria-label="확정 전 강사"></aside>
+   <div class="ia-tip" id="iaTip" role="tooltip"></div></div></section>`;
 }
 function iaDraw(el,L,anim){
  const svg=$('#iaSvg',el); if(!svg) return; const by={}; GEO.regions.forEach(r=>by[IA_RG(r.name)]={r,L:[]});
+ const side=L.filter(x=>x.status!=='확정'); L=L.filter(x=>x.status==='확정');
+ const ch=x=>{ const h=bdHashI(x.id||x.name), sp=IA_SP[h%IA_SP.length], fur=IA_FUR[sp][(h>>>3)%IA_FUR[sp].length], f=(x.fields||[])[0]||x.f1||''; return {sp,fur,c:isFC(f)}; };
+ $('#iaSide',el).innerHTML=['신청','검토','보류'].map(stt=>{ const G=side.filter(x=>(x.status||'신청')===stt); return `<section class="ia-q q-${({신청:'new',검토:'rev',보류:'hold'})[stt]}"><h4>${stt}<em class="num">${G.length}</em></h4><div class="ia-line">${G.map((x,i)=>{ const c=ch(x); return `<button type="button" class="ia-sc" data-id="${esc(x.id)}" aria-label="${esc(x.name)} 이력서 열기" style="--i:${i}"><svg viewBox="0 0 20 24" aria-hidden="true"><use href="#ia-${c.sp}" style="--a:${c.fur};--s:${c.c}"/></svg></button>`; }).join('')||'<span class="ia-none">없음</span>'}</div></section>`; }).join('');
  let none=0; L.forEach(x=>{ const ks=isRgs(x.area).filter(k=>by[k]); if(!ks.length){ none++; return; } ks.forEach(k=>by[k].L.push(x)); });
  const mx=Math.max(1,...Object.values(by).map(o=>o.L.length)), sel=IS.rg;
  $('#iaMapG',el).innerHTML=`<g class="ia-rgs">${GEO.regions.map(r=>{ const o=by[IA_RG(r.name)], c=o.L.length; return `<path d="${r.d}" data-rg="${esc(IA_RG(r.name))}" class="${c?'on':''} ${sel&&sel===IA_RG(r.name)?'sel':''}" style="--t:${c?0.12+0.5*c/mx:0}"/>`; }).join('')}</g><g class="ia-pv">${Object.values(GEO.prov).map(d=>`<path d="${d}"/>`).join('')}</g>`;
@@ -7805,10 +7828,11 @@ function iaDraw(el,L,anim){
   return IA.mv[x.id]?`<g class="ia-mv" data-mv="${esc(x.id)}">${u}</g>`:u; }).join('');
  iaWalk(el);
  $('#iaLab',el).innerHTML=lab.map(l=>`<g class="ia-lb" transform="translate(${l.X.toFixed(1)} ${l.Y.toFixed(1)})"><rect x="${-(l.t.length*4.2+8+String(l.n).length*3.4)/2}" y="-6" width="${l.t.length*4.2+8+String(l.n).length*3.4}" height="11" rx="5.5"/><text y="2.2" text-anchor="middle">${esc(l.t)} <tspan>${l.n}</tspan></text></g>`).join('');
- $('#iaSum',el).innerHTML=`<b>${L.length}</b>명${none?` · 지역 미정 ${none}명`:''}`;
+ $('#iaSum',el).innerHTML=`확정 <b>${L.length}</b>명${none?` · 지역 미정 ${none}명`:''} · 확정 전 <b>${side.length}</b>명`;
  iaView(el);
  if(anim){ const sp=springEase(220,14); $$('.ia-c',el).forEach((u,i)=>u.animate([{transform:'translateY(-14px) scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:120+Math.min(i,240)*6,fill:'backwards'}));
-  $$('.ia-lb',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:300,delay:300+i*30,fill:'backwards'})); }
+  $$('.ia-lb',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:300,delay:300+i*30,fill:'backwards'}));
+  $$('.ia-sc',el).forEach((b,i)=>b.animate([{transform:'translateX(18px) translateY(-6px)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:200+Math.min(i,60)*18,fill:'backwards'})); }
 }
 function iaWalk(el){
  $$('.ia-mv',el).forEach(g=>{ const P=IA.mv[g.dataset.mv]; if(!P) return; const x0=P[0][0], y0=P[0][1], seq=[...P,P[0]], hold=2400, kf=[], segs=[]; let T=0;
@@ -7831,14 +7855,16 @@ function iaWire(el,redraw){
  $$('.ia-ctl [data-z]',el).forEach(b=>b.onclick=()=>iaZoom(el,+b.dataset.z));
  st.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!e.metaKey&&IA.z===1&&e.deltaY>0) return; e.preventDefault(); const r=svg.getBoundingClientRect(); iaZoom(el,e.deltaY<0?1.25:.8,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height); },{passive:false});
  let drag=null, moved=0;
- st.onpointerdown=e=>{ if(e.target.closest('.ia-ctl')) return; drag={x:e.clientX,y:e.clientY,ix:IA.x,iy:IA.y}; moved=0; };
+ st.onpointerdown=e=>{ if(e.target.closest('.ia-ctl,.ia-side')) return; drag={x:e.clientX,y:e.clientY,ix:IA.x,iy:IA.y}; moved=0; };
  st.onpointermove=e=>{ if(drag){ const r=svg.getBoundingClientRect(), k=GEO.W/IA.z/r.width; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy)); if(IA.z>1&&moved>3){ st.classList.add('grab'); IA.x=drag.ix-dx*k; IA.y=drag.iy-dy*k; iaView(el); } }
+  const sc=e.target.closest('.ia-sc'); if(sc&&!drag){ const x=DB.insts.find(y=>y.id===sc.dataset.id); if(x){ const r=st.getBoundingClientRect(), ur=sc.getBoundingClientRect(); tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'지역 미정')} · ${esc(x.status||'신청')}</span>`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; } return; }
   const u=e.target.closest('.ia-c'); if(u!==st._hv){ if(st._hv){ const g0=st._hv.closest('.ia-mv'); g0&&g0._wk&&g0._wk.play(); $('#iaTrail',el)&&($('#iaTrail',el).innerHTML=''); } st._hv=u||null;
    if(u){ const g=u.closest('.ia-mv'); if(g&&g._wk){ g._wk.pause(); const P=IA.mv[g.dataset.mv]; $('#iaTrail',el).innerHTML=`<path class="ia-tr" d="M${[...P,P[0]].map(p=>p[0].toFixed(1)+','+(p[1]-3).toFixed(1)).join('L')}"/>${P.map(p=>`<circle class="ia-tp" cx="${p[0].toFixed(1)}" cy="${(p[1]-3).toFixed(1)}" r="1.6"/>`).join('')}`; } } }
   if(u&&!drag){ const x=DB.insts.find(y=>y.id===u.dataset.id); if(!x) return; const r=st.getBoundingClientRect(), ur=u.getBoundingClientRect();
    tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'')} · ${esc(x.status||'')}</span>${IA.mv[x.id]?`<em>${IA.mv[x.id].length}곳을 오가며 활동</em>`:''}`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; }
   else if(!u) tip.classList.remove('on'); };
  st.onpointerup=e=>{ st.classList.remove('grab'); const was=moved>4; drag=null; if(was) return;
+  const sc=e.target.closest('.ia-sc'); if(sc){ sc.animate([{transform:'none'},{transform:'translateY(-5px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.6,.5,1)'}); setTimeout(()=>isCard(sc.dataset.id,sc),120); return; }
   const u=e.target.closest('.ia-c'); if(u){ u.animate([{transform:'none'},{transform:'translateY(-4px) scale(1.25)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.6,.5,1)'}); setTimeout(()=>isCard(u.dataset.id,u),120); return; }
   const p=e.target.closest('[data-rg]'); if(p){ const k=p.dataset.rg; IS.rg=IS.rg===k?'':k; $$('.is-rg button',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rg===IS.rg))); redraw(); } };
  st.onpointerleave=()=>{ drag=null; st.classList.remove('grab'); tip.classList.remove('on'); if(st._hv){ const g0=st._hv.closest('.ia-mv'); g0&&g0._wk&&g0._wk.play(); st._hv=null; $('#iaTrail',el)&&($('#iaTrail',el).innerHTML=''); } };

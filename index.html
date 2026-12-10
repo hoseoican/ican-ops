@@ -3990,7 +3990,8 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 /* 강사 이력서 카드: 넓은 화면에서는 가로로 펼침 */
 @media (min-width:1200px){
  .is-pp{zoom:1.12;width:min(1440px,calc((100vw - 56px) / 1.12));display:grid;grid-template-columns:320px minmax(0,1.05fr) minmax(0,1fr);column-gap:18px;align-items:start;
-  grid-template-areas:"ph ph ph" "g1 sec sec" "g1 g2 g2" "cr pay dc" "pf pf pf"}
+  grid-template-areas:"ph ph ph" "g1 sec sec" "g1 g2 g2" "pi pay dc" "cr pay dc" "pf pf pf"}
+ .is-pi{grid-area:pi;margin-top:12px}.is-pp .is-pay,.is-pp .is-dc{align-self:stretch}
  .is-ph{grid-area:ph}.is-g1{grid-area:g1;grid-template-columns:1fr;gap:14px;padding:18px 0 0}.is-sec{grid-area:sec;margin-top:18px}.is-g2{grid-area:g2}
  .is-pay{grid-area:pay;margin-top:12px}.is-dc{grid-area:dc;margin-top:12px}.is-cr2{grid-area:cr;margin-top:12px}.is-pf{grid-area:pf}
  .is-mono{aspect-ratio:auto;height:104px;grid-auto-flow:column;justify-content:start;align-items:center;gap:16px;padding:0 20px}
@@ -4058,6 +4059,13 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 #piF .btn.xl{background:#1D6F42;border-color:#1D6F42}
 #piF .btn.pi-b{background:var(--card);border-color:var(--line2);color:var(--text)}
 #piF .hs-msg{grid-column:1/-1;margin:0}
+
+.is-pi{margin-top:12px}
+.is-pi h4{display:flex;align-items:center;gap:10px}.is-pi h4 .sp{flex:1}
+.is-pi .lnk{border:0;background:none;padding:2px 4px;font:inherit;font-size:12.5px;font-weight:700;color:var(--data);cursor:pointer}.is-pi .lnk:hover{text-decoration:underline}
+.pi-rows{gap:6px}.pi-rows div{grid-template-columns:96px minmax(0,1fr)!important;align-items:start}.pi-rows dt{padding-top:2px}
+.pi-v{font-variant-numeric:tabular-nums;word-break:break-all}
+.hs-dlg.pi-top{z-index:300}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6984,26 +6992,28 @@ async function paySave(m,btn){ const lab=btn.innerHTML; btn.disabled=true; btn.i
  finally{ btn.disabled=false; btn.innerHTML=lab; } }
 function payOpen(m,btn){ if(!(DB.ipay.months[m]||[]).some(r=>ipAmt(r)>0)){ toast('이 달은 강사비 줄이 없어요'); return; }
  if(PII){ paySave(m,btn); return; }
+ piiDlg({title:'강사비 지급 명세',go:'불러와서 엑셀 만들기',blank:'빈칸으로 만들기',done:()=>paySave(m,btn),skip:()=>paySave(m,btn)}); }
+function piiDlg(o){
  document.querySelector('.hs-dlg')?.remove();
- const w=document.createElement('div'); w.className='hs-dlg'; w.innerHTML=`<div class="hs-dlgb" role="dialog" aria-modal="true" aria-labelledby="piH"><div class="card-h"><h2 id="piH">강사비 지급 명세</h2><span class="sp"></span><button type="button" class="btn sm" id="piX">닫기</button></div>
+ const w=document.createElement('div'); w.className='hs-dlg pi-top'; w.innerHTML=`<div class="hs-dlgb" role="dialog" aria-modal="true" aria-labelledby="piH"><div class="card-h"><h2 id="piH">${esc(o.title)}</h2><span class="sp"></span><button type="button" class="btn sm" id="piX">닫기</button></div>
   <p class="pi-note">주민등록번호·주소·계좌는 서류 작성에서 이번에만 불러오고, 이 사이트에는 저장하지 않아요.</p>
   <form class="hs-lf" id="piF" autocomplete="off"><label>접속 구분<select id="piWho"><option value="">총괄 관리자</option><option value="rural">소외지역형 관리자</option></select></label>
   <label id="piNmL" hidden>관리자<select id="piNm"></select></label>
   <label>비밀번호<input type="password" id="piPw" autocomplete="current-password" required></label>
-  <p class="hs-msg" id="piMsg" role="alert"></p><div class="pi-acts"><button class="btn pi-b" type="button" id="piBlank">빈칸으로 만들기</button><button class="btn xl" type="submit">${ic('dl')}<span>불러와서 엑셀 만들기</span></button></div></form></div>`;
+  <p class="hs-msg" id="piMsg" role="alert"></p><div class="pi-acts">${o.blank?`<button class="btn pi-b" type="button" id="piBlank">${esc(o.blank)}</button>`:''}<button class="btn xl" type="submit">${ic('dl')}<span>${esc(o.go)}</span></button></div></form></div>`;
  document.body.appendChild(w); const bx=w.querySelector('.hs-dlgb');
  w.animate([{opacity:0},{opacity:1}],{duration:200,fill:'backwards'}); bx.animate([{opacity:0,transform:'translateY(14px) scale(.96)'},{opacity:1,transform:'none'}],springEase(260,22));
  const close=()=>{ w.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>w.remove(); };
- w.querySelector('#piX').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; w.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+ w.querySelector('#piX').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } });
  const f=w.querySelector('#piF'), who=f.querySelector('#piWho'), nmL=f.querySelector('#piNmL'), nm=f.querySelector('#piNm'), pw=f.querySelector('#piPw'), msg=f.querySelector('#piMsg'), sub=f.querySelector('button[type=submit]');
  try{ const v=localStorage.getItem('ican-hs-who'); if(v!=null) who.value=v; }catch(e){}
  const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k==='rural'), L=b?b.admins||[]:[]; nmL.hidden=who.value!=='rural'; nm.innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
  who.onchange=names; names(); if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
  setTimeout(()=>pw.focus(),60);
- w.querySelector('#piBlank').onclick=()=>{ close(); paySave(m,btn); };
+ w.querySelector('#piBlank')&&(w.querySelector('#piBlank').onclick=()=>{ close(); o.skip&&o.skip(); });
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; sub.disabled=true; sub.lastChild.textContent='불러오는 중…';
-  try{ const k=await piiLoad(pw.value,who.value,who.value==='rural'?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); paySave(m,btn); }
-  catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); sub.disabled=false; sub.lastChild.textContent='불러와서 엑셀 만들기'; pw.value=''; pw.focus(); } }; }
+  try{ const k=await piiLoad(pw.value,who.value,who.value==='rural'?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); }
+  catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); sub.disabled=false; sub.lastChild.textContent=o.go; pw.value=''; pw.focus(); } }; }
 VIEWS.report=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); bMigrate();
  const ms=bMonthsList(), now=ymd(TODAY).slice(0,7); if(!RP.m||!ms.includes(RP.m)) RP.m=[...ms].reverse().find(k=>k<now&&rpRows(k).length)||ms.find(k=>rpRows(k).length)||ms[0];
@@ -8070,6 +8080,12 @@ function isTown(bump,newcomer){
  if(newcomer){ const r=hit(newcomer); if(r){ const ring=document.createElementNS('http://www.w3.org/2000/svg','circle'); ring.setAttribute('cx',r.cx); ring.setAttribute('cy',r.cy); ring.setAttribute('r','4'); ring.setAttribute('class','is-ring'); $('#isRoads',st).appendChild(ring); ring.animate([{r:4,opacity:.9},{r:40,opacity:0}],{duration:1400,iterations:2,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>ring.remove(); } }
 }
 /* 이력서 카드: 이름을 누르면 그 자리에서 종이가 뽑혀 나오듯 열림 */
+const piMask=(s,last)=>{ let k=0; const d=dgt(s).length; return String(s||'').replace(/\d/g,c=>++k>d-last?c:'*'); };
+function piBox(x){ if(!PII) return `<div class="is-bx is-pi"><h4>인적사항</h4><button type="button" class="btn sm" id="piGet">${ic('link')}서류 작성에서 불러오기</button></div>`;
+ const P=piiOf(x.name,x.phone); if(!P) return `<div class="is-bx is-pi"><h4>인적사항</h4><p class="hw sm">서류 작성에 이 강사 정보가 없어요</p></div>`;
+ const rr=fmtRrn(P.rrn), rw=(t,full,mask)=>`<div><dt>${t}</dt><dd class="hw sm">${full?`<span class="pi-v" data-full="${esc(full)}">${esc(mask)}</span>`:'—'}</dd></div>`;
+ return `<div class="is-bx is-pi"><h4>인적사항 <span class="sp"></span><button type="button" class="lnk" id="piShow" aria-pressed="false">보기</button><button type="button" class="lnk" id="piDrop">화면에서 지우기</button></h4><dl class="is-rows pi-rows">
+  ${rw('주민등록번호',rr,rr.slice(0,8)+'******')}${rw('주소',P.addr,P.addr)}${rw('은행',P.bank,P.bank)}${rw('계좌번호',P.acct,piMask(P.acct,4))}${rw('예금주',P.holder||(P.acct?x.name:''),P.holder||(P.acct?x.name:''))}</dl></div>`; }
 function isCard(id,from){
  const x=DB.insts.find(y=>y.id===id); if(!x) return; const L=isList(), idx=L.findIndex(y=>y.id===id);
  const yrs=+x.years||0, all=FIELD_ORDER, fs=x.fields||[], asg=[x.f1,x.f2].filter(Boolean);
@@ -8088,6 +8104,7 @@ function isCard(id,from){
     <div class="h"><dt>MAJOR 전공</dt><dd class="hw">${esc(x.major||'—')}</dd></div><div class="h"><dt>DEGREE 학위</dt><dd class="hw">${esc(x.degree||'—')}</dd></div></dl>
    <div class="is-stamp is-${({신청:'new',검토:'rev',확정:'ok',보류:'hold'})[x.status]}">${esc(x.status)}</div>
   </div>
+  ${piBox(x)}
   <div class="is-sec"><span>INFORMATION</span></div>
   <div class="is-g2">
    <div class="is-bx"><h4>운영 가능 분야</h4>${radar}</div>
@@ -8123,6 +8140,9 @@ function isCard(id,from){
  document.addEventListener('keydown',key); bg.onclick=()=>close(); $('.is-x',wrap).onclick=()=>close(); setTimeout(()=>$('.is-x',wrap).focus({preventScroll:true}),50);
  $$('[data-to]',wrap).forEach(b=>b.onclick=()=>{ const nid=b.dataset.to; close(()=>isCard(nid,document.querySelector(`[data-open="${nid}"]`))); });
  $('#isEd',wrap).onclick=()=>close(()=>isEdit(id));
+ $('#piGet',wrap)&&($('#piGet',wrap).onclick=()=>piiDlg({title:'인적사항 불러오기',go:'불러오기',done:()=>close(()=>isCard(id))}));
+ $('#piShow',wrap)&&($('#piShow',wrap).onclick=e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed',String(on)); e.currentTarget.textContent=on?'가리기':'보기'; $$('.pi-v',wrap).forEach(v=>{ if(!v.dataset.mask) v.dataset.mask=v.textContent; v.textContent=on?v.dataset.full:v.dataset.mask; }); });
+ $('#piDrop',wrap)&&($('#piDrop',wrap).onclick=()=>{ piiClear(); toast('불러온 인적사항을 지웠어요'); close(()=>isCard(id)); });
  $('#isTk',wrap)&&($('#isTk',wrap).onchange=e=>{ DB.ipay.tax[x.name]=e.target.value; save(`${x.name} 선생님을 ${TAX_K[e.target.value]}로 바꿨어요`); close(()=>isCard(id)); });
  $$('[data-ipk]',wrap).forEach(a=>a.onclick=()=>{ IP.m=a.dataset.ipk; close(); });
  const ok=$('#isOk',wrap); if(ok) ok.onclick=()=>{ x.status='확정'; save(`${x.name} 선생님을 확정했어요`); const s=$('.is-stamp',wrap); s.className='is-stamp is-ok'; s.textContent='확정'; s.animate([{transform:'scale(2) rotate(-24deg)',opacity:0},{transform:'rotate(-12deg)',opacity:1}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'}); ok.remove(); refresh(); };

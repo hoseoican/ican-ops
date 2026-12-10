@@ -4011,7 +4011,7 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .ia-c{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 .6px .4px rgba(21,32,43,.25))}
 .ia-c:hover{filter:drop-shadow(0 0 1.2px #0B6E80) drop-shadow(0 1px .6px rgba(21,32,43,.3))}
 .ia-lb{pointer-events:none}.ia-lb rect{fill:rgba(255,255,255,.92);stroke:rgba(21,32,43,.08);stroke-width:.4}
-.ia-lb text{font-size:6.4px;font-weight:800;fill:var(--ink);font-family:"Noto Sans KR",sans-serif}.ia-lb tspan{fill:#0B6E80}
+.ia-lb text{font-size:8.6px;font-weight:800;fill:var(--ink);font-family:"Noto Sans KR",sans-serif}.ia-lb tspan{fill:#0B6E80}
 .ia-tip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 8px));pointer-events:none;display:grid;gap:1px;padding:8px 11px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(21,32,43,.16);font-size:12.5px;color:var(--ink3);opacity:0;transition:opacity .12s;white-space:nowrap}
 .ia-tip.on{opacity:1}.ia-tip b{font-size:14px;color:var(--ink)}
 .ia-ctl{position:absolute;right:12px;bottom:12px}
@@ -4030,18 +4030,18 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .ia-tip em{font-style:normal;font-size:11.5px;font-weight:800;color:#0B6E80}
 
 /* 강사 활동 지도: 지도는 작게 + 옆에 확정 전 강사 줄 */
-.ia-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);align-items:stretch}
+.ia-st{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:stretch}
 .ia-mw{position:relative;min-width:0;display:flex;align-items:center;justify-content:center}
-#iaSvg{max-width:600px;max-height:380px;margin:6px 0}
+#iaSvg{max-width:860px;max-height:560px;margin:6px 0}
 .ia-line:has(.ia-none){background:none}
 .ia-side{display:grid;align-content:start;gap:10px;padding:14px 14px 14px 0}
 .ia-q{padding:10px 12px 8px;border-radius:14px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(21,32,43,.06)}
-.ia-q h4{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13.5px;font-weight:900}
+.ia-q h4{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:15px;font-weight:900}
 .ia-q h4 em{font-style:normal;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--card2);color:var(--ink3)}
 .ia-q.q-new h4{color:#2C66B0}.ia-q.q-rev h4{color:#8A5A00}.ia-q.q-hold h4{color:#6B7A84}
-.ia-line{display:flex;flex-wrap:wrap;gap:1px 0;padding-bottom:4px;background:linear-gradient(transparent calc(100% - 3px),#D9E2E7 calc(100% - 3px)) bottom/100% 25px repeat-y}
-.ia-sc{width:20px;height:25px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 .6px .4px rgba(21,32,43,.25))}
-.ia-sc svg{display:block;width:20px;height:24px}
+.ia-line{display:flex;flex-wrap:wrap;gap:1px 0;padding-bottom:4px;background:linear-gradient(transparent calc(100% - 3px),#D9E2E7 calc(100% - 3px)) bottom/100% 38px repeat-y}
+.ia-sc{width:30px;height:37px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 .6px .4px rgba(21,32,43,.25))}
+.ia-sc svg{display:block;width:30px;height:36px}
 .ia-sc:hover{filter:drop-shadow(0 0 1.4px #0B6E80)}
 .ia-sc:focus-visible{outline:2px solid var(--data);outline-offset:1px;border-radius:4px}
 .ia-q.q-hold .ia-sc{opacity:.7}
@@ -7816,18 +7816,18 @@ function iaDraw(el,L,anim){
  $('#iaMapG',el).innerHTML=`<g class="ia-rgs">${GEO.regions.map(r=>{ const o=by[IA_RG(r.name)], c=o.L.length; return `<path d="${r.d}" data-rg="${esc(IA_RG(r.name))}" class="${c?'on':''} ${sel&&sel===IA_RG(r.name)?'sel':''}" style="--t:${c?0.12+0.5*c/mx:0}"/>`; }).join('')}</g><g class="ia-pv">${Object.values(GEO.prov).map(d=>`<path d="${d}"/>`).join('')}</g>`;
  const pts=[]; const hex=(n,sp)=>{ const out=[[0,0]]; for(let ring=1;out.length<n;ring++){ for(let side=0;side<6&&out.length<n;side++){ for(let s=0;s<ring&&out.length<n;s++){ const a1=Math.PI/3*side, a2=Math.PI/3*(side+2); out.push([sp*(ring*Math.cos(a1)+s*Math.cos(a2)),sp*(ring*Math.sin(a1)+s*Math.sin(a2))*.86]); } } } return out; };
  const lab=[];
- Object.values(by).forEach(({r,L:R})=>{ if(!R.length) return; const sp=Math.max(5.2,8.4-R.length/40), P=hex(R.length,sp);
+ Object.values(by).forEach(({r,L:R})=>{ if(!R.length) return; const sp=Math.max(7.6,12.2-R.length/30), P=hex(R.length,sp);
   R.forEach((x,i)=>pts.push({x,X:+r.cx+P[i][0],Y:+r.cy+P[i][1]+4}));
-  const top=Math.min(...P.map(p=>p[1])); lab.push({t:IA_RG(r.name),n:R.length,X:+r.cx,Y:+r.cy+top-9}); });
+  const top=Math.min(...P.map(p=>p[1])); lab.push({t:IA_RG(r.name),n:R.length,X:+r.cx,Y:+r.cy+top-15}); });
  /* 활동 지역이 두 곳 이상인 강사: 캐릭터 하나가 그 지역들의 자리를 오가며 걸어 다님 (각 지역에 자리는 잡아 둠) */
  const mv={}; pts.forEach(p=>{ (mv[p.x.id]=mv[p.x.id]||[]).push(p); });
  const one=Object.values(mv).map(P=>P[0]).sort((a,b)=>a.Y-b.Y);
  IA.mv=Object.fromEntries(Object.entries(mv).filter(([,P])=>P.length>1).map(([id,P])=>[id,P.map(p=>[p.X,p.Y])]));
  $('#iaChar',el).innerHTML=`<g id="iaTrail"></g>`+one.map((p,i)=>{ const x=p.x, h=bdHashI(x.id||x.name), sp=IA_SP[h%IA_SP.length], fur=IA_FUR[sp][(h>>>3)%IA_FUR[sp].length], f=(x.fields||[])[0]||x.f1||'';
-  const u=`<use href="#ia-${sp}" class="ia-c" data-id="${esc(x.id)}" x="${(p.X-5).toFixed(1)}" y="${(p.Y-12).toFixed(1)}" width="10" height="12" style="--a:${fur};--s:${isFC(f)};--d:${Math.min(i,240)}"/>`;
+  const u=`<use href="#ia-${sp}" class="ia-c" data-id="${esc(x.id)}" x="${(p.X-7.5).toFixed(1)}" y="${(p.Y-18).toFixed(1)}" width="15" height="18" style="--a:${fur};--s:${isFC(f)};--d:${Math.min(i,240)}"/>`;
   return IA.mv[x.id]?`<g class="ia-mv" data-mv="${esc(x.id)}">${u}</g>`:u; }).join('');
  iaWalk(el);
- $('#iaLab',el).innerHTML=lab.map(l=>`<g class="ia-lb" transform="translate(${l.X.toFixed(1)} ${l.Y.toFixed(1)})"><rect x="${-(l.t.length*4.2+8+String(l.n).length*3.4)/2}" y="-6" width="${l.t.length*4.2+8+String(l.n).length*3.4}" height="11" rx="5.5"/><text y="2.2" text-anchor="middle">${esc(l.t)} <tspan>${l.n}</tspan></text></g>`).join('');
+ $('#iaLab',el).innerHTML=lab.map(l=>`<g class="ia-lb" transform="translate(${l.X.toFixed(1)} ${l.Y.toFixed(1)})"><rect x="${-(l.t.length*5.6+10+String(l.n).length*4.6)/2}" y="-7.5" width="${l.t.length*5.6+10+String(l.n).length*4.6}" height="14" rx="7"/><text y="2.8" text-anchor="middle">${esc(l.t)} <tspan>${l.n}</tspan></text></g>`).join('');
  $('#iaSum',el).innerHTML=`확정 <b>${L.length}</b>명${none?` · 지역 미정 ${none}명`:''} · 확정 전 <b>${side.length}</b>명`;
  iaView(el);
  if(anim){ const sp=springEase(220,14); $$('.ia-c',el).forEach((u,i)=>u.animate([{transform:'translateY(-14px) scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:120+Math.min(i,240)*6,fill:'backwards'}));
@@ -7859,7 +7859,7 @@ function iaWire(el,redraw){
  st.onpointermove=e=>{ if(drag){ const r=svg.getBoundingClientRect(), k=GEO.W/IA.z/r.width; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy)); if(IA.z>1&&moved>3){ st.classList.add('grab'); IA.x=drag.ix-dx*k; IA.y=drag.iy-dy*k; iaView(el); } }
   const sc=e.target.closest('.ia-sc'); if(sc&&!drag){ const x=DB.insts.find(y=>y.id===sc.dataset.id); if(x){ const r=st.getBoundingClientRect(), ur=sc.getBoundingClientRect(); tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'지역 미정')} · ${esc(x.status||'신청')}</span>`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; } return; }
   const u=e.target.closest('.ia-c'); if(u!==st._hv){ if(st._hv){ const g0=st._hv.closest('.ia-mv'); g0&&g0._wk&&g0._wk.play(); $('#iaTrail',el)&&($('#iaTrail',el).innerHTML=''); } st._hv=u||null;
-   if(u){ const g=u.closest('.ia-mv'); if(g&&g._wk){ g._wk.pause(); const P=IA.mv[g.dataset.mv]; $('#iaTrail',el).innerHTML=`<path class="ia-tr" d="M${[...P,P[0]].map(p=>p[0].toFixed(1)+','+(p[1]-3).toFixed(1)).join('L')}"/>${P.map(p=>`<circle class="ia-tp" cx="${p[0].toFixed(1)}" cy="${(p[1]-3).toFixed(1)}" r="1.6"/>`).join('')}`; } } }
+   if(u){ const g=u.closest('.ia-mv'); if(g&&g._wk){ g._wk.pause(); const P=IA.mv[g.dataset.mv]; $('#iaTrail',el).innerHTML=`<path class="ia-tr" d="M${[...P,P[0]].map(p=>p[0].toFixed(1)+','+(p[1]-5).toFixed(1)).join('L')}"/>${P.map(p=>`<circle class="ia-tp" cx="${p[0].toFixed(1)}" cy="${(p[1]-5).toFixed(1)}" r="1.6"/>`).join('')}`; } } }
   if(u&&!drag){ const x=DB.insts.find(y=>y.id===u.dataset.id); if(!x) return; const r=st.getBoundingClientRect(), ur=u.getBoundingClientRect();
    tip.innerHTML=`<b>${esc(x.name)}</b><span>${esc((x.fields||[]).join(' · ')||'분야 미정')}</span><span>${esc(x.area||'')} · ${esc(x.status||'')}</span>${IA.mv[x.id]?`<em>${IA.mv[x.id].length}곳을 오가며 활동</em>`:''}`; tip.classList.add('on'); tip.style.left=(ur.left-r.left+ur.width/2)+'px'; tip.style.top=(ur.top-r.top)+'px'; }
   else if(!u) tip.classList.remove('on'); };

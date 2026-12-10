@@ -2857,7 +2857,9 @@ body.pgm-on .opc-wrap{z-index:360}
 .nav .grp{color:rgba(255,255,255,.72)}
 .nav-g.on>.nav-gb{color:#fff;background:rgba(255,255,255,.1)}
 .nav-gk>div{border-left-color:rgba(255,255,255,.35)}
-.nav a.sub{font-size:14.5px;padding:9px 12px}
+.nav a.sub{font-size:14.5px;padding:7px 12px}
+.nav{min-height:0}
+.nav .sep{margin:4px 0}
 .side-foot{margin-top:auto}
 .to-doc{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 10px;padding:14px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.28);transition:background .2s,transform .2s var(--ease-out)}
 .to-doc::after{content:"";position:absolute;right:10px;top:10px;width:46px;height:30px;background:radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.6px) 0 0/8px 8px;opacity:.6}
@@ -2868,6 +2870,8 @@ body.pgm-on .opc-wrap{z-index:360}
 .td-t{display:grid;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.35}
 .td-go{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:10px;background:#fff;color:#14808C;font-size:13px;font-weight:800}
 .td-go svg{width:14px;height:14px;margin:0;stroke:currentColor}
+.side-foot .to-doc{padding:12px 14px;gap:8px 10px}
+.side-foot .to-doc .td-go{width:auto;height:auto;white-space:nowrap}
 @media (min-width:861px){
 .app.mini .side-tg{transform:rotate(180deg)}
 /* 접힌 메뉴: 아이콘만 + 말풍선 */
@@ -4272,7 +4276,13 @@ function kitField(p){ const k=kitProgs().find(x=>x.p===p); if(k&&k.field) return
 /* ───────── 메뉴·라우팅 ───────── */
 const ROUTES=[
  {id:'dash',label:'현황 요약',icon:'home'},
- {grp:'bud',label:'예산·회계',icon:'won'},
+ {grp:'op',label:'운영',icon:'list'},
+ {id:'ops',label:'운영현황',icon:'list',parent:'op'},
+ {id:'prog',label:'프로그램',icon:'box',parent:'op'},
+ {id:'hsync',label:'운영 월별 현황',icon:'chart',parent:'op'},
+ {id:'cal',label:'수업 일정',icon:'cal',parent:'op'},
+ {id:'insts',label:'강사 현황',icon:'inst',parent:'op'},
+ {grp:'bud',label:'회계',icon:'won'},
  {id:'budget',label:'예산 현황',icon:'won',parent:'bud'},
  {id:'vouch',label:'달력',icon:'cal',parent:'bud'},
  {id:'ipay',label:'강사비 지급',icon:'inst',parent:'bud'},
@@ -4280,16 +4290,11 @@ const ROUTES=[
  {id:'bchg',label:'예산 변경',icon:'swap',parent:'bud'},
  {id:'close',label:'월별 현황',icon:'lock',parent:'bud'},
  {id:'report',label:'월별 결과보고',icon:'doc',parent:'bud'},
- {id:'hsync',label:'소외지역형 현황',icon:'chart'},
- {id:'cal',label:'수업 일정',icon:'cal'},
- {id:'insts',label:'강사 현황',icon:'inst'},
- {sep:true,label:'운영 자료'},
- {id:'ops',label:'운영현황',icon:'list'},
- {id:'prog',label:'프로그램',icon:'box'},
+ {sep:true,label:'공통'},
  {id:'task',label:'업무',icon:'task',cnt:()=>DB.tasks.filter(t=>!t.done&&t.due&&dday(t.due)<=3).length},
  {id:'docs',label:'강사 서류',icon:'doc',cnt:()=>DB.docs.filter(d=>d.status==='접수').length}
 ];
-const NAVOPEN={bud:true};
+const NAVOPEN={op:true,bud:true};
 function drawNav(){
  const cur=(location.hash.slice(1)||'budget');
  const link=r=>`<a href="#${r.id}" ${cur===r.id?'aria-current="page"':''} class="${r.parent?'sub':''}" data-tip="${r.label}">${ic(r.icon)}<span>${r.label}</span>${r.cnt&&r.cnt()?`<span class="cnt">${r.cnt()}</span>`:''}</a>`;

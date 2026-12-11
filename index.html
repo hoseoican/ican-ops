@@ -6605,21 +6605,25 @@ function ipOpsRow(o,k){ const ds=(o.dates||[]).filter(d=>d.slice(0,7)===k&&!(o.h
  return {days:ds,per,time:o.t1&&o.t2?`${o.t1} ~ ${o.t2}`:'',org:o.org,prog:o.prog}; }
 /* 운영현황 → 강사비 (달마다): 없는 줄은 추가, 출강일을 손대지 않은 줄은 운영현황 날짜로 맞춤 */
 const opMainName=o=>{ const x=(o.main||[]).map(id=>instById(id)).find(Boolean); return x?x.name:(o.inst||''); };
+/* 자동 줄은 강사가 배정된 학급만 (매칭 시트를 연결했으면 매칭 시트 학급만). 손대지 않은 빈 줄은 조건이 안 맞으면 지움 */
+const ipEligible=o=>!!opMainName(o)&&(!mtOn()||!!o.match);
+const ipUntouched=r=>!r.name&&!r.paid&&!r.date&&!r.note&&!r.daysEdited&&!r.timeEdited;
 function ipAutoFill(){ const ms=bMonthsList(); let changed=false;
+ Object.keys(DB.ipay.months).forEach(k=>{ const R=DB.ipay.months[k], keep=R.filter(r=>{ if(r.ops==null||!ipUntouched(r)) return true; const o=DB.ops.find(x=>x.no===r.ops); return !!(o&&ipEligible(o)); }); if(keep.length!==R.length){ DB.ipay.months[k]=keep; changed=true; } });
  ms.forEach(k=>{ const skip=DB.ipay.skip[k]||[];
-  DB.ops.forEach(o=>{ const base=ipOpsRow(o,k); if(!base) return; const R=ipRows(k), mine=R.filter(r=>r.ops===o.no);
+  DB.ops.forEach(o=>{ const base=ipOpsRow(o,k); if(!base) return; if(!ipEligible(o)&&!ipRows(k).some(r=>r.ops===o.no)) return; const R=ipRows(k), mine=R.filter(r=>r.ops===o.no);
    if(!mine.length){ if(skip.includes(o.no)) return; const prev=ms.slice(0,ms.indexOf(k)).reverse().map(x=>(DB.ipay.months[x]||[]).find(r=>r.ops===o.no&&r.role==='주강사')).find(Boolean);
     R.push({id:uid(),ops:o.no,name:prev?prev.name:(opMainName(o)),role:'주강사',org:base.org,prog:base.prog,days:base.days,per:base.per,time:base.time,unit:prev?prev.unit:DB.ipay.rate.주강사,paid:false,date:'',note:''}); changed=true; return; }
    mine.forEach(r=>{ if(!r.name&&r.role==='주강사'){ const nm=opMainName(o); if(nm){ r.name=nm; changed=true; } } if(r.daysEdited) return; const d=base.days.join(',')!==(r.days||[]).join(',')||r.per!==base.per||(!r.timeEdited&&r.time!==base.time); if(d){ r.days=base.days; r.per=base.per; if(!r.timeEdited) r.time=base.time; changed=true; } }); });
   if(!(DB.ipay.months[k]||[]).length) delete DB.ipay.months[k]; });
  if(changed){ ipaySync(); save(); } }
 function ipaySync(){
- Object.keys(DB.ipay.months).forEach(k=>{ const R=DB.ipay.months[k], tot=R.reduce((s,r)=>s+ipAmt(r),0); let b=DB.budget.find(x=>x.auto===`ipay:${k}`);
+ Object.keys(DB.ipay.months).forEach(k=>{ const R=(DB.ipay.months[k]||[]).filter(r=>r.name), tot=R.reduce((s,r)=>s+ipAmt(r),0); let b=DB.budget.find(x=>x.auto===`ipay:${k}`);
   if(!tot){ if(b) DB.budget.splice(DB.budget.indexOf(b),1); return; }
   const last=new Date(+k.slice(0,4),+k.slice(5),0), names=new Set(R.map(r=>r.name).filter(Boolean)).size, ses=R.reduce((s,r)=>s+ipSes(r),0);
   const v={auto:`ipay:${k}`,bm:'sup-inst',item:'강사비',when:dFmt(last),desc:`${ymLabel(k)} 강사비 (${names||R.length}명 · ${ses}차시)`,payee:'',unit:tot,cnt:1,amt:tot,done:R.length>0&&R.every(r=>r.paid),note:'강사비 화면에서 연동'};
   if(b) Object.assign(b,v); else DB.budget.push({...v,paid:'',doc:false}); });
- DB.budget.filter(b=>String(b.auto||'').startsWith('ipay:')&&!(DB.ipay.months[b.auto.slice(5)]||[]).length).forEach(b=>DB.budget.splice(DB.budget.indexOf(b),1)); }
+ DB.budget.filter(b=>String(b.auto||'').startsWith('ipay:')&&!(DB.ipay.months[b.auto.slice(5)]||[]).some(r=>r.name)).forEach(b=>DB.budget.splice(DB.budget.indexOf(b),1)); }
 function kitSync(){ const tot=kitUsed(); let b=DB.budget.find(x=>x.auto==='kit');
  if(!tot){ if(b) DB.budget.splice(DB.budget.indexOf(b),1); return; }
  const v={auto:'kit',bm:'sup-mat',item:'재료구입비',when:b&&b.when||'27.01.',desc:`교구비 신청 합계 (${DB.kit.length}건)`,payee:'',unit:tot,cnt:1,amt:tot,note:'교구비 화면에서 연동'};

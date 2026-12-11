@@ -4071,6 +4071,38 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .is-t td.pi-ad{min-width:200px;white-space:normal}
 .is-t td.pi-no{color:var(--mute2);font-size:12.5px}
 .pi-e{color:var(--mute2)}
+
+.bd-fig{height:330px}
+.bd-dnl{stroke-width:3.4}.bd-all{stroke-width:3;opacity:.7}
+.bd-dots circle{fill:#fff;stroke:#17966A;stroke-width:2}
+.bd-endt{font-size:13px;font-weight:700;font-family:var(--num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.bd-endt.a{fill:#127A56}.bd-endt.d{fill:var(--mute)}
+.bd-pacet{font-size:11.5px;fill:var(--mute2);font-weight:600}
+.bd-ax text{font-size:12px}
+.bd-mol{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--text);text-decoration:none;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+.bd-mol svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute2);transition:transform .2s var(--ease-out)}
+.bd-mol:hover svg{transform:translateX(3px);color:var(--text)}.bd-mol:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.pe-h,.pe-r{display:grid;grid-template-columns:minmax(150px,1.3fr) 104px 78px 56px 70px 112px minmax(140px,1.6fr) 30px;gap:6px;align-items:center}
+.pe-h{font-size:12px;font-weight:700;color:var(--mute);padding:10px 13px 6px;border-bottom:1px solid var(--line);margin-right:4px}
+.pe-r input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13.5px;background:var(--card);color:var(--text);min-width:0}
+.pe-r input[type=number]{text-align:right;font-family:var(--num)}
+.pe-r output{text-align:right;font-weight:700;font-size:13.5px}
+.pe-x{border:0;background:none;color:var(--mute2);cursor:pointer;padding:4px;border-radius:6px}.pe-x:hover{color:#C2410C;background:#FFF1EC}.pe-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pe-it{display:grid;gap:5px;padding:8px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 50%,var(--card))}
+.pe-ih{display:flex;align-items:center;gap:10px}.pe-ih input{flex:1;min-width:0;padding:6px 9px;border:1px solid transparent;border-radius:8px;font:inherit;font-weight:700;font-size:14px;background:transparent;color:var(--text)}.pe-ih input:hover,.pe-ih input:focus{border-color:var(--line);background:var(--card)}
+.pe-ih b{font-size:14px}
+.pe-list{max-height:58vh}
+.pv-w{max-height:64vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.pv-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.pv-t th,.pv-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.pv-t thead th{position:sticky;top:0;background:#EEF4F7;font-size:12.5px;color:var(--mute);z-index:1;white-space:nowrap}
+.pv-t .r{text-align:right}.pv-t .num{font-variant-numeric:tabular-nums}
+.pv-g{background:color-mix(in srgb,var(--c) 8%,var(--card));border-right:1px solid var(--line);font-weight:700;white-space:nowrap;box-shadow:inset 3px 0 0 var(--c)}
+.pv-g small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.pv-n{font-weight:600;white-space:nowrap}.pv-a{font-weight:700}.pv-d{color:var(--mute);font-size:13px;min-width:200px}
+.pv-s th,.pv-s td{background:#F5F7F9;font-weight:700}
+.pv-t tfoot th,.pv-t tfoot td{background:#E9F5EF;font-weight:800;font-size:14.5px;position:sticky;bottom:0}
+.pv-t th[colspan]{text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5147,7 +5179,7 @@ function opBatchDialog(){
   <p class="dlg-err" id="dErr" role="alert"></p>`,
   `<button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">등록</button>`);
  $('#b-org').addEventListener('change',()=>{ const ex=DB.ops.filter(x=>x.org===$('#b-org').value.trim()).pop(); if(ex){ ['ct:contact','tel:tel','mob:mobile','mail:email'].forEach(kv=>{ const [a,b]=kv.split(':'), el=$('#b-'+a); if(el&&!el.value) el.value=ex[b]||''; }); if(ex.city&&!$('#b-city').value) $('#b-city').value=ex.city; } });
- $('#dlg').classList.add('wide'); $('#dlg').addEventListener('close',()=>$('#dlg').classList.remove('wide'),{once:true});
+ dlgWide();
  const box=$('#b-rows'); const getNotes=notesBind('b',[]);
  const rowHTML=(r,i)=>`<div class="ob-r" data-i="${i}" style="--fc:${FIELD_LINE[fieldOf(r.prog)]||'#8A99A3'}"><span class="ob-n num">${i+1}</span>
    <div class="ob-g">
@@ -6018,14 +6050,14 @@ VIEWS.budget=(el)=>{
    <div class="bd-hl"><span class="bd-lb" id="bdHT"><i>${ic('won')}</i>남은 예산</span><div class="odo bd-big" id="bdLeft"></div>
     <p class="bd-of">총 편성 <b class="num">${n(T.amt)}</b>원</p>
     <div class="bd-chips"><span class="bd-c dn"><i></i>집행 완료 <b class="num">${n(T.done)}</b>원</span><span class="bd-c pl"><i></i>지출 예정 <b class="num">${n(T.plan)}</b>원</span>${T.none?`<span class="bd-c no"><i></i>비목 미지정 <b class="num">${n(T.none)}</b>원</span>`:''}</div>
-    <div class="bd-ha"><button type="button" class="btn a" id="bdAdd">${ic('plus')}지출 등록</button><button type="button" class="btn" id="bdPlan">${ic('edit')}편성표 수정</button></div></div>
-   <div class="bd-mo"><div class="bd-moh"><b>월별 지출</b><span class="bd-mop num" id="bdMoP"></span></div><div class="bd-mob" id="bdMo"></div></div>
+    <div class="bd-ha"><button type="button" class="btn a" id="bdAdd">${ic('plus')}지출 등록</button><button type="button" class="btn" id="bdPlanV">${ic('doc')}편성표</button><button type="button" class="btn" id="bdPlan">${ic('edit')}편성표 수정</button></div></div>
+   <div class="bd-mo"><div class="bd-moh"><a class="bd-mol" href="#close">월별 지출${ic('r')}</a><span class="bd-mop num" id="bdMoP"></span></div><div class="bd-mob" id="bdMo"></div></div>
   </section>
   ${(()=>{ bMigrate(); const miss=[], now=ymd(TODAY).slice(0,7), F=xcFeed(), mp=Object.keys(F).filter(k=>k.startsWith(now)).flatMap(k=>F[k]).filter(x=>x.t!=='use'&&!x.done), open=bMonthsList().filter(k=>k<now&&!isClosed(k)&&monthStat(k).n), sum=L=>L.reduce((q,x)=>q+(+x.amt||0),0);
    return `<nav class="ac-todo" aria-label="회계 할 일"><a href="#vouch"><i>${ic('cal')}</i><span>${+now.slice(5)}월 사용</span><b class="num">${man(DB.budget.filter(b=>bMonth(b)===now).reduce((q,b)=>q+(+b.amt||0),0))}</b><em>지출 달력 보기</em></a><a href="#vouch" class="${mp.length?'w':''}" data-vtab="plan"><i>${ic('cal')}</i><span>${+now.slice(5)}월 지급 예정</span><b class="num">${mp.length}건</b><em class="num">${man(sum(mp))}원</em></a><a href="#close" class="${open.length?'w':''}"><i>${ic('lock')}</i><span>마감 안 한 지난 달</span><b class="num">${open.length}달</b><em>${open.length?open.map(k=>+k.slice(5)+'월').join(', '):'모두 마감'}</em></a><a href="#bchg"><i>${ic('swap')}</i><span>예산 변경</span><b class="num">${DB.bchg.length}건</b><em>${DB.bchg.length?'이력 보기':'변경 없음'}</em></a></nav>`; })()}
   <section class="card bd-strip-c" aria-labelledby="bdST"><div class="card-h"><h2 id="bdST">비목별 편성 비중</h2><span class="sp"></span><div class="bd-leg">${BSEC.map(s=>`<span><i style="background:${s.c}"></i>${s.s}</span>`).join('')}<span><i class="h"></i>사용</span></div></div>
    <div class="bd-strip" id="bdStrip">${items.map((it,i)=>{ const st=bmStat(it), sc=secOf(it.sec), w=T.amt?it.amt/T.amt*100:0; return `<button type="button" class="bd-seg" data-bm="${it.id}" style="--g:${w.toFixed(3)};--c:${sc.c};--f:${Math.min(1,st.pct)};--i:${i}" aria-label="${esc(it.name)} 편성 ${n(it.amt)}원, 남은 ${n(st.left)}원"><span class="bd-sf"><svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q15 0 30 6T60 6T90 6T120 6V12H0z"/></svg></span>${w>6?`<span class="bd-sn">${esc(it.name)}</span><span class="bd-sv num">${man(it.amt)}</span>`:''}</button>`; }).join('')}</div></section>
-  <section class="card bd-burn" aria-labelledby="bdBT"><div class="card-h"><h2 id="bdBT">누적 지출 흐름</h2><div class="seg slide bd-zm" role="tablist" aria-label="눈금"><i class="seg-th" aria-hidden="true"></i><button type="button" role="tab" class="seg-b" data-z="1" aria-selected="${BG.zoom!==false}">지출 확대</button><button type="button" role="tab" class="seg-b" data-z="0" aria-selected="${BG.zoom===false}">편성 기준</button></div><span class="sp"></span><div class="bd-leg"><span><i style="background:var(--ink)"></i>집행 완료</span><span><i class="dash"></i>지출 예정 포함</span><span><i class="pace"></i>고르게 쓸 때</span></div></div><div class="bd-fig" id="bdBurn"></div></section>
+  <section class="card bd-burn" aria-labelledby="bdBT"><div class="card-h"><h2 id="bdBT">누적 지출 흐름</h2><div class="seg slide bd-zm" role="tablist" aria-label="눈금"><i class="seg-th" aria-hidden="true"></i><button type="button" role="tab" class="seg-b" data-z="1" aria-selected="${BG.zoom!==false}">지출 확대</button><button type="button" role="tab" class="seg-b" data-z="0" aria-selected="${BG.zoom===false}">편성 기준</button></div><span class="sp"></span><div class="bd-leg"><span><i style="background:var(--ink)"></i>집행 완료</span><span><i class="dash"></i>지출 예정 포함</span><span id="bdLegP"><i class="pace"></i>고르게 쓸 때</span></div></div><div class="bd-fig" id="bdBurn"></div></section>
   <section class="card bd-secs" aria-labelledby="bdGT"><div class="card-h"><h2 id="bdGT">구분별 남은 예산</h2></div><div id="bdSecs">${BSEC.map((s,i)=>{ const L=items.filter(x=>x.sec===s.k), a=L.reduce((q,x)=>q+x.amt,0), u=L.reduce((q,x)=>q+bmStat(x).used,0), d=L.reduce((q,x)=>q+bmStat(x).done,0); return `<div class="bd-sr" style="--c:${s.c};--i:${i}"><div class="bd-srh"><b>${s.s}</b><span>${s.g!==s.s?esc(s.g):''}</span><span class="sp"></span><em class="num">${n(a-u)}</em><small>/ ${man(a)}</small></div><div class="bd-sb"><i class="pl" style="--w:${a?Math.min(100,u/a*100):0}%"></i><i class="dn" style="--w:${a?Math.min(100,d/a*100):0}%"></i></div></div>`; }).join('')}</div></section>
   <div class="bd-grid" id="bdGrid">${BSEC.map(s=>{ const L=items.filter(x=>x.sec===s.k); if(!L.length) return ''; return `<h3 class="bd-gh" style="--c:${s.c}"><i></i>${s.s}${s.g!==s.s?`<small>${esc(s.g)}</small>`:''}</h3>${L.map(it=>{ const st=bmStat(it), stt=bState(st.pct); return `<article class="bd-card ${stt}" data-bm="${it.id}" style="--c:${s.c}" tabindex="0" role="button" aria-label="${esc(it.name)} 자세히 보기, 남은 ${n(st.left)}원">
     <div class="bd-ch"><span class="bd-ic">${bIcon(it.id,it.sec)}</span><b>${esc(it.name)}</b><span class="bd-st ${stt}"><i></i>${bStateL[stt]}</span></div>
@@ -6053,7 +6085,7 @@ VIEWS.budget=(el)=>{
   setTimeout(()=>{ bAnimGauge(c.querySelector('.bd-gw'),0); $$('.bd-bul i',c).forEach(x=>x.style.width=x.style.getPropertyValue('--w')); const b=c.querySelector('.bd-left b'); bRoll(b,+b.dataset.from,+b.dataset.to,1100); },i*40+120); }),{threshold:.25});
  $$('.bd-card',el).forEach((c,i)=>{ c.dataset.k=i%4; bPrime(c.querySelector('.bd-gw')); BG.io.observe(c); c.onclick=()=>bmOpen(c.dataset.bm,c); c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); bmOpen(c.dataset.bm,c); } };
   c.onmouseenter=()=>{ const ic2=c.querySelector('.bd-ic'); ic2&&ic2.animate([{transform:'none'},{transform:'translateY(-4px) rotate(-8deg)'},{transform:'translateY(0) rotate(4deg)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.3,1.4,.5,1)'}); }; });
- $('#bdAdd').onclick=()=>budDialog(null,null); $('#bdPlan').onclick=planDialog; $$('[data-vtab]',el).forEach(x=>x.onclick=()=>{ VC.tab=x.dataset.vtab; });
+ $('#bdAdd').onclick=()=>budDialog(null,null); $('#bdPlan').onclick=planDialog; $('#bdPlanV').onclick=planView; $$('[data-vtab]',el).forEach(x=>x.onclick=()=>{ VC.tab=x.dataset.vtab; });
  segInit($('.bd-seg2',el),k=>{ BG.sec=k; bLog(); },'s');
  $('#bdQ').oninput=e=>{ BG.q=e.target.value; bLog(); };
  $('#bdCsv').onclick=()=>csv('예산_지출기록',['결의번호','비목','구분','사용날짜','사용일수','주요내용','입금자명','거래처','집행방법','단가','차시','횟수(인원)','지출금액','증빙','완료','비고'],DB.budget.map(b=>{ const it=bmOf(b.bm); return [b.vno||'',it?it.name:'',it?secOf(it.sec).s:'',bDays(b).join(', '),bDays(b).length,b.desc,b.payee,bVendName(b),bMethod(b),b.unit,+b.ses||'',b.cnt,b.amt,bEvOK(b)?'갖춤':'미비: '+bMiss(b).join('/'),b.done?'O':'',b.note]; }));
@@ -6091,7 +6123,7 @@ function bMonths(){ const box=$('#bdMo'); if(!box) return; const ms=bMonthsList(
  const set=i=>{ $$('.bd-mb',box).forEach((b,j)=>b.classList.toggle('on',j===i)); $('#bdMoP').textContent=`${ms[i].slice(2).replace('-','.')} · ${n(v[i])}원`; };
  set(lit);
  $$('.bd-mb i',box).forEach((x,i)=>x.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:springEase(160,12).duration,easing:springEase(160,12).easing,delay:300+i*40,fill:'backwards'}));
- $$('.bd-mb',box).forEach(b=>{ b.onmouseenter=b.onfocus=()=>set(+b.dataset.i); b.onclick=()=>bMonthOpen(ms[+b.dataset.i],b); }); box.onmouseleave=()=>set(lit); }
+ $$('.bd-mb',box).forEach(b=>{ b.onmouseenter=b.onfocus=()=>set(+b.dataset.i); b.onclick=()=>{ CL_OPEN=ms[+b.dataset.i]; location.hash='#close'; }; }); box.onmouseleave=()=>set(lit); }
 /* 누적 지출 흐름: 한 축(원). 선은 바닥에서 스프링처럼 튀어 올라 자리 잡고, 마우스를 따라 점이 스프링으로 따라감 */
 function bBurn(){ const box=$('#bdBurn'); if(!box) return; const T=bgTotals(), ms=bMonthsList(), first=ms[0];
  const cum=f=>ms.map(k=>DB.budget.filter(b=>f(b)&&(monthKey(b.when)||first)<=k).reduce((q,b)=>q+(+b.amt||0),0));
@@ -6102,12 +6134,14 @@ function bBurn(){ const box=$('#bdBurn'); if(!box) return; const T=bgTotals(), m
  const smooth=(pts)=>{ if(pts.length<2) return pts.length?`M${pts[0][0]} ${pts[0][1]}`:''; let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`; for(let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x1,y1]=pts[i], cx=(x0+x1)/2; d+=`C${cx.toFixed(1)} ${y0.toFixed(1)} ${cx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; } return d; };
  const shell=()=>{ G=geo(); const {W,H,pl,pr,pt,pb,X,Y}=G; if(W<50) return false; const tp=G.top, ticks=[0,.25,.5,.75,1].map(k=>k*tp), small=W<520;
   box.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="누적 지출, 총 편성 ${n(T.amt)}원 중 ${n(al[al.length-1]||0)}원"><defs><linearGradient id="bdAg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17966A" stop-opacity=".28"/><stop offset="1" stop-color="#17966A" stop-opacity="0"/></linearGradient></defs>
-   <g class="bd-ax">${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${pl-8}" y="${Y(t)+4}" text-anchor="end">${man(t)}</text>`).join('')}${ms.map((k,i)=>(small?i%3===0:(ms.length<14||i%2===0))?`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${k.slice(2).replace('-','.')}</text>`:'').join('')}</g>
+   <g class="bd-ax">${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${pl-8}" y="${Y(t)+4}" text-anchor="end">${man(t)}</text>`).join('')}${ms.map((k,i)=>(small?i%3===0:(W>=560||ms.length<14||i%2===0))?`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${k.slice(2).replace('-','.')}</text>`:'').join('')}</g>
    ${ni>=0?`<line class="bd-now" x1="${X(ni)}" x2="${X(ni)}" y1="${pt}" y2="${H-pb}"/><text class="bd-nowt" x="${X(ni)+6}" y="${pt+12}">오늘</text>`:''}
-   <clipPath id="bdClip"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></clipPath><path class="bd-pace" clip-path="url(#bdClip)" d="M${X(0)} ${Y(0)}L${X(ms.length-1)} ${Y(T.amt)}"/>
+   ${G.top===T.amt?`<path class="bd-pace" d="M${X(0)} ${Y(0)}L${X(ms.length-1)} ${Y(T.amt)}"/><text class="bd-pacet" x="${X(ms.length-1)-4}" y="${Y(T.amt)+16}" text-anchor="end">고르게 쓸 때 ${man(T.amt)}</text>`:''}
    <path class="bd-area" id="bdA"/><path class="bd-all" id="bdAl"/><path class="bd-dnl" id="bdDl"/>
    <line class="bd-scr" id="bdScr" y1="${pt}" y2="${H-pb}" x1="-10" x2="-10"/><circle class="bd-sd" id="bdSd" r="6" cx="-20" cy="-20"/>
    ${ni>=0?`<circle class="bd-ring" id="bdRg" r="5"/>`:''}
+   <g class="bd-dots" id="bdDots">${al.slice(0,K+1).map((v,i)=>`<circle r="3.2" cx="${X(i)}" cy="${Y(v)}"/>`).join('')}</g>
+   ${(()=>{ const ea=al[K]||0, ed=dn[K]||0, xr=X(K), al2=xr>W-pr-110?'end':'start', dx=al2==='end'?-10:10, ya=Y(ea), yd=Y(ed), gap=Math.abs(yd-ya)<20, low=gap&&Math.max(ya,yd)+18>H-pb-2, top0=Math.min(ya,yd), yA=low?top0-26:gap?ya-10:ya+4, yD=low?top0-8:gap?yd+16:yd+4; return `<text class="bd-endt a" x="${xr+dx}" y="${yA}" text-anchor="${al2}">예정 포함 ${man(ea)}</text>${ed!==ea||!ea?`<text class="bd-endt d" x="${xr+dx}" y="${yD}" text-anchor="${al2}">집행 ${ed?man(ed):'0'}</text>`:''}`; })()}
    <rect class="bd-hit" id="bdHit" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></svg><div class="bd-tip" id="bdTip"></div>`; return true; };
  const paint=(p)=>{ const {X,Y,H,pb}=G; const P1=dn.slice(0,K+1).map((v,i)=>[X(i),Y(v*p[i])]), P2=al.slice(0,K+1).map((v,i)=>[X(i),Y(v*p[i])]);
   $('#bdDl').setAttribute('d',smooth(P1)); $('#bdAl').setAttribute('d',smooth(P2)); $('#bdA').setAttribute('d',smooth(P1)+`L${X(K)} ${Y(0)}L${X(0)} ${Y(0)}Z`);
@@ -6127,7 +6161,7 @@ function bBurn(){ const box=$('#bdBurn'); if(!box) return; const T=bgTotals(), m
    tip.innerHTML=`<b>${ms[i].replace('-','년 ')}월</b><span><i class="d"></i>집행 완료<em class="num">${n(dn[i])}</em></span><span><i class="a"></i>예정 포함<em class="num">${n(al[i])}</em></span><span><i></i>남은 예산<em class="num">${n(T.amt-al[i])}</em></span>`;
    tip.style.transform=`translate(${Math.min(G.W-190,Math.max(0,tx+14))}px,${Math.max(0,ty-90)}px)`; if(!raf) raf=requestAnimationFrame(loop); };
   hit.onpointerleave=()=>{ on=false; box.classList.remove('scr'); }; };
- const draw=(anim)=>{ if(!shell()) return; if(anim) springIn(); else paint(ms.map(()=>1)); scrub(); };
+ const draw=(anim)=>{ if(!shell()) return; const lp=$('#bdLegP'); if(lp) lp.style.display=G.top!==T.amt?'none':''; if(anim){ springIn(); $$('#bdDots circle,.bd-endt',box).forEach((c,i)=>c.animate([{opacity:0},{opacity:1}],{duration:260,delay:500+i*30,fill:'backwards'})); } else paint(ms.map(()=>1)); scrub(); };
  draw(true); if(BG.ro) BG.ro.disconnect(); let w0=box.clientWidth; BG.ro=new ResizeObserver(()=>{ if(Math.abs(box.clientWidth-w0)<2) return; w0=box.clientWidth; clearTimeout(BG.rt); BG.rt=setTimeout(()=>draw(false),140); }); BG.ro.observe(box); }
 /* 월 상세: 막대를 누르면 그 달 지출이 비목별로 펼쳐짐 */
 function bMonthOpen(k,src){ if($('#bmW')) return; const first=bMonthsList()[0], L=DB.budget.map((b,i)=>({...b,i})).filter(b=>(monthKey(b.when)||first)===k||(k===first&&(monthKey(b.when)||first)<first));
@@ -6209,14 +6243,75 @@ function budDialog(i,bm,when){
   if(location.hash==='#budget'&&it&&delta>0) BG.last={bm:bmv,amt:delta,done:v.done}; refresh(); };
  if(!isNew&&!LOCK) $('#dDel').onclick=confirmBtn($('#dDel'),()=>{ DB.budget.splice(i,1); save('지출을 삭제했어요'); closeDlg(); refresh(); });
 }
+/* ───────── 2027 예산 편성표(세부 줄): 단가 × 건(차시) × 월 × 명(학급) = 예산 ───────── */
+const BPLAN27={
+ 'prep-expert':[['외부전문가 활용비(개발)',200000,4,1,40,'7분야*3개프로그램*40차시'],['외부전문가 활용비(고도화)',100000,12,1,40,'7분야*3개프로그램*40차시'],['외부전문가 활용비(모니터링)',200000,9,1,10,'7분야*10회'],['외부전문가 활용비(성과분석)',400000,7,1,2,'7분야*2회(상반기, 하반기)'],['외부전문가 활용비(강사연수개발)',100000,5,1,10,'5프로그램*10차시'],['외부전문가 활용비(강사연수강의)',100000,25,5,1,'25프로그램*5회']],
+ 'prep-meet':[['회의비(일반)',30000,10,33,1,'4회*15개월*4명'],['회의비(행사개최비)',1600000,1,1,2,'2회(행사용역)']],
+ 'prep-print':[['인쇄·복사비',20000,4,1,30,'강사 연수, 홍보 등 책자 인쇄비']],
+ 'prep-rent':[['시설·장비임차비',200000,4,1,2,'4시간*2회']],
+ 'sup-inst':[['주강사료',50000,5900,1,1,'7200-1440=5760'],['보조강사료',25000,1000,1,1,'']],
+ 'sup-trip':[['강사여비',20000,20,1,40,'']],
+ 'sup-fee':[['제세공과금, 수수료',3000000,1,1,1,'프로그램 공급 관련 보험료 등']],
+ 'sup-mat':[['재료구입비',1800,7200,20,1,'교재·교구비, 교구재 관리 용역비 등']],
+ 'sup-rent':[['시설·장비임차비',44000,10,5,10,'노트북, 범용 교구 등 임차비']],
+ 'sup-print':[['인쇄·복사비',20000,10,1,20,'수업용 자료, 책자 인쇄비']],
+ 'sup-post':[['우편요금·택배비',1200000,1,1,1,'장비, 교·구재 등 프로그램 운영에 필요한 물품 배송비용']],
+ 'sup-etc':[['기타 공급비',0,1,10,20,'AI코스웨어 등 SW활용 구독비 등']],
+ 'mg-pay':[['내부인건비(인건비)',3200000,1,14,1,'사업 참여인력 인건비, 수당'],['내부인건비(인건비)',3200000,1,12,1,''],['내부인건비(인건비)',3200000,1,12,1,''],['내부인건비(인건비)',2800000,1,7,1,'']],
+ 'mg-part':[['내부인건비(수당)',40000000,1,1,1,'']],
+ 'mg-trip':[['출장비',60000,30,1,2,'사업 참여인력 출장비']],
+ 'mg-etc':[['기타(사무용품비)',1905000,1,1,1,''],['기타(일용직활용비)',11000,245,1,1,'일용직활용비, 사무용품비 등']],
+ 'ind':[['간접비',47000000,1,1,1,'지원인력인건비, 기관공통경비, 기반시설·장비구축·운영비, 비품비 등']]
+};
+const BPLAN27_NEW={'sup-etc':{sec:'supply',name:'기타 공급비',after:'sup-post'}}, BPLAN27_NAME={'mg-pay':'내부인건비','mg-part':'내부인건비(수당)'};
+const prAmt=r=>(+r.unit||0)*(+r.cnt||0)*(+r.mon||0)*(+r.ppl||0);
+function planItemSync(it){ if(!Array.isArray(it.rows)||!it.rows.length) return; it.rows.forEach(r=>r.amt=prAmt(r)); it.amt0=it.rows.reduce((s,r)=>s+r.amt,0);
+ it.basis=it.rows.map(r=>`${r.sub||it.name} ${n(+r.unit||0)}원 × ${n(+r.cnt||0)}건 × ${+r.mon||0}월 × ${+r.ppl||0}명 = ${n(r.amt)}원${r.note?` · ${r.note}`:''}`); }
+function planMig(){ DB.mig=DB.mig||{}; if(DB.mig.plan27) return false; const P=DB.bplan;
+ Object.entries(BPLAN27).forEach(([id,R])=>{ let it=P.items.find(x=>x.id===id);
+  if(!it){ const d=BPLAN27_NEW[id]; if(!d) return; it={id,sec:d.sec,name:d.name,amt:0,amt0:0,basis:[]}; const at=P.items.findIndex(x=>x.id===d.after); P.items.splice(at>=0?at+1:P.items.length,0,it); }
+  if(BPLAN27_NAME[id]) it.name=BPLAN27_NAME[id];
+  it.rows=R.map(([sub,unit,cnt,mon,ppl,note])=>({sub,unit,cnt,mon,ppl,note})); planItemSync(it); });
+ applyChg(); DB.mig.plan27=new Date().toISOString(); return true; }
+/* 편성표 보기: 엑셀 편성표와 같은 모양 */
+function planRowsOf(it){ return Array.isArray(it.rows)&&it.rows.length?it.rows:[{sub:it.name,unit:+it.amt0||0,cnt:1,mon:1,ppl:1,note:(it.basis||[]).join(', '),amt:+it.amt0||0}]; }
+function planTable(){ const P=DB.bplan, D=P.items.filter(x=>x.sec!=='ind'), I=P.items.filter(x=>x.sec==='ind'), sum=L=>L.reduce((s,it)=>s+planRowsOf(it).reduce((q,r)=>q+prAmt(r),0),0);
+ const body=L=>BSEC.filter(s=>L.some(it=>it.sec===s.k)).map(s=>{ const R=L.filter(it=>it.sec===s.k).flatMap(it=>planRowsOf(it).map(r=>({it,r}))); return R.map(({r},i)=>`<tr>${i===0?`<th rowspan="${R.length}" class="pv-g" style="--c:${s.c}">${s.g!==s.s?`<small>${esc(s.g)}</small>`:''}${esc(s.s)}</th>`:''}<td class="pv-n">${esc(r.sub||'')}</td><td class="r num">${n(+r.unit||0)}</td><td class="r num">${n(+r.cnt||0)}</td><td class="r num">${+r.mon||0}</td><td class="r num">${+r.ppl||0}</td><td class="r num pv-a">${n(prAmt(r))}</td><td class="pv-d">${esc(r.note||'')}</td></tr>`).join(''); }).join('');
+ return `<div class="pv-w"><table class="pv-t"><thead><tr><th>구분</th><th>비목</th><th class="r">단가</th><th class="r">건(차시)</th><th class="r">월</th><th class="r">명(학급)</th><th class="r">예산(원)</th><th>내용</th></tr></thead><tbody>${body(D)}<tr class="pv-s"><th colspan="6">소계</th><td class="r num">${n(sum(D))}</td><td></td></tr>${body(I)}</tbody><tfoot><tr><th colspan="6">합계</th><td class="r num">${n(sum(D)+sum(I))}</td><td></td></tr></tfoot></table></div>`; }
+function dlgWide(){ $('#dlg').classList.add('wide'); }
+function planView(){ openDlg('예산 편성표',planTable(),`<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn xl" id="pvXl">${ic('dl')}엑셀</button><button type="button" class="btn p" id="pvEd">${ic('edit')}편성표 수정</button>`);
+ dlgWide();
+ $('#pvEd').onclick=()=>{ closeDlg(); setTimeout(planDialog,60); }; $('#pvXl').onclick=e=>planXlsx(e.currentTarget); }
+async function planXlsx(btn){ const lab=btn.innerHTML; btn.disabled=true; btn.innerHTML='엑셀 만드는 중…';
+ try{ const EJ=await xlLoad(), wb=new EJ.Workbook(), ws=wb.addWorksheet('예산 편성표'), F='맑은 고딕', th={style:'thin',color:{argb:'FF000000'}}, B={top:th,left:th,bottom:th,right:th};
+  [16,30,13,10,8,10,16,46].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  ws.mergeCells(1,1,1,8); Object.assign(ws.getCell(1,1),{value:`${String(DB.rpt&&DB.rpt.cfg&&DB.rpt.cfg.biz||'예산')} 편성표`}); ws.getCell(1,1).font={name:F,size:14,bold:true}; ws.getCell(1,1).alignment={horizontal:'center'}; ws.getRow(1).height=28;
+  const put=(r,vals,o={})=>{ vals.forEach((v,j)=>{ const c=ws.getCell(r,j+1); c.value=v===''?null:v; c.font={name:F,size:10.5,bold:!!o.b}; c.border=B; c.alignment={vertical:'middle',horizontal:j>=2&&j<=6?'right':j===7?'left':'center',wrapText:true}; if(j>=2&&j<=6&&typeof v==='number') c.numFmt='#,##0'; if(o.fill) c.fill={type:'pattern',pattern:'solid',fgColor:{argb:o.fill}}; }); };
+  put(2,['구분','비목','단가','건(차시)','월','명(학급)','예산(원)','내용'],{b:1,fill:'FFDEEBF7'});
+  let r=3; const P=DB.bplan, rowsOf=L=>BSEC.filter(s=>L.some(it=>it.sec===s.k)).forEach(s=>{ const R=L.filter(it=>it.sec===s.k).flatMap(planRowsOf), r0=r; R.forEach(x=>{ put(r,[s.s,x.sub||'',+x.unit||0,+x.cnt||0,+x.mon||0,+x.ppl||0,prAmt(x),x.note||'']); r++; }); if(R.length>1) ws.mergeCells(r0,1,r-1,1); });
+  const D=P.items.filter(x=>x.sec!=='ind'), I=P.items.filter(x=>x.sec==='ind'), sm=L=>L.reduce((s,it)=>s+planRowsOf(it).reduce((q,x)=>q+prAmt(x),0),0);
+  rowsOf(D); put(r,['소계','','','','','',sm(D),''],{b:1,fill:'FFF2F2F2'}); ws.mergeCells(r,1,r,6); r++; rowsOf(I); put(r,['합계','','','','','',sm(D)+sm(I),''],{b:1,fill:'FFE2EFDA'}); ws.mergeCells(r,1,r,6);
+  ws.views=[{state:'frozen',ySplit:2}]; ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+  const buf=await wb.xlsx.writeBuffer(), name='예산_편성표.xlsx', d=await dlNS(); if(d) await d.save({filename:name,data:new Blob([buf])}); else { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf])); a.download=name; document.body.appendChild(a); a.click(); a.remove(); } toast('저장했어요');
+ }catch(e){ toast(e&&e.code==='declined'?'저장을 취소했어요':'엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; btn.innerHTML=lab; } }
 function planDialog(){ const P=DB.bplan;
+ const rowH=(it,r,k)=>`<div class="pe-r" data-it="${it.id}" data-k="${k}"><input data-f="sub" value="${esc(r.sub||'')}" aria-label="비목" placeholder="비목"><input data-f="unit" type="number" inputmode="numeric" min="0" value="${+r.unit||0}" aria-label="단가"><input data-f="cnt" type="number" inputmode="numeric" min="0" value="${+r.cnt||0}" aria-label="건(차시)"><input data-f="mon" type="number" inputmode="numeric" min="0" value="${+r.mon||0}" aria-label="월"><input data-f="ppl" type="number" inputmode="numeric" min="0" value="${+r.ppl||0}" aria-label="명(학급)"><output class="num" data-o>${n(prAmt(r))}</output><input data-f="note" value="${esc(r.note||'')}" aria-label="내용" placeholder="내용"><button type="button" class="pe-x" data-rm aria-label="이 줄 지우기">${ic('x')}</button></div>`;
  openDlg('편성표 수정',`<div class="grid2"><div class="fld"><label for="p-s">사업 시작 월</label><input id="p-s" type="month" value="${esc(P.start)}"></div><div class="fld"><label for="p-e">사업 종료 월</label><input id="p-e" type="month" value="${esc(P.end)}"></div></div>
-  <div class="pl-list">${BSEC.map(s=>`<h4 style="--c:${s.c}">${esc(s.s)}</h4>${P.items.filter(x=>x.sec===s.k).map(x=>`<div class="pl-r"><input data-pn="${x.id}" value="${esc(x.name)}" aria-label="비목 이름"><input data-pa="${x.id}" type="number" inputmode="numeric" min="0" step="100000" value="${x.amt0??x.amt}" aria-label="${esc(x.name)} 최초 편성액"><textarea data-pb="${x.id}" rows="1" aria-label="${esc(x.name)} 산정 기준" placeholder="산정 기준 (한 줄에 하나)…">${esc((x.basis||[]).join('\n'))}</textarea></div>`).join('')}<button type="button" class="btn sm ghost pl-add" data-add="${s.k}">${ic('plus')}${esc(s.s)}에 비목 추가</button>`).join('')}</div>
+  <div class="pe-h"><span>비목</span><span>단가</span><span>건(차시)</span><span>월</span><span>명(학급)</span><span>예산(원)</span><span>내용</span><span></span></div>
+  <div class="pl-list pe-list">${BSEC.map(s=>`<h4 style="--c:${s.c}">${esc(s.s)}</h4>${P.items.filter(x=>x.sec===s.k).map(x=>`<div class="pe-it" data-id="${x.id}"><div class="pe-ih"><input data-pn="${x.id}" value="${esc(x.name)}" aria-label="비목 묶음 이름"><b class="num" data-it-sum="${x.id}"></b><button type="button" class="btn sm ghost" data-addr="${x.id}">${ic('plus')}줄 추가</button></div>${planRowsOf(x).map((r,k)=>rowH(x,r,k)).join('')}</div>`).join('')}<button type="button" class="btn sm ghost pl-add" data-add="${s.k}">${ic('plus')}${esc(s.s)}에 비목 추가</button>`).join('')}</div>
   <div class="pl-sum">최초 편성 합계 <b class="num" id="plSum"></b>원 <small>예산 변경은 「예산 변경」 메뉴에서 기록해요</small></div>`,
   `<button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">저장</button>`);
- const sum=()=>{ $('#plSum').textContent=n($$('[data-pa]').reduce((s,i)=>s+(+i.value||0),0)); }; $$('[data-pa]').forEach(i=>i.oninput=sum); sum();
- $$('[data-add]').forEach(b=>b.onclick=()=>{ const id='x'+uid(); P.items.push({id,sec:b.dataset.add,name:'새 비목',amt:0,amt0:0,basis:[]}); save(); closeDlg(); planDialog(); });
- $('#dOk').onclick=()=>{ P.start=$('#p-s').value||P.start; P.end=$('#p-e').value||P.end; P.items.forEach(x=>{ const nm=$(`[data-pn="${x.id}"]`), am=$(`[data-pa="${x.id}"]`), bs=$(`[data-pb="${x.id}"]`); if(nm) x.name=nm.value.trim()||x.name; if(am) x.amt0=+am.value||0; if(bs) x.basis=bs.value.split('\n').map(t=>t.trim()).filter(Boolean); }); applyChg(); save('편성표를 저장했어요'); closeDlg(); refresh(); };
+ dlgWide();
+ const val=(row,f)=>row.querySelector(`[data-f="${f}"]`).value;
+ const sum=()=>{ let t=0; $$('.pe-it').forEach(b=>{ let s=0; $$('.pe-r',b).forEach(row=>{ const a=prAmt({unit:val(row,'unit'),cnt:val(row,'cnt'),mon:val(row,'mon'),ppl:val(row,'ppl')}); row.querySelector('[data-o]').textContent=n(a); s+=a; }); b.querySelector('[data-it-sum]').textContent=n(s); t+=s; }); $('#plSum').textContent=n(t); };
+ const wire=()=>{ $$('.pe-r input').forEach(i=>i.oninput=sum); $$('[data-rm]').forEach(b=>b.onclick=()=>{ const row=b.closest('.pe-r'), box=row.parentElement; if($$('.pe-r',box).length<2){ toast('줄이 하나는 있어야 해요'); return; } row.remove(); sum(); }); };
+ const collect=()=>{ P.start=$('#p-s').value||P.start; P.end=$('#p-e').value||P.end;
+  P.items.forEach(x=>{ const nm=$(`[data-pn="${x.id}"]`), box=$(`.pe-it[data-id="${x.id}"]`); if(nm) x.name=nm.value.trim()||x.name; if(!box) return;
+   x.rows=$$('.pe-r',box).map(row=>({sub:val(row,'sub').trim(),unit:+val(row,'unit')||0,cnt:+val(row,'cnt')||0,mon:+val(row,'mon')||0,ppl:+val(row,'ppl')||0,note:val(row,'note').trim()})); planItemSync(x); }); };
+ $$('[data-addr]').forEach(b=>b.onclick=()=>{ const x=bmOf(b.dataset.addr), box=b.closest('.pe-it'); box.insertAdjacentHTML('beforeend',rowH(x,{sub:x.name,unit:0,cnt:1,mon:1,ppl:1,note:''},$$('.pe-r',box).length)); wire(); sum(); box.lastElementChild.querySelector('[data-f="unit"]').focus(); });
+ $$('[data-add]').forEach(b=>b.onclick=()=>{ collect(); const id='x'+uid(); P.items.push({id,sec:b.dataset.add,name:'새 비목',amt:0,amt0:0,basis:[],rows:[{sub:'새 비목',unit:0,cnt:1,mon:1,ppl:1,note:''}]}); save(); closeDlg(); setTimeout(planDialog,60); });
+ wire(); sum();
+ $('#dOk').onclick=()=>{ collect(); applyChg(); save('편성표를 저장했어요'); closeDlg(); refresh(); };
 }
 function segInit(seg,fn,key){ if(!seg) return; requestAnimationFrame(()=>segThumb(seg)); seg.querySelectorAll('.seg-b').forEach(b=>b.onclick=()=>{ seg.querySelectorAll('.seg-b').forEach(x=>x.setAttribute('aria-selected',String(x===b))); segThumb(seg); fn(b.dataset[key]); }); }
 
@@ -7184,6 +7279,7 @@ const pcHills=P=>{ const rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(P.n.charC
  let lv=''; const C=['#E2572B','#F08A24','#C93A1C','#F2B035']; for(let i=0;i<14;i++){ const x=(120+rnd()*200).toFixed(0), y=(16+rnd()*110).toFixed(0); lv+=`<path d="M${x} ${y}l3 -5 3 5 -3 6z" fill="${C[i%4]}" transform="rotate(${(rnd()*360).toFixed(0)} ${x} ${y})"/>`; }
  const tr=(x,y,r,c)=>`<rect x="${x-2.5}" y="${y}" width="5" height="${r*1.1}" fill="#7A4A2A"/><circle cx="${x}" cy="${y-r*.3}" r="${r}" fill="${c}"/><circle cx="${x+r*.5}" cy="${y-r*.7}" r="${r*.6}" fill="${c}" opacity=".85"/>`;
  return W+`<path d="M0 124C50 102 96 104 140 116S230 136 320 104V180H0z" fill="#F2B56B"/>${tr(186,116,17,'#E2572B')}${tr(218,122,13,'#F08A24')}${tr(290,104,15,'#C93A1C')}<path d="M0 146C64 126 122 132 174 144S262 160 320 138V180H0z" fill="#D9792F"/>${lv}</svg>`; };
+let CL_OPEN='';
 VIEWS.close=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); if(bMigrate()) save();
  const ms=bMonthsList().filter(k=>k>='2027-01'), closedN=ms.filter(isClosed).length;
@@ -7196,6 +7292,7 @@ VIEWS.close=(el)=>{
      <span class="pt-foot"><span class="pt-amt num">${d.s.amt?n(d.s.amt)+'<small>원</small>':'<em>—</em>'}</span><span class="pt-st">${d.closed?`${ic('lock')}마감`:d.fut?'진행 전':!d.s.n?'지출 없음':d.iss?`확인 ${d.iss}`:'마감 가능'}</span></span></button>`; }).join('')}</div></section></div>`;
  $$('.pt',el).forEach((t,i)=>{ t.animate([{opacity:0,transform:`translateY(18px) rotate(${i%2?2:-2}deg) scale(.96)`},{opacity:1,transform:'none'}],{duration:520,delay:Math.min(i,14)*35,easing:springEase(220,20).easing,fill:'backwards'}); t.onclick=()=>pcOpen(t.dataset.k,t); });
  datePick($('#mcAsof')); $('#mcXl').onclick=e=>settleXlsx(e.currentTarget,$('#mcAsof').value.trim());
+ if(CL_OPEN){ const k=CL_OPEN, t=$(`.pt[data-k="${k}"]`,el); CL_OPEN=''; if(t) setTimeout(()=>{ t.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>pcOpen(k,t),420); },380); }
 };
 function pcBack(d){ const k=d.k, P=PC_SEASON(k), s=d.s, mm=+k.slice(5);
  const ln=(l,v,w)=>`<div class="pc-ln ${w?'w':''}"><span>${l}</span><b class="num">${v}</b></div>`;
@@ -8582,7 +8679,7 @@ VIEWS.qna=(el)=>{
 };
 
 /* ───────── 대화상자·다운로드 ───────── */
-function openDlg(title,body,foot){ $('#dlgTitle').textContent=title; $('#dlgBody').innerHTML=body; $('#dlgFoot').innerHTML=foot; const d=$('#dlg'); d.showModal(); const c=$('#dCancel'); if(c) c.onclick=closeDlg; setTimeout(()=>$('#dlgBody input,#dlgBody select')?.focus(),40); }
+function openDlg(title,body,foot){ $('#dlg').classList.remove('wide'); $('#dlgTitle').textContent=title; $('#dlgBody').innerHTML=body; $('#dlgFoot').innerHTML=foot; const d=$('#dlg'); d.showModal(); const c=$('#dCancel'); if(c) c.onclick=closeDlg; setTimeout(()=>$('#dlgBody input,#dlgBody select')?.focus(),40); }
 function closeDlg(){ $('#dlg').close(); }
 $('#dlgX').onclick=closeDlg;
 $('#dlgForm').addEventListener('submit',e=>{ e.preventDefault(); $('#dOk')?.click(); });
@@ -8786,7 +8883,7 @@ function vacPurge(){
  try{ localStorage.setItem('ican-vac-backup',JSON.stringify(bk)); }catch(e){}
  save(); setTimeout(()=>toastUndo(`방학집중형 자료를 뺐어요 · 학급 ${N.ops} · 신청 ${N.hub} · 교구 ${N.kit} · 업무 ${N.tasks}`,()=>{ Object.assign(DB,bk); DB.mig.vac='되돌림'; save('되돌렸어요'); refresh(); }),900);
 }
-function enter(name){ try{ vacPurge(); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden) hubPull(); }); } }
+function enter(name){ try{ vacPurge(); }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden) hubPull(); }); } }
 $('#lgForm').onsubmit=async e=>{ e.preventDefault(); const name=$('#lgName').value.trim(), pw=$('#lgPw').value, err=$('#lgErr');
  let ok=false;
  if(LIVE){ const b=$('#lgForm button[type=submit]'); if(b){ b.disabled=true; b.dataset.l=b.textContent; b.textContent='확인하는 중…'; }

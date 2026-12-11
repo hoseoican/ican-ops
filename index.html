@@ -4103,6 +4103,45 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pv-s th,.pv-s td{background:#F5F7F9;font-weight:700}
 .pv-t tfoot th,.pv-t tfoot td{background:#E9F5EF;font-weight:800;font-size:14.5px;position:sticky;bottom:0}
 .pv-t th[colspan]{text-align:center}
+
+.pq{grid-column:1/-1}
+.pq-k{font-size:13px;font-weight:700;color:var(--mute);padding:3px 10px;border-radius:999px;background:var(--bg)}
+.pq-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:6px}
+.pq-c{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:inset 4px 0 0 var(--tc);transition:box-shadow .2s var(--ease-out),transform .2s var(--ease-out)}
+.pq-c:hover{transform:translateY(-2px);box-shadow:inset 4px 0 0 var(--tc),0 10px 24px rgba(21,32,43,.07)}
+.pq-c.ok{background:linear-gradient(180deg,#F2FBF6,var(--card) 60%)}
+.pq-ch{display:flex;align-items:center;gap:10px}
+.pq-ty{padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.pq-nm{font-size:16px}.pq-am{font-size:18px;font-weight:800}.pq-am small{font-size:12px;color:var(--mute);margin-left:2px;font-weight:600}
+.pq-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mute)}
+.pq-pg{flex:1;height:6px;border-radius:99px;background:var(--bg);overflow:hidden}.pq-pg i{display:block;height:100%;width:var(--w);background:var(--tc);border-radius:inherit;transition:width .5s var(--ease-out)}
+.pq-c.ok .pq-pg i{background:#17966A}
+.pq-meta b{color:var(--text);font-size:13px}
+.pq-dl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pq-dl li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.pq-dn{flex:1;min-width:0;font-weight:600;font-size:14px}
+.pq-dl em{font-style:normal;font-size:12px;color:var(--mute)}
+.pq-s{display:inline-flex;align-items:center;gap:4px;min-width:70px;justify-content:center;padding:5px 10px;border:0;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,transform .15s var(--ease-out)}
+.pq-s:active{transform:scale(.95)}
+.pq-s.s0{background:#FFF1EC;color:#C2410C}.pq-s.s1{background:#FFF7E0;color:#946200}.pq-s.s2{background:#E6F6EE;color:#127A56}
+.pq-s svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pq-s:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.pq-ln{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--data)}.pq-ln:hover{background:var(--card)}.pq-ln svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.pq-cf{display:flex;align-items:center;gap:8px}.pq-nt{font-size:12.5px;color:var(--mute)}
+.pqd-h{margin:14px 0 6px;font-size:14px}
+.pqd-l{display:grid;gap:6px}
+.pqd-r{display:grid;grid-template-columns:minmax(140px,1.1fr) 100px 108px minmax(160px,1.4fr) minmax(120px,1fr) 30px;gap:6px;align-items:center}
+.pqd-r b{font-size:14px}.pqd-r b small{margin-left:6px;font-size:11px;color:var(--data);font-weight:700}
+.pqd-r select,.pqd-r input,.pqd-add input{padding:7px 9px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px;background:var(--card);color:var(--text);min-width:0}
+.pqd-add{display:flex;gap:6px;margin:8px 0 12px}.pqd-add input{flex:1}
+.pq-rl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pq-rl label{display:flex;align-items:center;gap:8px;font-weight:700}.pq-dot{width:10px;height:10px;border-radius:3px;background:var(--tc)}
+.pq-rl textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;line-height:1.7;background:var(--card);color:var(--text);resize:vertical}
+.pq-rh{margin:8px 0 0;font-size:13px;color:var(--mute)}
+@media (max-width:700px){.pqd-r{grid-template-columns:1fr 1fr}.pqd-r b{grid-column:1/-1}.pq-rl{grid-template-columns:1fr}}
+
+.pq-am{margin-left:auto}.pq-cf>.btn{margin-left:auto}
+.pq-pg{background:#E9EEF2}.pq-dl li{background:#F6F8FA}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5709,14 +5748,66 @@ addEventListener('hashchange',()=>{ if($('#pgvW')){ $('#pgvW').remove(); documen
 /* ───────── 교구비: 프로그램 > 구성품 > 학교별 수량·예산 ───────── */
 const KS={p:null};
 const PCD={busy:false,src:null,id:null,isNew:false,d:null};
+/* ───────── 교구 구매·입찰 서류: 방식별 필요 서류를 건마다 챙김 ───────── */
+const PQ_RULE0={'구매':['견적서','비교견적서','규격서'],'입찰':['교구 입찰 요청 기안','견적서','지정구매유서','임차 규격서']};
+const PQ_ST=['미작성','작성 중','완료'], PQ_TC={'구매':'#11788C','입찰':'#257DE0'};
+function pqInit(){ if(DB.proc&&Array.isArray(DB.proc.cases)) return false;
+ DB.proc={rules:JSON.parse(JSON.stringify(PQ_RULE0)),cases:[{id:'pq'+uid(),name:'교구 구매',type:'구매',amt:3000000,bm:'sup-mat',docs:{},extra:[],note:''},{id:'pq'+uid(),name:'교구 임차 입찰',type:'입찰',amt:22000000,bm:'sup-rent',docs:{},extra:[],note:''}]}; return true; }
+pqInit();
+const pqDocs=c=>[...new Set([...(DB.proc.rules[c.type]||[]),...(c.extra||[])])];
+const pqSt=(c,d)=>(c.docs[d]&&c.docs[d].st)||'미작성';
+const pqDone=c=>pqDocs(c).filter(d=>pqSt(c,d)==='완료').length;
+function pqHtml(){ const C=DB.proc.cases, all=C.reduce((s,c)=>s+pqDocs(c).length,0), dn=C.reduce((s,c)=>s+pqDone(c),0);
+ return `<div class="card-h"><h2 id="pqT">구매·입찰 서류</h2><span class="pq-k num">${dn} / ${all}</span><span class="sp"></span><button type="button" class="btn sm" id="pqRule">${ic('edit')}방식별 필요 서류</button><button type="button" class="btn sm p" id="pqAdd">${ic('plus')}건 추가</button></div>
+  <div class="pq-g">${C.map((c,ci)=>{ const D=pqDocs(c), k=pqDone(c), ok=D.length&&k===D.length, it=bmOf(c.bm);
+   return `<article class="pq-c ${ok?'ok':''}" data-id="${c.id}" style="--tc:${PQ_TC[c.type]||'#6B7A8F'};--i:${ci}">
+    <header class="pq-ch"><span class="pq-ty">${esc(c.type)}</span><b class="pq-nm">${esc(c.name)}</b><span class="sp"></span><span class="pq-am num">${n(+c.amt||0)}<small>원</small></span></header>
+    <div class="pq-meta"><span>${it?esc(it.name):'비목 미지정'}</span><span class="pq-pg"><i style="--w:${D.length?k/D.length*100:0}%"></i></span><b class="num">${k}/${D.length}</b></div>
+    <ul class="pq-dl">${D.map(d=>{ const st=pqSt(c,d), x=c.docs[d]||{}; return `<li><button type="button" class="pq-s s${PQ_ST.indexOf(st)}" data-pqcy="${esc(d)}" aria-label="${esc(d)} ${st}, 눌러서 다음 상태로">${st==='완료'?ic('check'):''}${st}</button><span class="pq-dn">${esc(d)}</span>${x.date?`<em class="num">${esc(x.date)}</em>`:''}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" class="pq-ln" aria-label="${esc(d)} 파일 열기">${ic('link')}</a>`:''}</li>`; }).join('')}</ul>
+    <footer class="pq-cf">${c.note?`<span class="pq-nt">${esc(c.note)}</span>`:''}<span class="sp"></span><button type="button" class="btn sm ghost" data-pqed>${ic('edit')}자세히</button></footer></article>`; }).join('')||'<p class="empty">구매·입찰 건이 없어요</p>'}</div>`; }
+function pqDraw(anim){ const w=$('#pqW'); if(!w) return; w.innerHTML=pqHtml();
+ if(anim) $$('.pq-c',w).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px) scale(.98)'},{opacity:1,transform:'none'}],{...springEase(240,20),delay:i*50,fill:'backwards'}));
+ $('#pqAdd',w).onclick=()=>pqDialog(null); $('#pqRule',w).onclick=pqRuleDlg;
+ $$('.pq-c',w).forEach(card=>{ const c=DB.proc.cases.find(x=>x.id===card.dataset.id); if(!c) return;
+  $('[data-pqed]',card).onclick=()=>pqDialog(c.id);
+  $$('[data-pqcy]',card).forEach(b=>b.onclick=()=>{ const d=b.dataset.pqcy, x=c.docs[d]=c.docs[d]||{}, st=PQ_ST[(PQ_ST.indexOf(pqSt(c,d))+1)%PQ_ST.length]; x.st=st; if(st==='완료'&&!x.date) x.date=dFmt(new Date()); if(st!=='완료') x.date=''; save(`${d} ${st}`); pqDraw(false);
+   const nb=$(`.pq-c[data-id="${c.id}"] [data-pqcy="${CSS.escape(d)}"]`); nb&&nb.animate([{transform:'scale(.82)'},{transform:'scale(1)'}],springEase(380,14)); }); }); }
+function pqDialog(id){ const isNew=!id, c=isNew?{id:'pq'+uid(),name:'',type:'구매',amt:0,bm:'sup-mat',docs:{},extra:[],note:''}:JSON.parse(JSON.stringify(DB.proc.cases.find(x=>x.id===id)));
+ const rows=()=>pqDocs(c).map(d=>{ const x=c.docs[d]||{}, own=(c.extra||[]).includes(d)&&!(DB.proc.rules[c.type]||[]).includes(d); return `<div class="pqd-r" data-d="${esc(d)}"><b>${esc(d)}${own?'<small>추가</small>':''}</b><select data-f="st" aria-label="${esc(d)} 상태">${PQ_ST.map(s=>`<option ${pqSt(c,d)===s?'selected':''}>${s}</option>`).join('')}</select><input data-f="date" value="${esc(x.date||'')}" placeholder="완료일" aria-label="${esc(d)} 완료일" class="num"><input data-f="link" value="${esc(x.link||'')}" placeholder="파일 주소(드라이브 등)…" aria-label="${esc(d)} 파일 주소" type="url"><input data-f="memo" value="${esc(x.memo||'')}" placeholder="메모…" aria-label="${esc(d)} 메모">${own?`<button type="button" class="pe-x" data-rmx aria-label="${esc(d)} 빼기">${ic('x')}</button>`:'<span></span>'}</div>`; }).join('');
+ openDlg(isNew?'구매·입찰 건 추가':'구매·입찰 서류',`<div class="grid2"><div class="fld"><label for="pqd-n">건 이름</label><input id="pqd-n" value="${esc(c.name)}" placeholder="예) 교구 구매…" autocomplete="off"></div>
+  <div class="fld"><label for="pqd-t">방식</label><select id="pqd-t">${Object.keys(DB.proc.rules).map(t=>`<option ${c.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+  <div class="fld"><label for="pqd-a">금액(원)</label><input id="pqd-a" type="number" inputmode="numeric" min="0" value="${+c.amt||0}" class="num"></div>
+  <div class="fld"><label for="pqd-b">비목</label><select id="pqd-b"><option value="">비목 미지정</option>${DB.bplan.items.map(x=>`<option value="${x.id}" ${c.bm===x.id?'selected':''}>${esc(secOf(x.sec).s)} · ${esc(x.name)}</option>`).join('')}</select></div></div>
+  <h4 class="pqd-h">필요 서류</h4><div class="pqd-l" id="pqdL">${rows()}</div>
+  <div class="pqd-add"><input id="pqd-x" placeholder="서류 추가 (이 건에만)…" autocomplete="off" aria-label="추가할 서류 이름"><button type="button" class="btn sm" id="pqdX">${ic('plus')}추가</button></div>
+  <div class="fld"><label for="pqd-m">비고</label><input id="pqd-m" value="${esc(c.note||'')}" autocomplete="off"></div><p class="err" id="dErr" role="alert"></p>`,
+  `${isNew?'':'<button type="button" class="btn danger" id="dDel">삭제</button><span class="sp"></span>'}<button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">${isNew?'추가':'저장'}</button>`);
+ dlgWide();
+ const grab=()=>{ $$('#pqdL .pqd-r').forEach(r=>{ const d=r.dataset.d, x=c.docs[d]=c.docs[d]||{}; ['st','date','link','memo'].forEach(f=>x[f]=r.querySelector(`[data-f="${f}"]`).value.trim()); if(x.st==='완료'&&!x.date) x.date=dFmt(new Date()); }); c.name=$('#pqd-n').value.trim(); c.type=$('#pqd-t').value; c.amt=+$('#pqd-a').value||0; c.bm=$('#pqd-b').value; c.note=$('#pqd-m').value.trim(); };
+ const re=()=>{ $('#pqdL').innerHTML=rows(); wire(); };
+ const wire=()=>{ $$('#pqdL [data-f="date"]').forEach(i=>datePick(i)); $$('#pqdL [data-rmx]').forEach(b=>b.onclick=()=>{ grab(); const d=b.closest('.pqd-r').dataset.d; c.extra=c.extra.filter(x=>x!==d); delete c.docs[d]; re(); }); };
+ wire(); $('#pqd-t').onchange=()=>{ grab(); re(); };
+ const addX=()=>{ const v=$('#pqd-x').value.trim(); if(!v) return; grab(); c.extra=c.extra||[]; if(!pqDocs(c).includes(v)) c.extra.push(v); $('#pqd-x').value=''; re(); };
+ $('#pqdX').onclick=addX; $('#pqd-x').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addX(); } };
+ $('#dOk').onclick=()=>{ grab(); if(!c.name){ $('#dErr').textContent='건 이름을 적어 주세요.'; $('#pqd-n').focus(); return; }
+  if(isNew) DB.proc.cases.push(c); else { const i=DB.proc.cases.findIndex(x=>x.id===c.id); DB.proc.cases[i]=c; } save(isNew?'구매·입찰 건을 추가했어요':'저장했어요'); closeDlg(); pqDraw(isNew); };
+ if(!isNew) $('#dDel').onclick=confirmBtn($('#dDel'),()=>{ const i=DB.proc.cases.findIndex(x=>x.id===c.id), bk=DB.proc.cases[i]; DB.proc.cases.splice(i,1); save(); closeDlg(); pqDraw(false); toastUndo(`${bk.name} 건을 지웠어요`,()=>{ DB.proc.cases.splice(i,0,bk); save(); pqDraw(false); }); });
+}
+function pqRuleDlg(){ const R=DB.proc.rules;
+ openDlg('방식별 필요 서류',`<div class="pq-rl">${Object.keys(R).map(t=>`<div class="fld"><label style="--tc:${PQ_TC[t]||'#6B7A8F'}"><i class="pq-dot"></i>${esc(t)}</label><textarea data-rt="${esc(t)}" rows="5" aria-label="${esc(t)} 필요 서류, 한 줄에 하나">${esc(R[t].join('\n'))}</textarea></div>`).join('')}</div><p class="pq-rh">한 줄에 서류 하나씩 적어요. 바꾸면 그 방식의 모든 건에 바로 반영돼요.</p>`,
+  `<button type="button" class="btn" id="dRst">처음 목록으로</button><span class="sp"></span><button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">저장</button>`);
+ $('#dRst').onclick=()=>{ $$('[data-rt]').forEach(t=>t.value=(PQ_RULE0[t.dataset.rt]||[]).join('\n')); };
+ $('#dOk').onclick=()=>{ $$('[data-rt]').forEach(t=>R[t.dataset.rt]=[...new Set(t.value.split('\n').map(x=>x.trim()).filter(Boolean))]); save('필요 서류를 저장했어요'); closeDlg(); pqDraw(false); };
+}
 VIEWS.kit=(el)=>{
  const P=kitProgs(); if(!KS.p||!P.find(x=>x.p===KS.p)) KS.p=P[0]&&P[0].p;
  el.innerHTML=`<div class="kx">
   <section class="card kx-bud" id="kxBud" aria-labelledby="kxBudT"></section>
   <section class="card kx-top" aria-labelledby="kxTopT"><div class="card-h"><h2 id="kxTopT">프로그램별 교구비</h2></div><div class="kx-bars" id="kxBars"></div></section>
+  <section class="card pq" id="pqW" aria-labelledby="pqT"></section>
   <section class="kx-deckw" aria-label="프로그램 고르기"><button type="button" class="kd-nav l" id="kdPrev" aria-label="이전 프로그램">${ic('l')}</button><div class="kd" id="kxDeck" tabindex="0" role="listbox" aria-label="프로그램 엽서, 좌우로 밀어서 고르기"><div class="kd-track" id="kxTrack"></div></div><button type="button" class="kd-nav r" id="kdNext" aria-label="다음 프로그램">${ic('r')}</button><div class="kd-dots" id="kdDots" aria-hidden="true"></div></section>
   <section class="card kx-ws" id="kxWs" aria-labelledby="kxT"></section></div>`;
- KD.pos=Math.max(0,P.findIndex(x=>x.p===KS.p)); kxTop(true); kxDeckBind(); kxDraw(true);
+ KD.pos=Math.max(0,P.findIndex(x=>x.p===KS.p)); kxTop(true); kxDeckBind(); kxDraw(true); pqDraw(true);
 };
 function kxTop(first){
  const P=kitProgs(), used=kitUsed(), bud=+DB.kitBudget||0, pct=bud?used/bud:0, max=Math.max(1,...P.map(x=>x.cost));
@@ -8883,7 +8974,7 @@ function vacPurge(){
  try{ localStorage.setItem('ican-vac-backup',JSON.stringify(bk)); }catch(e){}
  save(); setTimeout(()=>toastUndo(`방학집중형 자료를 뺐어요 · 학급 ${N.ops} · 신청 ${N.hub} · 교구 ${N.kit} · 업무 ${N.tasks}`,()=>{ Object.assign(DB,bk); DB.mig.vac='되돌림'; save('되돌렸어요'); refresh(); }),900);
 }
-function enter(name){ try{ vacPurge(); }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden) hubPull(); }); } }
+function enter(name){ try{ vacPurge(); }catch(e){} try{ if(!DB.mig||!DB.mig.proc){ DB.mig=DB.mig||{}; DB.mig.proc=1; save(); } }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden) hubPull(); }); } }
 $('#lgForm').onsubmit=async e=>{ e.preventDefault(); const name=$('#lgName').value.trim(), pw=$('#lgPw').value, err=$('#lgErr');
  let ok=false;
  if(LIVE){ const b=$('#lgForm button[type=submit]'); if(b){ b.disabled=true; b.dataset.l=b.textContent; b.textContent='확인하는 중…'; }

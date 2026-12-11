@@ -4186,6 +4186,30 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pk-r .sp,.pk .mt-ah .sp{flex:1}
 
 .mt-arc{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#F4F7F9;font-size:13px;color:var(--mute)}.mt-arc b{color:var(--text)}
+
+
+.hc-top{display:flex;align-items:center;gap:8px;margin:0 0 10px}.hc-top h3{margin:0 4px;font-size:16px;min-width:108px;text-align:center}
+.hc-nav{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--mute)}.hc-nav:hover{color:var(--text);border-color:#9CCFD8}.hc-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hc-today{margin-left:auto;border:0;background:#E3F3F6;color:#0B6E7D;font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+.hc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hc-w{text-align:center;font-size:12px;font-weight:700;color:var(--mute2);padding:2px 0 4px}.hc-w.sun{color:#D6455B}.hc-w.sat{color:#3B6FD8}
+.hc-d{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:84px;padding:5px 5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s var(--ease-out)}
+.hc-d.off{border:0;background:none;cursor:default}
+.hc-d:hover{border-color:#9CCFD8;box-shadow:0 4px 12px rgba(21,32,43,.06);transform:translateY(-1px)}
+.hc-d:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.hc-d.has{background:#F7FBFC}
+.hc-d.today{border-color:#0091A8;box-shadow:inset 0 0 0 1px #0091A8}
+.hc-n{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--text)}
+.hc-d.sun .hc-n{color:#D6455B}.hc-d.sat .hc-n{color:#3B6FD8}
+.hc-n em{font-style:normal;font-size:10.5px;font-weight:800;color:#0B6E7D;background:#E3F3F6;border-radius:999px;padding:0 6px}
+.hc-i{display:flex;align-items:center;gap:4px;font-size:11.5px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hc-i i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--fc)}
+.hc-i b{color:var(--text);font-weight:700}
+.hc-e{font-size:11px;font-weight:700;color:#C2410C;background:#FFF1EA;border-radius:6px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-m{font-size:10.5px;color:var(--mute2);font-weight:600}
+.hc-i .num{margin-left:auto;flex:none;font-size:10px;letter-spacing:-.2px;color:var(--mute2)}
+.hc-i b{min-width:0;overflow:hidden;text-overflow:clip;letter-spacing:-.3px}
+.hc-d{padding:5px 4px 6px}.hc-i{gap:3px;font-size:11px}.hc-i i{width:5px;height:5px}.hc-g{gap:3px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4630,36 +4654,25 @@ function morphText(el,text){
  setTimeout(()=>{ if(el.isConnected){ el.innerHTML=`<span>${esc(text)}</span>`; el.classList.remove('goo'); } },700);
 }
 /* 수업 일정: 수업 많은 날일수록 높이 솟는 타일 + 굴러다니는 공 */
+let HC_M=null;
 function drawHeat(S){
- const ms0=[...new Set(Object.keys(S.byDay).filter(k=>(S.byDay[k]||[]).length).map(k=>k.slice(0,7)))].sort(), now0=ymd(TODAY).slice(0,7), m0=ms0.find(m=>m>=now0)||ms0[0]||now0, y0=+m0.slice(0,4), mm0=+m0.slice(5)-1;
- const months=[[y0,mm0],[mm0===11?y0+1:y0,(mm0+1)%12]];
- const max=Math.max(1,...Object.values(S.byDay).map(a=>a.length));
- const lvN=c=>!c?0:Math.min(5,Math.max(1,Math.ceil(c/max*5))); const lv=c=>c?'l'+lvN(c):'';
- const EV=evByDay();
- const days=Object.entries(S.byDay).sort((a,b)=>b[1].length-a[1].length);
- const busy=days[0]?days[0][0]:null; let di=0;
- $('#hm').innerHTML=`<div class="h3-heads">${months.map(([y,m])=>`<h3>${y}년 ${m+1}월</h3>`).join('')}</div>
- <div class="h3s" id="h3s"><div class="h3p" id="h3p">${months.map(([y,m])=>{ const first=new Date(y,m,1).getDay(), dn=new Date(y,m+1,0).getDate();
-  let g=WDN.split('').map(w=>`<span class="h3w">${w}</span>`).join('')+'<span class="t3 off" aria-hidden="true"></span>'.repeat(first);
-  for(let d=1;d<=dn;d++){ const k=`${y}-${pad(m+1)}-${pad(d)}`, c=(S.byDay[k]||[]).length, ev=EV[k]||[], h=ev.length?9:c?1.5+lvN(c)*2.6:1.5;
-   g+=`<button type="button" class="t3 ${ev.length?'evt':lv(c)} ${k===ymd(TODAY)?'today':''}" data-d="${k}" data-c="${c}" data-h="${h.toFixed(1)}" style="--d:${(di++)*12}ms" aria-label="${m+1}월 ${d}일 ${ev.length?'행사 '+esc(ev.map(e=>e.title).join(', '))+', ':''}수업 ${c}학급"><span class="tp">${d}${ev.length&&c?'<i class="t3-c" aria-hidden="true"></i>':''}</span></button>`; }
-  return `<div class="h3g"><b class="h3ml">${y}년 ${m+1}월</b>${g}</div>`; }).join('')}</div></div>`;
- const evN=DB.events.filter(e=>/^2027-0[12]/.test(e.date)).length;
- $('#hmFoot').innerHTML=`<span>수업 있는 날 <b class="num">${days.length}</b>일</span>${evN?`<span>행사 <b class="num">${evN}</b>건</span>`:''}${days[0]?`<span>가장 많은 날 <b>${md(days[0][0])}(${WDN[dt(days[0][0]).getDay()]})</b> · <b class="num">${days[0][1].length}</b>학급</span>`:''}<div class="legend-seq">수업 적음 ${CAL_SEQ.map(c=>`<i style="background:${c}"></i>`).join('')} 많음<span class="lg-ev"><i></i>행사</span></div>`;
- const stage=$('#h3s'), plane=$('#h3p'), tiles=$$('.t3[data-d]',plane);
- requestAnimationFrame(()=>requestAnimationFrame(()=>tiles.forEach(t=>t.style.setProperty('--h',t.dataset.h))));
- // 마우스 근처 타일이 솟아오름
- let rects=[], rT=0; const lift=new Map();
- stage.onpointermove=e=>{ const now=performance.now(); if(now-rT>250){ rects=tiles.map(t=>{ const b=t.getBoundingClientRect(); return [b.left+b.width/2,b.top+b.height/2]; }); rT=now; }
-  tiles.forEach((t,i)=>{ const dx=rects[i][0]-e.clientX, dy=rects[i][1]-e.clientY; const v=5*Math.exp(-(dx*dx+dy*dy)/(2*42*42)); if(Math.abs(v-(lift.get(t)||0))>.2){ lift.set(t,v); t.style.setProperty('--lift',v.toFixed(1)); } }); };
- stage.onpointerleave=()=>tiles.forEach(t=>{ lift.set(t,0); t.style.setProperty('--lift',0); });
- tiles.forEach(t=>{
-  const c=+t.dataset.c, k=t.dataset.d, L=S.byDay[k]||[];
-  const progs=[...new Set(L.map(o=>o.prog))].slice(0,3);
-  const evs=(EV[k]||[]);
-  chartTip(t,`<b>${md(k)}(${WDN[dt(k).getDay()]})</b>${evs.map(e=>`<div class="tip-ev"><span>행사</span>${esc(e.title)}</div>`).join('')}<div><span>수업</span>${c}학급</div>${progs.map(p=>`<div><span>·</span>${esc(p)}</div>`).join('')}`);
-  t.onclick=()=>{ CALSEL=k; CALYM=k.slice(0,7); stickerGo($('.c-cal'),'cal'); };
- });
+ const ms0=[...new Set(Object.keys(S.byDay).filter(k=>(S.byDay[k]||[]).length).map(k=>k.slice(0,7)))].sort(), now0=ymd(TODAY).slice(0,7), def=ms0.find(m=>m>=now0)||ms0[0]||now0;
+ if(!HC_M) HC_M=def; const EV=evByDay(), y=+HC_M.slice(0,4), m=+HC_M.slice(5)-1;
+ const pn=p=>String(p||'').replace(/^\s*\[[^\]]*\]\s*/,''), so=o=>shortOrg(o.org||'');
+ const first=new Date(y,m,1).getDay(), dn=new Date(y,m+1,0).getDate(), MX=3;
+ const line=o=>`<span class="hc-i" style="--fc:${FIELD_LINE[o.field]||'#8A99A3'}"><i></i><b>${esc(so(o))}</b><span class="num">${esc(o.t1||'')}</span></span>`;
+ let g=WDN.split('').map((w,wi)=>`<span class="hc-w ${wi===0?'sun':wi===6?'sat':''}">${w}</span>`).join('')+'<span class="hc-d off" aria-hidden="true"></span>'.repeat(first);
+ for(let d=1;d<=dn;d++){ const k=`${y}-${pad(m+1)}-${pad(d)}`, L=(S.byDay[k]||[]).slice().sort((a,b)=>String(a.t1).localeCompare(String(b.t1))), ev=EV[k]||[], wd=(first+d-1)%7, cap=ev.length?MX-1:MX;
+  g+=`<button type="button" class="hc-d ${L.length?'has':''} ${k===ymd(TODAY)?'today':''} ${wd===0?'sun':wd===6?'sat':''}" data-d="${k}" aria-label="${m+1}월 ${d}일 ${ev.length?'행사 '+esc(ev.map(e=>e.title).join(', '))+', ':''}수업 ${L.length}학급"><span class="hc-n">${d}${L.length?`<em class="num">${L.length}학급</em>`:''}</span>${ev.slice(0,1).map(e=>`<span class="hc-e">${esc(e.title)}</span>`).join('')}${L.slice(0,cap).map(line).join('')}${L.length>cap?`<span class="hc-m">외 ${L.length-cap}학급</span>`:''}</button>`; }
+ const mc=Object.keys(S.byDay).filter(k=>k.startsWith(HC_M)&&(S.byDay[k]||[]).length), top=mc.sort((a,b)=>S.byDay[b].length-S.byDay[a].length)[0];
+ $('#hm').innerHTML=`<div class="hc-top"><button type="button" class="hc-nav" id="hcP" aria-label="이전 달">${ic('l')}</button><h3>${y}년 ${m+1}월</h3><button type="button" class="hc-nav" id="hcN" aria-label="다음 달">${ic('r')}</button>${HC_M!==def?`<button type="button" class="hc-today" id="hcT">수업 있는 달로</button>`:''}</div><div class="hc-g">${g}</div>`;
+ const evN=Object.keys(EV).filter(k=>k.startsWith(HC_M)).reduce((a,k)=>a+EV[k].length,0);
+ $('#hmFoot').innerHTML=`<span>${m+1}월 수업 있는 날 <b class="num">${mc.length}</b>일</span>${evN?`<span>행사 <b class="num">${evN}</b>건</span>`:''}${top?`<span>가장 많은 날 <b>${md(top)}(${WDN[dt(top).getDay()]})</b> · <b class="num">${S.byDay[top].length}</b>학급</span>`:''}<div class="legend-seq"><span class="lg-ev"><i></i>행사</span></div>`;
+ const go=dm=>{ const d=new Date(y,m+dm,1); HC_M=`${d.getFullYear()}-${pad(d.getMonth()+1)}`; drawHeat(S); $('#hm .hc-g').animate([{opacity:0,transform:`translateX(${dm*14}px)`},{opacity:1,transform:'none'}],springEase(260,24)); };
+ $('#hcP').onclick=()=>go(-1); $('#hcN').onclick=()=>go(1); const tb=$('#hcT'); if(tb) tb.onclick=()=>{ HC_M=def; drawHeat(S); };
+ $$('#hm .hc-d[data-d]').forEach(t=>{ const k=t.dataset.d, L=S.byDay[k]||[], evs=EV[k]||[];
+  if(L.length||evs.length) chartTip(t,`<b>${md(k)}(${WDN[dt(k).getDay()]})</b>${evs.map(e=>`<div class="tip-ev"><span>행사</span>${esc(e.title)}</div>`).join('')}${L.slice().sort((a,b)=>String(a.t1).localeCompare(String(b.t1))).map(o=>`<div><span>${esc(o.t1||'')}</span>${esc(so(o))} · ${esc(pn(o.prog))}</div>`).join('')}`);
+  t.onclick=()=>{ CALSEL=k; CALYM=k.slice(0,7); stickerGo($('.c-cal'),'cal'); }; });
  $('#calGo').onclick=()=>stickerGo($('.c-cal'),'cal');
 }
 /* 스티커처럼 떼어서 넘어가기 */

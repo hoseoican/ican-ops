@@ -4228,6 +4228,27 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .dash .c-cal,.dash .c-due{grid-column:1/-1}
 .hc-d{min-height:108px;padding:8px 8px 9px}
 .hc-n{font-size:16px}
+
+/* 학교 카드 → 학교 건물 */
+.sl{height:268px}
+.sl-c{--rf:color-mix(in srgb,var(--rc) 88%,#fff);--rd:color-mix(in srgb,var(--rc) 82%,#000 6%);font-size:10px;left:-130px;top:-112px;width:260px;height:224px;border-radius:0;overflow:visible;background:none!important;box-shadow:none!important;color:#4A3426}
+.sl-c.all{--rc:#3E5C74}
+.sl-c .sb-svg{position:absolute;inset:0;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(21,32,43,.14))}
+.sl-c.on .sb-svg{filter:drop-shadow(0 14px 22px rgba(21,32,43,.22))}
+.sl-in{padding:0;gap:0}
+.sl-top{position:absolute;left:2%;top:1%;right:2%;display:flex}
+.sl-top em{font-size:1.15em;padding:.2em .8em;color:#fff;background:var(--rd);border:0;box-shadow:0 2px 6px rgba(21,32,43,.12)}
+.sl-c.all .sl-top em{background:#3E5C74;color:#fff}
+.sl-ix{color:#8A7B70;opacity:.85;font-size:1.15em}
+.sl-n{position:absolute;left:50%;top:29.5%;transform:translateX(-50%);margin:0;max-width:66%;padding:.28em .75em;font-size:1.5em;line-height:1.2;font-weight:900;color:#4A3426;background:#F7CB74;border:1.5px solid #6B5A4E;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:unset;box-shadow:0 2px 0 rgba(107,90,78,.25)}
+.sl-n.l{font-size:1.3em}.sl-n.xl{font-size:1.12em}
+.sl-c.all .sl-n{background:#E4F2B5}
+.sl-f{position:absolute;left:6%;right:6%;top:85.4%;height:.45em;border-radius:99px;background:#CDE8C2;gap:0}
+.sl-m{position:absolute;left:50%;top:89.5%;transform:translateX(-50%);margin:0;display:flex;gap:.9em;white-space:nowrap;padding:.32em 1em;border-radius:999px;background:#fff;box-shadow:0 3px 10px rgba(21,32,43,.12);font-size:1.25em;color:#6B5A4E;opacity:1}
+.sl-m b{font-size:1.2em;font-weight:800;color:#3B2E26}
+.sl-c.all .sl-m b{color:#2C6E2F}
+.sl-fr{top:6px;bottom:6px}
+@media (max-width:700px){.sl{height:214px}.sl-c{font-size:7.7px;left:-100px;top:-86px;width:200px;height:172px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5510,7 +5531,7 @@ VIEWS.cal=(el)=>{
   <div class="cx-sh"><h2 id="schH">학교</h2><span class="cx-cnt num">${schools.length}곳</span><span class="sl-regs">${regs.map(([r,c])=>`<span><i style="background:${c}"></i>${esc(r)}</span>`).join('')}</span><span class="sp"></span><label class="search cx-q"><span class="sr">학교 검색</span>${ic('search')}<input id="schQ" type="search" placeholder="학교 이름 검색…" autocomplete="off"></label><button type="button" class="mnav" id="schL" aria-label="이전 학교">${ic('l')}</button><button type="button" class="mnav" id="schR" aria-label="다음 학교">${ic('r')}</button></div>
   <div class="sl" id="sl" tabindex="0" role="listbox" aria-label="학교 선택. 끌거나 화살표 키로 넘겨요" aria-activedescendant="">
    <span class="sl-fr" aria-hidden="true"></span>
-   <div class="sl-t" id="slT">${list.map((s,i)=>`<button type="button" class="sl-c ${s.k==='전체'?'all':''}" id="slc${i}" role="option" data-k="${esc(s.k)}" data-i="${i}" tabindex="-1" style="${s.col?`--rc:${s.col}`:''}" aria-label="${esc(s.name)} ${s.c}학급"><span class="sl-in"><span class="sl-top"><em>${esc(s.rg)}</em><span class="sl-ix num">${i===0?'ALL':String(i).padStart(2,'0')}</span></span><b class="sl-n">${esc(s.name)}</b><span class="sl-m"><span><b class="num">${s.c}</b>학급</span><span><b class="num">${s.d}</b>일</span><span><b class="num">${n(s.n)}</b>명</span></span><span class="sl-f">${fbar(s.f)}</span></span></button>`).join('')}</div>
+   <div class="sl-t" id="slT">${list.map((s,i)=>`<button type="button" class="sl-c ${s.k==='전체'?'all':''}" id="slc${i}" role="option" data-k="${esc(s.k)}" data-i="${i}" tabindex="-1" style="${s.col?`--rc:${s.col}`:''}" aria-label="${esc(s.name)} ${s.c}학급"><span class="sl-in">${SCHOOL_SVG}<span class="sl-top"><em>${esc(s.rg)}</em><span class="sl-ix num">${i===0?'ALL':String(i).padStart(2,'0')}</span></span><b class="sl-n ${s.name.length>9?'xl':s.name.length>6?'l':''}">${esc(s.name)}</b><span class="sl-f">${fbar(s.f)}</span><span class="sl-m"><span><b class="num">${s.c}</b>학급</span><span><b class="num">${s.d}</b>일</span><span><b class="num">${n(s.n)}</b>명</span></span></span></button>`).join('')}</div>
   </div>
  </section>
  <div class="cx" id="cxWrap"></div>`;
@@ -5518,6 +5539,32 @@ VIEWS.cal=(el)=>{
  slInit(list);
  renderCx();
 };
+const SCHOOL_SVG=`<svg class="sb-svg" viewBox="0 0 260 220" aria-hidden="true">
+<ellipse cx="130" cy="191" rx="120" ry="8" fill="rgba(21,32,43,.12)"/>
+<g stroke="#6B5A4E" stroke-width="1.5" stroke-linejoin="round">
+<rect x="16" y="86" width="228" height="102" rx="2" fill="#FCEBC6"/>
+<path d="M8 91 30 58H230L252 91Z" style="fill:var(--rf)"/>
+<rect x="76" y="58" width="108" height="130" fill="#FFF4DC"/>
+<path d="M66 66 130 16 194 66Z" style="fill:var(--rd)"/>
+<circle cx="130" cy="44" r="12" fill="#fff"/>
+<path d="M130 44V36M130 44l6 3" stroke-linecap="round" fill="none"/>
+<path d="M130 17V2" stroke-linecap="round" fill="none"/>
+<path d="M131 3l16 4.5-16 4.5Z" style="fill:var(--rf)"/>
+<g fill="#D3EDF8">
+<rect x="26" y="102" width="20" height="22" rx="1.5"/><rect x="52" y="102" width="20" height="22" rx="1.5"/>
+<rect x="26" y="140" width="20" height="22" rx="1.5"/><rect x="52" y="140" width="20" height="22" rx="1.5"/>
+<rect x="188" y="102" width="20" height="22" rx="1.5"/><rect x="214" y="102" width="20" height="22" rx="1.5"/>
+<rect x="188" y="140" width="20" height="22" rx="1.5"/><rect x="214" y="140" width="20" height="22" rx="1.5"/>
+<rect x="88" y="104" width="18" height="22" rx="1.5"/><rect x="154" y="104" width="18" height="22" rx="1.5"/>
+</g>
+<path d="M36 102v22M26 113h20M62 102v22M52 113h20M36 140v22M26 151h20M62 140v22M52 151h20M198 102v22M188 113h20M224 102v22M214 113h20M198 140v22M188 151h20M224 140v22M214 151h20M97 104v22M88 115h18M163 104v22M154 115h18" fill="none" stroke-width="1"/>
+<path d="M115 188V152a15 15 0 0 1 30 0V188Z" fill="#B9774F"/>
+<path d="M130 140V188" fill="none" stroke-width="1"/>
+<rect x="106" y="184" width="48" height="5" fill="#D9DEE2"/>
+</g>
+<g style="fill:var(--rf)"><rect x="24" y="124" width="24" height="3" rx="1"/><rect x="50" y="124" width="24" height="3" rx="1"/><rect x="24" y="162" width="24" height="3" rx="1"/><rect x="50" y="162" width="24" height="3" rx="1"/><rect x="186" y="124" width="24" height="3" rx="1"/><rect x="212" y="124" width="24" height="3" rx="1"/><rect x="186" y="162" width="24" height="3" rx="1"/><rect x="212" y="162" width="24" height="3" rx="1"/><rect x="86" y="126" width="22" height="3" rx="1"/><rect x="152" y="126" width="22" height="3" rx="1"/></g>
+<g fill="#8FCB7A"><path d="M14 188c3-7 5-7 7 0 2-8 5-8 7 0 2-6 4-6 6 0Z"/><path d="M226 188c3-7 5-7 7 0 2-8 5-8 7 0 2-6 4-6 6 0Z"/><path d="M84 188c2-6 4-6 6 0 2-7 4-7 6 0Z"/><path d="M164 188c2-6 4-6 6 0 2-7 4-7 6 0Z"/></g>
+</svg>`;
 /* 학교 넘기기: 가운데 카드가 크게, 옆 카드는 작게 */
 function slInit(list){
  const st=$('#sl'), tr=$('#slT'), cards=$$('.sl-c',tr), N=cards.length;

@@ -4211,6 +4211,9 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .bz-go{height:44px;min-width:180px;white-space:nowrap}.bz-go.err{background:#FDECEA;color:#B42318;border-color:#F3C3BE}
 .bc-nob .bc-t th small,.bc-nob .bc-in-h,.bc-nob .bc-in-c,.bc-nob #bcBar,.bc-nob [data-o="d"],.bc-nob [data-o="r"],.bc-nob #bcTn,.bc-nob #bcTd,.bc-nob #bcTr,.bc-nob .bc-hd{display:none}
 @media (max-width:900px){.bz-ap{grid-template-columns:1fr 1fr}.bz-go{grid-column:1/-1}.bz-pv.two{grid-template-columns:1fr}.bz-arr{transform:rotate(90deg)}.bz-s{min-width:0;flex-basis:100%}}
+.ir-bar{background:#EEF7F1;border-color:#CFE6D8}.ir-bar .mt-dot{background:#1F9D63;box-shadow:0 0 0 4px rgba(31,157,99,.15)}.ip>.ir-bar{margin:0}
+.ip-rec{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:999px;background:#E7F5EC;color:#1E7A4F;font-size:11px;font-weight:700;white-space:nowrap}
+.opc-rec{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;background:#E7F5EC;color:#1E7A4F;font-size:12px;font-weight:700;vertical-align:middle}
 .mn-q{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:14px;min-width:200px;background:var(--card)}
 .card-h select#mnM{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 10px;font-size:14px;background:var(--card)}
 .mn-t td{vertical-align:middle}.mn-tt{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--text);cursor:pointer;text-align:left}.mn-tt:hover{text-decoration:underline}
@@ -5102,7 +5105,7 @@ const mtKeepAsg=o=>!!o.direct||!!(o.hub&&appsOf(o.hub).some(a=>a.status==='배�
 function mtPlan(L){ const used=new Set(), P=[];
  L.forEach(x=>{ for(let k=1;k<=x.ncls;k++){ const o=mtFind(x,k,used); if(o) used.add(o);
   const I=mtInst(x), asst=/보조/.test(x.itype), mins=tmin2(x.t2)-tmin2(x.t1), per=(mins+10)%60===0?'50분':'40분', pd=mins>0?Math.max(1,Math.round((mins+10)/(per==='50분'?60:50))):1;
-  const want={org:x.school,prog:x.prog,field:x.field,grade:x.grade,n:x.n,days:x.days.join(', '),t1:x.t1,t2:x.t2,start:x.s,end:x.e,dates:x.dates,ses:x.dates.length*pd};
+  const wd=irMerge(o,x.dates), want={org:x.school,prog:x.prog,field:x.field,grade:x.grade,n:x.n,days:x.days.join(', '),t1:x.t1,t2:x.t2,start:x.s,end:x.e,dates:wd,ses:wd.length*pd};
   const ch=[]; if(o){ const lab={n:'학생 수',days:'요일',t1:'시작',t2:'종료',start:'시작일',end:'종료일',ses:'차시',grade:'학년'};
    Object.keys(lab).forEach(f=>{ const v=want[f]; if(v===''||v==null||v===0) return; const a=String(o[f]??''), b=String(v); if(a!==b) ch.push([lab[f],a||'—',b]); });
    if(want.dates.length&&JSON.stringify(o.dates||[])!==JSON.stringify(want.dates)&&!ch.some(c=>c[0]==='차시')) ch.push(['수업일',`${(o.dates||[]).length}일`,`${want.dates.length}일`]);
@@ -5349,7 +5352,7 @@ function opCardFill(no){
    <dl class="opc-grid"><div><dt>인원</dt><dd><b class="num">${o.n}</b>명</dd></div><div><dt>학년</dt><dd>${esc(String(o.grade).replace(/\s/g,''))}</dd></div><div><dt>차시</dt><dd><b class="num">${o.ses}</b>차시</dd></div><div><dt>학교 담당자</dt><dd>${esc(o.contact||'-')}</dd></div><div><dt>신청 일시</dt><dd class="num">${esc(o.applied||'-')}</dd></div><div><dt>공문 발송</dt><dd><label class="tg"><input type="checkbox" id="opcSent" ${o.sent?'checked':''} aria-label="공문 발송 완료"><span></span></label></dd></div></dl>
    <div class="opc-sec"><h3>강사${(()=>{ const h=hubOf(o); if(!h) return ''; const A=appsOf(h.id); return `<span class="sp"></span><button type="button" class="btn sm ${A.some(a=>!a.seen)?'p':''}" data-mt="${h.id}">${ic('link')}강사 매칭${A.length?` · 지원 ${A.length}`:''}</button>`; })()}</h3>${instChipsView(o,'opc-ins')||`<p class="nt-empty">아직 배정한 강사가 없어요. ${hubOf(o)?'강사 매칭에서 지원한 강사를 비교해 배정하거나, ':''}신청 수정에서 확정 강사를 고를 수 있어요.</p>`}</div>
    ${notesView(o)}
-   <div class="opc-sec"><h3>수업 일자 <span class="num">${tot}일</span></h3><div class="opc-days">${(o.dates||[]).map((d,i)=>{ const t=tOf(o,d), mv=o.moved&&o.moved[d]; return `<span class="opc-d ${d<today?'past':''} ${d===next?'next':''} ${mv?'mv':''}" title="${mv?`원래 ${md(mv)}`:''}${t[0]!==o.t1?` ${t[0]}~${t[1]}`:''}"><small class="num">${i+1}</small><b class="num">${md(d)}</b><em>${WDN[dt(d).getDay()]}</em></span>`; }).join('')||'<p class="empty">수업 일자가 없어요</p>'}</div></div>
+   <div class="opc-sec"><h3>수업 일자 <span class="num">${tot}일</span>${o.recM&&Object.keys(o.recM).length?`<span class="opc-rec" title="강사 지원센터에서 강사가 기록한 날짜·시간으로 고쳤어요">${Object.keys(o.recM).sort().map(k=>+k.slice(5)+'월').join('·')} 강사 기록 반영</span>`:''}</h3><div class="opc-days">${(o.dates||[]).map((d,i)=>{ const t=tOf(o,d), mv=o.moved&&o.moved[d]; return `<span class="opc-d ${d<today?'past':''} ${d===next?'next':''} ${mv?'mv':''}" title="${mv?`원래 ${md(mv)}`:''}${t[0]!==o.t1?` ${t[0]}~${t[1]}`:''}"><small class="num">${i+1}</small><b class="num">${md(d)}</b><em>${WDN[dt(d).getDay()]}</em></span>`; }).join('')||'<p class="empty">수업 일자가 없어요</p>'}</div></div>
    ${ov?`<div class="opc-sec"><h3>수업 후 서류 <span class="num">${docsDone(o)} / ${DOC_LIST.length}</span><span class="sp"></span><button type="button" class="btn sm" id="opcJr">${ic('doc')}서류 확인</button></h3><div class="opc-docs">${DOC_LIST.map(d=>{ const st=docState(o,d); return `<span class="opc-doc ${st.on?'on':''} ${st.fix?'fix':''}"><i>${st.on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>${esc(d)}${st.auto?'<em>자동</em>':st.fix?'<em>보완 요청</em>':''}</span>`; }).join('')}</div></div>`:''}
    ${o.log&&o.log.length?`<div class="opc-sec"><h3>일정 변경 기록</h3><ul class="chg-log">${o.log.slice().reverse().map(l=>`<li><span class="num">${esc(l.at)}</span>${esc(l.text)}</li>`).join('')}</ul></div>`:''}
   </div>
@@ -6804,6 +6807,7 @@ const ipRows=k=>DB.ipay.months[k]=DB.ipay.months[k]||[];
 const ipSum=k=>(DB.ipay.months[k]||[]).reduce((s,r)=>s+ipAmt(r),0);
 const ymLabel=k=>`${k.slice(0,4)}년 ${+k.slice(5)}월`;
 const ipField=p=>{ const o=DB.ops.find(x=>x.prog===p&&x.field); if(o) return o.field.replace(/[·\s]/g,''); const c=(typeof CATALOG!=='undefined'?CATALOG:[]).find(x=>x.name===p); return c?String(c.field).replace(/[·\s]/g,''):''; };
+const ipRec=r=>!!r.rec||(r.ops!=null&&r.role==='주강사'&&!r.daysEdited&&!!((DB.ops.find(o=>o.no===r.ops)||{}).recM||{})[IP.m]);
 const ipDaysTxt=r=>(r.days||[]).slice().sort((a,b)=>a-b).join(',');
 /* 보험료 산출 양식과 같은 계산(강사별 월 합계 기준) */
 const ipIns=tot=>{ const f=tot-tot*0.193, emp=Math.floor((f<800000?0:f<=1330000?10640:f*0.008)/10)*10, acc=Math.floor(f*0.0033/10)*10; return {f,emp,acc}; };
@@ -6818,9 +6822,9 @@ function ipAutoFill(){ const ms=bMonthsList(); let changed=false;
  Object.keys(DB.ipay.months).forEach(k=>{ const R=DB.ipay.months[k], keep=R.filter(r=>{ if(r.ops==null||!ipUntouched(r)) return true; const o=DB.ops.find(x=>x.no===r.ops); return !!(o&&ipEligible(o)); }); if(keep.length!==R.length){ DB.ipay.months[k]=keep; changed=true; } });
  ms.forEach(k=>{ const skip=DB.ipay.skip[k]||[];
   DB.ops.forEach(o=>{ const base=ipOpsRow(o,k); if(!base) return; if(!ipEligible(o)&&!ipRows(k).some(r=>r.ops===o.no)) return; const R=ipRows(k), mine=R.filter(r=>r.ops===o.no);
-   if(!mine.length){ if(skip.includes(o.no)) return; const prev=ms.slice(0,ms.indexOf(k)).reverse().map(x=>(DB.ipay.months[x]||[]).find(r=>r.ops===o.no&&r.role==='주강사')).find(Boolean);
+   if(!mine.some(r=>r.role==='주강사')){ if(skip.includes(o.no)) return; const prev=ms.slice(0,ms.indexOf(k)).reverse().map(x=>(DB.ipay.months[x]||[]).find(r=>r.ops===o.no&&r.role==='주강사')).find(Boolean);
     R.push({id:uid(),ops:o.no,autoName:!prev||!!prev.autoName,name:prev?prev.name:(opMainName(o)),role:'주강사',org:base.org,prog:base.prog,days:base.days,per:base.per,time:base.time,unit:prev?prev.unit:DB.ipay.rate.주강사,paid:false,date:'',note:''}); changed=true; return; }
-   mine.forEach(r=>{ if((!r.name||r.autoName)&&r.role==='주강사'){ const nm=ipEligible(o)?opMainName(o):''; if(nm!==r.name){ r.name=nm; r.autoName=true; changed=true; } } if(r.daysEdited) return; const d=base.days.join(',')!==(r.days||[]).join(',')||r.per!==base.per||(!r.timeEdited&&r.time!==base.time); if(d){ r.days=base.days; r.per=base.per; if(!r.timeEdited) r.time=base.time; changed=true; } }); });
+   mine.forEach(r=>{ if((!r.name||r.autoName)&&r.role==='주강사'){ const nm=ipEligible(o)?opMainName(o):''; if(nm!==r.name){ r.name=nm; r.autoName=true; changed=true; } } if(r.daysEdited||(r.rec&&r.role==='보조강사')) return; const d=base.days.join(',')!==(r.days||[]).join(',')||r.per!==base.per||(!r.timeEdited&&r.time!==base.time); if(d){ r.days=base.days; r.per=base.per; if(!r.timeEdited) r.time=base.time; changed=true; } }); });
   if(!(DB.ipay.months[k]||[]).length) delete DB.ipay.months[k]; });
  if(changed){ ipaySync(); save(); } }
 function ipaySync(){
@@ -6835,6 +6839,66 @@ function kitSync(){ const tot=kitUsed(); let b=DB.budget.find(x=>x.auto==='kit')
  const v={auto:'kit',bm:'sup-mat',item:'재료구입비',when:b&&b.when||'27.01.',desc:`교구비 신청 합계 (${DB.kit.length}건)`,payee:'',unit:tot,cnt:1,amt:tot,note:'교구비 화면에서 연동'};
  if(b) Object.assign(b,v); else DB.budget.push({...v,paid:'',doc:false,done:false}); }
 let ipT=0; function ipSave(msg){ ipaySync(); save(msg); }
+/* ── 강사 수업 기록 연동: 강사 지원센터 「강의 후 서류 제출」의 수업 날짜·시간 → 수업 일정(학급 날짜)·강사비 지급 ──
+   같은 강사·학교·프로그램·달에 기록이 여러 번이면 가장 늦게 낸 기록을 씀. 기록한 달은 매칭 시트가 다시 덮어쓰지 않음 */
+const IR={at:'',err:'',busy:false,last:0,iss:[],told:false,res:null};
+const irNs=v=>String(v||'').replace(/\s/g,'').replace(/초등학교$/,'초').replace(/학교$/,'');
+const irT=t=>{ const m=String(t||'').match(/(\d{1,2}):(\d{2})/); return m?`${pad(+m[1])}:${m[2]}`:''; };
+function irGroups(rows){ const L=[];
+ (rows||[]).forEach(r=>{ if(/취소|삭제/.test(r.status||'')) return; String(r.dates||'').split(/\s*\/\s*/).forEach(t=>{ const m=t.trim().match(/^(\d{4}-\d{2}-\d{2})\s+(\d{1,2}:\d{2})\s*~\s*(\d{1,2}:\d{2})(?:\s+(.+))?$/); if(!m) return;
+  let sc=r.school, pg=r.prog; if(m[4]){ const s=m[4].trim(), i=s.lastIndexOf('('); if(i>0&&s.endsWith(')')){ sc=s.slice(0,i).trim(); pg=s.slice(i+1,-1).trim(); } else sc=s; }
+  if(String(sc).includes(',')&&!m[4]) sc=String(sc).split(',')[0].trim();
+  L.push({no:r.no,at:r.at,name:r.name,phone:dgt(r.phone),role:/보조/.test(r.role||'')?'보조강사':'주강사',school:sc,prog:pg,date:m[1],t1:irT(m[2]),t2:irT(m[3])}); }); });
+ const G={}; L.forEach(s=>{ const k=[s.phone||s.name,irNs(s.school),hubNk(s.prog),s.date.slice(0,7)].join('|'); (G[k]=G[k]||[]).push(s); });
+ return Object.values(G).map(S=>{ const last=S.reduce((a,b)=>String(b.at)>String(a.at)?b:a), mine=S.filter(s=>s.no===last.no).sort((a,b)=>a.date.localeCompare(b.date));
+  return {...last,month:last.date.slice(0,7),ses:mine.filter((s,i)=>mine.findIndex(y=>y.date===s.date)===i)}; }); }
+const irInst=g=>{ const P=(DB.insts||[]).filter(i=>!i.demo); return (g.phone.length>=10&&P.find(i=>dgt(i.phone)===g.phone))||P.find(i=>i.name===g.name)||null; };
+function irFind(g){ const I=irInst(g), sc=irNs(g.school), pk=hubNk(g.prog);
+ const C=DB.ops.filter(o=>{ const a=irNs(o.org); return a&&sc&&(a===sc||a.includes(sc)||sc.includes(a))&&(!pk||hubNk(o.prog)===pk); });
+ if(C.length<=1) return C[0]||null;
+ const sc2=o=>(I&&[...(o.main||[]),...(o.asst||[])].includes(I.id)?4:0)+(o.t1===g.ses[0].t1?2:0)+((o.dates||[]).some(d=>d.slice(0,7)===g.month)?1:0);
+ return C.slice().sort((a,b)=>sc2(b)-sc2(a))[0]; }
+/* 매칭 시트 날짜에 강사 기록한 달의 날짜를 덮어 씀 */
+const irMerge=(o,dates)=>{ if(!o||!o.recM) return dates; const M=Object.keys(o.recM); if(!M.length) return dates; return [...(dates||[]).filter(d=>!M.includes(d.slice(0,7))),...(o.dates||[]).filter(d=>M.includes(d.slice(0,7)))].sort(); };
+function irApply(rows){ const G=irGroups(rows), out={cls:0,pay:0}, iss=[];
+ G.forEach(g=>{ const o=irFind(g), k=g.month;
+  if(!o){ iss.push({g,why:'운영현황에서 같은 학교·프로그램 학급을 찾지 못했어요'}); return; }
+  if(isClosed(k)){ if(!(o.recM&&o.recM[k]===g.no)) iss.push({g,o,why:`${ymLabel(k)}은 마감된 달이라 반영하지 않았어요`}); return; }
+  const want=g.ses.map(s=>s.date), cur=(o.dates||[]).filter(d=>d.slice(0,7)===k);
+  if(g.role==='주강사'||!(o.recM&&o.recM[k])){
+   const add=want.filter(d=>!cur.includes(d)), rm=cur.filter(d=>!want.includes(d));
+   let ch=add.length||rm.length; o.times=o.times||{}; o.moved=o.moved||{};
+   if(ch){ o.recPlan=o.recPlan||{}; if(!o.recPlan[k]) o.recPlan[k]=cur;
+    o.dates=[...(o.dates||[]).filter(d=>d.slice(0,7)!==k),...want].sort();
+    rm.forEach(d=>{ delete o.times[d]; delete o.moved[d]; }); const plan=o.recPlan[k]; add.forEach((d,i)=>{ const from=plan.filter(x=>!want.includes(x))[i]; if(from) o.moved[d]=from; }); }
+   g.ses.forEach(s=>{ const same=s.t1===o.t1&&s.t2===o.t2, t=o.times[s.date]; if(same){ if(t){ delete o.times[s.date]; ch=true; } } else if(!t||t[0]!==s.t1||t[1]!==s.t2){ o.times[s.date]=[s.t1,s.t2]; ch=true; } });
+   if(!o.recM||o.recM[k]!==g.no){ o.recM={...(o.recM||{}),[k]:g.no}; ch=true; }
+   if(ch) out.cls++; }
+  /* 강사비 줄: 주강사는 학급 날짜로 자동(ipAutoFill), 보조강사는 기록대로 줄을 만들거나 맞춤 */
+  if(g.role==='보조강사'){ const R=ipRows(k), days=g.ses.map(s=>+s.date.slice(8)), time=`${g.ses[0].t1} ~ ${g.ses[0].t2}`;
+   let r=R.find(x=>x.rec&&x.recKey===`${g.phone||g.name}|${o.no}`)||R.find(x=>x.ops===o.no&&x.role==='보조강사'&&x.name===g.name);
+   if(!r){ r={id:uid(),ops:o.no,role:'보조강사',name:g.name,org:o.org,prog:o.prog,days,per:(ipOpsRow(o,k)||{}).per||1,time,unit:DB.ipay.rate.보조강사,paid:false,date:'',note:'',rec:g.no,recKey:`${g.phone||g.name}|${o.no}`}; R.push(r); out.pay++; }
+   else if(!r.paid&&!r.daysEdited&&(r.days.join(',')!==days.join(',')||r.rec!==g.no)){ r.days=days; if(!r.timeEdited) r.time=time; r.rec=g.no; r.recKey=`${g.phone||g.name}|${o.no}`; out.pay++; } }
+  else { const R=ipRows(k), r=R.find(x=>x.ops===o.no&&x.role==='주강사'); if(r&&r.autoName&&!r.paid&&g.name&&r.name!==g.name&&!opMainName(o)){ r.name=g.name; out.pay++; } if(r&&r.rec!==g.no){ r.rec=g.no; } } });
+ IR.iss=iss; if(out.cls||out.pay){ ipAutoFill(); ipaySync(); save(); } return out; }
+async function irAuto(force){ if(!LIVE||IR.busy) return; if(!force&&Date.now()-IR.last<55000) return; IR.busy=true; IR.last=Date.now(); irBarPaint();
+ try{ const j=await opsApi({action:'recPull'});
+  if(!j){ IR.err='서버에 연결하지 못했어요'; return; }
+  if(!j.ok){ IR.err=j.error==='알 수 없는 요청'?'서버 코드가 아직 예전 버전이에요':(j.error==='NO_LOGIN'?'':String(j.error||'수업 기록을 읽지 못했어요')); if(IR.err&&!IR.told){ IR.told=true; toast('강사 수업 기록 연동: '+IR.err); } return; }
+  IR.err=''; IR.at=j.at; IR.rows=j.rows; const r=irApply(j.rows); IR.res=r;
+  if(r.cls||r.pay){ toast(`강사 수업 기록을 반영했어요 · 학급 ${r.cls}곳${r.pay?` · 강사비 ${r.pay}줄`:''}`); if(/ipay|cal|ops|hsync/.test(location.hash)) refresh(); }
+ }catch(e){ IR.err='수업 기록을 읽지 못했어요'; }
+ finally{ IR.busy=false; irBarPaint(); } }
+function irBar(){ const t=IR.at?new Date(IR.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'', n2=DB.ops.filter(o=>o.recM&&o.recM[IP.m]).length;
+ const msg=!LIVE?'미리보기에서는 서버 연결이 막혀 있어요':IR.err?esc(IR.err):IR.busy?'불러오는 중…':t?`${t} 확인 · 이 달 강사 기록 ${n2}개 학급`:'연결 준비 중';
+ const mi=IR.iss.filter(x=>x.g.month===IP.m);
+ return `<div class="mt-bar ir-bar ${IR.err?'err':''}" id="irBar" role="status"><i class="mt-dot ${IR.busy?'on':''}"></i><b>강사 수업 기록 자동 반영</b><span>${msg}</span>${mi.length?`<button type="button" class="mt-iss" id="irIss">확인 필요 ${mi.length}건</button>`:''}<span class="sp"></span>${LIVE?`<button type="button" class="btn sm" id="irNow">${ic('link')}지금 불러오기</button>`:''}</div>`; }
+function irBarPaint(){ const b=$('#irBar'); if(!b) return; b.outerHTML=irBar(); irBarWire(); }
+function irBarWire(){ const n0=$('#irNow'); if(n0) n0.onclick=()=>irAuto(true); const i=$('#irIss'); if(i) i.onclick=irIssDlg; }
+function irIssDlg(){ const L=IR.iss.filter(x=>x.g.month===IP.m);
+ openDlg('강사 수업 기록 확인 필요',`<ul class="xs-il">${L.map((x,i)=>`<li><b class="num">${esc(x.g.name)}</b><span>${esc(x.g.school)} · ${esc(x.g.prog||'')} · ${x.g.ses.length}회 (${x.g.ses.map(s=>+s.date.slice(8)).join(',')}일)</span><em>${esc(x.why)}${x.o?'':` <button type="button" class="btn sm" data-iradd="${i}">강사비 줄로 넣기</button>`}</em></li>`).join('')}</ul>`,`<button type="button" class="btn p" id="dCancel">닫기</button>`);
+ $$('[data-iradd]').forEach(b=>b.onclick=()=>{ const g=L[+b.dataset.iradd].g; ipRows(g.month).push({id:uid(),role:g.role,name:g.name,org:g.school,prog:g.prog,days:g.ses.map(s=>+s.date.slice(8)),per:1,time:`${g.ses[0].t1} ~ ${g.ses[0].t2}`,unit:DB.ipay.rate[g.role]||DB.ipay.rate.주강사,paid:false,date:'',note:`강사 기록 ${g.no}`,rec:g.no,daysEdited:true}); ipaySync(); save('강사비 줄로 넣었어요'); b.disabled=true; b.textContent='넣었어요'; });
+}
 VIEWS.ipay=(el)=>{
  ipAutoFill();
  const ms=bMonthsList(), now=`${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}`;
@@ -6842,12 +6906,13 @@ VIEWS.ipay=(el)=>{
  el.innerHTML=`<div class="ip">
   <section class="card ip-top"><div class="ip-ms" id="ipMs" role="tablist" aria-label="월">${ms.map(k=>`<button type="button" role="tab" class="ip-m" data-k="${k}" aria-selected="${k===IP.m}"><small>${k.slice(2,4)}년</small><b>${+k.slice(5)}월</b><em class="num"></em><i></i></button>`).join('')}</div></section>
   <section class="ip-kpi" id="ipKpi"></section>
+  ${irBar()}
   <section class="card ip-sheet"><div class="card-h"><h2 id="ipT">${ymLabel(IP.m)} 강사비</h2><span class="sp"></span>
    <button class="btn" type="button" id="ipCopy">${ic('cal')}지난달 강사 복사</button><button class="btn" type="button" id="ipAdd">${ic('plus')}줄 추가</button><button class="btn xl" type="button" id="ipXl">${ic('dl')}강사료 산출 엑셀</button></div>
    <div class="tbl-wrap ip-wrap"><table class="t ip-t"><thead><tr><th>구분</th><th>강사명</th><th>학교</th><th>프로그램</th><th>출강일</th><th>시간</th><th class="r">일당 차수</th><th class="r">차수</th><th class="r">단가</th><th class="r">총액</th><th>지급</th><th>비고</th><th class="r"><span class="sr">관리</span></th></tr></thead><tbody id="ipTb"></tbody><tfoot id="ipTf"></tfoot></table></div></section>
   <section class="card ip-ins"><div class="card-h"><h2>강사별 원천징수 · 실지급액</h2><span class="sp"></span><span class="ip-insn">사업소득 3.3% · 기타소득 8.8%(필요경비 60%) · 고용 0.8% · 산재 0.33%</span><button class="btn xl" type="button" id="ipPayXl">${ic('dl')}지급명세 엑셀</button></div><div class="tbl-wrap"><table class="t ip-tx"><thead><tr><th>연번</th><th>성명</th><th class="r">총 지급액</th><th>소득 구분</th><th class="r">소득세</th><th class="r">지방소득세</th><th class="r">고용보험(본인)</th><th class="r">실지급액</th><th class="r">산재보험료</th><th>지급</th></tr></thead><tbody id="ipIns"></tbody></table></div></section></div>`;
- const pick=k=>{ IP.m=k; $$('.ip-m',el).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k))); $('#ipT').textContent=`${ymLabel(k)} 강사비`; ipDraw(true); };
- $$('.ip-m',el).forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ const pick=k=>{ IP.m=k; irBarPaint(); $$('.ip-m',el).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k))); $('#ipT').textContent=`${ymLabel(k)} 강사비`; ipDraw(true); };
+ $$('.ip-m',el).forEach(b=>b.onclick=()=>pick(b.dataset.k)); irBarWire(); irAuto();
  const cur=$('.ip-m[aria-selected="true"]',el); cur&&cur.scrollIntoView({inline:'center',block:'nearest'});
  $('#ipAdd').onclick=()=>{ const R=ipRows(IP.m), last=R[R.length-1]; R.push({id:uid(),ops:null,name:'',role:'주강사',org:last?last.org:'',prog:last?last.prog:'',days:[],per:2,time:last?last.time:'',unit:DB.ipay.rate.주강사,paid:false,date:'',note:''}); ipSave(); ipDraw(); const tr=$('#ipTb tr[data-i]:last-of-type'); tr&&tr.querySelector('[data-f="name"]').focus(); };
  $('#ipCopy').onclick=()=>{ const i=ms.indexOf(IP.m), pk=ms.slice(0,i).reverse().find(k=>(DB.ipay.months[k]||[]).length); if(!pk){ toast('복사할 지난달 기록이 없어요'); return; } let n2=0; DB.ipay.months[pk].forEach(p=>{ const R=ipRows(IP.m), t=R.find(r=>r.ops&&r.ops===p.ops&&r.role===p.role); if(t){ if(!t.name){ t.name=p.name; n2++; } } else if(!p.ops){ R.push({...p,id:uid(),days:[],paid:false,date:''}); n2++; } }); ipSave(`${ymLabel(pk)} 강사 ${n2}명을 가져왔어요`); ipDraw(true); };
@@ -6869,7 +6934,7 @@ function ipDraw(anim){ const tb=$('#ipTb'), tf=$('#ipTf'); if(!tb) return; const
  const fi=p=>{ const f=ipField(p), i=FIELD_ORDER.indexOf(f); return i<0?99:i; }; R.sort((a,b)=>(a.org||'').localeCompare(b.org||'','ko')||fi(a.prog)-fi(b.prog)||(a.prog||'').localeCompare(b.prog||'','ko')||(a.role==='주강사'?-1:1));
  tb.innerHTML=R.map((r,i)=>`<tr data-i="${i}" class="${r.paid?'pd':''} ${r.role==='보조강사'?'sub':''}"><td><select data-f="role" aria-label="구분"><option ${r.role==='주강사'?'selected':''}>주강사</option><option ${r.role==='보조강사'?'selected':''}>보조강사</option></select></td>
   <td><input data-f="name" value="${esc(r.name)}" placeholder="이름…" aria-label="강사명" list="ipNames" class="${r.name?'':'blank'}"></td><td><input data-f="org" value="${esc(r.org)}" aria-label="학교" list="ipOrgs"></td><td class="ip-pg" style="--pc:${FIELD_LINE[ipField(r.prog)]||'#9AA8B4'}"><i title="${esc(ipField(r.prog)||'분야 미정')}"></i><input data-f="prog" value="${esc(r.prog)}" aria-label="프로그램" list="ipProgs"></td>
-  <td><button type="button" class="ip-days ${r.daysEdited?'ed':''}" data-days="${i}" aria-label="출강일 고르기"><span class="num">${ipDaysTxt(r)||'날짜 고르기'}</span><em>${(r.days||[]).length?r.days.length+'일':''}</em></button></td>
+  <td><button type="button" class="ip-days ${r.daysEdited?'ed':''}" data-days="${i}" aria-label="출강일 고르기"><span class="num">${ipDaysTxt(r)||'날짜 고르기'}</span><em>${(r.days||[]).length?r.days.length+'일':''}</em></button>${ipRec(r)?`<span class="ip-rec" title="강사 지원센터에서 강사가 기록한 날짜예요">강사 기록</span>`:''}</td>
   <td><input data-f="time" value="${esc(r.time||'')}" placeholder="14:00 ~ 15:20" aria-label="시간" class="ip-time"></td>
   <td class="r"><input data-f="per" type="number" inputmode="numeric" min="1" value="${r.per||1}" class="num ip-per" aria-label="하루 차수"></td>
   <td class="r num" data-o="ses">${(r.days||[]).length?`<b>${ipSes(r)}</b>`:`<input data-f="ses" type="number" min="0" value="${+r.ses||0}" class="num" aria-label="차수">`}</td>
@@ -9537,7 +9602,7 @@ function vacPurge(){
  try{ localStorage.setItem('ican-vac-backup',JSON.stringify(bk)); }catch(e){}
  save(); setTimeout(()=>toastUndo(`방학집중형 자료를 뺐어요 · 학급 ${N.ops} · 신청 ${N.hub} · 교구 ${N.kit} · 업무 ${N.tasks}`,()=>{ Object.assign(DB,bk); DB.mig.vac='되돌림'; save('되돌렸어요'); refresh(); }),900);
 }
-function enter(name){ try{ vacPurge(); }catch(e){} try{ if(!DB.mig||!DB.mig.proc){ DB.mig=DB.mig||{}; DB.mig.proc=1; save(); } }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden){ hubPull(); mtAuto(); xsAuto(); } }); setTimeout(()=>mtAuto(true),3500); setInterval(()=>{ if(!document.hidden) mtAuto(true); },180000); setTimeout(()=>xsAuto(true),5000); setInterval(()=>{ if(!document.hidden) xsAuto(true); },180000); } }
+function enter(name){ try{ vacPurge(); }catch(e){} try{ if(!DB.mig||!DB.mig.proc){ DB.mig=DB.mig||{}; DB.mig.proc=1; save(); } }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden){ hubPull(); mtAuto(); xsAuto(); irAuto(); } }); setTimeout(()=>mtAuto(true),3500); setInterval(()=>{ if(!document.hidden) mtAuto(true); },180000); setTimeout(()=>xsAuto(true),5000); setInterval(()=>{ if(!document.hidden) xsAuto(true); },180000); setTimeout(()=>irAuto(true),6500); setInterval(()=>{ if(!document.hidden) irAuto(true); },180000); } }
 $('#lgForm').onsubmit=async e=>{ e.preventDefault(); const name=$('#lgName').value.trim(), pw=$('#lgPw').value, err=$('#lgErr');
  let ok=false;
  if(LIVE){ const b=$('#lgForm button[type=submit]'); if(b){ b.disabled=true; b.dataset.l=b.textContent; b.textContent='확인하는 중…'; }

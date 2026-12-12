@@ -4176,6 +4176,18 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 @media (max-width:980px){.mn-cols{grid-template-columns:1fr}}
 .mn-bh{display:flex;align-items:center;justify-content:space-between;gap:8px}.mn-bh label{font-size:13px;font-weight:700;color:var(--mute)}
 .mn-fix{height:44px;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:15px;color:var(--text)}
+.bc-mv{margin:14px 0 4px;padding:14px 16px;border-radius:16px;background:var(--card2);display:grid;gap:10px}
+.bc-mvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bc-mvh b{font-size:15px}.bc-mvh small{font-size:12.5px;color:var(--mute)}.bc-mvh .sp{flex:1}
+.bc-ml{display:grid;gap:8px}
+.bc-mr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 170px 36px;gap:8px;align-items:center}
+.bc-mr select,.bc-mn input{height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:14.5px;padding:0 10px;min-width:0;width:100%}
+.bc-mr select:focus,.bc-mn input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(21,32,43,.1)}
+.bc-mr select[data-f=from]{box-shadow:inset 3px 0 0 #D9534F}.bc-mr select[data-f=to]{box-shadow:inset 3px 0 0 #257DE0}
+.bc-mrh span{font-size:12px;font-weight:700;color:var(--mute);padding-left:2px}.bc-mrh span:nth-child(4){text-align:right;padding-right:24px}
+.bc-ma{display:grid;place-items:center;color:var(--mute)}.bc-ma svg{width:18px;height:18px}
+.bc-mn{display:flex;align-items:center;gap:6px}.bc-mn input{text-align:right}.bc-mn em{font-style:normal;font-size:13px;color:var(--mute)}
+.bc-mvl{margin:0;font-size:13.5px;line-height:1.6;color:var(--mute)}.bc-mvl.ok{color:#1E7A4F}.bc-mvl.rest{color:#8A5A00}.bc-mvl.bad{color:#B42318;font-weight:600}
+@media (max-width:820px){.bc-mrh{display:none!important}.bc-mr{grid-template-columns:minmax(0,1fr) 36px;}.bc-mr .bc-ma{display:none}.bc-mr select[data-f=from],.bc-mr select[data-f=to],.bc-mn{grid-column:1}.bc-mr [data-mx]{grid-row:1;grid-column:2}}
 .mn-q{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:14px;min-width:200px;background:var(--card)}
 .card-h select#mnM{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 10px;font-size:14px;background:var(--card)}
 .mn-t td{vertical-align:middle}.mn-tt{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--text);cursor:pointer;text-align:left}.mn-tt:hover{text-decoration:underline}
@@ -7443,20 +7455,48 @@ VIEWS.bchg=(el)=>{
   const neg=items.filter(it=>{ const v=DB.bdraft[it.id]; return v!=null&&v<bmStat(it).used; });
   $('#bcBar').innerHTML=cnt?`<div class="bc-sum"><span><small>늘어나는 금액</small><b class="num bu">+${n(up)}</b></span><span><small>차감되는 금액</small><b class="num bd">−${n(dn)}</b></span><span class="${up-dn?'w':'ok'}"><small>차이</small><b class="num">${up-dn?`${up-dn>0?'+':'−'}${n(Math.abs(up-dn))}`:'0'}</b><em>${up-dn?(up-dn>0?'총액이 늘어나요':'총액이 줄어들어요'):'총액 그대로 (전용)'}</em></span></div>
    ${neg.length?`<p class="bc-warn">${neg.map(it=>esc(it.name)).join(', ')}은 변경할 예산이 이미 쓴 금액보다 적어요</p>`:''}
-   <div class="bc-ap"><input id="bcR" placeholder="변경 사유 (예: 강사비 부족분을 재료구입비에서 전용)…" autocomplete="off"><input id="bcN" placeholder="승인 문서번호…" autocomplete="off"><input id="bcDt" value="${dFmt(new Date())}" class="num" aria-label="변경일"><button type="button" class="btn p" id="bcApply">${ic('check')}변경 적용 (${cnt}개 비목)</button></div>`:`<p class="bc-idle">바꿀 비목의 「변경할 예산」 칸에 금액을 적어 보세요. 늘어나는 금액과 차감되는 금액이 여기 모여요.</p>`;
-  if(cnt){ datePick($('#bcDt')); $('#bcApply').onclick=apply; } };
+   <div id="bcMv">${mvHtml()}</div>
+   <div class="bc-ap"><input id="bcR" placeholder="변경 사유 (예: 강사비 부족분을 재료구입비에서 전용)…" autocomplete="off" value="${esc(RS.r)}"><input id="bcN" placeholder="승인 문서번호…" autocomplete="off" value="${esc(RS.n)}"><input id="bcDt" value="${esc(RS.d||dFmt(new Date()))}" class="num" aria-label="변경일"><button type="button" class="btn p" id="bcApply">${ic('check')}변경 적용 (${cnt}개 비목)</button></div>`:`<p class="bc-idle">바꿀 비목의 「변경할 예산」 칸에 금액을 적어 보세요. 늘어나는 금액과 차감되는 금액이 여기 모이고, 어디서 어디로 옮기는지 정할 수 있어요.</p>`;
+  if(cnt){ datePick($('#bcDt')); $('#bcApply').onclick=apply; ['bcR','bcN','bcDt'].forEach(k=>{ const x=$('#'+k); x.addEventListener('input',()=>{ RS[k==='bcR'?'r':k==='bcN'?'n':'d']=x.value; }); x.addEventListener('change',()=>{ RS[k==='bcR'?'r':k==='bcN'?'n':'d']=x.value; }); }); mvWire(); } };
+ /* 어디서 어디로: 줄어드는 비목 → 늘어나는 비목 짝. 손대기 전에는 자동으로 짝지음, 남는 금액은 증액·감액 */
+ const RS={r:'',n:'',d:''};
+ const mvS=()=>{ if(!DB.bmove||!Array.isArray(DB.bmove.L)) DB.bmove={auto:true,L:[]}; return DB.bmove; };
+ const deltas=()=>{ const U={},D={}; items.forEach(it=>{ const v=DB.bdraft[it.id]; if(v==null) return; const d=v-it.amt; if(d>0) U[it.id]=d; if(d<0) D[it.id]=-d; }); return {U,D}; };
+ const greedy=(U,D)=>{ const u=Object.entries(U).map(x=>[...x]), d=Object.entries(D).map(x=>[...x]), L=[]; let i=0,j=0; while(i<u.length&&j<d.length){ const a=Math.min(u[i][1],d[j][1]); L.push({from:d[j][0],to:u[i][0],amt:a}); u[i][1]-=a; d[j][1]-=a; if(!u[i][1]) i++; if(!d[j][1]) j++; } return L; };
+ const mvFix=()=>{ const S=mvS(), {U,D}=deltas(); if(S.auto) S.L=greedy(U,D); else S.L=S.L.filter(m=>(!m.from||D[m.from]!=null)&&(!m.to||U[m.to]!=null)); return {U,D,S}; };
+ const mvLeft=()=>{ const {U,D,S}=mvFix(), u={...U}, d={...D}; S.L.forEach(m=>{ if(m.from&&m.to&&m.amt){ u[m.to]-=m.amt; d[m.from]-=m.amt; } }); return {u,d,S}; };
+ const bnm=id=>{ const it=bmOf(id); return it?`${it.name}${items.filter(x=>x.name===it.name).length>1?` (${secOf(it.sec).s})`:''}`:''; };
+ const mvRow=(m,i,U,D)=>{ const opt=(ids,sel)=>`<option value="">비목 선택</option>${ids.map(id=>`<option value="${id}" ${id===sel?'selected':''}>${esc(bnm(id))}</option>`).join('')}`;
+  return `<div class="bc-mr" data-mi="${i}"><select data-f="from" aria-label="${i+1}번 줄어드는 비목">${opt(Object.keys(D),m.from)}</select><span class="bc-ma" aria-hidden="true">${ic('r')}</span><select data-f="to" aria-label="${i+1}번 늘어나는 비목">${opt(Object.keys(U),m.to)}</select><span class="bc-mn"><input data-f="amt" class="num" inputmode="numeric" value="${m.amt?n(m.amt):''}" placeholder="0" aria-label="${i+1}번 옮기는 금액"><em>원</em></span><button type="button" class="btn sm ghost" data-mx="${i}" aria-label="${i+1}번 줄 빼기">${ic('x')}</button></div>`; };
+ const mvHtml=()=>{ const {U,D,S}=mvFix(); if(!Object.keys(U).length||!Object.keys(D).length) return '';
+  return `<div class="bc-mv"><div class="bc-mvh"><b>어디서 어디로 옮기나요</b><small>${S.auto?'금액 순서대로 자동으로 짝지었어요. 바꾸려면 비목을 골라요':'직접 정한 짝이에요'}</small><span class="sp"></span>${S.auto?'':`<button type="button" class="btn sm ghost" id="bcMvAuto">${ic('swap')}자동으로 다시 짝짓기</button>`}<button type="button" class="btn sm" id="bcMvAdd">${ic('plus')}줄 추가</button></div>
+   <div class="bc-ml"><div class="bc-mr bc-mrh" aria-hidden="true"><span>줄어드는 비목 (여기서)</span><span></span><span>늘어나는 비목 (여기로)</span><span>옮기는 금액</span><span></span></div>${S.L.map((m,i)=>mvRow(m,i,U,D)).join('')}</div><p class="bc-mvl" id="bcMvLeft"></p></div>`; };
+ const mvPaint=()=>{ const lf=$('#bcMvLeft'); if(!lf) return true; const {u,d}=mvLeft(), over=[...Object.entries(u).filter(x=>x[1]<0).map(x=>`${bnm(x[0])}에 ${n(-x[1])}원`),...Object.entries(d).filter(x=>x[1]<0).map(x=>`${bnm(x[0])}에서 ${n(-x[1])}원`)];
+  const ru=Object.entries(u).filter(x=>x[1]>0), rd=Object.entries(d).filter(x=>x[1]>0);
+  lf.className='bc-mvl'+(over.length?' bad':ru.length||rd.length?' rest':' ok');
+  lf.innerHTML=over.length?`옮기는 금액이 변경 금액보다 많아요: ${over.map(esc).join(', ')} 더 많아요`:ru.length||rd.length?`짝을 정하지 않은 금액은 ${[...rd.map(x=>`${esc(bnm(x[0]))} <b class="num">−${n(x[1])}</b> 감액`),...ru.map(x=>`${esc(bnm(x[0]))} <b class="num">+${n(x[1])}</b> 증액`)].join(' · ')}으로 기록돼요`:'줄어드는 금액이 모두 늘어나는 비목으로 옮겨져요';
+  const ap=$('#bcApply'); if(ap) ap.disabled=!!over.length; return !over.length; };
+ const mvWire=()=>{ const box=$('#bcMv'); if(!box) return; const S=mvS(), redraw=()=>{ box.innerHTML=mvHtml(); mvWire(); };
+  $$('select[data-f]',box).forEach(x=>x.onchange=()=>{ const m=S.L[+x.closest('.bc-mr').dataset.mi]; S.auto=false; m[x.dataset.f]=x.value; save(); redraw(); });
+  $$('input[data-f=amt]',box).forEach(x=>x.oninput=()=>{ const m=S.L[+x.closest('.bc-mr').dataset.mi], v=num(x.value)||0; S.auto=false; m.amt=v; x.value=v?n(v):''; const h=box.querySelector('.bc-mvh small'); if(h) h.textContent='직접 정한 짝이에요'; mvPaint(); clearTimeout(x._t); x._t=setTimeout(()=>save(),500); });
+  $$('[data-mx]',box).forEach(x=>x.onclick=()=>{ S.auto=false; S.L.splice(+x.dataset.mx,1); save(); redraw(); });
+  $('#bcMvAdd')&&($('#bcMvAdd').onclick=()=>{ const {u,d}=mvLeft(), f=Object.keys(d).find(k=>d[k]>0)||'', t=Object.keys(u).find(k=>u[k]>0)||''; S.auto=false; S.L.push({from:f,to:t,amt:f&&t?Math.min(d[f],u[t]):0}); save(); redraw(); });
+  $('#bcMvAuto')&&($('#bcMvAuto').onclick=()=>{ S.auto=true; save(); redraw(); });
+  mvPaint();
+  if(!$('#bcR').value){ const v=S.L.filter(m=>m.from&&m.to&&m.amt); $('#bcR').placeholder=v.length?`변경 사유 (예: ${v.slice(0,2).map(m=>`${bnm(m.from)} → ${bnm(m.to)}`).join(', ')} 전용)…`:'변경 사유…'; } };
  const apply=()=>{ const reason=$('#bcR').value.trim(), docno=$('#bcN').value.trim(), date=$('#bcDt').value.trim()||dFmt(new Date()), by=ACC_ME(), batch=uid(); let k=0;
   const ups=[], dns=[]; items.forEach(it=>{ const v=DB.bdraft[it.id]; if(v==null) return; const d=v-it.amt; if(d>0) ups.push([it.id,d]); if(d<0) dns.push([it.id,-d]); });
-  /* 늘어나는 비목과 차감되는 비목을 짝지어 전용으로, 남는 금액은 증액·감액으로 기록 */
-  const U=ups.map(x=>[...x]), Dn=dns.map(x=>[...x]);
-  while(U.length&&Dn.length){ const a=Math.min(U[0][1],Dn[0][1]); DB.bchg.push({id:uid(),batch,type:'전용',from:Dn[0][0],to:U[0][0],amt:a,date,reason,docno,by}); k++; U[0][1]-=a; Dn[0][1]-=a; if(!U[0][1]) U.shift(); if(!Dn[0][1]) Dn.shift(); }
-  U.forEach(([id,a])=>{ DB.bchg.push({id:uid(),batch,type:'증액',from:'',to:id,amt:a,date,reason,docno,by}); k++; });
-  Dn.forEach(([id,a])=>{ DB.bchg.push({id:uid(),batch,type:'감액',from:id,to:'',amt:a,date,reason,docno,by}); k++; });
-  DB.bdraft={}; applyChg(); save(`예산 변경 ${k}건을 적용했어요`); refresh(); };
+  /* 「어디서 어디로」에서 정한 짝은 전용으로, 짝이 없는 금액은 증액·감액으로 기록 */
+  if(!mvPaint()){ toast('옮기는 금액이 변경 금액보다 많아요. 「어디서 어디로」를 확인해 주세요'); return; }
+  const {u,d,S}=mvLeft();
+  S.L.filter(m=>m.from&&m.to&&m.amt).forEach(m=>{ DB.bchg.push({id:uid(),batch,type:'전용',from:m.from,to:m.to,amt:m.amt,date,reason,docno,by}); k++; });
+  Object.entries(u).filter(x=>x[1]>0).forEach(([id,a])=>{ DB.bchg.push({id:uid(),batch,type:'증액',from:'',to:id,amt:a,date,reason,docno,by}); k++; });
+  Object.entries(d).filter(x=>x[1]>0).forEach(([id,a])=>{ DB.bchg.push({id:uid(),batch,type:'감액',from:id,to:'',amt:a,date,reason,docno,by}); k++; });
+  DB.bdraft={}; DB.bmove=null; RS.r=RS.n=RS.d=''; applyChg(); save(`예산 변경 ${k}건을 적용했어요`); refresh(); };
  $$('[data-bi]',el).forEach(inp=>{ inp.oninput=()=>{ const v=num(inp.value), it=bmOf(inp.dataset.bi); if(v==null||v===it.amt) delete DB.bdraft[it.id]; else DB.bdraft[it.id]=v; const pos=inp.value.length-inp.selectionStart; inp.value=v==null?'':n(v); try{ inp.setSelectionRange(inp.value.length-pos,inp.value.length-pos); }catch(e){} calc(); clearTimeout(inp._t); inp._t=setTimeout(()=>save(),500); };
   inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const tr=inp.closest('tr').nextElementSibling; tr&&tr.querySelector('[data-bi]')?.focus(); } };
   inp.onfocus=()=>{ if(!inp.value){ inp.value=n(bmOf(inp.dataset.bi).amt); inp.select(); } }; inp.onblur=()=>{ const it=bmOf(inp.dataset.bi); if(num(inp.value)===it.amt){ inp.value=''; delete DB.bdraft[it.id]; calc(); } }; });
- $('#bcReset').onclick=()=>{ DB.bdraft={}; save(); $$('[data-bi]',el).forEach(i=>i.value=''); calc(); };
+ $('#bcReset').onclick=()=>{ DB.bdraft={}; DB.bmove=null; save(); $$('[data-bi]',el).forEach(i=>i.value=''); calc(); };
  $('#bcAdd').onclick=()=>chgDialog();
  $$('[data-cx]',el).forEach(b=>b.onclick=confirmBtn(b,()=>{ const c=DB.bchg.find(x=>x.id===b.dataset.cx), i=DB.bchg.indexOf(c); DB.bchg.splice(i,1); applyChg(); save(); refresh(); toastUndo('변경 기록을 지웠어요',()=>{ DB.bchg.splice(i,0,c); applyChg(); save(); refresh(); }); }));
  $('#bcXl').onclick=()=>csv('예산_변경이력',['변경일','종류','줄어드는비목','늘어나는비목','금액','사유','승인문서번호','등록'],L.map(c=>[c.date,c.type,(bmOf(c.from)||{}).name||'',(bmOf(c.to)||{}).name||'',c.amt,c.reason,c.docno,c.by]));

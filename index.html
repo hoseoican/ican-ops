@@ -4188,6 +4188,29 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .bc-mn{display:flex;align-items:center;gap:6px}.bc-mn input{text-align:right}.bc-mn em{font-style:normal;font-size:13px;color:var(--mute)}
 .bc-mvl{margin:0;font-size:13.5px;line-height:1.6;color:var(--mute)}.bc-mvl.ok{color:#1E7A4F}.bc-mvl.rest{color:#8A5A00}.bc-mvl.bad{color:#B42318;font-weight:600}
 @media (max-width:820px){.bc-mrh{display:none!important}.bc-mr{grid-template-columns:minmax(0,1fr) 36px;}.bc-mr .bc-ma{display:none}.bc-mr select[data-f=from],.bc-mr select[data-f=to],.bc-mn{grid-column:1}.bc-mr [data-mx]{grid-row:1;grid-column:2}}
+.bc-easy{display:grid;gap:14px}
+.bz-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--card2)}
+.bz-tabs button{border:0;background:none;border-radius:10px;padding:7px 14px;display:grid;gap:0;text-align:left;cursor:pointer;color:var(--mute);font:inherit;transition:background-color .2s,color .2s}
+.bz-tabs button b{font-size:14.5px}.bz-tabs button small{font-size:11.5px;font-weight:500}
+.bz-tabs button[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(20,30,40,.1)}
+.bz-sent{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--text)}
+.bz-w{white-space:nowrap}
+.bz-s{height:52px;min-width:240px;max-width:100%;flex:1 1 240px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font:inherit;font-size:16px;font-weight:700;padding:0 14px;cursor:pointer}
+.bz-s.f{border-color:#F0C4C1;background:#FFF8F7}.bz-s.t{border-color:#BFD7F3;background:#F6FAFF}
+.bz-s:focus,.bz-a input:focus{outline:none;box-shadow:0 0 0 3px rgba(21,32,43,.12)}
+.bz-a{display:inline-flex;align-items:center;gap:6px}.bz-a input{height:52px;width:200px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font:inherit;font-size:20px;font-weight:800;text-align:right;padding:0 14px}.bz-a em{font-style:normal}
+.bz-q{display:flex;flex-wrap:wrap;gap:6px}.bz-c{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s}.bz-c:active{transform:scale(.96)}.bz-c.ghost{color:var(--mute)}
+.bz-pv{display:grid;gap:10px;align-items:stretch}.bz-pv.two{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.bz-pv.one{grid-template-columns:minmax(0,1fr)}
+.bz-arr{display:grid;place-items:center;color:var(--mute)}.bz-arr svg{width:20px;height:20px}
+.bz-pc{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;padding:14px 16px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.bz-pc.bz-dn{background:#FFF8F7;border-color:#F3D3D0}.bz-pc.bz-up{background:#F5F9FF;border-color:#D3E3F6}.bz-pc.empty{place-items:center;color:var(--mute);font-size:14px;min-height:96px}
+.bz-pn{font-size:14px;font-weight:700;color:var(--mute)}.bz-pa{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.bz-pa b{font-size:21px;color:var(--text)}.bz-pa svg{width:16px;height:16px}
+.bz-pd{font-size:14px;font-weight:800}.bz-pc.bz-dn .bz-pd{color:#C0392B}.bz-pc.bz-up .bz-pd{color:#1F6FC5}
+.bz-pl{font-size:12.5px;color:var(--mute)}.bz-pl .neg{color:#C0392B}
+.bz-ap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 130px auto;gap:10px;align-items:end}
+.bz-go{height:44px;min-width:180px;white-space:nowrap}.bz-go.err{background:#FDECEA;color:#B42318;border-color:#F3C3BE}
+.bc-nob .bc-t th small,.bc-nob .bc-in-h,.bc-nob .bc-in-c,.bc-nob #bcBar,.bc-nob [data-o="d"],.bc-nob [data-o="r"],.bc-nob #bcTn,.bc-nob #bcTd,.bc-nob #bcTr,.bc-nob .bc-hd{display:none}
+@media (max-width:900px){.bz-ap{grid-template-columns:1fr 1fr}.bz-go{grid-column:1/-1}.bz-pv.two{grid-template-columns:1fr}.bz-arr{transform:rotate(90deg)}.bz-s{min-width:0;flex-basis:100%}}
 .mn-q{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:14px;min-width:200px;background:var(--card)}
 .card-h select#mnM{height:38px;border-radius:12px;border:1px solid var(--line2);padding:0 10px;font-size:14px;background:var(--card)}
 .mn-t td{vertical-align:middle}.mn-tt{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--text);cursor:pointer;text-align:left}.mn-tt:hover{text-decoration:underline}
@@ -7435,12 +7458,13 @@ VIEWS.bchg=(el)=>{
  const L=[...DB.bchg].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
  el.innerHTML=`<div class="ac">
   <section class="ac-kpi"><div class="ac-k"><span>최초 편성</span><b class="num">${n(T0)}</b><em>원</em></div><div class="ac-k"><span>현재 예산</span><b class="num">${n(T1)}</b><em class="${T1-T0?'warn':''}">${T1-T0?`${T1>T0?'+':''}${n(T1-T0)}원 증감`:'총액 변동 없음'}</em></div><div class="ac-k"><span>사용액</span><b class="num">${n(items.reduce((s,x)=>s+bmStat(x).used,0))}</b><em>집행 완료 + 지출 예정</em></div><div class="ac-k"><span>변경 · 전용 기록</span><b class="num">${DB.bchg.length}<small>건</small></b><em>아래 변경 이력</em></div></section>
-  <section class="card"><div class="card-h"><h2>비목별 예산 변경</h2><span class="sp"></span><span class="bc-hint">「변경할 예산」 칸에 바꿀 금액을 적으면 나머지가 자동으로 계산돼요</span><button type="button" class="btn sm" id="bcReset">${ic('swap')}입력 지우기</button></div>
-   <div class="tbl-wrap bc-w"><table class="t bc-t bc-ed"><thead><tr><th>구분</th><th>비목</th><th class="r">최초 편성</th><th class="r">현재 예산</th><th class="r bc-in-h">변경할 예산</th><th class="r">증감</th><th class="r">변경 비율<small>최초 편성 대비</small></th><th class="r">사용액</th><th class="r">잔액<small>변경 후</small></th></tr></thead>
+  <section class="card bc-easy" id="bcEasy"></section>
+  <section class="card ${BC.bulk?'':'bc-nob'}" id="bcTbl"><div class="card-h"><h2>비목별 예산</h2><span class="sp"></span>${BC.bulk?`<span class="bc-hint">「변경할 예산」 칸에 바꿀 금액을 적으면 나머지가 자동으로 계산돼요</span><button type="button" class="btn sm" id="bcReset">${ic('swap')}입력 지우기</button>`:''}<button type="button" class="btn sm ${BC.bulk?'p':''}" id="bcBulk">${BC.bulk?'한꺼번에 바꾸기 닫기':'여러 비목 한꺼번에 바꾸기'}</button></div>
+   <div class="tbl-wrap bc-w"><table class="t bc-t bc-ed"><thead><tr><th>구분</th><th>비목</th><th class="r">최초 편성</th><th class="r">현재 예산</th><th class="r bc-in-h">변경할 예산</th><th class="r bc-hd">증감</th><th class="r bc-hd">변경 비율<small>최초 편성 대비</small></th><th class="r">사용액</th><th class="r">잔액<small>변경 후</small></th></tr></thead>
    <tbody>${BSEC.map(s=>items.filter(x=>x.sec===s.k).map(it=>`<tr data-bm="${it.id}"><td><span class="bd-tag" style="--c:${s.c}">${esc(s.s)}</span></td><td><b>${esc(it.name)}</b></td><td class="r num">${n(it.amt0)}</td><td class="r num"><b>${n(it.amt)}</b></td><td class="r bc-in-c"><input class="num bc-in" data-bi="${it.id}" type="text" inputmode="numeric" value="${DB.bdraft[it.id]!=null?n(DB.bdraft[it.id]):''}" placeholder="${n(it.amt)}" aria-label="${esc(it.name)} 변경할 예산"></td><td class="r num" data-o="d">—</td><td class="r num" data-o="r">—</td><td class="r num">${n(bmStat(it).used)}</td><td class="r num" data-o="l">${n(bmStat(it).left)}</td></tr>`).join('')).join('')}</tbody>
    <tfoot><tr><th colspan="2">합계</th><td class="r num">${n(T0)}</td><td class="r num">${n(T1)}</td><td class="r num" id="bcTn">${n(T1)}</td><td class="r num" id="bcTd">—</td><td class="r num" id="bcTr">—</td><td class="r num">${n(items.reduce((s,x)=>s+bmStat(x).used,0))}</td><td class="r num" id="bcTl">${n(items.reduce((s,x)=>s+bmStat(x).left,0))}</td></tr></tfoot></table></div>
    <div class="bc-bar" id="bcBar"></div></section>
-  <section class="card"><div class="card-h"><h2>변경 이력</h2><span class="sp"></span><button class="btn xl" type="button" id="bcXl">${ic('dl')}엑셀 다운로드</button><button class="btn" type="button" id="bcAdd">${ic('plus')}비목 간 전용 등록</button></div>
+  <section class="card"><div class="card-h"><h2>변경 이력</h2><span class="sp"></span><button class="btn xl" type="button" id="bcXl">${ic('dl')}엑셀 다운로드</button></div>
    <div class="tbl-wrap"><table class="t"><thead><tr><th>변경일</th><th>종류</th><th>줄어드는 비목</th><th></th><th>늘어나는 비목</th><th class="r">금액</th><th>사유</th><th>승인(문서번호)</th><th>등록</th><th class="r"><span class="sr">관리</span></th></tr></thead><tbody id="bcTb">${L.map(c=>{ const f=bmOf(c.from), t=bmOf(c.to); return `<tr><td class="num">${esc(c.date)}</td><td><span class="pill bc-ty ${c.type==='전용'?'tr':c.type==='증액'?'up':'dn'}">${esc(c.type)}</span></td><td>${f?esc(f.name):'—'}</td><td class="bc-ar">${ic('r')}</td><td>${t?esc(t.name):'—'}</td><td class="r num"><b>${n(c.amt)}</b></td><td class="wrap">${esc(c.reason||'')}</td><td>${esc(c.docno||'—')}</td><td>${esc(c.by||'')}</td><td class="r"><button type="button" class="btn sm ghost danger" data-cx="${c.id}">삭제</button></td></tr>`; }).join('')||'<tr><td colspan="10" class="empty">아직 예산을 바꾼 기록이 없어요</td></tr>'}</tbody></table></div></section></div>`;
  const num=v=>{ const x=String(v||'').replace(/[^\d]/g,''); return x===''?null:+x; };
  const calc=()=>{ let tn=0, td=0, tl=0, up=0, dn=0, cnt=0;
@@ -7496,12 +7520,51 @@ VIEWS.bchg=(el)=>{
  $$('[data-bi]',el).forEach(inp=>{ inp.oninput=()=>{ const v=num(inp.value), it=bmOf(inp.dataset.bi); if(v==null||v===it.amt) delete DB.bdraft[it.id]; else DB.bdraft[it.id]=v; const pos=inp.value.length-inp.selectionStart; inp.value=v==null?'':n(v); try{ inp.setSelectionRange(inp.value.length-pos,inp.value.length-pos); }catch(e){} calc(); clearTimeout(inp._t); inp._t=setTimeout(()=>save(),500); };
   inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const tr=inp.closest('tr').nextElementSibling; tr&&tr.querySelector('[data-bi]')?.focus(); } };
   inp.onfocus=()=>{ if(!inp.value){ inp.value=n(bmOf(inp.dataset.bi).amt); inp.select(); } }; inp.onblur=()=>{ const it=bmOf(inp.dataset.bi); if(num(inp.value)===it.amt){ inp.value=''; delete DB.bdraft[it.id]; calc(); } }; });
- $('#bcReset').onclick=()=>{ DB.bdraft={}; DB.bmove=null; save(); $$('[data-bi]',el).forEach(i=>i.value=''); calc(); };
- $('#bcAdd').onclick=()=>chgDialog();
+ $('#bcReset')&&($('#bcReset').onclick=()=>{ DB.bdraft={}; DB.bmove=null; save(); $$('[data-bi]',el).forEach(i=>i.value=''); calc(); });
+
  $$('[data-cx]',el).forEach(b=>b.onclick=confirmBtn(b,()=>{ const c=DB.bchg.find(x=>x.id===b.dataset.cx), i=DB.bchg.indexOf(c); DB.bchg.splice(i,1); applyChg(); save(); refresh(); toastUndo('변경 기록을 지웠어요',()=>{ DB.bchg.splice(i,0,c); applyChg(); save(); refresh(); }); }));
  $('#bcXl').onclick=()=>csv('예산_변경이력',['변경일','종류','줄어드는비목','늘어나는비목','금액','사유','승인문서번호','등록'],L.map(c=>[c.date,c.type,(bmOf(c.from)||{}).name||'',(bmOf(c.to)||{}).name||'',c.amt,c.reason,c.docno,c.by]));
  calc();
+ $('#bcBulk').onclick=()=>{ BC.bulk=!BC.bulk; if(!BC.bulk){ DB.bdraft={}; DB.bmove=null; save(); } refresh(); };
+ bcEasy(items);
 };
+/* 예산 쉽게 바꾸기: 문장 하나로 「○○에서 ○○로 얼마 옮겨요」 */
+const josaRo=w=>{ const c=String(w).replace(/\s*\([^)]*\)\s*$/,'').trim().slice(-1).charCodeAt(0); if(!c||c<0xAC00||c>0xD7A3) return '(으)로'; const jong=(c-0xAC00)%28; return jong===0||jong===8?'로':'으로'; };
+const BC={ty:'전용',f:'',t:'',a:0,r:'',no:'',d:'',bulk:false};
+function bcEasy(items){ const box=$('#bcEasy'); if(!box) return;
+ const left=id=>{ const it=bmOf(id); return it?bmStat(it).left:0; };
+ const nm=id=>{ const it=bmOf(id); return it?`${it.name}${items.filter(x=>x.name===it.name).length>1?` (${secOf(it.sec).s})`:''}`:''; };
+ const opts=(sel,ph)=>`<option value="">${ph}</option>${BSEC.map(sc=>{ const L=items.filter(x=>x.sec===sc.k); return L.length?`<optgroup label="${esc(sc.s)}">${L.map(it=>`<option value="${it.id}" ${it.id===sel?'selected':''}>${esc(nm(it.id))} · 잔액 ${n(bmStat(it).left)}</option>`).join('')}</optgroup>`:''; }).join('')}`;
+ const F=`<select id="bzF" class="bz-s f" aria-label="줄일 비목">${opts(BC.f,'줄일 비목 고르기')}</select>`, T=`<select id="bzT" class="bz-s t" aria-label="늘릴 비목">${opts(BC.t,'늘릴 비목 고르기')}</select>`, A=`<span class="bz-a"><input id="bzA" class="num" inputmode="numeric" value="${BC.a?n(BC.a):''}" placeholder="0" aria-label="금액"><em>원</em></span>`;
+ const sent=BC.ty==='전용'?`${F}<span class="bz-w">에서</span>${T}<span class="bz-w" id="bzRo">${josaRo(BC.t?nm(BC.t):'')}</span>${A}<span class="bz-w">옮겨요</span>`:BC.ty==='증액'?`${T}<span class="bz-w">예산을</span>${A}<span class="bz-w">늘려요</span>`:`${F}<span class="bz-w">예산을</span>${A}<span class="bz-w">줄여요</span>`;
+ box.innerHTML=`<div class="card-h"><h2>예산 바꾸기</h2><span class="sp"></span><div class="bz-tabs" role="tablist" aria-label="바꾸는 방법">${[['전용','옮기기','다른 비목으로'],['증액','늘리기','총액이 늘어요'],['감액','줄이기','총액이 줄어요']].map(([k,l,d])=>`<button type="button" role="tab" aria-selected="${BC.ty===k}" data-bz="${k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+  <div class="bz-sent">${sent}</div>
+  <div class="bz-q">${[100000,500000,1000000,5000000].map(v=>`<button type="button" class="bz-c" data-q="${v}">+${v>=10000?n(v/10000)+'만':n(v)}</button>`).join('')}${BC.ty!=='증액'?`<button type="button" class="bz-c" data-q="all">잔액 전부</button>`:''}<button type="button" class="bz-c ghost" data-q="0">지우기</button></div>
+  <div class="bz-pv" id="bzPv" aria-live="polite"></div>
+  <div class="bz-ap"><div class="fld"><label for="bzR">사유</label><input id="bzR" value="${esc(BC.r)}" autocomplete="off"></div><div class="fld"><label for="bzN">승인 문서번호 <small>있으면</small></label><input id="bzN" value="${esc(BC.no)}" autocomplete="off"></div><div class="fld"><label for="bzD">변경일</label><input id="bzD" class="num" value="${esc(BC.d||dFmt(new Date()))}"></div><button type="button" class="btn p bz-go" id="bzGo"></button></div>`;
+ const num=v=>+String(v||'').replace(/[^\d]/g,'')||0;
+ const paint=()=>{ const a=BC.a, f=BC.ty!=='증액'?BC.f:'', t=BC.ty!=='감액'?BC.t:'', pv=$('#bzPv'), go=$('#bzGo');
+  const card=(id,d)=>{ const it=bmOf(id); if(!it) return `<div class="bz-pc empty"><span>${d<0?'줄일':'늘릴'} 비목을 골라요</span></div>`; const l=bmStat(it).left;
+   return `<div class="bz-pc ${d<0?'bz-dn':'bz-up'}"><span class="bz-pn">${esc(nm(id))}</span><span class="bz-pa"><span class="num">${n(it.amt)}</span>${ic('r')}<b class="num">${n(it.amt+d)}</b></span><span class="bz-pd num">${d?`${d>0?'+':'−'}${n(Math.abs(d))}원`:'금액을 적어요'}</span><span class="bz-pl">잔액 <span class="num">${n(l)}</span>${d?` → <b class="num ${l+d<0?'neg':''}">${n(l+d)}</b>`:''}원</span></div>`; };
+  pv.innerHTML=(BC.ty!=='증액'?card(f,-a):'')+(BC.ty==='전용'?`<span class="bz-arr" aria-hidden="true">${ic('r')}</span>`:'')+(BC.ty!=='감액'?card(t,a):'');
+  pv.className='bz-pv '+(BC.ty==='전용'?'two':'one');
+  let err=''; if(BC.ty==='전용'&&f&&t&&f===t) err='같은 비목끼리는 옮길 수 없어요'; else if(f&&a>left(f)) err=`${nm(f)} 잔액(${n(left(f))}원)보다 많이 줄일 수 없어요`;
+  const ready=a>0&&(BC.ty==='증액'||f)&&(BC.ty==='감액'||t)&&!err;
+  go.disabled=!ready; go.innerHTML=err?esc(err):ready?`${ic('check')}${BC.ty==='전용'?`${n(a)}원 옮기기`:BC.ty==='증액'?`${n(a)}원 늘리기`:`${n(a)}원 줄이기`}`:BC.ty==='전용'?'비목 두 개와 금액을 정해요':'비목과 금액을 정해요';
+  go.classList.toggle('err',!!err);
+  const r=$('#bzR'); r.placeholder=ready?(BC.ty==='전용'?`예: ${nm(f)} 잔액을 ${nm(t)} 부족분에 전용`:BC.ty==='증액'?`예: ${nm(t)} 증액 승인`:`예: ${nm(f)} 집행 잔액 감액`):'예: 강사비 부족분을 재료구입비에서 전용…'; };
+ $$('[data-bz]',box).forEach(x=>x.onclick=()=>{ BC.ty=x.dataset.bz; bcEasy(items); });
+ const fs=$('#bzF'), ts=$('#bzT'), ai=$('#bzA');
+ fs&&(fs.onchange=()=>{ BC.f=fs.value; paint(); }); ts&&(ts.onchange=()=>{ BC.t=ts.value; const r=$('#bzRo'); if(r) r.textContent=josaRo(BC.t?nm(BC.t):''); paint(); });
+ ai.oninput=()=>{ BC.a=num(ai.value); ai.value=BC.a?n(BC.a):''; paint(); };
+ $$('[data-q]',box).forEach(x=>x.onclick=()=>{ const q=x.dataset.q; BC.a=q==='0'?0:q==='all'?Math.max(0,BC.f?left(BC.f):0):BC.a+(+q); ai.value=BC.a?n(BC.a):''; paint(); if(q==='all'&&!BC.f) toast('줄일 비목을 먼저 골라 주세요'); });
+ ['bzR','bzN','bzD'].forEach(k=>{ const x=$('#'+k), key={bzR:'r',bzN:'no',bzD:'d'}[k]; x.addEventListener('input',()=>BC[key]=x.value); x.addEventListener('change',()=>BC[key]=x.value); });
+ datePick($('#bzD'));
+ $('#bzGo').onclick=()=>{ const a=BC.a, f=BC.ty!=='증액'?BC.f:'', t=BC.ty!=='감액'?BC.t:'';
+  const c={id:uid(),batch:uid(),type:BC.ty,from:f,to:t,amt:a,date:($('#bzD').value||'').trim()||dFmt(new Date()),reason:$('#bzR').value.trim(),docno:$('#bzN').value.trim(),by:ACC_ME()};
+  DB.bchg.push(c); applyChg(); const msg=BC.ty==='전용'?`${nm(f)}에서 ${nm(t)}로 ${n(a)}원 옮겼어요`:BC.ty==='증액'?`${nm(t)} 예산을 ${n(a)}원 늘렸어요`:`${nm(f)} 예산을 ${n(a)}원 줄였어요`;
+  Object.assign(BC,{f:'',t:'',a:0,r:'',no:''}); save(); refresh(); toastUndo(msg,()=>{ const i=DB.bchg.indexOf(c); if(i>=0) DB.bchg.splice(i,1); applyChg(); save(); refresh(); }); };
+ paint(); }
 function chgDialog(){
  openDlg('예산 변경 등록',`<div class="seg slide bc-seg" role="tablist" aria-label="종류"><i class="seg-th" aria-hidden="true"></i>${['전용','증액','감액'].map((t,i)=>`<button type="button" role="tab" class="seg-b" data-t="${t}" aria-selected="${i===0}">${t}</button>`).join('')}</div>
   <div class="grid2"><div class="fld" id="bcFw"><label for="bc-f">줄어드는 비목</label><select id="bc-f">${bmOptions('')}</select></div><div class="fld" id="bcTw"><label for="bc-t">늘어나는 비목</label><select id="bc-t">${bmOptions('')}</select></div></div>

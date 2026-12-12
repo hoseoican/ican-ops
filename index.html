@@ -1510,12 +1510,14 @@ body.pg-dragging{cursor:grabbing;user-select:none}
 .pgv-x2:hover{background:var(--line)}
 .pgv-r h2{margin:-4px 0 0;font-size:40px;font-weight:900;line-height:1.15;word-break:keep-all;color:var(--ink)}
 .pgv-alias{margin:-10px 0 0;font-size:14px;color:var(--mute)}
-.pgv-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;border-radius:18px;background:var(--card2);overflow:hidden}
-.pgv-k div{padding:14px 14px;border-left:1px solid #fff}
-.pgv-k div:first-child{border-left:0}
-.pgv-k dt{font-size:13px;font-weight:700;color:var(--mute)}
-.pgv-k dd{margin:4px 0 0;font-size:17px;font-weight:700}
-.pgv-k dd b{font-size:21px}
+.pgv-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0;border-radius:18px;background:#fff;overflow:hidden}
+.pgv-k>div{padding:13px 16px 14px;background:var(--card2);min-width:0}
+.pgv-k>div.w{grid-column:span 2}
+.pgv-k dt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.pgv-k dd{margin:5px 0 0;font-size:16px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgv-k dd b{font-size:22px;margin-right:1px}
+.pgv-k dd i{display:inline-block;width:1px;height:16px;background:var(--line2);margin:0 14px;vertical-align:-2px}
+.pgv-kl{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:6px;padding:1px 6px;background:#fff}.pgv-kl:hover{color:var(--text)}
 .pgv-sec h3{margin:0 0 6px;font-size:15px;font-weight:900;color:color-mix(in srgb,var(--fc) 75%,#000);display:flex;gap:8px;align-items:baseline}
 .pgv-sec h3 .num{font-size:13px;color:var(--mute)}
 .pgv-sec p{margin:0;font-size:17px;line-height:1.65;color:var(--text);word-break:keep-all}
@@ -1540,10 +1542,8 @@ body.pg-dragging{cursor:grabbing;user-select:none}
 @media (max-width:1100px){.pgv{grid-template-columns:minmax(0,1fr);overflow:auto}.pgv-l{padding:24px 18px 14px}.pgv-stack{width:min(100%,460px)}.pgv-r{overflow:visible}.pgv-k{grid-template-columns:repeat(3,minmax(0,1fr))}.pgv-r h2{font-size:30px}}
 @media (max-width:700px){.pgv-wrap{padding:8px}.pgv-g2{grid-template-columns:minmax(0,1fr)}.pgv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.pgv-k{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr)}
-.pgv-k dd{white-space:nowrap}
 @media (max-width:1100px){.pgv-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.pgv-k{grid-template-columns:repeat(2,minmax(0,1fr))}.pgv-k dd{white-space:normal}}
+@media (max-width:700px){.pgv-k{grid-template-columns:repeat(2,minmax(0,1fr))}.pgv-kl{display:none}}
 .pgv-r>*{flex:none}
 .pgv-r>.pgv-foot{margin-top:auto}
 /* 프로그램: 사진 없이 */
@@ -5952,7 +5952,7 @@ function pgFill(){
   <div class="pgv-r">
    <div class="pgv-h"><span class="pgv-f"><i></i>${esc(p.field)}</span>${p.ai?'<span class="pgv-ai">AI 융합</span>':'<span class="pgv-x">AI 없음</span>'}<span class="sp"></span><button type="button" class="opc-x pgv-x2" id="pgvX" aria-label="닫기">${ic('x')}</button></div>
    <h2 id="pgvT">${esc(p.name)}</h2>${p.alias?`<p class="pgv-alias">계획서 이름: ${esc(p.alias)}</p>`:''}
-   <dl class="pgv-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd><b class="num">${p.ses}</b>차시</dd></div><div><dt>확정 강사</dt><dd><b class="num">${instOf(p)}</b>명 <a class="lnk" href="#insts" style="font-size:12px">강사 현황</a></dd></div><div><dt>운영 지역</dt><dd>${esc(p.region)}</dd></div><div><dt>운영 가능</dt><dd>1학기 <b class="num">${p.cap1||'-'}</b> · 2학기 <b class="num">${p.cap2||'-'}</b></dd></div></dl>
+   <dl class="pgv-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd><b class="num">${p.ses}</b>차시</dd></div><div><dt>확정 강사<a class="pgv-kl" href="#insts">강사 현황</a></dt><dd><b class="num">${instOf(p)}</b>명</dd></div><div><dt>운영 지역</dt><dd>${esc(p.region||'—')}</dd></div><div class="w"><dt>운영 가능 학급</dt><dd><span>1학기 <b class="num">${p.cap1||'-'}</b></span><i aria-hidden="true"></i><span>2학기 <b class="num">${p.cap2||'-'}</b></span></dd></div></dl>
    ${(()=>{ const D=pdata(p), L=plinkOf(p); return `<div class="pgv-sec pgv-dat"><h3>운영 데이터 ${L?`<span class="pgv-dl">2026 겨울 · ${esc(L)}</span>`:''}<span class="sp"></span>${L&&D.cls?`<button type="button" class="btn sm" id="pgvKit">${ic('kit')}교구비 표 보기</button>`:''}</h3>
     ${L&&D.cls?`<dl class="pgv-dk"><div><dt>학교</dt><dd><b class="num" data-odo="${D.orgs}">0</b>곳</dd></div><div><dt>학급</dt><dd><b class="num" data-odo="${D.cls}">0</b>학급</dd></div><div><dt>학생</dt><dd><b class="num" data-odo="${D.ppl}">0</b>명</dd></div><div><dt>총 차시</dt><dd><b class="num" data-odo="${D.ses}">0</b>차시</dd></div><div class="pgv-dk-k"><dt>교구비</dt><dd><b class="num" data-odo="${D.kit}">0</b>원</dd></div></dl>`:`<p class="pgv-dn">${L?'연결한 프로그램에 아직 운영 기록이 없어요':'연결된 운영 기록이 없어요'}</p>`}
     <label class="pgv-lk"><span>연결할 운영 프로그램</span><select id="pgvLink"><option value="">연결 안 함</option>${opNames().map(x=>`<option ${x===L?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>`; })()}

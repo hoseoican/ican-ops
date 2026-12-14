@@ -8154,26 +8154,6 @@ function xcFeed(){ const F={}; const add=(k,x)=>{ if(!k) return; (F[k]=F[k]||[])
  const ipr=DB.payRule['인건비(원천징수)']||{off:1,day:10};
  Object.keys(DB.ipay.months).forEach(m=>{ const R=DB.ipay.months[m]; if(!R.length) return; const tot=R.reduce((s,r)=>s+ipAmt(r),0); if(!tot) return; const k=prDate('',ymd(new Date(+m.slice(0,4),+m.slice(5,7),1))); add(k,{t:'ip',m,title:`${ymLabel(m)} 강사비 지급`,item:'강사비',c:'#2E9E62',amt:tot,done:R.every(r=>r.paid)}); });
  return F; }
-function prDialog(){
- if(payLocked()){ const L=DB.payDays||[];
-  openDlg('지출일 설정',`<p class="rp-dn">지출일과 법인카드 결제일은 <b>사업 현황 센터</b>에서 정해요. 여기서는 받아서 달력과 지급일 계산에 써요.</p>
-   <div class="pd-ro"><div><span>지출일</span><b>${L.length?'매달 '+L.map(pdLabel).join(' · '):'없음'}</b></div><div><span>법인카드 결제일</span><b>${+DB.cardDay?'쓴 다음 달 '+pdLabel(+DB.cardDay):'없음'}</b></div></div>
-   <p class="hubm">마지막으로 받은 때: ${esc((DB.hubLink||{}).at||'—')}</p>`,
-   `${CONFIG.CENTER_URL?`<a class="btn" href="${esc(CONFIG.CENTER_URL)}" target="_blank" rel="noopener">현황 센터에서 고치기</a>`:''}<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn p" id="pdGet">지금 받아오기</button>`);
-  $('#pdGet').onclick=async()=>{ const b=$('#pdGet'); b.disabled=true; b.textContent='받는 중…'; const ok=await hubSend(true); b.disabled=false; b.textContent='지금 받아오기'; toast(ok?'현황 센터의 지출일을 받았어요':'받지 못했어요'); if(ok){ closeDlg(); refresh(); } }; return; }
- const sel=new Set(DB.payDays); let card=+DB.cardDay||0;
- openDlg('지출일 설정',`<p class="rp-dn">매달 돈이 나가는 날을 모두 골라 주세요. 사업 현황 센터와 연결하면 그쪽에서 정한 날을 받아 쓰게 돼요.</p>
-  <h4 class="pd-h">지출일 <small>여러 날</small></h4><div class="pd-g" role="group" aria-label="매달 지출일">${Array.from({length:32},(_,i)=>i+1).map(d=>`<button type="button" class="pd-b ${d===32?'end':''}" data-d="${d}" aria-pressed="${sel.has(d)}">${d===32?'말일':d}</button>`).join('')}</div>
-  <h4 class="pd-h">법인카드 결제일 <small>쓴 다음 달</small></h4><div class="pd-g one" role="group" aria-label="법인카드 결제일">${Array.from({length:32},(_,i)=>i+1).map(d=>`<button type="button" class="pd-b ${d===32?'end':''}" data-c="${d}" aria-pressed="${card===d}">${d===32?'말일':d}</button>`).join('')}</div>
-  <p class="pd-s" id="pdS" aria-live="polite"></p>`,
-  `<button type="button" class="btn" id="dCancel">취소</button><button type="button" class="btn p" id="dOk">저장</button>`);
- const sum=()=>{ const L=[...sel].sort((a,b)=>a-b); $('#pdS').textContent=`지출일 ${L.length?'매달 '+L.map(pdLabel).join(' · '):'없음'} · 법인카드 ${card?'다음 달 '+pdLabel(card):'없음'}`; };
- const pop=b=>b.animate([{transform:'scale(.9)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
- $$('.pd-b[data-d]').forEach(b=>b.onclick=()=>{ const d=+b.dataset.d; sel.has(d)?sel.delete(d):sel.add(d); b.setAttribute('aria-pressed',String(sel.has(d))); pop(b); sum(); });
- $$('.pd-b[data-c]').forEach(b=>b.onclick=()=>{ const d=+b.dataset.c; card=card===d?0:d; $$('.pd-b[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.c===card))); pop(b); sum(); });
- sum();
- $('#dOk').onclick=()=>{ const b=$('#dOk'); b.disabled=true; b.textContent='저장 중…'; DB.payDays=[...sel].sort((a,b)=>a-b); DB.cardDay=card; const pd=pdOfMonth(2027,0); if(pd.length) DB.ipay.payDay=pd[0];
-  setTimeout(()=>{ save('지출일을 저장했어요'); closeDlg(); refresh(); },250); }; }
 VIEWS.vouch=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); mnSync();
  const F=xcFeed(), SD=stByDay(), EV={}; DB.events.forEach(e=>evDays(e).forEach(k=>(EV[k]=EV[k]||[]).push(e)));
@@ -8192,8 +8172,8 @@ VIEWS.vouch=(el)=>{
  el.innerHTML=`<div class="ac xc">
   <section class="ac-kpi"><div class="ac-k"><span>${mm}월 사용 금액</span><b class="num">${n(sum(x=>x.t==='use'))}</b><em>쓴 날짜 기준</em></div><div class="ac-k"><span>${mm}월 지급 금액</span><b class="num">${n(sum(x=>x.t!=='use'))}</b><em>지출일 기준 · 강사비 포함</em></div><div class="ac-k ${sum(x=>x.t!=='use'&&!x.done)?'warn':''}"><span>지급 대기</span><b class="num">${n(sum(x=>x.t!=='use'&&!x.done))}</b><em>아직 나가지 않은 돈</em></div><div class="ac-k"><span>팀 일정 · 행사</span><b class="num">${stM.length}<small>건</small> ${evM.length}<small>건</small></b><em>휴가·출장 · 행사</em></div></section>
   <div class="xc-wrap"><section class="card xc-cal"><div class="xc-h"><button class="mnav" type="button" data-xm="-1" aria-label="이전 달">${ic('l')}</button><h2>${y}년 ${mm}월</h2><button class="mnav" type="button" data-xm="1" aria-label="다음 달">${ic('r')}</button><button class="btn sm" type="button" id="xcToday">이번 달</button><span class="sp"></span>
-    <button class="btn sm" type="button" id="xcPr">${ic('edit')}지출일 설정</button><button class="btn sm" type="button" id="xcSt">${ic('plus')}팀 일정</button><button class="btn sm" type="button" id="xcEv">${ic('plus')}행사</button><button class="btn a sm" type="button" id="xcAdd">${ic('plus')}지출</button></div>
-    <div class="xc-lys">${lay('use','쓴 날','u')}${lay('pay','지급일','p')}${lay('staff','팀 일정','s')}${lay('ev','행사','e')}<span class="sp"></span><span class="xc-rules"><span><i class="pd-dot"></i>지출일 ${DB.payDays.length?'매달 '+DB.payDays.map(pdLabel).join(' · '):'없음'}</span>${+DB.cardDay?`<span><i class="pd-dot cd"></i>법인카드 다음 달 ${pdLabel(+DB.cardDay)}</span>`:''}${payLocked()?'<span class="pd-from">현황 센터에서 정함</span>':''}</span></div>
+    <button class="btn sm" type="button" id="xcSt">${ic('plus')}팀 일정</button><button class="btn sm" type="button" id="xcEv">${ic('plus')}행사</button><button class="btn a sm" type="button" id="xcAdd">${ic('plus')}지출</button></div>
+    <div class="xc-lys">${lay('use','쓴 날','u')}${lay('pay','지급일','p')}${lay('staff','팀 일정','s')}${lay('ev','행사','e')}<span class="sp"></span><span class="xc-rules"><span><i class="pd-dot"></i>지출일 ${DB.payDays.length?'매달 '+DB.payDays.map(pdLabel).join(' · '):'없음'}</span>${+DB.cardDay?`<span><i class="pd-dot cd"></i>법인카드 다음 달 ${pdLabel(+DB.cardDay)}</span>`:''}<span class="pd-from">${payLocked()?'현황 센터에서 정함':'현황 센터와 연결하면 받아 와요'}</span></span></div>
     <div class="xc-w">${'일월화수목금토'.split('').map((x,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${x}</span>`).join('')}<span class="wk">합계</span></div>
     <div class="xc-g">${cells}</div></section>
    <aside class="card xc-side" id="xcSide"></aside></div></div>`;
@@ -8213,7 +8193,7 @@ VIEWS.vouch=(el)=>{
  $$('[data-ly]',el).forEach(b=>b.onclick=()=>{ L[b.dataset.ly]=L[b.dataset.ly]?0:1; refresh(); });
  $$('[data-xm]',el).forEach(b=>b.onclick=()=>{ const d=new Date(y,mm-1+ +b.dataset.xm,1); XC.ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`; XC.sel=null; refresh(); });
  $('#xcToday').onclick=()=>{ XC.ym=now; XC.sel=ymd(TODAY); refresh(); };
- $('#xcAdd').onclick=()=>budDialog(null,null,k2b(XC.sel)); $('#xcSt').onclick=()=>staffDialog(null,XC.sel); $('#xcEv').onclick=()=>evDialog(null,XC.sel); $('#xcPr').onclick=prDialog;
+ $('#xcAdd').onclick=()=>budDialog(null,null,k2b(XC.sel)); $('#xcSt').onclick=()=>staffDialog(null,XC.sel); $('#xcEv').onclick=()=>evDialog(null,XC.sel);
  side();
 };
 /* ───────── 소외지역형 현황: 운영 관리(hoseo_ops) 자료 자동 연동 ─────────

@@ -6494,15 +6494,15 @@ function hubSummary(){ const grpOf=k=>{ const x=secOf(k); return x.g===x.s?x.s:`
 let HUB_T=0;
 async function hubSend(quiet){ const L=DB.hubLink; if(!HUB_API||!L||!L.key) return false;
  let who=''; try{ who=sessionStorage.getItem('ican-ops-user')||''; }catch(e){}
- try{ const r=await fetch(HUB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syncIn',key:L.key,by:who,data:hubSummary()})}); const j=await r.json();
-  if(j&&j.ok){ const at=new Date(); L.at=`${at.getFullYear()}-${String(at.getMonth()+1).padStart(2,'0')}-${String(at.getDate()).padStart(2,'0')} ${at.toTimeString().slice(0,5)}`; L.pj=(j.data||{}).project||L.pj||''; store.set(KEY,DB); if(!quiet) toast(`사업 현황 센터(${L.pj||'연결된 사업'})로 보냈어요`); const c=$('#bdHub'); if(c) c.dataset.at=L.at; return true; }
+ const sum=hubSummary(); try{ const r=await fetch(HUB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syncIn',key:L.key,by:who,data:sum})}); const j=await r.json();
+  if(j&&j.ok){ const at=new Date(); L.at=`${at.getFullYear()}-${String(at.getMonth()+1).padStart(2,'0')}-${String(at.getDate()).padStart(2,'0')} ${at.toTimeString().slice(0,5)}`; L.pj=(j.data||{}).project||L.pj||''; L.n={b:sum.budget.length,e:sum.exp.length,s:sum.sched.length}; store.set(KEY,DB); if(!quiet) toast(`사업 현황 센터(${L.pj||'연결된 사업'})로 보냈어요 · 비목 ${L.n.b}개 · 일정 ${L.n.s}건`); const c=$('#bdHub'); if(c) c.dataset.at=L.at; return true; }
   if(!quiet) toast(j&&j.error==='BAD_KEY'?'연결 코드가 맞지 않아요. 사업 현황 센터에서 코드를 다시 확인해 주세요':'보내지 못했어요'+(j&&j.error?` (${j.error})`:'')); }
  catch(e){ if(!quiet) toast('사업 현황 센터에 연결하지 못했어요'); } return false; }
 function hubAuto(){ if(!DB.hubLink||!DB.hubLink.key) return; clearTimeout(HUB_T); HUB_T=setTimeout(()=>hubSend(true),2500); }
 function hubDialog(){ const L=DB.hubLink||{};
  openDlg('사업 현황 센터로 보내기',`<div class="hubd"><p>사업 현황 센터 <b>운영 현황</b> 또는 <b>예산 현황</b> 화면의 <b>「현황 센터로 연결하기」</b>에서 받은 연결 코드를 넣어 주세요.</p>
   <label class="fld"><span>연결 코드</span><input id="hubK" value="${esc(L.key||'')}" placeholder="L-XXXXXXXXXX…" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800"></label>
-  <p class="hubm">${L.at?`마지막으로 보낸 때: <b>${esc(L.at)}</b>${L.pj?` · ${esc(L.pj)}`:''}`:'아직 보낸 적이 없어요'}</p>
+  <p class="hubm">${L.at?`마지막으로 보낸 때: <b>${esc(L.at)}</b>${L.pj?` · ${esc(L.pj)}`:''}${L.n?` · 비목 ${L.n.b}개 · 집행 ${L.n.e}줄 · 일정 ${L.n.s}건`:''}`:'아직 보낸 적이 없어요'}</p>
   <p class="hubm">보내는 것: 편성표 비목·편성액, 비목별 달마다 쓴 돈·쓸 예정 합계, 운영 학급·기관·차시·인원, 행사·팀 일정(누가 연차·출장인지만). 강사·학교 이름과 일정 사유·메모는 보내지 않아요. 연결해 두면 저장할 때마다 자동으로 보내요.</p></div>`,
   `${L.key?'<button type="button" class="btn" id="hubOff">연결 끊기</button>':''}<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn a" id="hubGo">지금 보내기</button>`);
  $('#hubGo').onclick=async()=>{ const k=$('#hubK').value.trim().toUpperCase(); if(!/^L-[A-Z0-9]{10}$/.test(k)){ toast('연결 코드는 L-로 시작하는 12자예요'); $('#hubK').focus(); return; }

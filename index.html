@@ -6476,6 +6476,37 @@ async function xsFromFile(f){ try{ const EJ=await xlLoad(), wb=new EJ.Workbook()
   const H=R[hi].v.map(x=>String(x).trim()); let idc=H.indexOf('ID'); if(idc<0){ H.push('ID'); idc=H.length-1; }
   const rows=R.slice(hi+1).filter(r=>r.v.some(c=>String(c).trim())).map(r=>{ const v=[...r.v]; while(v.length<H.length) v.push(''); if(!String(v[idc]).trim()) v[idc]='F'+f.name.length+'-'+r.no; return {no:r.no,v}; });
   xsRun({head:H,rows,at:new Date().toISOString()}); xsBarPaint(); if(!(XS.res.add||XS.res.chg||XS.res.del)) toast('바뀐 지출이 없어요'); }catch(e){ toast('엑셀 파일을 읽지 못했어요'); } }
+/* ───────── 현황 센터로 보내기: 연결 코드를 한 번 넣으면 저장할 때마다 예산·운영 큰 숫자를 사업 현황 센터로 보냄 ─────────
+   보내는 것: 편성표(구분·비목·편성액), 비목·달별 집행 합계(쓴 돈/쓸 예정), 운영 큰 숫자 4개. 강사·학교 이름 같은 개인 정보는 보내지 않음 */
+const HUB_API=window.ICAN_HUB_API||'';
+function hubSummary(){ const grpOf=k=>{ const x=secOf(k); return x.g===x.s?x.s:`${x.g} > ${x.s}`; };
+ const day=b=>{ const k=bDays(b)[0]||b.pdate||''; return /^\d{2}\.\d{2}\.\d{2}$/.test(k)?'20'+k.replace(/\./g,'-'):/^\d{4}-\d{2}-\d{2}$/.test(k)?k:''; };
+ const G={}; DB.budget.forEach(b=>{ const d=day(b); if(!d) return; const it=bmOf(b.bm), cat=it?it.name:'편성 외', st=b.done?'done':'plan', k=[cat,d.slice(0,7),st].join('|'); const g=G[k] ||= {date:d,cat,sub:'',amount:0,status:st,n:0}; g.amount+=(+b.amt||0); g.n++; if(d<g.date) g.date=d; });
+ const S=stats(DB.ops);
+ return { src:'운영센터', site:location.origin+location.pathname, period:{start:DB.bplan.start||'',end:DB.bplan.end||''},
+  budget:DB.bplan.items.map(it=>({grp:grpOf(it.sec),cat:it.name,sub:'',amount:+it.amt||0})),
+  exp:Object.values(G).map(g=>({date:g.date,cat:g.cat,sub:'',desc:`운영센터 ${+g.date.slice(5,7)}월 ${g.status==='done'?'집행':'예정'} ${g.n}건`,amount:g.amount,status:g.status})),
+  kpi:[{name:'운영 학급',done:S.cls,unit:'학급',memo:'신청 기준'},{name:'운영 기관',done:S.orgs,unit:'곳',memo:'학교·센터·마을학교'},{name:'총 차시',done:S.ses,unit:'차시',memo:`학급당 평균 ${S.cls?(S.ses/S.cls).toFixed(1):0}차시`},{name:'참여 인원',done:S.ppl,unit:'명',memo:`학급당 평균 ${S.cls?Math.round(S.ppl/S.cls):0}명`}] }; }
+let HUB_T=0;
+async function hubSend(quiet){ const L=DB.hubLink; if(!HUB_API||!L||!L.key) return false;
+ let who=''; try{ who=sessionStorage.getItem('ican-ops-user')||''; }catch(e){}
+ try{ const r=await fetch(HUB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syncIn',key:L.key,by:who,data:hubSummary()})}); const j=await r.json();
+  if(j&&j.ok){ const at=new Date(); L.at=`${at.getFullYear()}-${String(at.getMonth()+1).padStart(2,'0')}-${String(at.getDate()).padStart(2,'0')} ${at.toTimeString().slice(0,5)}`; L.pj=(j.data||{}).project||L.pj||''; store.set(KEY,DB); if(!quiet) toast(`사업 현황 센터(${L.pj||'연결된 사업'})로 보냈어요`); const c=$('#bdHub'); if(c) c.dataset.at=L.at; return true; }
+  if(!quiet) toast(j&&j.error==='BAD_KEY'?'연결 코드가 맞지 않아요. 사업 현황 센터에서 코드를 다시 확인해 주세요':'보내지 못했어요'+(j&&j.error?` (${j.error})`:'')); }
+ catch(e){ if(!quiet) toast('사업 현황 센터에 연결하지 못했어요'); } return false; }
+function hubAuto(){ if(!DB.hubLink||!DB.hubLink.key) return; clearTimeout(HUB_T); HUB_T=setTimeout(()=>hubSend(true),2500); }
+function hubDialog(){ const L=DB.hubLink||{};
+ openDlg('사업 현황 센터로 보내기',`<div class="hubd"><p>사업 현황 센터 <b>운영 현황</b> 또는 <b>예산 현황</b> 화면의 <b>「현황 센터로 연결하기」</b>에서 받은 연결 코드를 넣어 주세요.</p>
+  <label class="fld"><span>연결 코드</span><input id="hubK" value="${esc(L.key||'')}" placeholder="L-XXXXXXXXXX…" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800"></label>
+  <p class="hubm">${L.at?`마지막으로 보낸 때: <b>${esc(L.at)}</b>${L.pj?` · ${esc(L.pj)}`:''}`:'아직 보낸 적이 없어요'}</p>
+  <p class="hubm">보내는 것: 편성표 비목·편성액, 비목별 달마다 쓴 돈·쓸 예정 합계, 운영 학급·기관·차시·인원. 강사·학교 이름은 보내지 않아요. 연결해 두면 저장할 때마다 자동으로 보내요.</p></div>`,
+  `${L.key?'<button type="button" class="btn" id="hubOff">연결 끊기</button>':''}<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn a" id="hubGo">지금 보내기</button>`);
+ $('#hubGo').onclick=async()=>{ const k=$('#hubK').value.trim().toUpperCase(); if(!/^L-[A-Z0-9]{10}$/.test(k)){ toast('연결 코드는 L-로 시작하는 12자예요'); $('#hubK').focus(); return; }
+  if(!HUB_API){ toast('사업 현황 센터 주소가 설정되지 않았어요 (config.js ICAN_HUB_API)'); return; }
+  const b=$('#hubGo'); b.disabled=true; b.textContent='보내는 중…'; DB.hubLink={...(DB.hubLink||{}),key:k}; const ok=await hubSend(false); b.disabled=false; b.textContent='지금 보내기';
+  if(ok){ save('사업 현황 센터와 연결했어요'); closeDlg(); } else if(!(DB.hubLink||{}).at) delete DB.hubLink; };
+ const off=$('#hubOff'); if(off) off.onclick=()=>{ delete DB.hubLink; save('사업 현황 센터 연결을 끊었어요'); closeDlg(); }; }
+
 VIEWS.budget=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); mnSync();
  const T=bgTotals(), items=DB.bplan.items, pctUsed=T.amt?T.all/T.amt:0;
@@ -6485,7 +6516,7 @@ VIEWS.budget=(el)=>{
    <div class="bd-hl"><span class="bd-lb" id="bdHT"><i>${ic('won')}</i>남은 예산</span><div class="odo bd-big" id="bdLeft"></div>
     <p class="bd-of">총 편성 <b class="num">${n(T.amt)}</b>원</p>
     <div class="bd-chips"><span class="bd-c dn"><i></i>집행 완료 <b class="num">${n(T.done)}</b>원</span><span class="bd-c pl"><i></i>지출 예정 <b class="num">${n(T.plan)}</b>원</span>${T.none?`<span class="bd-c no"><i></i>비목 미지정 <b class="num">${n(T.none)}</b>원</span>`:''}</div>
-    <div class="bd-ha"><button type="button" class="btn a" id="bdAdd">${ic('plus')}지출 등록</button><button type="button" class="btn" id="bdPlanV">${ic('doc')}편성표</button><button type="button" class="btn" id="bdPlan">${ic('edit')}편성표 수정</button></div></div>
+    <div class="bd-ha"><button type="button" class="btn a" id="bdAdd">${ic('plus')}지출 등록</button><button type="button" class="btn" id="bdPlanV">${ic('doc')}편성표</button><button type="button" class="btn" id="bdPlan">${ic('edit')}편성표 수정</button><button type="button" class="btn" id="bdHub" title="${DB.hubLink&&DB.hubLink.at?'마지막으로 보낸 때 '+esc(DB.hubLink.at):'사업 현황 센터와 연결하기'}">${ic('link')}현황 센터로 보내기</button></div></div>
    <div class="bd-mo"><div class="bd-moh"><a class="bd-mol" href="#close">월별 지출${ic('r')}</a><span class="bd-mop num" id="bdMoP"></span></div><div class="bd-mob" id="bdMo"></div></div>
   </section>
   ${xsBar()}
@@ -6521,7 +6552,7 @@ VIEWS.budget=(el)=>{
   setTimeout(()=>{ bAnimGauge(c.querySelector('.bd-gw'),0); $$('.bd-bul i',c).forEach(x=>x.style.width=x.style.getPropertyValue('--w')); const b=c.querySelector('.bd-left b'); bRoll(b,+b.dataset.from,+b.dataset.to,1100); },i*40+120); }),{threshold:.25});
  $$('.bd-card',el).forEach((c,i)=>{ c.dataset.k=i%4; bPrime(c.querySelector('.bd-gw')); BG.io.observe(c); c.onclick=()=>bmOpen(c.dataset.bm,c); c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); bmOpen(c.dataset.bm,c); } };
   c.onmouseenter=()=>{ const ic2=c.querySelector('.bd-ic'); ic2&&ic2.animate([{transform:'none'},{transform:'translateY(-4px) rotate(-8deg)'},{transform:'translateY(0) rotate(4deg)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.3,1.4,.5,1)'}); }; });
- xsBarWire(); xsAuto(); $('#bdAdd').onclick=()=>budDialog(null,null); $('#bdPlan').onclick=planDialog; $('#bdPlanV').onclick=planView; $$('[data-vtab]',el).forEach(x=>x.onclick=()=>{ VC.tab=x.dataset.vtab; });
+ xsBarWire(); xsAuto(); $('#bdAdd').onclick=()=>budDialog(null,null); $('#bdPlan').onclick=planDialog; $('#bdHub').onclick=hubDialog; $('#bdPlanV').onclick=planView; $$('[data-vtab]',el).forEach(x=>x.onclick=()=>{ VC.tab=x.dataset.vtab; });
  segInit($('.bd-seg2',el),k=>{ BG.sec=k; bLog(); },'s');
  $('#bdQ').oninput=e=>{ BG.q=e.target.value; bLog(); };
  $('#bdCsv').onclick=()=>csv('예산_지출기록',['결의번호','비목','구분','사용날짜','사용일수','주요내용','입금자명','거래처','집행방법','단가','차시','횟수(인원)','지출금액','증빙','완료','비고'],DB.budget.map(b=>{ const it=bmOf(b.bm); return [b.vno||'',it?it.name:'',it?secOf(it.sec).s:'',bDays(b).join(', '),bDays(b).length,b.desc,b.payee,bVendName(b),bMethod(b),b.unit,+b.ses||'',b.cnt,b.amt,bEvOK(b)?'갖춤':'미비: '+bMiss(b).join('/'),b.done?'O':'',b.note]; }));
@@ -9572,7 +9603,7 @@ const LV={ver:+(sessionStorage.getItem('ican-ops-ver')||0),t:0,busy:false,dirty:
 function liveQueue(){ if(!liveToken()) return; LV.dirty=true; clearTimeout(LV.t); LV.t=setTimeout(livePush,1200); liveBadge('저장 중…'); }
 async function livePush(force){ if(LV.busy){ LV.t=setTimeout(livePush,800); return; } LV.busy=true; LV.dirty=false;
  const j=await opsApi({action:'opsSave',data:DB,ver:LV.ver,force:!!force}); LV.busy=false;
- if(j&&j.ok){ LV.ver=j.ver; sessionStorage.setItem('ican-ops-ver',String(j.ver)); liveBadge('저장됨'); return; }
+ if(j&&j.ok){ LV.ver=j.ver; sessionStorage.setItem('ican-ops-ver',String(j.ver)); liveBadge('저장됨'); hubAuto(); return; }
  if(j&&j.error==='CONFLICT'){ liveBar(`<b>${esc(j.by||'다른 운영진')}</b>님이 ${esc(j.at||'방금')}에 먼저 저장했어요. 최신 내용을 불러오면 방금 바꾼 내용은 사라져요.`,[['최신 내용 불러오기',()=>liveReload()],['내 화면 내용으로 저장',()=>{ liveBarClose(); livePush(true); }]]); liveBadge('저장 안 됨'); return; }
  liveBadge('저장 안 됨'); if(!LV.warned){ LV.warned=true; toast('서버에 저장하지 못했어요. 인터넷 연결을 확인해 주세요'); setTimeout(()=>LV.warned=false,60000); } LV.dirty=true; LV.t=setTimeout(livePush,15000); }
 function liveBadge(t){ const s=$('#saved'); if(!s) return; const lb=s.querySelector('.lv-t')||s; if(LIVE) lb.textContent=t; }

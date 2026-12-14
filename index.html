@@ -4352,6 +4352,7 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pd-from{padding:2px 8px;border-radius:999px;background:#EEF8F2;color:#11663F;font-weight:700}
 .pd-ro{display:grid;gap:10px;margin:12px 0}.pd-ro>div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--card2,#F3F5F7)}
 .pd-ro span{font-size:14px;font-weight:700;color:var(--mute);min-width:110px}.pd-ro b{font-size:17px}
+body.nr .rv{display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4366,7 +4367,7 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
   <div class="lg-brand"><i>i</i><span>I CAN 해요</span></div>
   <button type="button" class="wx-chip" id="wxChip" title="누르면 다른 날씨 장면을 미리 볼 수 있어요"><i aria-hidden="true"></i><span>아산</span><b>맑음</b><em></em><small></small></button>
   <div class="lg-copy">
-   <p class="lg-kicker">운영센터</p>
+   <p class="lg-kicker" id="bzKick">소외지역형 운영센터</p>
    <h2 class="lg-title">2027년 초등학교<br>방과후 프로그램 공급사업 <span>소외지역형</span></h2>
   </div>
  </div>
@@ -4386,10 +4387,10 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 <div class="app" id="app" hidden>
  <div class="side-dim" id="sideDim" hidden></div>
  <aside class="side" id="side" aria-label="주 메뉴">
-  <div class="side-hd"><div class="lg-brand"><i>i</i><span>운영센터<small>I CAN 해요</small></span></div><button type="button" class="side-tg" id="sideTg" aria-label="메뉴 접기" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="side-hd"><div class="lg-brand"><i>i</i><span id="bzSide">소외지역형<small>초등방과후 운영센터</small></span></div><button type="button" class="side-tg" id="sideTg" aria-label="메뉴 접기" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   <nav class="nav" id="nav"></nav>
   <div class="side-foot">
-   <a class="to-doc" href="#" id="toDoc" target="_blank" rel="noopener" title="강사 서류센터"><span class="td-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="td-t"><b>강사 서류센터</b>강사용 사이트</span><span class="td-go">열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+   <a class="to-doc" href="#" id="toDoc" target="_blank" rel="noopener" title="운영 관리 (강사 · 학교)"><span class="td-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="td-t"><b>운영 관리</b>강사 배치 · 서류 · 학교</span><span class="td-go">열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
   </div>
  </aside>
  <main class="main" id="main" tabindex="-1">
@@ -4425,7 +4426,12 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 /* ───────── 데이터 (연동 전 미리보기: 엑셀에서 옮긴 값, 이 기기에 저장) ───────── */
 const SEED = {"ops": [], "tasks": [], "budget": [], "programs": [], "prep": [], "kit": [], "kitBudget": 0};
 const CONFIG = { API_URL:(window.ICAN_API||''), CENTER_URL:(window.ICAN_CENTER||''), DOC_URL:'https://claude.ai/artifact/QaM1abYgEBovNrSLpyCK3m', STAFF:['최수지','한이슬','관리자'], DEMO_PW:'1234', FOLDER_URL:'' };
+const esc0=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 사업 정보: config.js ICAN_BIZ (key = 운영 관리 사업 구분, short = 화면에 크게 쓰는 이름) */
+const BIZ=Object.assign({key:'rural',name:'초등방과후(소외지역형)',short:'소외지역형',season:''},window.ICAN_BIZ||{});
+const RURAL=BIZ.key==='rural'; if(!RURAL) document.body.classList.add('nr');   /* 소외지역형에만 있는 기능(소외지역 비율 · 소외지역 활동)은 다른 사업에서 숨김 */
 const LIVE=!!CONFIG.API_URL;   /* config.js에 서버 주소가 있으면 실제 운영(구글 시트 연동), 없으면 미리보기 */
+(()=>{ const sd=document.getElementById('bzSide'), k=document.getElementById('bzKick'), nm=BIZ.name.replace(/\(.*\)\s*$/,'')||BIZ.name; if(sd) sd.innerHTML=`${esc0(BIZ.short)}<small>${esc0(nm)} 운영센터</small>`; if(k) k.textContent=`${BIZ.short} 운영센터`; })();
 const KEY=LIVE?'ican-ops-live':'ican-ops-v1';
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let DB = store.get(KEY) || JSON.parse(JSON.stringify(SEED));
@@ -4609,7 +4615,7 @@ function drawNav(){
 const VIEWS={};
 function route(){
  const id=(location.hash.slice(1)||'budget'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='budget');
- drawNav(); $('#pageTitle').textContent=r.label; document.title=`${r.label} · 운영센터`;
+ drawNav(); $('#pageTitle').textContent=r.label; document.title=`${r.label} · ${BIZ.short}`;
  const v=$('#view'); v.innerHTML=''; (VIEWS[r.id]||VIEWS.budget)(v); stickerPaste();
 }
 function refresh(){ if(location.hash==='#match'){ history.replaceState(null,'','#ops'); } setTimeout(()=>{ try{ if($('#schSh')&&!$('#schSh').hidden) schPaint(false); }catch(e){} },0); drawNav(); try{ ntPaint(); }catch(e){} const id=(location.hash.slice(1)||'budget'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='budget'); const v=$('#view'); const y=scrollY; v.innerHTML=''; VIEWS[r.id](v,true); scrollTo(0,y); }
@@ -5056,7 +5062,7 @@ function rcCalc(){
  /* 점검 항목 */
  const iss=[]; const push=(lv,t,d,id)=>iss.push({lv,t,d,id});
  const goal=+((DB.rcCfg||{}).rural||50);
- if(cls&&ru/cls*100<=goal) push('bad','소외지역 비율 기준 미달',`신청 학급 ${cls}개 중 소외지역 ${ru}개 (${(ru/cls*100).toFixed(1)}%) · 기준 ${goal}% 초과`);
+ if(RURAL&&cls&&ru/cls*100<=goal) push('bad','소외지역 비율 기준 미달',`신청 학급 ${cls}개 중 소외지역 ${ru}개 (${(ru/cls*100).toFixed(1)}%) · 기준 ${goal}% 초과`);
  P.filter(p=>!p.cls).forEach(p=>push('warn','신청 없는 프로그램',`${rcName(p.name)} · 운영 ${p.target}학급`));
  P.filter(p=>p.cls&&p.rate<.5).forEach(p=>push('warn','모집 미달',`${rcName(p.name)} · ${p.cls}/${p.target}학급 (${Math.round(p.rate*100)}%)`));
  P.filter(p=>p.cls>p.target).forEach(p=>push('info','운영 학급보다 신청이 많음',`${rcName(p.name)} · 신청 ${p.cls} / 운영 ${p.target}학급 · 선정 필요`));
@@ -5085,24 +5091,24 @@ function opsCheck(el){
  const grp={}; iss.forEach(i=>(grp[i.t]=grp[i.t]||{lv:i.lv,L:[]}).L.push(i)); const G=Object.entries(grp).sort((a,b)=>({bad:0,warn:1,info:2})[a[1].lv]-({bad:0,warn:1,info:2})[b[1].lv]);
  const term=(S.progs[0]||{}).term||'', per=(S.progs[0]||{}).period||'';
  const RS=S.res, P0=Object.fromEntries(S.progs.map(p=>[p.no,p])), nw=RS?S.rows.filter(r=>RS.newIds.includes(r.id)):[], dp=RS?S.rows.filter(r=>RS.dupIds.includes(r.id)):[], cx0=S.rows.filter(r=>/취소/.test(r.st));
- const rowT=(L,kind)=>`<table class="t mz-ot"><thead><tr><th>신청번호</th><th>학교</th><th>지역</th><th>프로그램</th><th class="r">학급</th><th class="r">학생</th><th class="r">차시</th><th>세부 일정</th><th>소외지역</th><th>신청일시</th></tr></thead><tbody>${L.map(r=>`<tr><td class="num">${esc(r.id)}</td><td class="b">${esc(r.school)}</td><td>${esc(r.area)}</td><td>${esc(rcName((P0[r.no]||{}).name))}</td><td class="r num">${r.cls}</td><td class="r num">${r.stu}</td><td class="r num">${r.ses}</td><td class="mz-sd">${esc(r.sched||'—')}</td><td>${r.rural?'<span class="mz-y">소외</span>':'—'}</td><td class="num">${esc(r.at.slice(5))}</td></tr>`).join('')||`<tr><td colspan="10" class="mz-none">${kind==='new'?'새로 들어온 신청이 없어요':'없어요'}</td></tr>`}</tbody></table>`;
+ const rowT=(L,kind)=>`<table class="t mz-ot"><thead><tr><th>신청번호</th><th>학교</th><th>지역</th><th>프로그램</th><th class="r">학급</th><th class="r">학생</th><th class="r">차시</th><th>세부 일정</th><th class="rv">소외지역</th><th>신청일시</th></tr></thead><tbody>${L.map(r=>`<tr><td class="num">${esc(r.id)}</td><td class="b">${esc(r.school)}</td><td>${esc(r.area)}</td><td>${esc(rcName((P0[r.no]||{}).name))}</td><td class="r num">${r.cls}</td><td class="r num">${r.stu}</td><td class="r num">${r.ses}</td><td class="mz-sd">${esc(r.sched||'—')}</td><td class="rv">${r.rural?'<span class="mz-y">소외</span>':'—'}</td><td class="num">${esc(r.at.slice(5))}</td></tr>`).join('')||`<tr><td colspan="10" class="mz-none">${kind==='new'?'새로 들어온 신청이 없어요':'없어요'}</td></tr>`}</tbody></table>`;
  const outS=RS?`<section class="card mz-out"><div class="card-h"><h2>이번 엑셀 결과</h2><span class="mz-oc ok">새로 추가 <b class="num">${nw.length}</b>건 · ${RS.made.length}학급</span><span class="mz-oc">기존과 중복 제외 <b class="num">${dp.length}</b>건</span>${cx0.length?`<span class="mz-oc cx">신청 취소 <b class="num">${cx0.length}</b>건</span>`:''}<span class="sp"></span>${RS.made.length?`<button type="button" class="btn sm" id="mzOnly">${ic('list')}운영현황에서 이 학급만 보기</button>`:''}</div>
   <div class="mz-otw">${rowT(nw,'new')}</div>${dp.length?`<details class="mz-dup"><summary>중복이라 뺀 ${dp.length}건 보기</summary><div class="mz-otw">${rowT(dp,'dup')}</div></details>`:''}</section>`:'';
  el.innerHTML=`${opsTabs()}<div class="mz">
   <section class="card mz-hd"><div><small>${esc(term)} · 모집기간 ${esc(per)}</small><h2>모집 현황 점검</h2><p class="mz-meta">${esc(S.file||'늘봄허브 엑셀')} · ${esc(new Date(S.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} 올림</p></div><span class="sp"></span>
-   <label class="mz-goal">소외지역 기준 <input id="rcGoal" type="number" min="0" max="100" value="${goal}" class="num">% 초과</label>${up}</section>
+   <label class="mz-goal rv">소외지역 기준 <input id="rcGoal" type="number" min="0" max="100" value="${goal}" class="num">% 초과</label>${up}</section>
   ${outS}
   <div class="mz-k">
    <article class="card"><small>신청 학급 / 운영 학급</small><b class="num">${cls}<i>/ ${target}</i></b><span class="mz-bar"><i style="--w:${target?Math.min(1,cls/target):0}"></i></span><p>운영 학급 대비 <b class="num">${target?Math.round(cls/target*100):0}%</b></p></article>
-   <article class="card ${pass?'ok':'bad'}"><small>소외지역 학급 비율</small><b class="num">${rr.toFixed(1)}<i>%</i></b><span class="mz-bar rr"><i style="--w:${rr/100}"></i><em style="left:${goal}%"></em></span><p>${ru}학급 · 기준 ${goal}% ${pass?'초과 달성':'미달'}</p></article>
+   <article class="card rv ${pass?'ok':'bad'}"><small>소외지역 학급 비율</small><b class="num">${rr.toFixed(1)}<i>%</i></b><span class="mz-bar rr"><i style="--w:${rr/100}"></i><em style="left:${goal}%"></em></span><p>${ru}학급 · 기준 ${goal}% ${pass?'초과 달성':'미달'}</p></article>
    <article class="card"><small>신청 학교</small><b class="num">${C.sch}<i>개교</i></b><p>신청 ${C.ok.length}건 · 취소 ${C.cx.length}건</p></article>
    <article class="card"><small>프로그램</small><b class="num">${P.filter(p=>p.cls).length}<i>/ ${P.length}</i></b><p>신청 있는 프로그램</p></article>
    <article class="card ${G.some(g=>g[1].lv==='bad')?'bad':''}"><small>점검 항목</small><b class="num">${iss.filter(i=>i.lv!=='info').length}<i>건</i></b><p>참고 ${iss.filter(i=>i.lv==='info').length}건</p></article></div>
   <div class="mz-g">
-   <section class="card"><div class="card-h"><h2>프로그램별 모집</h2></div><table class="t mz-pt"><thead><tr><th>프로그램</th><th>분야</th><th class="r">신청 / 운영</th><th class="r">모집 한도</th><th>달성</th><th class="r">소외지역</th><th class="r">취소</th></tr></thead><tbody>
+   <section class="card"><div class="card-h"><h2>프로그램별 모집</h2></div><table class="t mz-pt"><thead><tr><th>프로그램</th><th>분야</th><th class="r">신청 / 운영</th><th class="r">모집 한도</th><th>달성</th><th class="r rv">소외지역</th><th class="r">취소</th></tr></thead><tbody>
     ${P.sort((a,b)=>b.rate-a.rate).map(p=>`<tr><td class="b">${esc(rcName(p.name))}</td><td><span class="mz-f" style="--fc:${isFC(p.field)}">${esc(p.field)}</span></td><td class="r num"><b>${p.cls}</b> / ${p.target}</td><td class="r num mz-cap ${p.cap&&p.cls>p.cap?'mz-lo':''}">${p.cap||'—'}</td>
-     <td><span class="mz-pw"><span class="mz-pb ${p.cls>p.target?'over':p.rate<.5?'low':''}"><i style="--w:${Math.min(1,p.rate)}"></i></span><em class="num">${Math.round(p.rate*100)}%</em></span></td><td class="r num ${p.cls&&p.rr*100<=goal?'mz-lo':''}">${p.cls?Math.round(p.rr*100)+'%':'—'}</td><td class="r num">${p.cx||''}</td></tr>`).join('')}</tbody></table></section>
-   <section class="card"><div class="card-h"><h2>지역별 소외지역 학급</h2><span class="sp"></span><span class="mz-key"><i class="y"></i>소외지역<i class="n"></i>그 외</span></div><ul class="mz-ar">${A.map(a=>{ const t=a.y+a.n, mx=Math.max(...A.map(b=>b.y+b.n),1); return `<li><span>${esc(a.k)}</span><span class="mz-st" style="--t:${t/mx}"><i class="y" style="flex:${a.y}"></i><i class="n" style="flex:${a.n}"></i></span><b class="num">${a.y}/${t}</b><em class="num">${a.sch.size}교</em></li>`; }).join('')}</ul></section></div>
+     <td><span class="mz-pw"><span class="mz-pb ${p.cls>p.target?'over':p.rate<.5?'low':''}"><i style="--w:${Math.min(1,p.rate)}"></i></span><em class="num">${Math.round(p.rate*100)}%</em></span></td><td class="r num rv ${p.cls&&p.rr*100<=goal?'mz-lo':''}">${p.cls?Math.round(p.rr*100)+'%':'—'}</td><td class="r num">${p.cx||''}</td></tr>`).join('')}</tbody></table></section>
+   <section class="card rv"><div class="card-h"><h2>지역별 소외지역 학급</h2><span class="sp"></span><span class="mz-key"><i class="y"></i>소외지역<i class="n"></i>그 외</span></div><ul class="mz-ar">${A.map(a=>{ const t=a.y+a.n, mx=Math.max(...A.map(b=>b.y+b.n),1); return `<li><span>${esc(a.k)}</span><span class="mz-st" style="--t:${t/mx}"><i class="y" style="flex:${a.y}"></i><i class="n" style="flex:${a.n}"></i></span><b class="num">${a.y}/${t}</b><em class="num">${a.sch.size}교</em></li>`; }).join('')}</ul></section></div>
   <section class="card"><div class="card-h"><h2>점검 항목</h2><span class="sp"></span></div><div class="mz-is">${G.map(([t,g])=>`<details class="mz-ig ${g.lv}" ${g.lv!=='info'?'open':''}><summary><span class="mz-lv">${LV[g.lv]}</span><b>${esc(t)}</b><em class="num">${g.L.length}</em></summary><ul>${g.L.map(i=>`<li>${esc(i.d)}${i.id&&/운영현황에 남아/.test(t)?` <button type="button" class="lnk" data-rcgo="${esc(i.id)}">운영현황에서 보기</button>`:''}</li>`).join('')}</ul></details>`).join('')||'<p class="mz-none">점검할 항목이 없어요</p>'}</div></section></div>`;
  bindOpsTabs(el);
  $('#rcUp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f,true); };
@@ -7883,7 +7889,7 @@ function piiDlg(o){
  document.querySelector('.hs-dlg')?.remove();
  const w=document.createElement('div'); w.className='hs-dlg pi-top'; w.innerHTML=`<div class="hs-dlgb" role="dialog" aria-modal="true" aria-labelledby="piH"><div class="card-h"><h2 id="piH">${esc(o.title)}</h2><span class="sp"></span><button type="button" class="btn sm" id="piX">닫기</button></div>
   <p class="pi-note">주민등록번호·주소·계좌는 서류 작성에서 이번에만 불러오고, 이 사이트에는 저장하지 않아요.</p>
-  <form class="hs-lf" id="piF" autocomplete="off"><label>접속 구분<select id="piWho"><option value="">총괄 관리자</option><option value="rural">소외지역형 관리자</option></select></label>
+  <form class="hs-lf" id="piF" autocomplete="off"><label>접속 구분<select id="piWho"><option value="">총괄 관리자</option><option value="${esc(BIZ.key)}">${esc(BIZ.short)} 관리자</option></select></label>
   <label id="piNmL" hidden>관리자<select id="piNm"></select></label>
   <label>비밀번호<input type="password" id="piPw" autocomplete="current-password" required></label>
   <p class="hs-msg" id="piMsg" role="alert"></p><div class="pi-acts">${o.blank?`<button class="btn pi-b" type="button" id="piBlank">${esc(o.blank)}</button>`:''}<button class="btn xl" type="submit">${ic('dl')}<span>${esc(o.go)}</span></button></div></form></div>`;
@@ -7893,12 +7899,12 @@ function piiDlg(o){
  w.querySelector('#piX').onclick=close; w.onclick=e=>{ if(e.target===w) close(); }; w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } });
  const f=w.querySelector('#piF'), who=f.querySelector('#piWho'), nmL=f.querySelector('#piNmL'), nm=f.querySelector('#piNm'), pw=f.querySelector('#piPw'), msg=f.querySelector('#piMsg'), sub=f.querySelector('button[type=submit]');
  try{ const v=localStorage.getItem('ican-hs-who'); if(v!=null) who.value=v; }catch(e){}
- const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k==='rural'), L=b?b.admins||[]:[]; nmL.hidden=who.value!=='rural'; nm.innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
+ const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k===BIZ.key), L=b?b.admins||[]:[]; nmL.hidden=who.value!==BIZ.key; nm.innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
  who.onchange=names; names(); if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
  setTimeout(()=>pw.focus(),60);
  w.querySelector('#piBlank')&&(w.querySelector('#piBlank').onclick=()=>{ close(); o.skip&&o.skip(); });
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; sub.disabled=true; sub.lastChild.textContent='불러오는 중…';
-  try{ const k=await piiLoad(pw.value,who.value,who.value==='rural'?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); }
+  try{ const k=await piiLoad(pw.value,who.value,who.value===BIZ.key?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); }
   catch(e){ msg.textContent=piNet(hsErrTxt(e.message||String(e))); sub.disabled=false; sub.lastChild.textContent=o.go; pw.value=''; pw.focus(); } }; }
 VIEWS.report=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); mnSync(); bMigrate();
@@ -8196,7 +8202,7 @@ VIEWS.vouch=(el)=>{
  $('#xcAdd').onclick=()=>budDialog(null,null,k2b(XC.sel)); $('#xcSt').onclick=()=>staffDialog(null,XC.sel); $('#xcEv').onclick=()=>evDialog(null,XC.sel);
  side();
 };
-/* ───────── 소외지역형 현황: 운영 관리(hoseo_ops) 자료 자동 연동 ─────────
+/* ───────── 사업 현황: 운영 관리(hoseo_ops) 자료 자동 연동 (사업 = config.js ICAN_BIZ.key) ─────────
    서버(Code.gs hoseoData)가 운영 관리에서 초등방과후(소외지역형) 한 시기 학급만 읽어 와 저장(1시간마다 + 화면 열 때 10분 지났으면).
    여기서는 그 자료로 월별 학교·학급·차시·학생을 계산해 그림. 연락처·주소는 서버에서 이미 뺌.
    미리보기(LIVE 아님)는 예시 자료. */
@@ -8207,7 +8213,7 @@ const HS_KEY='ican-hs';
 const hsToday=()=>{ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const hsMd=d=>d?`${d.slice(5,7)}.${d.slice(8,10)}`:'';
 const hsML=m=>`${+m.slice(5)}월`;
-const HS_ERRS={NO_LOGIN:'운영 관리에 로그인해 주세요',NO_RURAL:'운영 관리에서 소외지역형 사업을 찾지 못했어요',NO_SEASON:'운영 관리에서 2026 2학기 시기를 찾지 못했어요',NOT_RURAL:'로그인한 관리자 계정이 소외지역형 사업이 아니에요'};
+const HS_ERRS={NO_LOGIN:'운영 관리에 로그인해 주세요',NO_RURAL:`운영 관리에서 ${BIZ.short} 사업을 찾지 못했어요`,NO_SEASON:`운영 관리에서 ${BIZ.season||'운영'} 시기를 찾지 못했어요`,NOT_RURAL:`로그인한 관리자 계정이 ${BIZ.short} 사업이 아니에요`};
 const hsErrTxt=e=>HS_ERRS[e]||e;
 
 function hsDemo(){
@@ -8228,7 +8234,7 @@ function hsDemo(){
  for(let i=0;i<160;i++){ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); const iso=d.toISOString().slice(0,10); if(iso>today) break;
   const f=Math.min(1,1/(1+Math.exp(-(i-24)/6))), m=Math.max(1,Math.round(live.length*f)), L=live.slice(0,m);
   hist.push({d:iso,cls:L.length,sch:new Set(L.map(r=>r.school)).size,ses:L.reduce((a,r)=>a+r.days.length*r.perDay,0),stu:L.reduce((a,r)=>a+r.n,0)}); }
- return {demo:true,at:`${today} ${pad(new Date().getHours())}:00`,biz:'초등방과후(소외지역형)',season:{k:'2026-2',name:'2026 2학기'},rows,hist};
+ return {demo:true,at:`${today} ${pad(new Date().getHours())}:00`,biz:BIZ.name,season:{k:'2026-2',name:'2026 2학기'},rows,hist};
 }
 
 function hsCalc(H){
@@ -8317,7 +8323,7 @@ function hsTable(C,sc,S){
 }
 
 /* hoseo_ops 서버에 브라우저에서 바로 읽기 요청 (운영 관리 사이트와 같은 방식). 비밀번호는 저장하지 않고 로그인 열쇠(key)만 이 브라우저 탭에 둠 */
-const HS_API='https://script.google.com/macros/s/AKfycbySuMOCurcKf5oXuuJYWScUaW3IDyyOivoHLhOyJMXxyHkF2EhQy07Fa1sWE8MxcUpU5A/exec', HS_SEASON='2026 2학기', HS_SK='ican-hs-key';
+const HS_API='https://script.google.com/macros/s/AKfycbySuMOCurcKf5oXuuJYWScUaW3IDyyOivoHLhOyJMXxyHkF2EhQy07Fa1sWE8MxcUpU5A/exec', HS_SEASON=BIZ.season||(BIZ.key==='rural'?'2026 2학기':''), HS_SK='ican-hs-key';
 async function hsRpc(fn,...args){
  let r; try{ r=await fetch(HS_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args}),redirect:'follow'}); }catch(e){ throw new Error('운영 관리 서버에 연결하지 못했어요'); }
  let j; try{ j=JSON.parse(await r.text()); }catch(e){ throw new Error('운영 관리 서버 응답을 읽지 못했어요'); }
@@ -8326,7 +8332,7 @@ const hsKeyGet=()=>{ try{ return JSON.parse(sessionStorage.getItem(HS_SK)||'null
 const hsKeySet=v=>{ try{ v?sessionStorage.setItem(HS_SK,JSON.stringify(v)):sessionStorage.removeItem(HS_SK); }catch(e){} };
 const hsNorm=s=>String(s||'').replace(/\s|년|학년도/g,'');
 function hsPickSeason(list,want){ const w=hsNorm(want), yr=(w.match(/20\d\d/)||[''])[0], term=(w.match(/[12]학기/)||[''])[0]; let best=null,bs=0;
- (list||[]).forEach(x=>{ const nm=hsNorm(x.name), k=hsNorm(x.k), all=nm+'|'+k; let sc=(nm===w||k===w)?9:0; if(!sc&&term&&all.includes(term)) sc=3+(yr&&all.includes(yr)?3:0); if(sc>bs){ bs=sc; best=x; } }); return best; }
+ (list||[]).forEach(x=>{ const nm=hsNorm(x.name), k=hsNorm(x.k), all=nm+'|'+k; let sc=(nm===w||k===w)?9:0; if(!sc&&term&&all.includes(term)) sc=3+(yr&&all.includes(yr)?3:0); if(sc>bs){ bs=sc; best=x; } }); if(!best&&!w&&(list||[]).length) best=(list||[]).slice().sort((a,b)=>String(b.k||'').localeCompare(String(a.k||'')))[0]; return best; }
 const HS_DO={'충청남도':'충남','충남':'충남','충청북도':'충북','충북':'충북','대전광역시':'대전','대전':'대전','세종특별자치시':'세종','세종':'세종'};
 function hsRegionOf(r,c){ if(c&&c.addrSi&&HS_DO[c.addrDo]) return HS_DO[c.addrDo]+' '+c.addrSi;
  const a=String((c&&c.addr)||r.addr||r.region||''), m=a.match(/(충청남도|충청북도|대전광역시|세종특별자치시|충남|충북|대전|세종)\s*([가-힣]+(?:시|군|구))?/);
@@ -8341,13 +8347,13 @@ function hsClean(rows,set,contacts,insts){ const P={}; (set.programs||[]).forEac
    perDay:+r.perDay||1,n:n_||0,exp:+r.expected||0,fin:fin!=null,days:r.status==='cancel'?[]:hsDaysOf(r,set.holidays||[]),wd:r.days||[],inst:I[r.inst]||'',asst:I[r.asst]||''}; }); }
 async function hsCollect(key){
  let ctx=null; const loadCtx=async()=>ctx||(ctx=await hsRpc('adminLoad',key,true));
- const fromCtx=async k=>{ const d=await loadCtx(), set=d.settings||{}; if((d.biz||'anchor')!=='rural') throw new Error('NOT_RURAL');
-  return {rows:(d.rows||[]).filter(r=>(!r.biz||r.biz==='rural')&&(r.season||set.season)===k),settings:set,contacts:d.contacts,instructors:d.instructors}; };
+ const fromCtx=async k=>{ const d=await loadCtx(), set=d.settings||{}; if((d.biz||'anchor')!==BIZ.key) throw new Error('NOT_RURAL');
+  return {rows:(d.rows||[]).filter(r=>(!r.biz||r.biz===BIZ.key)&&(r.season||set.season)===k),settings:set,contacts:d.contacts,instructors:d.instructors}; };
  let list=null; try{ list=await hsRpc('adminAllBiz',key,{list:true}); }catch(e){ if(/만료|로그인/.test(e.message)) throw e; list=null; }
- let src,season,biz='초등방과후(소외지역형)';
- if(list&&list.length){ const b=list.find(x=>x.biz==='rural'); if(!b) throw new Error('NO_RURAL'); biz=b.name||biz; season=hsPickSeason(b.seasons,HS_SEASON); if(!season) throw new Error('NO_SEASON');
-  const it=((await hsRpc('adminAllBiz',key,{sel:[{biz:'rural',seasons:[season.k]}]}))||[])[0]||{};
-  src=it.cur||!it.rows?await fromCtx(season.k):{rows:it.rows.filter(r=>!r.biz||r.biz==='rural'),settings:it.settings||{},contacts:it.contacts,instructors:it.instructors};
+ let src,season,biz=BIZ.name;
+ if(list&&list.length){ const b=list.find(x=>x.biz===BIZ.key); if(!b) throw new Error('NO_RURAL'); biz=b.name||biz; season=hsPickSeason(b.seasons,HS_SEASON); if(!season) throw new Error('NO_SEASON');
+  const it=((await hsRpc('adminAllBiz',key,{sel:[{biz:BIZ.key,seasons:[season.k]}]}))||[])[0]||{};
+  src=it.cur||!it.rows?await fromCtx(season.k):{rows:it.rows.filter(r=>!r.biz||r.biz===BIZ.key),settings:it.settings||{},contacts:it.contacts,instructors:it.instructors};
   season={k:season.k,name:it.seasonName||season.name}; }
  else { const d=await loadCtx(), set=d.settings||{}; season=hsPickSeason(set.seasons||[{k:set.season,name:set.season}],HS_SEASON)||{k:set.season,name:set.season}; src=await fromCtx(season.k); }
  const d=new Date();
@@ -8361,10 +8367,20 @@ async function hsFetch(){
  if(!LIVE){ HS.data=HS.data||hsDemo(); return true; }
  const K=hsKey(); if(!K){ HS.err='NO_LOGIN'; return false; }
  if(HS.busy) return false; HS.busy=true;
- try{ const H=await hsCollect(K.key), old=JSON.stringify((HS.full||{}).instructors||[]); hsFullSet(H.full); HS.err=''; HS.instAt=H.at;
+ try{ const H=await hsCollect(K.key), old=JSON.stringify((HS.full||{}).instructors||[]); hsFullSet(H.full); HS.err=''; HS.instAt=H.at; try{ hsInstSync(H.full); }catch(e){}
   return JSON.stringify((H.full||{}).instructors||[])!==old; }
  catch(e){ const m=e.message||String(e); if(/만료|로그인|key|열쇠/i.test(m)){ hsKeySet(null); HS.err='NO_LOGIN'; } else HS.err=m; HS.errAt=hsToday(); return false; }
  finally{ HS.busy=false; } }
+/* 운영 관리(hoseo_ops) 강사 → 강사 관리 목록: 이 사업 학급에 배치된 강사를 연락처(없으면 이름)로 맞춰 넣고 고침. 운영 관리 값이 기준 */
+function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.insts)) return 0; const tel=v=>String(v||'').replace(/\D/g,''), busy=new Set(); let add=0,upd=0;
+ (F.rows||[]).forEach(r=>{ if(r.inst) busy.add(r.inst); if(r.asst) busy.add(r.asst); });
+ F.instructors.forEach(t=>{ if(!t||!t.name) return; const ph=tel(t.phone), fl=Array.isArray(t.fields)?t.fields.filter(Boolean):String(t.fields||'').split(/[,·]\s*/).filter(Boolean);
+  const x=DB.insts.find(y=>t.id&&y.opsId===t.id)||DB.insts.find(y=>ph&&tel(y.phone)===ph)||DB.insts.find(y=>!ph&&!y.opsId&&y.name===t.name);
+  const v={opsId:t.id||'',name:String(t.name),phone:String(t.phone||''),email:String(t.email||''),fields:fl,area:Array.isArray(t.places)?t.places.join(', '):String(t.places||t.region||''),years:t.years===''||t.years==null?'':+t.years||0};
+  if(!x){ DB.insts.push({id:uid(),appNo:'',at:hsToday(),...v,major:'',degree:'',wish:'',terms:'',career:'',f1:fl[0]||'',p1:'',f2:fl[1]||'',p2:'',rural:false,note:'운영 관리에서 받음',status:busy.has(t.id)?'확정':'신청',src:'ops'}); add++; return; }
+  let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)) return; if(JSON.stringify(x[k])!==JSON.stringify(val)){ x[k]=val; ch=true; } });
+  if(busy.has(t.id)&&x.status!=='확정'){ x.status='확정'; ch=true; } if(ch) upd++; });
+ if(add||upd) save(`운영 관리 강사를 반영했어요 · 새 강사 ${add}명 · 바뀐 강사 ${upd}명`); return add+upd; }
 const hsKey=hsKeyGet;
 
 /* 운영 월별 현황 = 매칭 시트(운영현황 학급)로 계산. 운영 관리(hoseo_ops)에서는 강사 자료만 받음 */
@@ -8373,7 +8389,7 @@ function hsFromOps(){ const O=mtOn()?DB.ops.filter(o=>o.match):DB.ops, ds=O.flat
  const rg=c=>{ const g=c&&GEO.regions.find(r=>r.name===c||r.name.startsWith(c)||(c.length>1&&r.name.includes(c))); return g?`${g.prov} ${g.name}`:(c||'미정'); };
  const rows=O.map(o=>{ const D=(o.dates||[]).slice().sort(), I=(o.main||[]).map(instById).filter(Boolean), A=(o.asst||[]).map(instById).filter(Boolean);
   return {id:'o'+o.no,school:o.org,region:rg(o.city),prog:String(o.prog||'').replace(/^\s*\[[^\]]*\]\s*/,''),field:o.field||'',status:isAsg(o)?'final':'recruit',grade:o.grade?`${String(o.grade).replace(/학년$/,'')}학년`:'',perDay:D.length?Math.max(1,Math.round((+o.ses||D.length)/D.length)):1,n:+o.n||0,exp:+o.n||0,fin:false,days:D,wd:[...new Set(D.map(d=>dt(d).getDay()))],ts:tm(o.t1),te:tm(o.t2),inst:I.map(x=>x.name).join(', ')||o.inst||'',asst:A.map(x=>x.name).join(', ')}; });
- const d=new Date(); return {src:'sheet',at:`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`,biz:'초등방과후(소외지역형)',season:{k:`${y}-${sem[0]}`,name:`${y} ${sem}`},rows}; }
+ const d=new Date(); return {src:'sheet',at:`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`,biz:BIZ.name,season:{k:`${y}-${sem[0]}`,name:`${y} ${sem}`},rows}; }
 VIEWS.hsync=(el)=>{
  const H=hsFromOps(); if(H.rows.length) hsHistPush(H); else H.hist=[]; HS.data=H;
  clearInterval(HS.timer);
@@ -8398,7 +8414,7 @@ function hsPaint(el,anim,bare){
  const dl=(a,b,u)=>{ if(b==null) return ''; const d=a-b; return d?`<span class="hs-dl2 ${d>0?'hu':'hdn'}">${d>0?'+':''}${n(d)}${u}</span><em>전월</em>`:`<span class="hs-dl2">0</span><em>전월</em>`; };
  const bar=(v,t)=>`<span class="hs-kb"><i style="--w:${t?Math.min(1,v/t):0}"></i></span>`;
  el.innerHTML=`<div class="ac hs">
- <section class="card hs-hd"><div class="hs-tt"><span class="hs-sea">${esc(H.season&&H.season.name||'')}</span><b>${esc(H.biz||'초등방과후(소외지역형)')}</b>${hsSyncPill(H)}</div><div class="hs-mode" role="group" aria-label="보기">${[['dash','현황'],['raw','운영 관리 강사']].map(([k,l])=>`<button type="button" data-md="${k}" aria-pressed="${(HS.mode||'dash')===k}">${l}</button>`).join('')}</div>
+ <section class="card hs-hd"><div class="hs-tt"><span class="hs-sea">${esc(H.season&&H.season.name||'')}</span><b>${esc(H.biz||BIZ.name)}</b>${hsSyncPill(H)}</div><div class="hs-mode" role="group" aria-label="보기">${[['dash','현황'],['raw','운영 관리 강사']].map(([k,l])=>`<button type="button" data-md="${k}" aria-pressed="${(HS.mode||'dash')===k}">${l}</button>`).join('')}</div>
   ${hL?`<div class="hs-acc" data-ti="${hsTip(`<b>운영 관리에 등록된 학급</b><span>${esc(hist[0].d.slice(5).replace('-','.'))} ~ ${esc(hL.d.slice(5).replace('-','.'))} · 날마다 쌓인 값</span><span>학교 <b class="num">${hL.sch}</b> · 학급 <b class="num">${hL.cls}</b> · 학생 <b class="num">${n(hL.stu)}</b></span>`)}"><span><small>등록 학급</small><b class="num">${hL.cls}</b>${h7&&hL.cls-h7.cls?`<em class="num">+${hL.cls-h7.cls} · 7일</em>`:''}</span>${hsSpark(hist)}</div>`:''}
   <span class="sp"></span>${LIVE?(HS.err==='NO_LOGIN'?`<button class="btn sm" type="button" id="hsIn">${ic('link')}운영 관리 로그인</button>`:`<button class="btn sm" type="button" id="hsRe" ${HS.busy?'disabled':''}>${ic('swap')}새로 고침</button><button class="btn sm hs-out" type="button" id="hsOut">연결 해제</button>`):''}<button class="btn xl sm" type="button" id="hsXl">${ic('dl')}엑셀</button></section>
  ${HS.mode==='raw'?hsRawHtml():`<div class="hs-tabs" role="group" aria-label="월 선택"><span class="hs-ind" aria-hidden="true"></span>${['',...C.ms].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sc}">${m?hsML(m):'전체'}${m&&m.slice(5)==='01'?`<small class="num">${m.slice(2,4)}</small>`:''}</button>`).join('')}</div>
@@ -8505,7 +8521,7 @@ function hsTipWire(el){
  el.addEventListener('pointerleave',()=>{ cur=null; tip.classList.remove('on'); });
 }
 function hsLoginForm(){
- return `<form class="hs-lf" id="hsLf" autocomplete="off"><label>접속 구분<select id="hsWho"><option value="">총괄 관리자</option><option value="rural">소외지역형 관리자</option></select></label>
+ return `<form class="hs-lf" id="hsLf" autocomplete="off"><label>접속 구분<select id="hsWho"><option value="">총괄 관리자</option><option value="${esc(BIZ.key)}">${esc(BIZ.short)} 관리자</option></select></label>
   <label id="hsNmL" hidden>관리자<select id="hsNm"></select></label>
   <label>비밀번호<input type="password" id="hsPw" autocomplete="current-password" required></label>
   <button class="btn pri" type="submit">${ic('link')}연결</button><p class="hs-msg" id="hsMsg" role="alert"></p></form>`; }
@@ -8516,15 +8532,15 @@ let HS_GATE=null;
 function hsLoginWire(root,done){
  const f=root.querySelector('#hsLf'); if(!f) return; const who=f.querySelector('#hsWho'), nmL=f.querySelector('#hsNmL'), nm=f.querySelector('#hsNm'), pw=f.querySelector('#hsPw'), msg=f.querySelector('#hsMsg'), btn=f.querySelector('button[type=submit]');
  try{ const w=localStorage.getItem('ican-hs-who'); if(w!=null) who.value=w; }catch(e){}
- const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k==='rural'); const L=b?b.admins||[]:[]; nmL.hidden=who.value!=='rural'; nm.innerHTML=L.map(n=>`<option>${esc(n)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
+ const names=()=>{ const b=(HS_GATE&&HS_GATE.biz||[]).find(x=>x.k===BIZ.key); const L=b?b.admins||[]:[]; nmL.hidden=who.value!==BIZ.key; nm.innerHTML=L.map(n=>`<option>${esc(n)}</option>`).join(''); try{ const l=localStorage.getItem('ican-hs-name'); if(l&&L.includes(l)) nm.value=l; }catch(e){} };
  who.onchange=names; names();
  if(!HS_GATE) hsRpc('adminGate','').then(g=>{ HS_GATE=g; names(); }).catch(()=>{});
  setTimeout(()=>pw.focus(),60);
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; btn.disabled=true; btn.lastChild.textContent='확인 중…';
-  const pw0=pw.value, who0=who.value, nm0=who.value==='rural'?nm.value:'';
-  try{ const r=await hsRpc('adminLoginLoad','',pw.value,who.value,who.value==='rural'?nm.value:'');
+  const pw0=pw.value, who0=who.value, nm0=who.value===BIZ.key?nm.value:'';
+  try{ const r=await hsRpc('adminLoginLoad','',pw.value,who.value,who.value===BIZ.key?nm.value:'');
    if(r&&r.mustPw) throw new Error('운영 관리 사이트에서 비밀번호를 먼저 바꿔 주세요');
-   hsKeySet({key:r.key,who:who.value}); try{ localStorage.setItem('ican-hs-who',who.value); if(who.value==='rural') localStorage.setItem('ican-hs-name',nm.value); }catch(e){}
+   hsKeySet({key:r.key,who:who.value}); try{ localStorage.setItem('ican-hs-who',who.value); if(who.value===BIZ.key) localStorage.setItem('ican-hs-name',nm.value); }catch(e){}
    pw.value=''; HS.err=''; if(done) done(); location.hash==='#hsync'&&VIEWS.hsync($('#view')); toast('운영 관리에 연결했어요');
    if(!PII) piiLoad(pw0,who0,nm0).then(k=>{ toast(`강사 ${k}명 인적사항도 함께 불러왔어요`); if(location.hash==='#insts') refresh(); }).catch(()=>{});
   }catch(e){ msg.textContent=hsErrTxt(e.message||String(e)); btn.disabled=false; btn.lastChild.textContent='연결'; pw.select(); } };
@@ -8548,7 +8564,7 @@ async function hsXlsx(btn,C){
   [...C.live].sort((p,q)=>(p.days[0]||'').localeCompare(q.days[0]||'')).forEach((r,i)=>b.addRow([i+1,r.region,r.school,r.prog,r.field,r.grade,r.days[0]||'',r.days[r.days.length-1]||'',r.days.length,r.perDay,r.days.length*r.perDay,r.days.filter(d=>d<=C.today).length*r.perDay,r.n,r.inst||'미배치',HS_ST[r.status]||'확정 전']));
   [a,b].forEach(ws=>ws.eachRow((row,i)=>{ if(i>1) row.eachCell(c=>{ c.border={bottom:{style:'thin',color:{argb:'FFE3E5EE'}}}; if(typeof c.value==='number') c.numFmt='#,##0'; }); }));
   const buf=await wb.xlsx.writeBuffer(), el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  el.download=`소외지역형_${(H.season&&H.season.name||'').replace(/\s/g,'')}_월별현황_${C.today.replace(/-/g,'')}.xlsx`; el.click(); setTimeout(()=>URL.revokeObjectURL(el.href),4000); toast('엑셀을 내려받았어요');
+  el.download=`${BIZ.short}_${(H.season&&H.season.name||'').replace(/\s/g,'')}_월별현황_${C.today.replace(/-/g,'')}.xlsx`; el.click(); setTimeout(()=>URL.revokeObjectURL(el.href),4000); toast('엑셀을 내려받았어요');
  }catch(e){ toast('엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; }
 }
 
@@ -8605,7 +8621,7 @@ function hsDemoFull(){ const H=HS.data||hsDemo(), T={}; let k=0; const P={};
  const programs=Object.keys(P).map(n=>({key:n,name:n,field:P[n]})), contacts={};
  const rows=H.rows.map((r,i)=>{ contacts[r.school]=contacts[r.school]||{name:['김','이','박','최'][i%4]+'담당',pos:'교사',phone:`041-000-${pad(i)}${pad(i)}`,email:`school${i}@example.com`,addr:`${r.region} 예시로 ${i+1}`,consent:'yes',share:'yes'};
   const d0=r.days[0]||'2026-09-01', d1=r.days[r.days.length-1]||'2026-12-15';
-  return {id:r.id,no:i+1,school:r.school,region:r.region,grade:r.grade,status:r.status,season:'2026-2',biz:'rural',prog:r.prog,origProg:r.prog,start:d0,end:d1,days:r.wd,ts:840+(i%3)*30,te:920+(i%3)*30,perDay:r.perDay,expected:r.exp,inst:r.inst?Object.values(T).find(t=>t.name===r.inst).id:'',asst:'',
+  return {id:r.id,no:i+1,school:r.school,region:r.region,grade:r.grade,status:r.status,season:'2026-2',biz:BIZ.key,prog:r.prog,origProg:r.prog,start:d0,end:d1,days:r.wd,ts:840+(i%3)*30,te:920+(i%3)*30,perDay:r.perDay,expected:r.exp,inst:r.inst?Object.values(T).find(t=>t.name===r.inst).id:'',asst:'',
    sc:{count:r.n,room:['과학실','컴퓨터실','도서관','돌봄1실'][i%4],multi:i%3,low:i%4,off:i%5?[]:[r.days[2]||''],req:{exp:i%6===0,assist:false,same:i%7===0},reqEtc:i%8===0?'노트북 지참 부탁드립니다':'',at:'2026-08-2'+(i%9)},
    fin:r.fin?{n:r.n,multi:i%3}:null,apps:r.inst?[{tid:Object.values(T).find(t=>t.name===r.inst).id,status:'배정',at:'2026-08-30'}]:[],
    thread:i%3?[]:[{who:'학교',text:'첫 수업 장소가 바뀌었어요',at:'2026-09-01 10:20'},{who:'호서대',text:'확인했습니다',at:'2026-09-01 11:02'}],adminEdits:i%5?[]:[{at:'2026-09-03 09:00',who:'관리자',changes:['종료일 변경'],why:'학교 행사'}],memo:'',label:'A'}; });
@@ -8664,7 +8680,7 @@ async function hsRawXlsx(btn){
   sheet('학교 담당자',Object.entries(F.contacts).map(([k,v])=>({_k:k,...hsFlat(v)})).map(o=>{ const c={...o}; return c; }),HS_CL,'학교명');
   sheet('강사',F.instructors.map(t=>hsFlat(t)),HS_IL);
   const buf=await wb.xlsx.writeBuffer(), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  a.download=`소외지역형_전체데이터_${hsToday().replace(/-/g,'')}.xlsx`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('전체 데이터를 엑셀로 내려받았어요');
+  a.download=`${BIZ.short}_전체데이터_${hsToday().replace(/-/g,'')}.xlsx`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('전체 데이터를 엑셀로 내려받았어요');
  }catch(e){ toast('엑셀을 만들지 못했어요'); } finally{ btn.disabled=false; } }
 
 /* ───────── 강사 비교: 표에서 강사를 끌어다 놓으면, 고른 분야·프로그램·지역에 누가 더 맞는지 점수로 분석 ─────────
@@ -8678,7 +8694,7 @@ function cmpScore(x,c){
  const S={fit,prog,yrs:Math.min(1,yrs/8),exp:Math.min(1,g.n/5*.6+ses/60*.4),doc:docT?docs/docT:0,area:c.r?(rg.includes(c.r)?1:0):(rg.length?.6:0)};
  let tot=CMP_W.reduce((a,[k,,w])=>a+S[k]*w,0); const adj=[];
  if(x.status==='확정'){ tot+=3; adj.push(['확정 강사',3]); } if(x.status==='보류'){ tot-=12; adj.push(['보류 상태',-12]); }
- if(x.rural&&c.rural){ tot+=3; adj.push(['소외지역 활동 가능',3]); }
+ if(RURAL&&x.rural&&c.rural){ tot+=3; adj.push(['소외지역 활동 가능',3]); }
  return {x,S,tot:Math.max(0,Math.min(100,Math.round(tot))),adj,g,ses,yrs,docs,docT,P,W,rg};
 }
 function cmpWhy(A,B,c){
@@ -8852,7 +8868,7 @@ function iaWire(el,redraw){
 VIEWS.insts=(el)=>{
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length;
  if(LIVE) setTimeout(()=>instPull(),0);
- el.innerHTML=`${LIVE?'':`<p class="soon"><b>미리보기</b> 실제 운영 주소(hoseoican.github.io/ican-ops)에서는 강사 지원센터 '강사 신청'이 자동으로 들어와요. 여기서는 강사신청 시트 파일을 <b>신청 불러오기</b>로 넣어 볼 수 있어요.</p>`}
+ el.innerHTML=`${LIVE?'':`<p class="soon"><b>미리보기</b> 실제 운영 주소(hoseoican.github.io/ican-ops)에서는 운영 관리(hoseo_ops)에서 이 사업 학급에 배치된 강사가 자동으로 들어와요(운영 월별 현황에서 운영 관리에 한 번 로그인). 여기서는 강사신청 시트 파일을 <b>신청 불러오기</b>로 넣어 볼 수 있어요.</p>`}
  ${(()=>{ const ms=bMonthsList(), now=ymd(TODAY).slice(0,7), cm=ms.find(k=>(DB.ipay.months[k]||[]).some(r=>!r.paid))||(ms.includes(now)?now:ms[0]), names=[...new Set(Object.values(DB.ipay.months).flat().map(r=>r.name).filter(Boolean))], tot=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipSum(k),0), tax=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipPeople(DB.ipay.months[k]).reduce((q,[nm,v])=>q+ipTax(nm,v).tax,0),0), R=DB.ipay.months[cm]||[], wait=R.filter(r=>!r.paid).length;
    return `<section class="ac-kpi is-kp"><div class="ac-k"><span>강사 · 확정</span><b class="num">${A.length}<small>명</small></b><em>확정 ${cnt('확정')} · 검토 ${cnt('검토')} · 신청 ${cnt('신청')}</em></div><div class="ac-k"><span>강사비 받은 강사</span><b class="num">${names.length}<small>명</small></b><em>누계 ${n(tot)}원</em></div><div class="ac-k"><span>원천세 누계</span><b class="num">${n(tax)}</b><em>원</em></div><a class="ac-k ${wait?'warn':''}" href="#ipay" data-ipm2="${cm}"><span>${ymLabel(cm)} 지급 대기</span><b class="num">${wait}<small>/ ${R.length}줄</small></b><em>강사비 지급 화면으로</em></a></section>`; })()}
  <div class="is-tb"><div class="seg" role="group" aria-label="상태">${['전체',...IS_ST].map(s=>`<button type="button" data-st="${s}" aria-pressed="${IS.st===s}">${s}<em class="num">${s==='전체'?A.length:cnt(s)}</em></button>`).join('')}</div>
@@ -8863,7 +8879,7 @@ VIEWS.insts=(el)=>{
  ${(()=>{ const C={}; A.forEach(x=>{ const r=isRgs(x.area); (r.length?r:['미정']).forEach(k=>C[k]=(C[k]||0)+1); }); const L=Object.entries(C).sort((a,b)=>(a[0]==='미정')-(b[0]==='미정')||b[1]-a[1]||a[0].localeCompare(b[0]));
    return `<div class="is-rg" role="group" aria-label="활동 지역">${[['','전체',A.length],...L.map(([k,v])=>[k,k==='미정'?'지역 미정':k,v])].map(([k,l,v])=>`<button type="button" data-rg="${esc(k)}" aria-pressed="${IS.rg===k}">${esc(l)}<em class="num">${v}</em></button>`).join('')}</div>`; })()}
  ${iaHtml()}
- <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th>${PII?'<th>주민등록번호</th><th>주소</th><th>은행</th><th>계좌번호</th><th>예금주</th>':''}<th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th>소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
+ <div class="tbl-wrap is-tw"><table class="t is-t"><thead><tr><th>연번</th><th>강사명</th><th>상태</th><th class="r">배정 횟수</th><th class="r">강사비 누계</th><th>소득 구분</th><th>강의 전 서류</th><th>연락처</th>${PII?'<th>주민등록번호</th><th>주소</th><th>은행</th><th>계좌번호</th><th>예금주</th>':''}<th>전공</th><th>학위</th><th>운영 가능 분야</th><th>프로그램 (1)</th><th>프로그램 (2)</th><th>활동 지역</th><th class="rv">소외지역</th><th class="r">경력</th><th>경력 내용</th><th>비고</th></tr></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
  const body=$('#isBody',el);
  const progOpts=(f,sel)=>`<option value="">—</option>${FIELD_ORDER.map(ff=>{ const ps=CATALOG.filter(p=>p.field===ff); return ps.length?`<optgroup label="${ff}">${ps.map(p=>`<option ${p.name===sel?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''; }).join('')}`;
  let iaFirst=true; const draw=()=>{ setTimeout(()=>cmpRows(el),0); const L=isList(); { const r0=IS.rg; IS.rg=''; const LM=isList(); IS.rg=r0; iaDraw(el,LM,iaFirst); iaFirst=false; }
@@ -8879,7 +8895,7 @@ VIEWS.insts=(el)=>{
    <td><select class="sel is-ps" data-k="p1" aria-label="프로그램 1">${progOpts(x.f1,x.p1)}</select></td>
    <td><select class="sel is-ps" data-k="p2" aria-label="프로그램 2">${progOpts(x.f2,x.p2)}</select></td>
    <td><input class="sel is-ar" data-k="area" value="${esc(x.area)}" placeholder="예: 천안, 아산" aria-label="활동 지역"></td>
-   <td><button type="button" class="is-rb" data-rural aria-pressed="${!!x.rural}">${x.rural?'O':'X'}</button></td>
+   <td class="rv"><button type="button" class="is-rb" data-rural aria-pressed="${!!x.rural}">${x.rural?'O':'X'}</button></td>
    <td class="num r">${x.years===''||x.years==null?'—':esc(x.years)+'년'}</td>
    <td class="is-cr" title="${esc(x.career)}">${esc(String(x.career||'').split('\n')[0])||'—'}</td>
    <td><input class="sel is-nt" data-k="note" value="${esc(x.note)}" aria-label="비고"></td></tr>`).join(''):`<tr><td colspan="18" class="is-empty">조건에 맞는 강사가 없어요</td></tr>`;
@@ -9011,7 +9027,7 @@ function isCard(id,from){
     <h4 style="margin-top:12px">희망</h4><p class="hw sm">${esc(x.wish||'분야 전체')} <span class="is-terms">${esc(x.terms||'')}</span></p></div>
    <div class="is-bx"><h4>관련 경력</h4><div class="is-yr"><b class="num">${yrs}</b><span>년</span></div><div class="is-yb" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<Math.min(10,yrs)?'on':''}" style="--i:${i}"></i>`).join('')}</div>
     <h4 style="margin-top:12px">호서대 배정</h4>${(()=>{ const g=asgOf(x); return `<div class="is-yr"><b class="num">${g.n}</b><span>회</span></div><p class="hw sm">${g.n?`주강사 ${g.main} · 보조강사 ${g.asst}`:'아직 배정 전'}</p>${g.n?`<ul class="is-asl">${g.L.slice(-3).reverse().map(o=>`<li>${esc(shortOrg(o.org||''))} ${esc(o.prog||'')}</li>`).join('')}</ul>`:''}`; })()}
-    <h4 style="margin-top:12px">활동 지역</h4><p class="hw">${esc(x.area||'미정')}</p><span class="is-ru ${x.rural?'on':''}">${x.rural?'소외지역 활동 O':'소외지역 활동 X'}</span></div>
+    <h4 style="margin-top:12px">활동 지역</h4><p class="hw">${esc(x.area||'미정')}</p><span class="is-ru rv ${x.rural?'on':''}">${x.rural?'소외지역 활동 O':'소외지역 활동 X'}</span></div>
   </div>
   ${(()=>{ const P=ipOfInst(x.name), tk=DB.ipay.tax[x.name]||'biz', T=P.reduce((a,m)=>({ses:a.ses+m.ses,tot:a.tot+m.tot,tax:a.tax+m.t.tax,emp:a.emp+m.t.emp,net:a.net+m.t.net}),{ses:0,tot:0,tax:0,emp:0,net:0});
    return `<div class="is-bx is-pay"><h4>강사비 지급 내역 <span class="sp"></span><label class="is-tkl">소득 구분 <select class="sel" id="isTk">${Object.entries(TAX_K).map(([k,l])=>`<option value="${k}" ${tk===k?'selected':''}>${l}</option>`).join('')}</select></label></h4>
@@ -9060,7 +9076,7 @@ function isEdit(id){
   <div class="fld"><label for="ie7">운영 프로그램 (1)</label><select id="ie7">${po(x.p1)}</select></div>
   <div class="fld"><label for="ie8">운영 프로그램 (2)</label><select id="ie8">${po(x.p2)}</select></div>
   <div class="fld"><label for="ie9">활동 지역</label><input id="ie9" value="${esc(x.area||'')}" placeholder="예: 천안, 아산" list="isAreas"><datalist id="isAreas">${IS_AREAS.map(a=>`<option>${a}</option>`).join('')}</datalist></div>
-  <div class="fld"><label for="ie10">소외지역 활동</label><select id="ie10"><option value="1" ${x.rural?'selected':''}>O</option><option value="" ${!x.rural?'selected':''}>X</option></select></div>
+  <div class="fld rv"><label for="ie10">소외지역 활동</label><select id="ie10"><option value="1" ${x.rural?'selected':''}>O</option><option value="" ${!x.rural?'selected':''}>X</option></select></div>
   <div class="fld"><label for="ie11">상태</label><select id="ie11">${IS_ST.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
   <div class="fld w"><label for="ie12">경력 내용</label><textarea id="ie12" rows="3">${esc(x.career||'')}</textarea></div>
   <div class="fld w"><label for="ie13">비고</label><input id="ie13" value="${esc(x.note||'')}"></div></div>`,
@@ -9680,7 +9696,7 @@ async function instPull(){ const j=await opsApi({action:'instApps'}); if(!j||!j.
    예전 시작 자료(방학집중형 학급·늘봄허브 신청·프로그램·교구·업무·예산 예시)를 지움. 빼기 전 자료는 이 브라우저에 백업하고 되돌리기를 줌 */
 const VAC={"progs": ["AI 자율주행", "꿈꾸는 파티시에", "논리 스피치", "도전! 스내그 골프", "디저트 공방", "디지털 치어리딩", "레고 사이언스", "레고 잉글리시", "리틀 금융 CEO", "문해력 논술 토론", "뷰티 공방", "상상메이커", "스토리 체육", "스토리체육", "애니톡! 일본어", "원어민 영어교실", "자원순환 만들기", "초급 생활 일본어", "초급 생활 중국어", "코딩으로 배우는 한국사", "힐링 베이킹"], "hub": ["20261125000047", "20261125000054", "20261125000050", "20261125000057", "20261125000056", "20261125000052", "20261125000048", "20261201000065", "20261104000021", "20261124000012", "20261125000051", "20261202000103", "20261104000031", "20261106000020", "20261124000028", "20261125000053", "20261202000051", "20261203000024", "20261106000011", "20261202000108", "20261203000051", "20261104000036", "20261116000024", "20261124000002", "20261124000011", "20261124000027", "20261125000036", "20261125000049", "20261203000018", "20261203000076", "20261104000035", "20261203000011", "20261203000019", "20261104000018", "20261104000020", "20261104000024", "20261104000030", "20261104000038", "20261124000023", "20261125000009", "20261203000057", "20261104000015", "20261104000017", "20261104000029", "20261120000060", "20261124000025", "20261125000004", "20261125000011", "20261125000055", "20261202000054", "20261202000060", "20261202000099", "20261203000062", "20261203000069", "20261203000071", "20261203000077", "20261104000019", "20261104000025", "20261104000037", "20261116000026", "20261124000001", "20261124000013", "20261124000029", "20261202000055", "20261202000061", "20261203000010", "20261203000016", "20261203000043", "20261203000060", "20261203000072", "20261203000078", "20261202000056", "20261202000113", "20261202000114"], "tasks": ["1|학교별 방학 일정 정리", "2|원어민 강사 관련 정보 전달", "3|프로그램 개발비", "4|교구재 목록 정리", "5|포스터 제작", "6|교육청 실무 담당자 리스트 전달", "7|마을학교 실무 담당자 리스트 전달", "8|마을학교 소통 관련 정보 전달", "9|신규 프로그램 담당자", "10|늘봄허브 프로그램 계획서 제출 및 등록", "11|강사 매칭", "12|강사 매칭", "13|신청 공문 발송", "14|월봉센터", "15|예산 기안 올리기", "16|교구재 구매 준비", "17|교구재 구매 준비", "18|교구재 구매 준비", "19|강사 매칭", "20|강사 매칭", "21|강사 매칭", "22|강사 연수", "23|강사 연수"], "budget": ["1|초급 중국어 프로그램 개발비", "2|애니톡! 일본어 프로그램 개발비", "3|원어민 영어교실 프로그램 개발비"], "prep": ["초급 생활 중국어", "애니톡! 일본어", "디저트 공방", "리틀 금융 CEO", "논리 스피치", "뷰티 공방", "문해력 논술 토론", "꿈꾸는 파티시에", "힐링 베이킹", "레고 잉글리시", "디지털 치어리딩", "도전! 스내그 골프", "자원순환 만들기", "상상메이커", "코딩으로 배우는 한국사", "AI 자율주행", "레고 사이언스", "스토리 체육"], "kit": ["천안오성초등학교|디저트 공방|2026-11-04 10:17", "천안부영초등학교|디저트 공방|2026-11-04 10:53", "천안부영초등학교|AI 자율주행|2026-11-04 11:02", "천안신대초등학교|뷰티 공방|2026-11-04 11:08", "천안신대초등학교|AI 자율주행|2026-11-04 11:16", "충남형 거점형 늘봄센터|코딩으로 배우는 한국사|2026-11-04 11:45", "충남형 거점형 늘봄센터|코딩으로 배우는 한국사|2026-11-04 11:45", "충남형 거점형 늘봄센터|AI 자율주행|2026-11-04 12:23", "충남형 거점형 늘봄센터|뷰티 공방|2026-11-04 12:28", "고산초등학교|디저트 공방|2026-11-04 13:40", "환서초등학교|AI 자율주행|2026-11-04 14:13", "환서초등학교|스토리 체육|2026-11-04 14:15", "고산초등학교|자원순환 만들기|2026-11-04 14:59", "고산초등학교|상상메이커|2026-11-04 15:04", "고산초등학교|뷰티 공방|2026-11-04 15:07", "온양신정초등학교|AI 자율주행|2026-11-04 16:14", "환서초등학교|리틀 금융 CEO|2026-11-06 13:21", "대전송촌초등학교|스토리 체육|2026-11-06 16:22", "신평초등학교|상상메이커|2026-11-16 16:45", "신평초등학교|뷰티 공방|2026-11-16 16:49", "우강초|디저트 공방|2026-11-20 13:21", "우강초등학교|디저트 공방|2026-11-20 13:21", "신방초등학교|뷰티 공방|2026-11-24 09:41", "신방초등학교|상상메이커|2026-11-24 09:45", "도장초등학교|상상메이커|2026-11-24 10:45", "도장초등학교|코딩으로 배우는 한국사|2026-11-24 10:47", "도장초등학교|뷰티 공방|2026-11-24 10:48", "아산천우물초등학교|AI 자율주행|2026-11-24 14:03", "아산천우물초등학교|디저트 공방|2026-11-24 14:05", "아산천우물초등학교|상상메이커|2026-11-24 14:09", "아산천우물초등학교|스토리 체육|2026-11-24 14:12", "아산천우물초등학교|뷰티 공방|2026-11-24 14:13", "천안봉서초등학교|디저트 공방|2026-11-25 09:38", "천안가람초등학교|AI 자율주행|2026-11-25 10:04", "천안가람초등학교|디저트 공방|2026-11-25 10:07", "합도초등학교|상상메이커|2026-11-25 13:59", "온돌봄월봉센터|문해력 논술 토론|2026-11-25 16:53", "온돌봄월봉센터|문해력 논술 토론|2026-11-25 16:53", "온돌봄월봉센터|논리 스피치|2026-11-25 16:54", "온돌봄월봉센터|논리 스피치|2026-11-25 16:54", "온돌봄월봉센터|상상메이커|2026-11-25 17:02", "온돌봄월봉센터|레고 사이언스|2026-11-25 17:04", "온돌봄월봉센터|레고 사이언스|2026-11-25 17:04", "온돌봄월봉센터|코딩으로 배우는 한국사|2026-11-25 17:06", "온돌봄월봉센터|디지털 치어리딩|2026-11-25 17:16", "온돌봄월봉센터|디지털 치어리딩|2026-11-25 17:16", "온돌봄월봉센터|디지털 치어리딩|2026-11-25 17:16", "온돌봄월봉센터|디지털 치어리딩|2026-11-25 17:16", "온돌봄월봉센터|스토리 체육|2026-11-25 17:18", "온돌봄월봉센터|스토리 체육|2026-11-25 17:18", "온돌봄월봉센터|도전! 스내그 골프|2026-11-25 17:22", "온돌봄월봉센터|도전! 스내그 골프|2026-11-25 17:22", "온돌봄월봉센터|도전! 스내그 골프|2026-11-25 17:22", "온돌봄월봉센터|도전! 스내그 골프|2026-11-25 17:22", "온돌봄월봉센터|디저트 공방|2026-11-25 17:24", "온돌봄월봉센터|디저트 공방|2026-11-25 17:24", "온돌봄월봉센터|디저트 공방|2026-11-25 17:24", "온돌봄월봉센터|디저트 공방|2026-11-25 17:24", "온돌봄월봉센터|꿈꾸는 파티시에|2026-11-25 17:26", "온돌봄월봉센터|꿈꾸는 파티시에|2026-11-25 17:26", "온돌봄월봉센터|꿈꾸는 파티시에|2026-11-25 17:26", "온돌봄월봉센터|꿈꾸는 파티시에|2026-11-25 17:26", "온돌봄월봉센터|힐링 베이킹|2026-11-25 17:27", "온돌봄월봉센터|힐링 베이킹|2026-11-25 17:27", "온돌봄월봉센터|레고 잉글리시|2026-12-01 15:33", "온돌봄월봉센터|레고 잉글리시|2026-12-01 15:33", "관대초|자원순환 만들기|도교육청 신청", "관대초|디저트 공방|도교육청 신청", "도고온천초|디저트 공방|도교육청 신청", "도고온천초|뷰티 공방|도교육청 신청", "배방초|뷰티 공방|도교육청 신청", "배방초|상상메이커|도교육청 신청", "배방초|자원순환 만들기|도교육청 신청", "소망초|디저트 공방|도교육청 신청", "소망초|뷰티 공방|도교육청 신청", "신사초|뷰티 공방|도교육청 신청", "신사초|스토리체육|도교육청 신청", "신암초|스토리 체육|도교육청 신청", "아산갈산초|코딩으로 배우는 한국사|도교육청 신청", "아산갈산초|리틀 금융 CEO|도교육청 신청", "아산갈산초|애니톡! 일본어|도교육청 신청", "아산갈산초|초급 생활 중국어|도교육청 신청", "아산공수초|뷰티 공방|도교육청 신청", "안서초|디저트 공방|도교육청 신청", "안서초|애니톡! 일본어|도교육청 신청", "온양온천초|뷰티 공방|도교육청 신청", "온양온천초|자원순환 만들기|도교육청 신청", "용화초|디저트 공방|도교육청 신청", "이순신초|리틀 금융 CEO|도교육청 신청", "이순신초|AI 자율주행|도교육청 신청", "이순신초|뷰티 공방|도교육청 신청", "이순신초|디저트 공방|도교육청 신청", "장곡초|코딩으로 배우는 한국사|도교육청 신청", "장곡초|코딩으로 배우는 한국사|도교육청 신청", "천안남산초|뷰티 공방|도교육청 신청", "천안쌍용초|디저트 공방|도교육청 신청", "홍북초|디저트 공방|도교육청 신청", "홍북초|뷰티 공방|도교육청 신청", "홍성초|상상메이커|도교육청 신청", "홍성초|뷰티 공방|도교육청 신청", "홍성초|디저트 공방|도교육청 신청", "홍성초|초급 생활 일본어|도교육청 신청"], "orgs": ["고산초등학교", "대전송촌초등학교", "도장초등학교", "신방초등학교", "신평초등학교", "아산천우물초등학교", "온돌봄월봉센터", "온양신정초등학교", "우강초등학교", "천안가람초등학교", "천안봉서초등학교", "천안부영초등학교", "천안신대초등학교", "천안오성초등학교", "충남형 거점형 늘봄센터", "합도초등학교", "환서초등학교"]};
 function vacPurge(){
- DB.mig=DB.mig||{}; if(DB.mig.vac) return;
+ DB.mig=DB.mig||{}; if(BIZ.key!=='rural'||DB.mig.vac) return;
  const P=new Set(VAC.progs), Hs=new Set(VAC.hub), T=new Set(VAC.tasks), B=new Set(VAC.budget), PR=new Set(VAC.prep), K=new Set(VAC.kit), bk={};
  const cut=(k,f)=>{ const L=DB[k]; if(!Array.isArray(L)) return 0; const n_=L.filter(f).length; if(n_){ bk[k]=L.slice(); DB[k]=L.filter(x=>!f(x)); } return n_; };
  const N={ops:cut('ops',o=>(o.hub&&Hs.has(o.hub))||(!o.hub&&P.has(o.prog))),hub:cut('hub',h=>Hs.has(h.id)),programs:cut('programs',x=>P.has(x.name)),tasks:cut('tasks',t=>T.has(`${t.no}|${t.title}`)),
@@ -9692,7 +9708,7 @@ function vacPurge(){
  try{ localStorage.setItem('ican-vac-backup',JSON.stringify(bk)); }catch(e){}
  save(); setTimeout(()=>toastUndo(`방학집중형 자료를 뺐어요 · 학급 ${N.ops} · 신청 ${N.hub} · 교구 ${N.kit} · 업무 ${N.tasks}`,()=>{ Object.assign(DB,bk); DB.mig.vac='되돌림'; save('되돌렸어요'); refresh(); }),900);
 }
-function enter(name){ try{ vacPurge(); }catch(e){} try{ if(!DB.mig||!DB.mig.proc){ DB.mig=DB.mig||{}; DB.mig.proc=1; save(); } }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden){ hubPull(); mtAuto(); xsAuto(); irAuto(); } }); setTimeout(()=>mtAuto(true),3500); setInterval(()=>{ if(!document.hidden) mtAuto(true); },180000); setTimeout(()=>xsAuto(true),5000); setInterval(()=>{ if(!document.hidden) xsAuto(true); },180000); setTimeout(()=>irAuto(true),6500); setInterval(()=>{ if(!document.hidden) irAuto(true); },180000); } }
+function enter(name){ try{ vacPurge(); }catch(e){} try{ if(!DB.mig||!DB.mig.proc){ DB.mig=DB.mig||{}; DB.mig.proc=1; save(); } }catch(e){} try{ if(planMig()) save('예산 편성표(세부 줄)를 반영했어요'); }catch(e){} $('#login').hidden=true; $('#app').hidden=false; $('#meName').textContent=name; $('#meAv').textContent=name.slice(0,1); $('#meAv').style.background=personColor?personColor(name):''; $('#toDoc').href=CONFIG.CENTER_URL||CONFIG.DOC_URL; route(); setTimeout(()=>ntPaint(true),900); if(CONFIG.API_URL){ hubPull(); setInterval(()=>{ if(!document.hidden) hubPull(); },30000); addEventListener('focus',()=>{ if(!document.hidden){ hubPull(); mtAuto(); xsAuto(); irAuto(); } }); setTimeout(()=>mtAuto(true),3500); { const hf=()=>{ if(hsKey()&&!document.hidden) hsFetch(); }; setTimeout(hf,7000); setInterval(hf,600000); } setInterval(()=>{ if(!document.hidden) mtAuto(true); },180000); setTimeout(()=>xsAuto(true),5000); setInterval(()=>{ if(!document.hidden) xsAuto(true); },180000); setTimeout(()=>irAuto(true),6500); setInterval(()=>{ if(!document.hidden) irAuto(true); },180000); } }
 $('#lgForm').onsubmit=async e=>{ e.preventDefault(); const name=$('#lgName').value.trim(), pw=$('#lgPw').value, err=$('#lgErr');
  let ok=false;
  if(LIVE){ const b=$('#lgForm button[type=submit]'); if(b){ b.disabled=true; b.dataset.l=b.textContent; b.textContent='확인하는 중…'; }

@@ -3470,7 +3470,7 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .rq-pg{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 22%,#fff);white-space:nowrap}.rq-pg::before{content:'';width:9px;height:9px;border-radius:3px;background:var(--pc)}
 .rq-dt{white-space:nowrap;font-weight:600;color:var(--ink2)}
 .rq-line{font-size:19px!important;padding:16px 20px!important;font-weight:600}.rq-line b{font-size:22px!important}
-.rq-k{padding:24px!important}.rq-k b{font-size:40px!important}.rq-k span{font-size:16px!important}.rq-k i{width:58px!important;height:58px!important}
+.rq-k{padding:24px!important}.rq-k b{font-size:clamp(28px,2.6vw,40px)!important;white-space:nowrap}.rq-k>span,.rq-k>b{min-width:0}   /* 큰 수(2,428차시)에서 단위가 줄바꿈되지 않게 */.rq-k span{font-size:16px!important}.rq-k i{width:58px!important;height:58px!important}
 
 .rq-h .sp,.rp-head .sp{flex:1}
 .rp-ht h2{font-size:24px}.rp-sum{font-size:14.5px}

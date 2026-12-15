@@ -4357,6 +4357,16 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pgv-h3s{font-size:12px;font-weight:500;color:var(--mute);margin-left:8px}
 .pgv-ct{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.pgv-ct th,.pgv-ct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:pre-line}.pgv-ct thead th{font-size:12px;color:var(--mute);font-weight:600;background:var(--card2)}.pgv-ct tbody th{font-weight:600;white-space:nowrap}.pgv-ct .r{text-align:right;white-space:nowrap}.pgv-ct tr.z td,.pgv-ct tr.z th{color:var(--mute);font-weight:400}.pgv-ct tfoot th,.pgv-ct tfoot td{font-weight:700;border-bottom:0}.pgv-ctw{font-size:12px;font-weight:600;color:#B4532A}
 body.nr .rv{display:none!important}
+.rg-pie .pie-c{width:min(300px,100%);aspect-ratio:1}
+.rg-pie .pie-halo{fill:none}
+.rg-pie .pie-s path{stroke:#fff;stroke-width:1.6}
+.rg-pie .pie-s.up path{filter:drop-shadow(0 3px 5px rgba(14,90,100,.25))}
+.rg-pie .pie-s text.pn{font-size:7.5px;font-weight:800}.rg-pie .pie-s text.pp{font-size:7px;font-weight:700;opacity:.9}
+.pie-l polyline{fill:none;stroke-width:.9;opacity:.75}
+.pie-l .pl-n{font-size:9px;font-weight:800;fill:var(--ink)}
+.pie-l .pl-v{font-size:7.5px;font-weight:600;fill:var(--mute);font-variant-numeric:tabular-nums}
+.pie-l{transition:opacity .2s ease}.pie-l.on .pl-n{fill:#0E7C86}
+.pie-l{animation:pieIn .5s cubic-bezier(.23,1,.32,1) .35s backwards}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -4652,7 +4662,7 @@ VIEWS.dash=(el)=>{
   </section>
   <section class="card c-reg" aria-labelledby="regH">
    <div class="card-h"><h2 id="regH">${esc(fLabel(F.region))} 운영 상황</h2><span class="sp"></span>${F.region!=='전체'?'<button type="button" class="lnk" id="regAll">전체 보기</button>':''}</div>
-   <div class="rg-b rg-pie"><div class="reg-h"><h3>지역별 학급</h3><span class="sp"></span><span class="reg-m">시·군 · 학급 수</span></div><div class="dn pie"><div class="pie-c"><svg id="regPie" viewBox="-72 -72 144 144" role="img" aria-label="지역별 학급 비율"></svg></div><ul class="dn-l" id="regPieLeg"></ul></div></div>
+   <div class="rg-b rg-pie"><div class="reg-h"><h3>지역별 학급</h3><span class="sp"></span><span class="reg-m">시·군 · 학급 수</span></div><div class="dn pie"><div class="pie-c"><svg id="regPie" viewBox="-66 -66 132 132" role="img" aria-label="지역별 학급 비율"></svg></div><ul class="dn-l" id="regPieLeg"></ul></div></div>
    <div class="rg-b"><div class="reg-h"><h3>프로그램별 학급</h3><span class="sp"></span><span class="reg-m">학급 · 인원</span><button type="button" class="isl-open" id="progMore" aria-haspopup="dialog">자세히 보기</button></div><div class="pb" id="progChart"></div></div>
   </section>
   <section class="card c-cal" aria-labelledby="calH"><div class="card-h"><h2 id="calH">수업 일정</h2><span class="sp"></span><button type="button" class="cal-go" id="calGo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>달력으로</button></div>
@@ -4940,19 +4950,19 @@ function drawCharts(L,S){
   p.addEventListener('mouseleave',()=>{ $('#donut').classList.remove('hv'); p.classList.remove('on'); $$('#donutLeg li').forEach(x=>x.classList.remove('on')); }); });
  }
  // 지역별 학급 (시·군, 많은 순 6곳, 나머지는 그 밖의)
- { const PC=['#A8456F','#F2557A','#FF8A6E','#F7C66B','#5FA8D3','#4DB6A0','#B9A2DE'], rg={}; L.forEach(o=>{ const k=String(o.city||'').trim()||'지역 미정'; rg[k]=(rg[k]||0)+1; });
+ { const PC=['#0E7C86','#3FA7A6','#86CDB9','#F0B45E','#EC8873','#7FA4D8','#B3A3DA'], rgName=c=>{ const r=regionOf(c)||String(c||'').trim(); return r==='대전광역시'?'대전':r==='세종특별자치시'?'세종':r||'지역 미정'; }, rg={}; L.forEach(o=>{ const k=rgName(o.city); rg[k]=(rg[k]||0)+1; });
   let ra=Object.entries(rg).sort((a,b)=>b[1]-a[1]); if(ra.length>7){ const rest=ra.slice(6); ra=ra.slice(0,6).concat([[`그 밖의 ${rest.length}곳`,rest.reduce((s2,x)=>s2+x[1],0)]]); }
-  const rt=ra.reduce((s2,x)=>s2+x[1],0)||1, R=56; let a0=-Math.PI/2, g='';
+  const rt=ra.reduce((s2,x)=>s2+x[1],0)||1, R=58; let a0=-Math.PI/2, g='', lab=[];
   const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`;
   ra.forEach(([k,c],i)=>{ const a1=a0+c/rt*Math.PI*2, mid=(a0+a1)/2, big=a1-a0>Math.PI?1:0, pc=Math.round(c/rt*100);
    const d=ra.length===1?`M0,${-R}A${R},${R} 0 1 1 -0.01,${-R}Z`:`M0,0L${pt(R,a0)}A${R},${R} 0 ${big} 1 ${pt(R,a1)}Z`;
-   g+=`<g class="pie-s ${i===0&&ra.length>1?'up':''}" data-i="${i}" style="--dx:${(Math.cos(mid)*6).toFixed(2)}px;--dy:${(Math.sin(mid)*6).toFixed(2)}px;--d:${i*80}ms"><path d="${d}" fill="${PC[i%PC.length]}"/>${pc>=7?`<text x="${(Math.cos(mid)*R*.62).toFixed(1)}" y="${(Math.sin(mid)*R*.62+3.5).toFixed(1)}">${pc}%</text>`:''}</g>`; a0=a1; });
-  $('#regPie').innerHTML=`<circle r="70" class="pie-halo"/>`+(g||`<circle r="${R}" fill="var(--card2)"/>`);
+   g+=`<g class="pie-s" data-i="${i}" style="--dx:${(Math.cos(mid)*6).toFixed(2)}px;--dy:${(Math.sin(mid)*6).toFixed(2)}px;--d:${i*80}ms"><path d="${d}" fill="${PC[i%PC.length]}"/>${pc>=12?`<text x="${(Math.cos(mid)*R*.6).toFixed(1)}" y="${(Math.sin(mid)*R*.6-1).toFixed(1)}" class="pn">${esc(k.length>5?k.slice(0,5):k)}</text><text x="${(Math.cos(mid)*R*.6).toFixed(1)}" y="${(Math.sin(mid)*R*.6+8).toFixed(1)}" class="pp">${pc}%</text>`:''}</g>`; lab.push({i,k,c,pc,mid,right:Math.cos(mid)>=0,y:Math.sin(mid)*(R+14)}); a0=a1; });
+  $('#regPie').innerHTML=`<circle r="${R+7}" class="pie-halo"/>`+(g?g:`<circle r="${R}" fill="var(--card2)"/>`);
   $('#regPieLeg').innerHTML=ra.map(([k,c],i)=>`<li data-i="${i}"><i style="background:${PC[i%PC.length]}"></i><span>${esc(k)}</span><b class="num">${c}</b><em class="num">${Math.round(c/rt*100)}%</em></li>`).join('')||'<li class="empty">운영이 없어요</li>';
   const on=i=>{ $$('#regPie .pie-s').forEach(x=>x.classList.toggle('up',+x.dataset.i===i)); $$('#regPieLeg li').forEach(x=>x.classList.toggle('on',+x.dataset.i===i)); };
   $$('#regPie .pie-s').forEach(x=>{ const i=+x.dataset.i; chartTip(x,`<b>${esc(ra[i][0])}</b><div><span>학급</span>${ra[i][1]}</div><div><span>비율</span>${Math.round(ra[i][1]/rt*100)}%</div>`); x.addEventListener('mouseenter',()=>on(i)); });
   $$('#regPieLeg li[data-i]').forEach(x=>x.addEventListener('mouseenter',()=>on(+x.dataset.i)));
-  $('#regPie').addEventListener('mouseleave',()=>on(ra.length>1?0:-1)); $('#regPieLeg').addEventListener('mouseleave',()=>on(ra.length>1?0:-1)); }
+  $('#regPie').addEventListener('mouseleave',()=>on(-1)); $('#regPieLeg').addEventListener('mouseleave',()=>on(-1)); }
  // 프로그램별 학급 (많은 순 8개, 나머지는 기타)
  const pg={}; L.forEach(o=>{ const k=o.prog||'기타'; pg[k]=pg[k]||{c:0,n:0,f:o.field}; pg[k].c++; pg[k].n+=+o.n||0; });
  let arr=Object.entries(pg).sort((a,b)=>b[1].c-a[1].c||b[1].n-a[1].n);

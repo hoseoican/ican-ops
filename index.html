@@ -7937,7 +7937,8 @@ function piiDlg(o){
  setTimeout(()=>pw.focus(),60);
  w.querySelector('#piBlank')&&(w.querySelector('#piBlank').onclick=()=>{ close(); o.skip&&o.skip(); });
  f.onsubmit=async ev=>{ ev.preventDefault(); msg.textContent=''; sub.disabled=true; sub.lastChild.textContent='불러오는 중…';
-  try{ const k=await piiLoad(pw.value,who.value,who.value===BIZ.key?nm.value:''); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); }
+  const pw0=pw.value, who0=who.value, nm0=who.value===BIZ.key?nm.value:'';
+  try{ const k=await piiLoad(pw0,who0,nm0); pw.value=''; close(); toast(`서류 작성에서 강사 ${k}명 정보를 불러왔어요`); o.done&&o.done(); insOpsLink(pw0,who0,nm0); }
   catch(e){ msg.textContent=piNet(hsErrTxt(e.message||String(e))); sub.disabled=false; sub.lastChild.textContent=o.go; pw.value=''; pw.focus(); } }; }
 VIEWS.report=(el)=>{
  ipAutoFill(); ipaySync(); kitSync(); mnSync(); bMigrate();
@@ -8405,6 +8406,9 @@ async function hsFetch(){
  catch(e){ const m=e.message||String(e); if(/만료|로그인|key|열쇠/i.test(m)){ hsKeySet(null); HS.err='NO_LOGIN'; } else HS.err=m; HS.errAt=hsToday(); return false; }
  finally{ HS.busy=false; } }
 /* 운영 관리(hoseo_ops) 강사 → 강사 관리 목록: 이 사업 학급에 배치된 강사를 연락처(없으면 이름)로 맞춰 넣고 고침. 운영 관리 값이 기준 */
+/* 강사 현황 ← 운영 관리: 로그인 열쇠가 있으면 소외지역형 학급에 배치 · 신청한 강사를 받아 넣음 */
+async function insOpsPull(say){ const ch=await hsFetch(); const n=((hsFullGet()||{}).instructors||[]).length; if(location.hash==='#insts') refresh(); if(say) toast(HS.err?'운영 관리에서 강사를 받지 못했어요':`운영 관리에서 소외지역형 강사 ${n}명을 받았어요`); return ch; }
+async function insOpsLink(pw,who,nm){ if(!LIVE||!pw) return; try{ if(!hsKey()){ const r=await hsRpc('adminLoginLoad','',pw,who,nm); if(r&&r.key) hsKeySet({key:r.key,who}); } }catch(e){ return; } insOpsPull(true); }
 function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.insts)) return 0; const tel=v=>String(v||'').replace(/\D/g,''), busy=new Set(); let add=0,upd=0;
  (F.rows||[]).forEach(r=>{ if(r.inst) busy.add(r.inst); if(r.asst) busy.add(r.asst); });
  F.instructors.forEach(t=>{ if(!t||!t.name) return; const ph=tel(t.phone), fl=Array.isArray(t.fields)?t.fields.filter(Boolean):String(t.fields||'').split(/[,·]\s*/).filter(Boolean);
@@ -8900,14 +8904,14 @@ function iaWire(el,redraw){
 
 VIEWS.insts=(el)=>{
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length;
- if(LIVE) setTimeout(()=>instPull(),0);
+ if(LIVE&&hsKey()) setTimeout(()=>insOpsPull(false),0);
  el.innerHTML=`${LIVE?'':`<p class="soon"><b>미리보기</b> 실제 운영 주소(hoseoican.github.io/ican-ops)에서는 운영 관리(hoseo_ops)에서 이 사업 학급에 배치된 강사가 자동으로 들어와요(운영 월별 현황에서 운영 관리에 한 번 로그인). 여기서는 강사신청 시트 파일을 <b>신청 불러오기</b>로 넣어 볼 수 있어요.</p>`}
  ${(()=>{ const ms=bMonthsList(), now=ymd(TODAY).slice(0,7), cm=ms.find(k=>(DB.ipay.months[k]||[]).some(r=>!r.paid))||(ms.includes(now)?now:ms[0]), names=[...new Set(Object.values(DB.ipay.months).flat().map(r=>r.name).filter(Boolean))], tot=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipSum(k),0), tax=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipPeople(DB.ipay.months[k]).reduce((q,[nm,v])=>q+ipTax(nm,v).tax,0),0), R=DB.ipay.months[cm]||[], wait=R.filter(r=>!r.paid).length;
    return `<section class="ac-kpi is-kp"><div class="ac-k"><span>강사 · 확정</span><b class="num">${A.length}<small>명</small></b><em>확정 ${cnt('확정')} · 검토 ${cnt('검토')} · 신청 ${cnt('신청')}</em></div><div class="ac-k"><span>강사비 받은 강사</span><b class="num">${names.length}<small>명</small></b><em>누계 ${n(tot)}원</em></div><div class="ac-k"><span>원천세 누계</span><b class="num">${n(tax)}</b><em>원</em></div><a class="ac-k ${wait?'warn':''}" href="#ipay" data-ipm2="${cm}"><span>${ymLabel(cm)} 지급 대기</span><b class="num">${wait}<small>/ ${R.length}줄</small></b><em>강사비 지급 화면으로</em></a></section>`; })()}
  <div class="is-tb"><div class="seg" role="group" aria-label="상태">${['전체',...IS_ST].map(s=>`<button type="button" data-st="${s}" aria-pressed="${IS.st===s}">${s}<em class="num">${s==='전체'?A.length:cnt(s)}</em></button>`).join('')}</div>
   <select class="sel" id="isF" aria-label="분야"><option>전체</option>${FIELD_ORDER.map(f=>`<option ${IS.f===f?'selected':''}>${f}</option>`).join('')}</select>
   <label class="is-q">${ic('search')}<input id="isQ" type="search" placeholder="이름·전공·프로그램 찾기…" value="${esc(IS.q)}" autocomplete="off" aria-label="강사 찾기"></label><span class="sp"></span>
-  ${LIVE?`<span class="is-live" title="강사 지원센터에서 신청하면 30초 안에 자동으로 명단에 들어와요"><i></i>강사 신청 자동 반영</span>`:''}<label class="btn sm" for="isImp" ${LIVE?'hidden':''}>신청 불러오기<input id="isImp" type="file" accept=".xlsx,.csv" hidden></label>
+  ${LIVE?(hsKey()?`<button type="button" class="is-live" id="isOps" title="운영 관리에서 소외지역형 학급에 배치 · 신청한 강사를 받아 와요. 누르면 지금 다시 받아요"><i></i>운영 관리 강사 자동 반영${HS.instAt?` · ${esc(String(HS.instAt).slice(5))}`:''}</button>`:`<button type="button" class="btn sm" id="isOpsGo">${ic('link')}운영 관리 강사 받기</button>`):''}<label class="btn sm" for="isImp" ${LIVE?'hidden':''}>신청 불러오기<input id="isImp" type="file" accept=".xlsx,.csv" hidden></label>
   ${PII?`<span class="is-pic">인적사항 <b class="num">${PII.L.length}</b>명</span><button type="button" class="btn sm" id="isPiV" aria-pressed="${!!IS.piShow}">${IS.piShow?'가리기':'전체 보기'}</button><button type="button" class="btn sm" id="isPiX">지우기</button>`:`<button type="button" class="btn sm" id="isPi">${ic('link')}인적사항 불러오기</button>`}<button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><button type="button" class="btn sm p" id="isAdd">${ic('plus')}강사 등록</button></div>
  ${(()=>{ const C={}; A.forEach(x=>{ const r=isRgs(x.area); (r.length?r:['미정']).forEach(k=>C[k]=(C[k]||0)+1); }); const L=Object.entries(C).sort((a,b)=>(a[0]==='미정')-(b[0]==='미정')||b[1]-a[1]||a[0].localeCompare(b[0]));
    return `<div class="is-rg" role="group" aria-label="활동 지역">${[['','전체',A.length],...L.map(([k,v])=>[k,k==='미정'?'지역 미정':k,v])].map(([k,l,v])=>`<button type="button" data-rg="${esc(k)}" aria-pressed="${IS.rg===k}">${esc(l)}<em class="num">${v}</em></button>`).join('')}</div>`; })()}
@@ -8945,6 +8949,8 @@ VIEWS.insts=(el)=>{
  let qt; $('#isQ',el).oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ IS.q=e.target.value.trim(); draw(); },150); };
  $('#isAdd',el).onclick=()=>isEdit(null); $('#isXls',el).onclick=e=>isXlsx(e.currentTarget);
  $('#isPi',el)&&($('#isPi',el).onclick=()=>piiDlg({title:'인적사항 불러오기',go:'불러오기',done:()=>refresh()}));
+ $('#isOps',el)&&($('#isOps',el).onclick=async()=>{ const b=$('#isOps',el); b.disabled=true; b.lastChild.textContent='받는 중…'; await insOpsPull(true); });
+ $('#isOpsGo',el)&&($('#isOpsGo',el).onclick=()=>piiDlg({title:'운영 관리 연결',go:'연결하기',done:()=>refresh()}));
  $('#isPiV',el)&&($('#isPiV',el).onclick=()=>{ IS.piShow=!IS.piShow; refresh(); });
  $('#isPiX',el)&&($('#isPiX',el).onclick=()=>{ piiClear(); IS.piShow=false; toast('불러온 인적사항을 지웠어요'); refresh(); }); $('#isImp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) isImport(f); };
  $('[data-ipm2]',el)&&($('[data-ipm2]',el).onclick=e=>{ IP.m=e.currentTarget.dataset.ipm2; });

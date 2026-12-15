@@ -8578,13 +8578,16 @@ function hsIvSync(list){ if(!Array.isArray(DB.insts)) return 0; const tel=v=>Str
   let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)) return; if(JSON.stringify(x[k])!==JSON.stringify(val)){ x[k]=val; ch=true; } });
   const st=HS_IV_ST[o.status]; if(x.status!=='확정'&&x.status!==st){ x.status=st; ch=true; } const nt=`운영 관리 면접 · ${v.iv}`; if(x.src==='ops'&&x.note!==nt&&/^운영 관리/.test(x.note||'')){ x.note=nt; ch=true; } if(ch) upd++; });
  if(add||upd) save(`운영 관리 면접 신청자를 반영했어요 · 새 강사 ${add}명 · 바뀐 강사 ${upd}명`); HS.ivCh=(HS.ivCh||0)+add+upd; return n; }
-function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.insts)) return 0; const tel=v=>String(v||'').replace(/\D/g,''), busy=new Set(); let add=0,upd=0;
+function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.insts)) return 0;
+ DB.insts.forEach(x=>{ if(/\[object Object\]/.test(String(x.area||''))) x.area=String(x.area).split(/,\s*/).filter(a=>a&&!/\[object Object\]/.test(a)).join(', '); });   /* 예전에 잘못 들어간 지역 정리 */ const tel=v=>String(v||'').replace(/\D/g,''), busy=new Set(); let add=0,upd=0;
  (F.rows||[]).forEach(r=>{ if(r.inst) busy.add(r.inst); if(r.asst) busy.add(r.asst); });
  F.instructors.forEach(t=>{ if(!t||!t.name) return; const ph=tel(t.phone), fl=fieldsOf(t.fields);
   const x=DB.insts.find(y=>t.id&&y.opsId===t.id)||DB.insts.find(y=>ph&&tel(y.phone)===ph)||DB.insts.find(y=>!ph&&!y.opsId&&y.name===t.name);
-  const v={opsId:t.id||'',name:String(t.name),phone:String(t.phone||''),email:String(t.email||''),fields:fl,area:Array.isArray(t.places)?t.places.join(', '):String(t.places||t.region||''),years:t.years===''||t.years==null?'':+t.years||0};
-  if(!x){ DB.insts.push({id:uid(),appNo:'',at:hsToday(),...v,major:'',degree:'',wish:'',terms:'',career:'',f1:fl[0]||'',p1:'',f2:fl[1]||'',p2:'',rural:false,note:'운영 관리에서 받음',status:busy.has(t.id)?'확정':'신청',src:'ops'}); add++; return; }
-  let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)) return; if(JSON.stringify(x[k])!==JSON.stringify(val)){ x[k]=val; ch=true; } });
+  const pg=(Array.isArray(t.progs)?t.progs:[]).map(x=>{ const nm=typeof x==='string'?x:(x&&x.name)||'', c=progOf({prog:nm}); return c?c.name:String(nm); }).filter(Boolean);   /* 운영 관리 강사 등록의 가능 프로그램 */
+  const v={opsId:t.id||'',name:String(t.name),phone:String(t.phone||''),email:String(t.email||''),fields:fl,area:Array.isArray(t.regions)?t.regions.filter(r=>typeof r==='string').join(', '):String(t.region||''),years:t.years===''||t.years==null?'':+t.years||0,p1:pg[0]||'',p2:pg[1]||''};   /* places는 출강 이력(학교 · 시기)이라 지역에 쓰지 않음 */
+  if(!x){ DB.insts.push({id:uid(),appNo:'',at:hsToday(),major:'',degree:'',wish:'',terms:'',career:'',f1:fl[0]||'',f2:fl[1]||'',rural:false,note:'운영 관리에서 받음',status:busy.has(t.id)?'확정':'신청',src:'ops',...v}); add++; return; }
+  /* 빈 칸만 채움: 면접 이력서 자료(hsIvSync)와 번갈아 덮어쓰지 않게 */
+  let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)) return; const cur=x[k], empty=cur==null||cur===''||(Array.isArray(cur)&&!cur.length)||/\[object Object\]/.test(String(cur)); if((k==='opsId'||empty)&&JSON.stringify(cur)!==JSON.stringify(val)){ x[k]=val; ch=true; } });
   if(busy.has(t.id)&&x.status!=='확정'){ x.status='확정'; ch=true; } if(ch) upd++; });
  if(add||upd) save(`운영 관리 강사를 반영했어요 · 새 강사 ${add}명 · 바뀐 강사 ${upd}명`); return add+upd; }
 const hsKey=hsKeyGet;

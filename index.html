@@ -4446,6 +4446,7 @@ body.nr .rv{display:none!important}
 .ia-q.q-fin h4{color:#0B6E80}
 .ia-more{font-size:12px;color:var(--mute);font-weight:700;align-self:center;padding:0 4px}
 .ia-q{max-height:180px;overflow:auto}
+.is-sb{display:inline-block;min-width:56px;padding:5px 10px;border-radius:9px;font-size:13px;font-weight:800;text-align:center}.is-pt{font-size:13px;max-width:180px}.is-ro{font-size:12.5px;font-weight:700;color:var(--mute);padding:6px 10px;border-radius:9px;background:var(--bg)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -9104,15 +9105,15 @@ VIEWS.insts=(el)=>{
  (DB.insts||[]).forEach(x=>{ const f=fieldsOf(x.fields); if(JSON.stringify(f)!==JSON.stringify(x.fields||[])) x.fields=f; });
  const A=DB.insts, cnt=s=>A.filter(x=>x.status===s).length;
  if(LIVE&&hsKey()) setTimeout(()=>insOpsPull(false),0);
- el.innerHTML=`${LIVE?'':`<p class="soon"><b>미리보기</b> 실제 운영 주소(hoseoican.github.io/ican-ops)에서는 운영 관리(hoseo_ops)에서 이 사업 학급에 배치된 강사가 자동으로 들어와요(운영 월별 현황에서 운영 관리에 한 번 로그인). 여기서는 강사신청 시트 파일을 <b>신청 불러오기</b>로 넣어 볼 수 있어요.</p>`}
+ el.innerHTML=`${LIVE?'':`<p class="soon"><b>미리보기</b> 실제 운영 주소(hoseoican.github.io/ican-ops)에서는 운영 관리(hoseo_ops)에서 이 사업 학급에 배치된 강사가 자동으로 들어와요(운영 월별 현황에서 운영 관리에 한 번 로그인). 여기서는 예시 강사로 보여 줘요. 강사 정보는 운영 관리에서 고치고, 여기서는 보기만 해요.</p>`}
  ${(()=>{ const ms=bMonthsList(), now=ymd(TODAY).slice(0,7), cm=ms.find(k=>(DB.ipay.months[k]||[]).some(r=>!r.paid))||(ms.includes(now)?now:ms[0]), names=[...new Set(Object.values(DB.ipay.months).flat().map(r=>r.name).filter(Boolean))], tot=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipSum(k),0), tax=Object.keys(DB.ipay.months).reduce((s,k)=>s+ipPeople(DB.ipay.months[k]).reduce((q,[nm,v])=>q+ipTax(nm,v).tax,0),0), R=DB.ipay.months[cm]||[], wait=R.filter(r=>!r.paid).length;
    if(BIZ.instPay===false) return `<section class="ac-kpi is-kp">${[['강사','전체',A.length],['확정','배치 확정',cnt('확정')],['검토','서류 · 면접 확인',cnt('검토')],['신청','새로 들어온 강사',cnt('신청')]].map(([l,d,v])=>`<div class="ac-k"><span>${l}</span><b class="num">${v}<small>명</small></b><em>${d}</em></div>`).join('')}</section>`;   /* 강사비 없는 사업: 강사비 · 원천세 칸 대신 상태별 인원 */
    return `<section class="ac-kpi is-kp"><div class="ac-k"><span>강사 · 확정</span><b class="num">${A.length}<small>명</small></b><em>확정 ${cnt('확정')} · 검토 ${cnt('검토')} · 신청 ${cnt('신청')}</em></div><div class="ac-k"><span>강사비 받은 강사</span><b class="num">${names.length}<small>명</small></b><em>누계 ${n(tot)}원</em></div><div class="ac-k"><span>원천세 누계</span><b class="num">${n(tax)}</b><em>원</em></div><a class="ac-k ${wait?'warn':''}" href="#ipay" data-ipm2="${cm}"><span>${ymLabel(cm)} 지급 대기</span><b class="num">${wait}<small>/ ${R.length}줄</small></b><em>강사비 지급 화면으로</em></a></section>`; })()}
  <div class="is-tb"><div class="seg" role="group" aria-label="상태">${['전체',...IS_ST].map(s=>`<button type="button" data-st="${s}" aria-pressed="${IS.st===s}">${s}<em class="num">${s==='전체'?A.length:cnt(s)}</em></button>`).join('')}</div>
   <select class="sel" id="isF" aria-label="분야"><option>전체</option>${FIELD_ORDER.map(f=>`<option ${IS.f===f?'selected':''}>${f}</option>`).join('')}</select>
   <label class="is-q">${ic('search')}<input id="isQ" type="search" placeholder="이름·전공·프로그램 찾기…" value="${esc(IS.q)}" autocomplete="off" aria-label="강사 찾기"></label><span class="sp"></span>
-  ${LIVE?(hsKey()?`<button type="button" class="is-live" id="isOps" title="운영 관리에서 소외지역형 학급에 배치 · 신청한 강사를 받아 와요. 누르면 지금 다시 받아요"><i></i>운영 관리 강사 자동 반영${HS.instAt?` · ${esc(String(HS.instAt).slice(5))}`:''}</button>`:`<button type="button" class="btn sm" id="isOpsGo">${ic('link')}운영 관리 강사 받기</button>`):''}<label class="btn sm" for="isImp" ${LIVE?'hidden':''}>신청 불러오기<input id="isImp" type="file" accept=".xlsx,.csv" hidden></label>
-  ${PII?`<span class="is-pic">인적사항 <b class="num">${PII.L.length}</b>명</span><button type="button" class="btn sm" id="isPiV" aria-pressed="${!!IS.piShow}">${IS.piShow?'가리기':'전체 보기'}</button><button type="button" class="btn sm" id="isPiX">지우기</button>`:`<button type="button" class="btn sm" id="isPi">${ic('link')}인적사항 불러오기</button>`}<button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><button type="button" class="btn sm p" id="isAdd">${ic('plus')}강사 등록</button></div>
+  ${LIVE?(hsKey()?`<button type="button" class="is-live" id="isOps" title="운영 관리에서 소외지역형 학급에 배치 · 신청한 강사를 받아 와요. 누르면 지금 다시 받아요"><i></i>운영 관리 강사 자동 반영${HS.instAt?` · ${esc(String(HS.instAt).slice(5))}`:''}</button>`:`<button type="button" class="btn sm" id="isOpsGo">${ic('link')}운영 관리 강사 받기</button>`):''}
+  ${PII?`<span class="is-pic">인적사항 <b class="num">${PII.L.length}</b>명</span><button type="button" class="btn sm" id="isPiV" aria-pressed="${!!IS.piShow}">${IS.piShow?'가리기':'전체 보기'}</button><button type="button" class="btn sm" id="isPiX">지우기</button>`:`<button type="button" class="btn sm" id="isPi">${ic('link')}인적사항 불러오기</button>`}<button type="button" class="btn sm xl" id="isXls">${ic('dl')}강사현황 엑셀</button><span class="is-ro" title="강사 정보는 운영 관리에서 고쳐요">보기 전용 · 운영 관리 기준</span></div>
  ${(()=>{ const C={}; A.forEach(x=>{ const r=isRgs(x.area); (r.length?r:['미정']).forEach(k=>C[k]=(C[k]||0)+1); }); const L=Object.entries(C).sort((a,b)=>(a[0]==='미정')-(b[0]==='미정')||b[1]-a[1]||a[0].localeCompare(b[0]));
    return `<div class="is-rg" role="group" aria-label="활동 지역">${[['','전체',A.length],...L.map(([k,v])=>[k,k==='미정'?'지역 미정':k,v])].map(([k,l,v])=>`<button type="button" data-rg="${esc(k)}" aria-pressed="${IS.rg===k}">${esc(l)}<em class="num">${v}</em></button>`).join('')}</div>`; })()}
  ${iaHtml()}
@@ -9122,17 +9123,17 @@ VIEWS.insts=(el)=>{
  let iaFirst=true; const draw=()=>{ setTimeout(()=>cmpRows(el),0); const L=isList(); { const r0=IS.rg; IS.rg=''; const LM=isList(); IS.rg=r0; iaDraw(el,LM,iaFirst); iaFirst=false; }
   body.innerHTML=L.length?L.map((x,i)=>`<tr data-id="${x.id}"><td class="num">${DB.insts.indexOf(x)+1}</td>
    <td><button type="button" class="is-nm" data-open="${x.id}">${esc(x.name)}${x.demo?'<i>예시</i>':''}</button></td>
-   <td><select class="sel is-ss is-s-${({신청:'new',검토:'rev',확정:'ok',보류:'hold'})[x.status]}" data-k="status" aria-label="상태">${IS_ST.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+   <td><span class="is-sb is-s-${({신청:'new',검토:'rev',확정:'ok',보류:'hold'})[x.status]||'new'}">${esc(x.status||'신청')}</span></td>
    <td class="r">${asgBadge(x)}</td>
    <td class="r num">${(()=>{ const P=ipOfInst(x.name), t=P.reduce((s,m)=>s+m.tot,0); return t?`<b>${n(t)}</b><small class="is-ses">${P.reduce((s,m)=>s+m.ses,0)}차시</small>`:'—'; })()}</td>
    <td><span class="is-tx">${TAX_K[DB.ipay.tax[x.name]||'biz'].replace(' ','<br>')}</span></td>
    <td>${(()=>{ const n=isDocN(x,'강의 전'), t=IS_DOCS['강의 전'].length; return `<span class="is-dn${n===t?' ok':''}"><span class="is-db"><i style="width:${n/t*100}%"></i></span><b class="num">${n}/${t}</b></span>`; })()}</td>
    <td class="num">${esc(x.phone)}</td>${PII?piCells(x):''}<td>${esc(x.major)}</td><td>${esc(x.degree)}</td>
    <td><span class="is-fc">${(x.fields||[]).map(f=>`<i style="--fc:${isFC(f)}">${esc(f)}</i>`).join('')}</span></td>
-   <td><select class="sel is-ps" data-k="p1" aria-label="프로그램 1">${progOpts(x.f1,x.p1)}</select></td>
-   <td><select class="sel is-ps" data-k="p2" aria-label="프로그램 2">${progOpts(x.f2,x.p2)}</select></td>
+   <td class="is-pt">${esc(x.p1||'—')}</td>
+   <td class="is-pt">${esc(x.p2||'—')}</td>
    <td><input class="sel is-ar" data-k="area" value="${esc(x.area)}" placeholder="예: 천안, 아산" aria-label="활동 지역"></td>
-   <td class="rv"><button type="button" class="is-rb" data-rural aria-pressed="${!!x.rural}">${x.rural?'O':'X'}</button></td>
+   <td class="rv">${x.rural?'O':'X'}</td>
    <td class="num r">${x.years===''||x.years==null?'—':esc(x.years)+'년'}</td>
    <td class="is-cr" title="${esc(x.career)}">${esc(String(x.career||'').split('\n')[0])||'—'}</td>
    <td><input class="sel is-nt" data-k="note" value="${esc(x.note)}" aria-label="비고"></td></tr>`).join(''):`<tr><td colspan="18" class="is-empty">조건에 맞는 강사가 없어요</td></tr>`;
@@ -9147,12 +9148,12 @@ VIEWS.insts=(el)=>{
  $('#isF',el).onchange=e=>{ IS.f=e.target.value; draw(); };
  $$('.is-rg button',el).forEach(b=>b.onclick=()=>{ IS.rg=b.dataset.rg; $$('.is-rg button',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); $$('#isBody tr',el).forEach((tr,i)=>i<20&&tr.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,delay:i*20,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})); });
  let qt; $('#isQ',el).oninput=e=>{ clearTimeout(qt); qt=setTimeout(()=>{ IS.q=e.target.value.trim(); draw(); },150); };
- $('#isAdd',el).onclick=()=>isEdit(null); $('#isXls',el).onclick=e=>isXlsx(e.currentTarget);
+ $('#isXls',el).onclick=e=>isXlsx(e.currentTarget);
  $('#isPi',el)&&($('#isPi',el).onclick=()=>piiDlg({title:'인적사항 불러오기',go:'불러오기',done:()=>refresh()}));
  $('#isOps',el)&&($('#isOps',el).onclick=async()=>{ const b=$('#isOps',el); b.disabled=true; b.lastChild.textContent='받는 중…'; await insOpsPull(true); });
  $('#isOpsGo',el)&&($('#isOpsGo',el).onclick=()=>piiDlg({title:'운영 관리 연결',go:'연결하기',done:()=>refresh()}));
  $('#isPiV',el)&&($('#isPiV',el).onclick=()=>{ IS.piShow=!IS.piShow; refresh(); });
- $('#isPiX',el)&&($('#isPiX',el).onclick=()=>{ piiClear(); IS.piShow=false; toast('불러온 인적사항을 지웠어요'); refresh(); }); $('#isImp',el).onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) isImport(f); };
+ $('#isPiX',el)&&($('#isPiX',el).onclick=()=>{ piiClear(); IS.piShow=false; toast('불러온 인적사항을 지웠어요'); refresh(); });
  $('[data-ipm2]',el)&&($('[data-ipm2]',el).onclick=e=>{ IP.m=e.currentTarget.dataset.ipm2; });
  draw(); cmpWire(el,false); iaWire(el,draw);
 };
@@ -9251,7 +9252,7 @@ function isCard(id,from){
  const wrap=document.createElement('div'); wrap.className='is-cv'; wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); wrap.setAttribute('aria-label',`${x.name} 강사 이력서`);
  wrap.innerHTML=`<div class="is-cv-bg"></div><article class="is-pp">
   <span class="is-clip" aria-hidden="true"></span><button type="button" class="is-x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <header class="is-ph"><span class="is-tag">I CAN 해요</span><h3>INSTRUCTOR <b>PROFILE</b></h3><span class="is-tag o">${esc(x.appNo||'직접 등록')}</span></header>
+  <header class="is-ph"><span class="is-tag">I CAN 해요</span><h3>INSTRUCTOR <b>PROFILE</b></h3><span class="is-tag o">${esc(x.appNo||'운영 관리')}</span></header>
   <div class="is-g1">
    <div class="is-mono" style="--fc:${isFC(fs[0])}"><span>${esc((x.name||'?').slice(0,1))}</span><small>${esc(x.name)}</small></div>
    <dl class="is-rows"><div><dt>NAME 강사명</dt><dd class="hw">${esc(x.name)}</dd></div><div><dt>TEL 연락처</dt><dd class="hw">${esc(x.phone)}</dd></div><div><dt>E-MAIL 이메일</dt><dd class="hw sm">${esc(x.email||'—')}</dd></div>
@@ -9272,9 +9273,9 @@ function isCard(id,from){
    return `<div class="is-bx is-pay"><h4>강사비 지급 내역 <span class="sp"></span><label class="is-tkl">소득 구분 <select class="sel" id="isTk">${Object.entries(TAX_K).map(([k,l])=>`<option value="${k}" ${tk===k?'selected':''}>${l}</option>`).join('')}</select></label></h4>
     <div class="is-pk"><div><span>실시 차시</span><b class="num">${n(T.ses)}</b></div><div><span>지급 총액</span><b class="num">${n(T.tot)}</b></div><div><span>원천세</span><b class="num">${n(T.tax)}</b></div><div><span>고용보험(본인)</span><b class="num">${n(T.emp)}</b></div><div class="net"><span>실지급 누계</span><b class="num">${n(T.net)}</b></div></div>
     ${P.length?`<table class="t is-pt"><thead><tr><th>월</th><th>학교 · 프로그램</th><th class="r">차시</th><th class="r">총액</th><th class="r">원천세</th><th class="r">실지급</th><th>지급</th></tr></thead><tbody>${P.map(m=>`<tr><td class="num"><a href="#ipay" data-ipk="${m.k}">${ymLabel(m.k)}</a></td><td class="wrap">${[...new Set(m.R.map(r=>`${shortOrg(r.org||'')} ${r.prog||''}`))].map(esc).join('<br>')}</td><td class="r num">${m.ses}</td><td class="r num">${n(m.tot)}</td><td class="r num">${n(m.t.tax)}</td><td class="r num"><b>${n(m.t.net)}</b></td><td>${m.paid?`<span class="pill vc-dn">지급${m.date?' '+esc(m.date):''}</span>`:'<span class="pill vc-pl">대기</span>'}</td></tr>`).join('')}</tbody></table>`:'<p class="hw sm">아직 강사비 기록이 없어요. 강사비 지급 화면에서 이 선생님 이름으로 줄이 생기면 여기에 모여요.</p>'}</div>`; })()}
-  <div class="is-bx is-dc"><h4>제출 서류 <span>눌러서 받은 서류를 직접 체크할 수 있어요</span></h4><div class="is-dcg">${Object.keys(IS_DOCS).map(ph=>`<div><h5>${ph} 서류 <b class="num">${isDocN(x,ph)}/${IS_DOCS[ph].length}</b></h5><ul>${IS_DOCS[ph].map(d=>{ const k=isDoc(x,d); return `<li><button type="button" class="is-dk ${k.s}" data-doc="${esc(d)}" ${k.rec?'disabled':''} aria-pressed="${k.s!=='none'}"><i>${k.s==='ok'?'✓':k.s==='fix'?'!':k.s==='in'?'…':''}</i><span>${esc(d)}</span><em>${k.rec?esc(k.rec.status):k.s==='ok'?'받음':'미제출'}</em></button></li>`; }).join('')}</ul></div>`).join('')}</div></div>
+  <div class="is-bx is-dc"><h4>제출 서류 <span>강사서류에 접수된 상태예요</span></h4><div class="is-dcg">${Object.keys(IS_DOCS).map(ph=>`<div><h5>${ph} 서류 <b class="num">${isDocN(x,ph)}/${IS_DOCS[ph].length}</b></h5><ul>${IS_DOCS[ph].map(d=>{ const k=isDoc(x,d); return `<li><button type="button" class="is-dk ${k.s}" data-doc="${esc(d)}" disabled aria-pressed="${k.s!=='none'}"><i>${k.s==='ok'?'✓':k.s==='fix'?'!':k.s==='in'?'…':''}</i><span>${esc(d)}</span><em>${k.rec?esc(k.rec.status):k.s==='ok'?'받음':'미제출'}</em></button></li>`; }).join('')}</ul></div>`).join('')}</div></div>
   <div class="is-bx is-cr2"><h4>경력 내용</h4><p class="hw">${esc(x.career||'—').replace(/\n/g,'<br>')}</p>${x.note?`<h4 style="margin-top:10px">비고</h4><p class="hw sm">${esc(x.note)}</p>`:''}</div>
-  <footer class="is-pf"><span class="num">${esc(x.at?('접수 '+x.at):'')}</span><span class="sp"></span>${L[idx-1]?`<button type="button" class="btn sm" data-to="${L[idx-1].id}">${ic('l')}이전</button>`:''}${L[idx+1]?`<button type="button" class="btn sm" data-to="${L[idx+1].id}">다음${ic('r')}</button>`:''}<button type="button" class="btn sm" id="isEd">수정</button>${x.status!=='확정'?`<button type="button" class="btn sm p" id="isOk">확정하기</button>`:''}</footer>
+  <footer class="is-pf"><span class="num">${esc(x.at?('접수 '+x.at):'')}</span><span class="sp"></span>${L[idx-1]?`<button type="button" class="btn sm" data-to="${L[idx-1].id}">${ic('l')}이전</button>`:''}${L[idx+1]?`<button type="button" class="btn sm" data-to="${L[idx+1].id}">다음${ic('r')}</button>`:''}<span class="is-ro">강사 정보는 운영 관리에서 고쳐요</span></footer>
  </article>`;
  document.body.appendChild(wrap);
  const pp=$('.is-pp',wrap), bg=$('.is-cv-bg',wrap), fr=from&&from.getBoundingClientRect(), pr=pp.getBoundingClientRect(), sp=springEase(190,18), Z=parseFloat(getComputedStyle(pp).zoom)||1;
@@ -9293,7 +9294,7 @@ function isCard(id,from){
  const key=e=>{ if(e.key==='Escape') close(); };
  document.addEventListener('keydown',key); bg.onclick=()=>close(); $('.is-x',wrap).onclick=()=>close(); setTimeout(()=>$('.is-x',wrap).focus({preventScroll:true}),50);
  $$('[data-to]',wrap).forEach(b=>b.onclick=()=>{ const nid=b.dataset.to; close(()=>isCard(nid,document.querySelector(`[data-open="${nid}"]`))); });
- $('#isEd',wrap).onclick=()=>close(()=>isEdit(id));
+
  $('#piGet',wrap)&&($('#piGet',wrap).onclick=()=>piiDlg({title:'인적사항 불러오기',go:'불러오기',done:()=>close(()=>isCard(id))}));
  $('#piShow',wrap)&&($('#piShow',wrap).onclick=e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed',String(on)); e.currentTarget.textContent=on?'가리기':'보기'; $$('.pi-v',wrap).forEach(v=>{ if(!v.dataset.mask) v.dataset.mask=v.textContent; v.textContent=on?v.dataset.full:v.dataset.mask; }); });
  $('#piDrop',wrap)&&($('#piDrop',wrap).onclick=()=>{ piiClear(); toast('불러온 인적사항을 지웠어요'); close(()=>isCard(id)); });

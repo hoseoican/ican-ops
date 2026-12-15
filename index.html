@@ -9023,7 +9023,7 @@ function iaDraw(el,L,anim){
  iaView(el);
  if(anim){ const sp=springEase(220,14); $$('.ia-c',el).forEach((u,i)=>u.animate([{transform:'translateY(-14px) scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:120+Math.min(i,240)*6,fill:'backwards'}));
   $$('.ia-lb',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:300,delay:300+i*30,fill:'backwards'}));
-  $$('.ia-sc',el).forEach((b,i)=>b.animate([{transform:'translateX(18px) translateY(-6px)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:200+Math.min(i,60)*18,fill:'backwards'})); }
+  const SC=$$('.ia-sc',el); if(SC.length<=24) SC.forEach((b,i)=>b.animate([{transform:'translateX(18px) translateY(-6px)',opacity:0},{transform:'none',opacity:1}],{duration:sp.duration,easing:sp.easing,delay:120+i*14,fill:'backwards'})); }   /* 많으면 하나씩 나타나는 움직임을 빼서 바로 보이게 */
 }
 function iaWalk(el){
  $$('.ia-mv',el).forEach(g=>{ const P=IA.mv[g.dataset.mv]; if(!P) return; const x0=P[0][0], y0=P[0][1], seq=[...P,P[0]], hold=2400, kf=[], segs=[]; let T=0;

@@ -4382,7 +4382,7 @@ body.nr .rv{display:none!important}
    <div class="fld"><label for="lgPw">비밀번호</label><input id="lgPw" name="password" type="password" autocomplete="current-password" required></div>
    <p class="lg-err" id="lgErr" role="alert"></p>
    <button class="btn p" type="submit">로그인</button>
-   <p class="lg-hint">연동 전 미리보기 · 운영진 이름(최수지, 한이슬, 관리자) + 비밀번호 <b>1234</b></p>
+   <p class="lg-hint" id="lgHint">연동 전 미리보기 · 운영진 이름(최수지, 한이슬, 관리자) + 비밀번호 <b>1234</b></p>
   </form>
  </div>
 </section>
@@ -4429,13 +4429,18 @@ body.nr .rv{display:none!important}
 <script>
 /* ───────── 데이터 (연동 전 미리보기: 엑셀에서 옮긴 값, 이 기기에 저장) ───────── */
 const SEED = {"ops": [], "tasks": [], "budget": [], "programs": [], "prep": [], "kit": [], "kitBudget": 0};
-const CONFIG = { API_URL:(window.ICAN_API||''), CENTER_URL:(window.ICAN_CENTER||''), DOC_URL:'https://claude.ai/artifact/QaM1abYgEBovNrSLpyCK3m', STAFF:['최수지','한이슬','관리자'], DEMO_PW:'1234', FOLDER_URL:'' };
+/* 주소 끝에 ?preview 를 붙이면 서버에 연결하지 않고 미리보기(예시 자료, 이 브라우저에만 저장)로 열림 */
+const PV_ON=/[?&]preview(=|&|$)/.test(location.search);
+const CONFIG = { API_URL:PV_ON?'':(window.ICAN_API||''), CENTER_URL:(window.ICAN_CENTER||''), DOC_URL:'https://claude.ai/artifact/QaM1abYgEBovNrSLpyCK3m', STAFF:['최수지','한이슬','관리자'], DEMO_PW:'1234', FOLDER_URL:'' };
 const esc0=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 사업 정보: config.js ICAN_BIZ (key = 운영 관리 사업 구분, short = 화면에 크게 쓰는 이름) */
 const BIZ=Object.assign({key:'rural',name:'초등방과후(소외지역형)',short:'소외지역형',season:'',terms:['1학기','2학기']},window.ICAN_BIZ||{});
 const tN=t=>t==='all'?'전체 프로그램':(BIZ.terms||[])[+t-1]||t+'학기';   /* 프로그램 운영 시기 이름(1 · 2): 학기 또는 방학 */
 const RURAL=BIZ.key==='rural'; if(!RURAL) document.body.classList.add('nr');   /* 소외지역형에만 있는 기능(소외지역 비율 · 소외지역 활동)은 다른 사업에서 숨김 */
 const LIVE=!!CONFIG.API_URL;   /* config.js에 서버 주소가 있으면 실제 운영(구글 시트 연동), 없으면 미리보기 */
+{ const h=document.getElementById('lgHint'), u=location.pathname;
+  if(h&&LIVE) h.innerHTML=`실제 운영 · 운영진 이름과 비밀번호로 로그인 · <a href="${u}?preview">미리보기로 열기</a>`;
+  else if(h&&window.ICAN_API) h.innerHTML=`미리보기(예시 자료, 이 브라우저에만 저장) · 운영진 이름(최수지, 한이슬, 관리자) + 비밀번호 <b>1234</b> · <a href="${u}">실제 운영으로</a>`; }
 (()=>{ const sd=document.getElementById('bzSide'), k=document.getElementById('bzKick'), nm=BIZ.name.replace(/\(.*\)\s*$/,'')||BIZ.name; if(sd) sd.innerHTML=`${esc0(BIZ.short)}<small>${esc0(nm)} 운영센터</small>`; if(k) k.textContent=`${BIZ.short} 운영센터`; })();
 const KEY=LIVE?'ican-ops-live':'ican-ops-v1';
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

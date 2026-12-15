@@ -4352,6 +4352,10 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pd-from{padding:2px 8px;border-radius:999px;background:#EEF8F2;color:#11663F;font-weight:700}
 .pd-ro{display:grid;gap:10px;margin:12px 0}.pd-ro>div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--card2,#F3F5F7)}
 .pd-ro span{font-size:14px;font-weight:700;color:var(--mute);min-width:110px}.pd-ro b{font-size:17px}
+.pgv-kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.pgv-kw span{font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--fc) 12%,#fff);color:color-mix(in srgb,var(--fc) 70%,#1d2733);font-weight:600}
+.pgv-ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;line-height:1.6;color:var(--text)}.pgv-lb{display:inline-block;margin-right:8px;font-size:12px;color:var(--mute);font-weight:700}
+.pgv-h3s{font-size:12px;font-weight:500;color:var(--mute);margin-left:8px}
+.pgv-ct{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.pgv-ct th,.pgv-ct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:pre-line}.pgv-ct thead th{font-size:12px;color:var(--mute);font-weight:600;background:var(--card2)}.pgv-ct tbody th{font-weight:600;white-space:nowrap}.pgv-ct .r{text-align:right;white-space:nowrap}.pgv-ct tr.z td,.pgv-ct tr.z th{color:var(--mute);font-weight:400}.pgv-ct tfoot th,.pgv-ct tfoot td{font-weight:700;border-bottom:0}.pgv-ctw{font-size:12px;font-weight:600;color:#B4532A}
 body.nr .rv{display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -4428,7 +4432,8 @@ const SEED = {"ops": [], "tasks": [], "budget": [], "programs": [], "prep": [], 
 const CONFIG = { API_URL:(window.ICAN_API||''), CENTER_URL:(window.ICAN_CENTER||''), DOC_URL:'https://claude.ai/artifact/QaM1abYgEBovNrSLpyCK3m', STAFF:['최수지','한이슬','관리자'], DEMO_PW:'1234', FOLDER_URL:'' };
 const esc0=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 사업 정보: config.js ICAN_BIZ (key = 운영 관리 사업 구분, short = 화면에 크게 쓰는 이름) */
-const BIZ=Object.assign({key:'rural',name:'초등방과후(소외지역형)',short:'소외지역형',season:''},window.ICAN_BIZ||{});
+const BIZ=Object.assign({key:'rural',name:'초등방과후(소외지역형)',short:'소외지역형',season:'',terms:['1학기','2학기']},window.ICAN_BIZ||{});
+const tN=t=>t==='all'?'전체 프로그램':(BIZ.terms||[])[+t-1]||t+'학기';   /* 프로그램 운영 시기 이름(1 · 2): 학기 또는 방학 */
 const RURAL=BIZ.key==='rural'; if(!RURAL) document.body.classList.add('nr');   /* 소외지역형에만 있는 기능(소외지역 비율 · 소외지역 활동)은 다른 사업에서 숨김 */
 const LIVE=!!CONFIG.API_URL;   /* config.js에 서버 주소가 있으면 실제 운영(구글 시트 연동), 없으면 미리보기 */
 (()=>{ const sd=document.getElementById('bzSide'), k=document.getElementById('bzKick'), nm=BIZ.name.replace(/\(.*\)\s*$/,'')||BIZ.name; if(sd) sd.innerHTML=`${esc0(BIZ.short)}<small>${esc0(nm)} 운영센터</small>`; if(k) k.textContent=`${BIZ.short} 운영센터`; })();
@@ -5892,37 +5897,40 @@ const prepOn=(pr,k)=>k==='ppt'?!!(pr.pptUrl||pr.ppt):!!pr[k];
 /* 프로그램 예산(학급당). 강사비는 차시 × 단가로 먼저 채워 두고, 나머지는 직접 적어요 */
 const BUD_ITEMS=[['inst','강사비'],['kit','교구비'],['mat','재료비'],['etc','기타 운영비']];
 DB.pbud=DB.pbud||{};
-const budOf=p=>{ const b=DB.pbud[p.no]=DB.pbud[p.no]||{rate:50000}; return b; };
+/* 계획서 공급비용이 있는 프로그램(방학집중형 등)은 처음 값을 세목에서 채움: 시설·장비 → 교구비, 재료 → 재료비, 나머지 → 기타 운영비, 강사비 0(학교 부담 수강료) */
+const budInit=p=>{ if(!p.cost||!p.cost.items) return {rate:50000}; const g=re=>p.cost.items.filter(i=>re.test(i.sub)).reduce((s,i)=>s+(+i.amt||0),0);
+ const kit=g(/^시설/), mat=g(/^재료/); return {rate:0,inst:0,kit,mat,etc:p.cost.items.reduce((s,i)=>s+(+i.amt||0),0)-kit-mat}; };
+const budOf=p=>{ const b=DB.pbud[p.no]=DB.pbud[p.no]||budInit(p); return b; };
 const budVal=(p,k)=>{ const b=budOf(p); if(k==='inst') return b.inst!=null&&b.inst!==''?+b.inst:(+b.rate||0)*p.ses; return +b[k]||0; };
 const budSum=p=>BUD_ITEMS.reduce((s,[k])=>s+budVal(p,k),0);
 const capOf=(p,t)=>t==='2'?p.cap2:t==='1'?p.cap1:Math.max(p.cap1,p.cap2);
 let CMP=[null,null];
 const termKey=()=>`${PT.y}-${PT.t}`;
 let PG_DIR=0, PG_POOL=false;
-const pgCover=(p,cls='')=>`<div class="pgcv ${cls}" style="--fc:${FIELD_LINE[p.field]||'#5E7480'}"><span class="pgcv-f">${esc(p.field)}</span><b class="pgcv-n">${esc(p.name)}</b><span class="pgcv-m">${esc(p.grade)} · ${p.ses}차시${p.ai?' · AI 융합':''}</span><i class="pgcv-dots" aria-hidden="true"></i></div>`;
+const pgCover=(p,cls='')=>`<div class="pgcv ${cls}" style="--fc:${FIELD_LINE[p.field]||'#5E7480'}"><span class="pgcv-f">${esc(p.field)}</span><b class="pgcv-n">${esc(p.name)}</b><span class="pgcv-m">${esc(p.grade)} · ${p.sesTxt||p.ses}차시${p.ai?' · AI 융합':''}</span><i class="pgcv-dots" aria-hidden="true"></i></div>`;
 const termsOf=no=>Object.entries(DB.terms).filter(([,l])=>l.includes(no)).map(([k])=>k);
-const termLabel=k=>{ const [y,t]=k.split('-'); return `${y} ${t}학기`; };
+const termLabel=k=>{ const [y,t]=k.split('-'); return `${y} ${tN(t)}`; };
 VIEWS.prog=(el)=>{
  const years=[...new Set(Object.keys(DB.terms).map(k=>+k.split('-')[0]))].sort();
  if(!years.includes(PT.y)) PT.y=years[0];
  const all=PT.t==='all', key=termKey(), sel=all?[]:(DB.terms[key]=DB.terms[key]||[]);
- const q=PT.q.trim(), hit=p=>!q||(p.name+(p.alias||'')+p.field+p.content).includes(q);
+ const q=PT.q.trim(), hit=p=>!q||(p.name+(p.alias||'')+p.field+p.content+(p.kind||'')+(p.kw||'')).includes(q);
  const inTerm=sel.map(catOf).filter(Boolean), pool=CATALOG.filter(p=>!sel.includes(p.no));
  const st=list=>({n:list.length,ai:list.filter(p=>p.ai).length,low:list.filter(p=>p.grade==='초1~2').length,cap:list.reduce((s,p)=>s+(PT.t==='2'?p.cap2:p.cap1),0)});
  const S=st(all?CATALOG:inTerm);
  const card=(p,small)=>{ const pr=prepOf(p.name), dn=PREP_STEPS.filter(([k])=>prepOn(pr,k)).length, ts=termsOf(p.no);
   return `<article class="pg-c ${small?'sm':''} ${q&&!hit(p)?'dim':''}" data-no="${p.no}" style="--fc:${FIELD_LINE[p.field]||'#9aa'}" tabindex="0" role="button" aria-label="${esc(p.name)} 자세히 보기">
    <div class="pg-hd"><span class="pg-hf">${esc(p.field)}</span>${p.ai?'<span class="pg-ai">AI 융합</span>':''}<i class="pg-dots" aria-hidden="true"></i></div>
-   <div class="pg-b"><h3>${esc(p.name)}</h3><div class="pg-m"><span>${esc(p.grade)}</span><span>${p.ses}차시</span><span>확정 강사 ${instOf(p)}명</span></div>${(()=>{ const D=small?null:pdata(p); return D&&D.cls?`<div class="pg-dat"><span>운영 <b class="num">${D.cls}</b>학급</span><span>학생 <b class="num">${n(D.ppl)}</b>명</span><span>교구비 <b class="num">${man(D.kit)}</b></span></div>`:''; })()}
+   <div class="pg-b"><h3>${esc(p.name)}</h3><div class="pg-m"><span>${esc(p.grade)}</span><span>${p.sesTxt||p.ses}차시</span><span>확정 강사 ${instOf(p)}명</span></div>${(()=>{ const D=small?null:pdata(p); return D&&D.cls?`<div class="pg-dat"><span>운영 <b class="num">${D.cls}</b>학급</span><span>학생 <b class="num">${n(D.ppl)}</b>명</span><span>교구비 <b class="num">${man(D.kit)}</b></span></div>`:''; })()}
    ${small?'':`<div class="pg-bud"><span>학급당</span><b class="num">${n(budSum(p))}</b>원</div><div class="pg-pr" title="준비 ${dn}/4"><span>${PREP_STEPS.map(([k,l])=>`<i class="${prepOn(pr,k)?'on':''}" title="${l}"></i>`).join('')}</span><em class="num">준비 ${dn}/4</em></div>`}
    ${all&&ts.length?`<div class="pg-ts">${ts.map(k=>`<span>${termLabel(k)}</span>`).join('')}</div>`:''}</div></article>`; };
  el.innerHTML=`<div class="pg-top">
    <div class="seg slide" role="tablist" aria-label="연도"><i class="seg-th" aria-hidden="true"></i>${years.map(y=>`<button type="button" role="tab" class="seg-b" data-y="${y}" aria-selected="${PT.y===y}">${y}년</button>`).join('')}<button type="button" class="seg-b add" id="pgAddY" aria-label="다음 연도 추가">${ic('plus')}</button></div>
-   <div class="seg slide" role="tablist" aria-label="학기"><i class="seg-th" aria-hidden="true"></i>${['1','2','all'].map(t=>`<button type="button" role="tab" class="seg-b" data-t="${t}" aria-selected="${PT.t===t}">${t==='all'?'전체 프로그램':t+'학기'}<span class="num">${t==='all'?CATALOG.length:(DB.terms[`${PT.y}-${t}`]||[]).length}</span></button>`).join('')}</div>
+   <div class="seg slide" role="tablist" aria-label="학기"><i class="seg-th" aria-hidden="true"></i>${['1','2','all'].map(t=>`<button type="button" role="tab" class="seg-b" data-t="${t}" aria-selected="${PT.t===t}">${tN(t)}<span class="num">${t==='all'?CATALOG.length:(DB.terms[`${PT.y}-${t}`]||[]).length}</span></button>`).join('')}</div>
    <span class="sp"></span><label class="search"><span class="sr">검색</span>${ic('search')}<input id="pq" type="search" placeholder="프로그램·분야 검색…" value="${esc(PT.q)}" autocomplete="off"></label></div>
-  <div class="pg-sum"><b>${all?'전체 프로그램':`${PT.y}년 ${PT.t}학기`}</b><span><b class="num">${S.n}</b>개</span><span>AI 융합 <b class="num">${S.ai}</b></span><span>1~2학년 <b class="num">${S.low}</b></span>${all?'':`<span>운영 가능 <b class="num">${S.cap}</b>학급</span><span>예산 <b class="num">${n(inTerm.reduce((s,p)=>s+budSum(p)*capOf(p,PT.t),0))}</b>원</span>`}<span class="sp"></span><span class="pg-tip">${all?'카드를 비교 칸으로 끌어 두 개를 나란히 볼 수 있어요':'카드를 끌어서 순서를 바꾸고, 비교 칸에 올려 두 개를 나란히 볼 수 있어요'}</span></div>
+  <div class="pg-sum"><b>${all?'전체 프로그램':`${PT.y}년 ${tN(PT.t)}`}</b><span><b class="num">${S.n}</b>개</span><span>AI 융합 <b class="num">${S.ai}</b></span><span>1~2학년 <b class="num">${S.low}</b></span>${all?'':`<span>운영 가능 <b class="num">${S.cap}</b>학급</span><span>예산 <b class="num">${n(inTerm.reduce((s,p)=>s+budSum(p)*capOf(p,PT.t),0))}</b>원</span>`}<span class="sp"></span><span class="pg-tip">${all?'카드를 비교 칸으로 끌어 두 개를 나란히 볼 수 있어요':'카드를 끌어서 순서를 바꾸고, 비교 칸에 올려 두 개를 나란히 볼 수 있어요'}</span></div>
   ${all?`<section class="pg-cmp" id="pgCmp"></section><div class="pg-grid" data-zone="all">${CATALOG.map(p=>card(p)).join('')}</div>`
-  :`<section class="pg-zone in"><div class="pg-zh"><h2>${PT.t}학기 운영 프로그램</h2><span class="num">${inTerm.length}개</span><span class="sp"></span><button type="button" class="btn sm ${PG_POOL?'':'p'}" id="pgPool" aria-expanded="${PG_POOL}">${PG_POOL?'다른 프로그램 닫기':`${ic('plus')}프로그램 넣기`}</button></div><div class="pg-grid" data-zone="in">${inTerm.map(p=>card(p)).join('')}<div class="pg-empty"${inTerm.length?' hidden':''}><b>아직 정해진 프로그램이 없어요</b><span>「프로그램 넣기」를 눌러 카드를 여기로 끌어 오세요</span></div></div></section>
+  :`<section class="pg-zone in"><div class="pg-zh"><h2>${tN(PT.t)} 운영 프로그램</h2><span class="num">${inTerm.length}개</span><span class="sp"></span><button type="button" class="btn sm ${PG_POOL?'':'p'}" id="pgPool" aria-expanded="${PG_POOL}">${PG_POOL?'다른 프로그램 닫기':`${ic('plus')}프로그램 넣기`}</button></div><div class="pg-grid" data-zone="in">${inTerm.map(p=>card(p)).join('')}<div class="pg-empty"${inTerm.length?' hidden':''}><b>아직 정해진 프로그램이 없어요</b><span>「프로그램 넣기」를 눌러 카드를 여기로 끌어 오세요</span></div></div></section>
    <section class="pg-cmp" id="pgCmp"></section>
    <section class="pg-zone out" ${PG_POOL?'':'hidden'}><div class="pg-zh"><h2>다른 프로그램</h2><span class="num">${pool.length}개</span></div><div class="pg-grid sm" data-zone="out">${pool.map(p=>card(p,true)).join('')}</div></section>`}`;
  const TO=['1','2','all'];
@@ -5932,7 +5940,7 @@ VIEWS.prog=(el)=>{
  $$('.seg.slide',el).forEach(segThumb);
  if(PG_DIR){ const d=PG_DIR; PG_DIR=0; $$('.pg-sum,.pg-zone:not([hidden]),.pg-grid[data-zone="all"]',el).forEach((x,i)=>x.animate([{transform:`translateX(${d*70}px)`,opacity:0},{transform:'none',opacity:1}],{duration:460,delay:i*40,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})); }
  $('#pgAddY').onclick=()=>{ const ny=Math.max(...years)+1; DB.terms[`${ny}-1`]=DB.terms[`${ny}-1`]||[]; DB.terms[`${ny}-2`]=DB.terms[`${ny}-2`]||[]; PT.y=ny; PT.t='1'; save(`${ny}년을 추가했어요`); refresh(); };
- $('#pq').oninput=e=>{ PT.q=e.target.value; const q2=PT.q.trim(); $$('.pg-c',el).forEach(c=>{ const p=catOf(+c.dataset.no); c.classList.toggle('dim',!!q2&&!(p.name+(p.alias||'')+p.field+p.content).includes(q2)); }); };
+ $('#pq').oninput=e=>{ PT.q=e.target.value; const q2=PT.q.trim(); $$('.pg-c',el).forEach(c=>{ const p=catOf(+c.dataset.no); c.classList.toggle('dim',!!q2&&!(p.name+(p.alias||'')+p.field+p.content+(p.kind||'')+(p.kw||'')).includes(q2)); }); };
  const list=all?CATALOG.map(p=>p.no):[...sel,...pool.map(p=>p.no)];
  $$('.pg-c',el).forEach(c=>{ c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pgOpen(+c.dataset.no,c,all?list:$$('.pg-c',c.parentElement).map(x=>+x.dataset.no)); } }; });
  pgDrag(el,all,key,list);
@@ -5948,7 +5956,7 @@ function pgCmpDraw(pop){
   const diff=(a,b)=>o&&a!==b?(a>b?'up':'down'):'';
   return `<div class="pc-slot" data-slot="${i}" style="--fc:${FIELD_LINE[p.field]||'#9aa'}"><div class="pc-h"><span class="pc-f">${esc(p.field)}</span>${p.ai?'<span class="pg-ai">AI 융합</span>':''}<span class="sp"></span><button type="button" class="pc-x" data-cx="${i}" aria-label="${esc(p.name)} 비교에서 빼기">${ic('x')}</button></div>
    <h3>${esc(p.name)}</h3><p class="pc-c">${esc(p.content)}</p>
-   <dl class="pc-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd class="num">${p.ses}</dd></div><div><dt>확정 강사</dt><dd class="num ${diff(instOf(p),o&&instOf(o))}">${instOf(p)}명</dd></div><div><dt>운영 가능</dt><dd class="pc-cap"><span>1학기 <b class="num">${p.cap1||'-'}</b></span><span>2학기 <b class="num">${p.cap2||'-'}</b></span></dd></div></dl>
+   <dl class="pc-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd class="num">${p.sesTxt||p.ses}</dd></div><div><dt>확정 강사</dt><dd class="num ${diff(instOf(p),o&&instOf(o))}">${instOf(p)}명</dd></div><div><dt>운영 가능</dt><dd class="pc-cap"><span>${tN('1')} <b class="num">${p.cap1||'-'}</b></span><span>${tN('2')} <b class="num">${p.cap2||'-'}</b></span></dd></div></dl>
    ${(()=>{ const D=pdata(p), E=o&&pdata(o); return D&&D.cls?`<dl class="pc-k pc-op"><div><dt>운영 학급</dt><dd class="num ${diff(D.cls,E?E.cls:D.cls)}">${D.cls}</dd></div><div><dt>학생</dt><dd class="num ${diff(D.ppl,E?E.ppl:D.ppl)}">${n(D.ppl)}명</dd></div><div><dt>총 차시</dt><dd class="num">${n(D.ses)}</dd></div><div><dt>교구비</dt><dd class="num ${diff(D.kit,E?E.kit:D.kit)}">${man(D.kit)}</dd></div></dl>`:`<p class="pc-op0">연결된 운영 기록이 없어요</p>`; })()}<div class="pc-bud"><h4>학급당 예산 <b class="num ${diff(budSum(p),o&&budSum(o))}">${n(budSum(p))}원</b></h4>${BUD_ITEMS.map(([k,l])=>{ const v=budVal(p,k); return `<div class="pc-br"><span>${l}</span><span class="pc-bt"><i style="--w:${v/mx*100}%"></i></span><b class="num">${v?n(v):'-'}</b></div>`; }).join('')}</div>
    <div class="pc-pr">${PREP_STEPS.map(([k,l])=>`<span class="${prepOn(pr,k)?'on':''}">${l}</span>`).join('')}${pr.pptUrl?`<a class="pc-ppt" href="${esc(pr.pptUrl)}" target="_blank" rel="noopener">${ic('go')}PPT 폴더</a>`:''}</div></div>`; };
  box.innerHTML=`<div class="pg-zh"><h2>나란히 보기</h2><span class="num">${ps.filter(Boolean).length} / 2</span>${both?'<span class="pc-tip">위아래 화살표는 상대보다 많고 적음을 표시해요</span>':''}<span class="sp"></span>${ps.some(Boolean)?'<button type="button" class="btn sm" id="pcClear">비우기</button>':''}</div><div class="pc-row">${slot(ps[0],0)}<span class="pc-vs" aria-hidden="true">VS</span>${slot(ps[1],1)}</div>`;
@@ -6034,6 +6042,16 @@ function pgClose(){
  v.animate([{transform:'none',borderRadius:'28px'},{transform:to,borderRadius:'18px',opacity:op}],{duration:SP_CLOSE.duration,easing:SP_CLOSE.easing,fill:'forwards'}).onfinish=()=>{ w.remove(); document.body.classList.remove('opc-on'); if(src){ src.focus({preventScroll:true}); src.animate([{boxShadow:'0 0 0 3px var(--data2)'},{boxShadow:'0 0 0 0 rgba(0,0,0,0)'}],{duration:800}); } if(PGV.dirty){ PGV.dirty=false; refresh(); } };
  $('#pgvDim').animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'});
 }
+/* 계획서 항목(운영 방식 · 주재료 · 요청 사항 · 공급비용): 값이 있는 프로그램만 보여 줌 */
+function pgPlanSecs(p){
+ const li=L=>`<ul class="pgv-ul">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const C=p.cost, sum=C?C.items.reduce((s,i)=>s+(+i.amt||0),0):0;
+ return `${p.model||(p.form||[]).length?`<div class="pgv-sec"><h3>운영 방식${p.sesNote?`<span class="pgv-h3s">${esc(p.sesNote)}</span>`:''}</h3>${p.model?`<p>${esc(p.model)}</p>`:''}${(p.form||[]).length?li(p.form):''}</div>`:''}
+  ${p.mat||(p.req||[]).length?`<div class="pgv-sec"><h3>주재료 · 요청 사항</h3>${p.mat?`<p><b class="pgv-lb">주재료</b>${esc(p.mat)}</p>`:''}${(p.req||[]).length?li(p.req):''}</div>`:''}
+  ${C?`<div class="pgv-sec"><h3>공급비용 <span class="num">${n(C.tot)}원</span><span class="sp"></span><small>1학급 기준${C.unit?` · 1인 1차시 ${esc(C.unit)}`:''}</small></h3>
+   <table class="pgv-ct"><thead><tr><th scope="col">세목</th><th scope="col" class="r">금액</th><th scope="col">산출 기준</th></tr></thead><tbody>${C.items.map(i=>`<tr class="${i.amt?'':'z'}"><th scope="row">${esc(i.sub)}</th><td class="r num">${i.amt?n(i.amt):'-'}</td><td>${esc(i.basis||'')}</td></tr>`).join('')}</tbody>
+   <tfoot><tr><th scope="row">합계</th><td class="r num">${n(sum)}</td><td>${sum!==C.tot?`<span class="pgv-ctw">계획서 공급비용 ${n(C.tot)}원과 ${n(Math.abs(sum-C.tot))}원 차이</span>`:''}</td></tr></tfoot></table></div>`:''}`;
+}
 function pgFill(){
  const p=catOf(PGV.list[PGV.i]), v=$('#pgv'); if(!p||!v) return;
  const pr=prepOf(p.name), ts=termsOf(p.no), key=termKey(), inT=PT.t!=='all'&&(DB.terms[key]||[]).includes(p.no);
@@ -6047,13 +6065,13 @@ function pgFill(){
    <span class="pgv-cnt num" aria-live="polite">${PGV.i+1} / ${PGV.list.length}</span></div>
   <div class="pgv-r">
    <div class="pgv-h"><span class="pgv-f"><i></i>${esc(p.field)}</span>${p.ai?'<span class="pgv-ai">AI 융합</span>':'<span class="pgv-x">AI 없음</span>'}<span class="sp"></span><button type="button" class="opc-x pgv-x2" id="pgvX" aria-label="닫기">${ic('x')}</button></div>
-   <h2 id="pgvT">${esc(p.name)}</h2>${p.alias?`<p class="pgv-alias">계획서 이름: ${esc(p.alias)}</p>`:''}
-   <dl class="pgv-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd><b class="num">${p.ses}</b>차시</dd></div><div><dt>확정 강사<a class="pgv-kl" href="#insts">강사 현황</a></dt><dd><b class="num">${instOf(p)}</b>명</dd></div><div><dt>운영 지역</dt><dd>${esc(p.region||'—')}</dd></div><div class="w"><dt>운영 가능 학급</dt><dd><span>1학기 <b class="num">${p.cap1||'-'}</b></span><i aria-hidden="true"></i><span>2학기 <b class="num">${p.cap2||'-'}</b></span></dd></div></dl>
+   <h2 id="pgvT">${esc(p.name)}</h2>${p.alias?`<p class="pgv-alias">계획서 이름: ${esc(p.alias)}</p>`:''}${p.kw?`<p class="pgv-kw">${p.kw.split(/\s+/).filter(Boolean).map(k=>`<span>${esc(k)}</span>`).join('')}</p>`:''}
+   <dl class="pgv-k"><div><dt>학년</dt><dd>${esc(p.grade)}</dd></div><div><dt>차시</dt><dd><b class="num">${p.sesTxt||p.ses}</b>차시</dd></div><div><dt>확정 강사<a class="pgv-kl" href="#insts">강사 현황</a></dt><dd><b class="num">${instOf(p)}</b>명</dd></div><div><dt>운영 지역</dt><dd>${esc(p.region||'—')}</dd></div>${p.kind?`<div><dt>운영 유형</dt><dd>${esc(p.kind)}</dd></div>`:''}${p.ppl?`<div><dt>참여 인원</dt><dd>${esc(p.ppl)}</dd></div>`:''}${p.fee?`<div><dt>학교 부담 수강료</dt><dd>${esc(p.fee)}</dd></div>`:''}<div class="w"><dt>운영 가능 학급</dt><dd><span>${tN('1')} <b class="num">${p.cap1||'-'}</b></span><i aria-hidden="true"></i><span>${tN('2')} <b class="num">${p.cap2||'-'}</b></span></dd></div></dl>
    ${(()=>{ const D=pdata(p), L=plinkOf(p); return `<div class="pgv-sec pgv-dat"><h3>운영 데이터 ${L?`<span class="pgv-dl">2026 겨울 · ${esc(L)}</span>`:''}<span class="sp"></span>${L&&D.cls?`<button type="button" class="btn sm" id="pgvKit">${ic('kit')}교구비 표 보기</button>`:''}</h3>
     ${L&&D.cls?`<dl class="pgv-dk"><div><dt>학교</dt><dd><b class="num" data-odo="${D.orgs}">0</b>곳</dd></div><div><dt>학급</dt><dd><b class="num" data-odo="${D.cls}">0</b>학급</dd></div><div><dt>학생</dt><dd><b class="num" data-odo="${D.ppl}">0</b>명</dd></div><div><dt>총 차시</dt><dd><b class="num" data-odo="${D.ses}">0</b>차시</dd></div><div class="pgv-dk-k"><dt>교구비</dt><dd><b class="num" data-odo="${D.kit}">0</b>원</dd></div></dl>`:`<p class="pgv-dn">${L?'연결한 프로그램에 아직 운영 기록이 없어요':'연결된 운영 기록이 없어요'}</p>`}
     <label class="pgv-lk"><span>연결할 운영 프로그램</span><select id="pgvLink"><option value="">연결 안 함</option>${opNames().map(x=>`<option ${x===L?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>`; })()}
-   <div class="pgv-sec"><h3>무엇을 하나요</h3><p>${esc(p.content)}</p></div>
-   <div class="pgv-sec pgv-bud"><h3>학급당 예산 <span class="num" id="pgvBudT">${n(budSum(p))}원</span><span class="sp"></span><small>${PT.t!=='all'?`${PT.t}학기 ${capOf(p,PT.t)}학급 · <b class="num" id="pgvBudA">${n(budSum(p)*capOf(p,PT.t))}</b>원`:''}</small></h3>
+   <div class="pgv-sec"><h3>무엇을 하나요</h3><p>${esc(p.content)}</p></div>${pgPlanSecs(p)}
+   <div class="pgv-sec pgv-bud"><h3>학급당 예산 <span class="num" id="pgvBudT">${n(budSum(p))}원</span><span class="sp"></span><small>${PT.t!=='all'?`${tN(PT.t)} ${capOf(p,PT.t)}학급 · <b class="num" id="pgvBudA">${n(budSum(p)*capOf(p,PT.t))}</b>원`:''}</small></h3>
     <div class="pgv-bi">${BUD_ITEMS.map(([k,l])=>`<label class="pgv-b1"><span>${l}</span>${k==='inst'?`<span class="pgv-rate"><input type="number" inputmode="numeric" min="0" step="1000" data-rate value="${budOf(p).rate}" aria-label="강사비 차시당 단가"><em>원 × ${p.ses}차시</em></span>`:''}<span class="pgv-in"><input type="number" inputmode="numeric" min="0" step="10000" data-bk="${k}" value="${k==='inst'?budVal(p,'inst'):(budOf(p)[k]||'')}" placeholder="0"><em>원</em></span></label>`).join('')}</div></div>
    <div class="pgv-sec"><h3>준비 상황 <span class="num" id="pgvPrN">${PREP_STEPS.filter(([k])=>prepOn(pr,k)).length} / 4</span></h3>
     <div class="pgv-ppt"><span class="pgv-ppt-l">PPT 폴더</span><input type="url" id="pgvPpt" value="${esc(pr.pptUrl||'')}" placeholder="https://drive.google.com/…" autocomplete="off" aria-label="PPT 폴더 주소"><a class="btn sm ${pr.pptUrl?'p':''}" id="pgvPptGo" ${pr.pptUrl?`href="${esc(pr.pptUrl)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${ic('go')}폴더 열기</a></div>

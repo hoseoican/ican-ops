@@ -4363,12 +4363,12 @@ tr.mute td{color:var(--mute2)}.rp-dn{margin:0 0 12px;color:var(--mute);font-size
 .pq-pg{background:#E9EEF2}.pq-dl li{background:#F6F8FA}
 
 .mt-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--mute)}.mt-src{font-weight:700;color:var(--text)}
-.mt-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mt-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .mt-k>div{padding:12px 14px;border-radius:14px;background:#F4F7F9;display:flex;flex-direction:column;gap:2px}
 .mt-k b{font-size:26px;font-weight:800;line-height:1.1}.mt-k span{font-size:13.5px;color:var(--mute);font-weight:600}
-.mt-k .nw{background:#E8F6EF}.mt-k .nw b{color:#127A56}.mt-k .ch{background:#EAF2FD}.mt-k .ch b{color:#1F64B8}.mt-k .is{background:#FFF3E8}.mt-k .is b{color:#B45309}
+.mt-k .nw{background:#E8F6EF}.mt-k .nw b{color:#127A56}.mt-k .ch{background:#EAF2FD}.mt-k .ch b{color:#1F64B8}.mt-k .is{background:#FFF3E8}.mt-k .is b{color:#B45309}.mt-k .ca{background:#FBECEA}.mt-k .ca b{color:#B3261E}
 .mt-h{margin:16px 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}.mt-h::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute2)}
-.mt-h.nw::before{background:#17966A}.mt-h.ch::before{background:#257DE0}.mt-h.is::before{background:#E08A00}
+.mt-h.nw::before{background:#17966A}.mt-h.ch::before{background:#257DE0}.mt-h.is::before{background:#E08A00}.mt-h.ca::before{background:#C9372C}
 .mt-l{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:30vh;overflow:auto}
 .mt-l li{display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}
 .mt-row{font-size:13px;color:var(--mute);font-weight:700}
@@ -5895,7 +5895,9 @@ function mtPlan(L){ const used=new Set(), P=[];
    const cur=asst?(o.asst||[]):(o.main||[]); if(I&&!cur.includes(I.id)) ch.push([asst?'보조강사':'주강사',cur.map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||'—',I.name]); else if(x.inst&&!I&&o.inst!==x.inst) ch.push(['강사',o.inst||'—',x.inst]); else if(!x.inst&&!I&&!mtKeepAsg(o)&&((o.main||[]).length||(o.asst||[]).length||o.inst)) ch.push(['강사',[...(o.main||[]),...(o.asst||[])].map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||o.inst||'—','비움']); }
   P.push({x,k,o,want,ch,I,asst,per,key:mtKey(x,k)}); } });
  return P; }
-function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops); let no=Math.max(0,...DB.ops.map(x=>+x.no||0)), add=0, upd=0;
+/* 매칭 시트에 없는 운영 학급 = 취소된 학급. 시트를 반영하면 보관함으로 옮겨 시트와 똑같이 맞춤(되돌리기 가능). 시트 줄이 하나도 없으면 잘못 읽은 것으로 보고 건드리지 않음 */
+const mtGone=P=>P.length?DB.ops.filter(o=>!P.some(p=>p.o===o)):[];
+function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops), gone=mtGone(P); let no=Math.max(0,...DB.ops.map(x=>+x.no||0)), add=0, upd=0;
  P.forEach(p=>{ const {x,want}=p; let o=p.o;
   if(!o){ o={no:++no,sent:!!x.sent,memo:'',applied:'',city:hubCity(x.addr),org:x.school,contact:x.teacher,tel:x.tel,mobile:x.mob,email:x.email,notes:x.req?[{cat:'기타',text:x.req,src:'매칭 시트'}]:[],field:x.field,prog:x.prog,grade:x.grade,n:x.n,ses:want.ses,days:want.days,start:x.s,end:x.e,t1:x.t1,t2:x.t2,per:p.per,dates:want.dates,main:[],asst:[],inst:'',cls:p.k}; DB.ops.push(o); add++; }
   else if(p.ch.length) upd++;
@@ -5904,10 +5906,10 @@ function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops); let no=Math.max(
   if(x.req&&!(o.notes||[]).some(t=>t.text===x.req)) (o.notes=o.notes||[]).push({cat:'기타',text:x.req,src:'매칭 시트'});
   if(p.I){ const k=p.asst?'asst':'main', k2=k==='main'?'asst':'main'; o[k]=mtKeepAsg(o)?[p.I.id,...(o[k]||[]).filter(id=>id!==p.I.id)]:[p.I.id]; o[k2]=(o[k2]||[]).filter(id=>id!==p.I.id); o.inst=''; o.itel=''; } else if(!mtKeepAsg(o)){ o.main=[]; o.asst=[]; o.inst=x.inst||''; o.itel=x.inst?x.itel||'':''; } else if(x.inst){ o.inst=x.inst; o.itel=x.itel||''; }   /* 강사 현황에 없는 강사는 운영시트 이름 · 번호를 함께 둠 */
   o.match=p.key; o.matchAt=meta.at; o.matchRow=x.row; });
- const bkA=JSON.stringify(DB.opsArc||[]), arc=DB.ops.filter(o=>!o.match&&(o.hub||o.fromHub)); if(arc.length){ DB.opsArc=[...(DB.opsArc||[]),...arc.map(o=>({...o,arcAt:meta.at}))]; DB.ops=DB.ops.filter(o=>!arc.includes(o)); }
+ const bkA=JSON.stringify(DB.opsArc||[]), arc=gone.filter(o=>DB.ops.includes(o)); if(arc.length){ DB.opsArc=[...(DB.opsArc||[]),...arc.map(o=>({...o,arcAt:meta.at,arcWhy:'매칭 시트에 없음(취소)'}))]; DB.ops=DB.ops.filter(o=>!arc.includes(o)); }
  DB.match={at:meta.at,title:meta.title||'',rows:P.length,iss:P.reduce((s,p)=>s+p.x.iss.length,0)};
  save(auto?'':`매칭 시트를 반영했어요 · 새 학급 ${add} · 바뀐 학급 ${upd}`); refresh();
- setTimeout(()=>toastUndo(`${auto?'매칭 시트 자동 반영':'매칭 시트 반영'} · 새 학급 ${add} · 바뀐 학급 ${upd}${arc.length?` · 시트에 없는 학급 ${arc.length}개 보관`:''}`,()=>{ DB.ops=JSON.parse(bk); DB.opsArc=JSON.parse(bkA); MT.skipSig=JSON.stringify(meta.rows||[]); save('매칭 시트 반영을 되돌렸어요'); refresh(); }),auto?100:400); }
+ setTimeout(()=>toastUndo(`${auto?'매칭 시트 자동 반영':'매칭 시트 반영'} · 새 학급 ${add} · 바뀐 학급 ${upd}${arc.length?` · 취소된 학급 ${arc.length}개 보관`:''}`,()=>{ DB.ops=JSON.parse(bk); DB.opsArc=JSON.parse(bkA); MT.skipSig=JSON.stringify(meta.rows||[]); save('매칭 시트 반영을 되돌렸어요'); refresh(); }),auto?100:400); }
 /* 자동 연동: 들어올 때 · 3분마다 · 창으로 돌아올 때. 바뀐 학급만 조용히 반영 */
 const MT={at:'',err:'',iss:[],busy:false,last:0,skipSig:'',told:false,meta:null};
 async function mtAuto(force){ if(!LIVE||MT.busy) return; if(!force&&Date.now()-MT.last<55000) return; MT.busy=true; MT.last=Date.now();
@@ -5915,7 +5917,7 @@ async function mtAuto(force){ if(!LIVE||MT.busy) return; if(!force&&Date.now()-M
   if(!j){ MT.err='서버에 연결하지 못했어요'; return; }
   if(!j.ok){ MT.err=j.error==='알 수 없는 요청'?'서버 코드가 아직 예전 버전이에요':(j.error==='NO_LOGIN'?'':String(j.error||'매칭 시트를 읽지 못했어요')); if(MT.err&&!MT.told){ MT.told=true; toast('매칭 시트 자동 연동: '+MT.err); } return; }
   MT.err=''; MT.at=j.at; MT.meta=j; const L=mtCross(mtParse(j.head,j.rows)), P=mtPlan(L); MT.iss=L.filter(x=>x.iss.length);
-  const todo=[...P.filter(p=>!p.o||p.ch.length),...DB.ops.filter(o=>!o.match&&(o.hub||o.fromHub)&&!P.some(p=>p.o===o))];
+  const todo=[...P.filter(p=>!p.o||p.ch.length),...mtGone(P)];
   const sig=JSON.stringify(j.rows||[]); if(MT.skipSig&&MT.skipSig!==sig) MT.skipSig='';
   if(todo.length&&!MT.skipSig) mtApply(P,j,true);
  }catch(e){ MT.err='매칭 시트를 읽지 못했어요'; }
@@ -5924,14 +5926,16 @@ function mtBar(){ if(!LIVE) return ''; const t=MT.at?new Date(MT.at).toLocaleTim
  return `<div class="mt-bar ${MT.err?'err':''}" id="mtBar" role="status"><i class="mt-dot ${MT.busy?'on':''}"></i><b>매칭 시트 자동 연동</b><span>${MT.err?esc(MT.err):MT.busy?'불러오는 중…':t?`${t} 확인`:'연결 준비 중'}</span>${!MT.err&&MT.iss.length?`<button type="button" class="mt-iss" id="mtIss">확인 필요 ${MT.iss.length}줄</button>`:''}<span class="sp"></span><button type="button" class="btn sm" id="mtNow">${ic('link')}지금 불러오기</button></div>`; }
 function mtBarWire(){ const n=$('#mtNow'); if(n) n.onclick=e=>mtPull(e.currentTarget); const i=$('#mtIss'); if(i) i.onclick=()=>{ if(MT.meta) mtPreview(MT.meta.head,MT.meta.rows,MT.meta); }; }
 function mtPreview(H,rows,meta){ const L=mtCross(mtParse(H,rows)), P=mtPlan(L), nw=P.filter(p=>!p.o), chg=P.filter(p=>p.o&&p.ch.length), same=P.filter(p=>p.o&&!p.ch.length), IS=L.filter(x=>x.iss.length);
+ const GO=mtGone(P), inm=o=>[...(o.main||[]),...(o.asst||[])].map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||o.inst||'';
  const nm=p=>`<b>${esc(shortOrg(p.x.school))}</b> ${esc(hubNk(p.x.prog)?String(p.x.prog).replace(/^\s*\[[^\]]*\]\s*/,''):'')}<em>${esc(p.x.grade)}학년${p.x.ncls>1?` ${p.k}반`:''} · ${esc(p.x.days.join(''))} ${esc(p.x.t1)}~${esc(p.x.t2)}</em>`;
  openDlg('매칭 시트 불러오기',`<div class="mt-hd"><span class="mt-src">${esc(meta.title||'매칭 시트')}${meta.sheet?` · ${esc(meta.sheet)}`:''}</span><span class="mt-at">${esc(new Date(meta.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</span></div>
-  <div class="mt-k"><div class="nw"><b class="num">${nw.length}</b><span>새 학급</span></div><div class="ch"><b class="num">${chg.length}</b><span>바뀌는 학급</span></div><div><b class="num">${same.length}</b><span>그대로</span></div><div class="is"><b class="num">${IS.length}</b><span>확인 필요한 줄</span></div></div>${(()=>{ const ar=DB.ops.filter(o=>!o.match&&(o.hub||o.fromHub)&&!P.some(p=>p.o===o)).length; return ar?`<p class="mt-arc">매칭 시트에 없는 늘봄허브 학급 <b class="num">${ar}</b>개는 반영할 때 보관함으로 옮겨요</p>`:''; })()}
+  <div class="mt-k"><div class="nw"><b class="num">${nw.length}</b><span>새 학급</span></div><div class="ch"><b class="num">${chg.length}</b><span>바뀌는 학급</span></div><div><b class="num">${same.length}</b><span>그대로</span></div><div class="ca"><b class="num">${GO.length}</b><span>취소 (시트에 없음)</span></div><div class="is"><b class="num">${IS.length}</b><span>확인 필요한 줄</span></div></div>
   ${IS.length?`<h4 class="mt-h is">확인 필요</h4><ul class="mt-l">${IS.map(x=>`<li><span class="mt-row num">${x.row}행</span><span class="mt-nm"><b>${esc(shortOrg(x.school))}</b> ${esc(String(x.prog).replace(/^\s*\[[^\]]*\]\s*/,''))} <em>${esc(x.grade)}학년</em></span><span class="mt-is">${x.iss.map(t=>`<i>${esc(t)}</i>`).join('')}</span></li>`).join('')}</ul>`:''}
   ${nw.length?`<h4 class="mt-h nw">새 학급</h4><ul class="mt-l">${nw.map(p=>`<li><span class="mt-row num">${p.x.row}행</span><span class="mt-nm">${nm(p)}</span><span class="mt-v num">${p.x.s?k2b(p.x.s):'—'} ~ ${p.x.e?k2b(p.x.e):'—'} · ${p.want.ses}차시${p.x.inst?` · ${esc(p.x.inst)}`:''}</span></li>`).join('')}</ul>`:''}
   ${chg.length?`<h4 class="mt-h ch">바뀌는 학급</h4><ul class="mt-l">${chg.map(p=>`<li><span class="mt-row num">${p.x.row}행</span><span class="mt-nm">${nm(p)}</span><span class="mt-cg">${p.ch.map(([l,a,b])=>`<i><small>${esc(l)}</small>${esc(a)} → <b>${esc(b)}</b></i>`).join('')}</span></li>`).join('')}</ul>`:''}
+  ${GO.length?`<h4 class="mt-h ca">취소 · 시트에 없는 학급</h4><p class="mt-arc">반영하면 운영현황에서 빠지고 보관함으로 옮겨요. 반영 뒤 알림에서 되돌릴 수 있어요</p><ul class="mt-l">${GO.map(o=>`<li><span class="mt-row num">${o.no?`연번 ${esc(o.no)}`:'—'}</span><span class="mt-nm"><b>${esc(shortOrg(o.org||''))}</b> ${esc(String(o.prog||'').replace(/^\s*\[[^\]]*\]\s*/,''))}<em>${esc(o.grade||'')}${o.cls>1?` ${esc(o.cls)}반`:''}${o.days?` · ${esc(o.days)}`:''}</em></span><span class="mt-v">${o.match?'예전 시트 줄':o.hub||o.fromHub?'늘봄허브 신청':'직접 등록'}${inm(o)?` · 강사 ${esc(inm(o))}`:''}</span></li>`).join('')}</ul>`:''}
   ${!P.length?'<p class="empty">매칭 시트에 학급 줄이 없어요</p>':''}`,
-  `${LIVE?'':`<label class="btn" for="mtFile">${ic('up')}엑셀로 올리기<input id="mtFile" type="file" accept=".xlsx" hidden></label>`}<span class="sp"></span><button type="button" class="btn" id="dCancel">취소</button>${(()=>{ const ar=DB.ops.filter(o=>!o.match&&(o.hub||o.fromHub)&&!P.some(p=>p.o===o)).length, k=nw.length+chg.length; return `<button type="button" class="btn p" id="dOk" ${k||ar?'':'disabled'}>${k?`반영하기 (${k}학급)`:ar?'시트에 없는 학급 보관':'바뀐 내용 없음'}</button>`; })()}`);
+  `${LIVE?'':`<label class="btn" for="mtFile">${ic('up')}엑셀로 올리기<input id="mtFile" type="file" accept=".xlsx" hidden></label>`}<span class="sp"></span><button type="button" class="btn" id="dCancel">취소</button>${(()=>{ const ar=GO.length, k=nw.length+chg.length; return `<button type="button" class="btn p" id="dOk" ${k||ar?'':'disabled'}>${k&&ar?`반영하기 (${k}학급 · 취소 ${ar})`:k?`반영하기 (${k}학급)`:ar?`취소된 학급 ${ar}개 빼기`:'바뀐 내용 없음'}</button>`; })()}`);
  dlgWide(); $('#dOk').onclick=()=>{ closeDlg(); mtApply(P,meta); }; $('#mtFile')&&($('#mtFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f){ closeDlg(); mtFromFile(f); } }); }
 async function mtFromFile(f){ try{ const EJ=await xlLoad(), wb=new EJ.Workbook(); await wb.xlsx.load(await f.arrayBuffer()); const ws=wb.worksheets[0], R=[];
   ws.eachRow({includeEmpty:true},(r,i)=>R.push({no:i,v:r.values.slice(1).map(v=>v==null?'':v instanceof Date?ymd(new Date(v.getTime()+v.getTimezoneOffset()*60000)):v.text||v.richText?(v.text||v.richText.map(t=>t.text).join('')):v.result!=null?String(v.result):String(v))}));

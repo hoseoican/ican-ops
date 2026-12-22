@@ -4917,6 +4917,42 @@ body.nr .rv{display:none!important}
 .mt-lg+.mt-lg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .mt-new{background:#FBECEA!important;color:#B3261E!important}
 #mtUndo.warn{background:#FBECEA;color:#B3261E;border-color:#F1C6C0}
+
+/* 현황 요약 · 레퍼런스 톤(미색 바탕 · 둥근 떠 있는 카드 · 세이지 / 테라코타). 지도 카드(.c-map)는 그대로 */
+.main:has(>#view>.dash){background:#F4F1EB}
+.dash .kpi,.dash>.card:not(.c-map){background:#FBFAF6;border-radius:24px;box-shadow:0 1px 2px rgba(60,50,30,.05),0 10px 24px rgba(60,50,30,.07)}
+.dash .kpi.hero{background:linear-gradient(150deg,#5E8E74,#3E6A54)}
+.dash .kpi.hero::after{opacity:.12}
+.dash .kpi.hero .lb,.dash .kpi.hero .sub,.dash .kpi.hero .v small{color:#DDEBE3}
+.dash .kpi .lb,.dash .kpi .sub,.dash .kpi .v small{color:#5E6862}
+.dash.ru-on .kpis{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr)}
+.ru-bar{grid-column:1/-1;display:flex;justify-content:flex-end;margin:-4px 0 -4px}
+.dash .ru-seg,.dash .ru-tg{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:#E8E2D6;box-shadow:inset 0 1px 3px rgba(60,50,30,.1)}
+.dash .ru-seg button,.dash .ru-tg button{height:40px;padding:0 16px;border:0;border-radius:12px;background:none;color:#5E6862;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+.dash .ru-tg button{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.dash .ru-seg button em{font-style:normal;margin-left:6px;font-weight:700;opacity:.8}
+.dash .ru-seg button[aria-pressed=true]{background:#2F5E4C;color:#fff;box-shadow:0 4px 10px rgba(47,94,76,.28)}
+.dash .ru-tg button[aria-pressed=true]{background:#fff;color:#2F5E4C;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.dash .ru-seg button:hover:not([aria-pressed=true]),.dash .ru-tg button:hover:not([aria-pressed=true]){color:#243029}
+.dash .ru-seg button:active,.dash .ru-tg button:active{transform:scale(.97)}
+.dash .ru-seg button:focus-visible,.dash .ru-tg button:focus-visible{outline:2px solid #2F5E4C;outline-offset:2px}
+.kpi.ru-k{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:linear-gradient(150deg,#F7E9E1,#F1DCCF)!important}
+.ru-ring{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(#C97B5B calc(var(--p)*1%),#FAF2ED 0)}
+.ru-ring b{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#F5E5DB;font-size:19px;font-weight:800;color:#8E3F22}
+.ru-kt{display:grid;gap:2px;min-width:0}
+.dash .kpi.ru-k .lb,.dash .kpi.ru-k .sub,.dash .kpi.ru-k .v small{color:#8A5640}
+.kpi.ru-k .v b{color:#7A3418;font-size:38px}
+.ru-t{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;background:#F6E3DA;color:#8E3F22;font-size:11.5px;font-weight:800;vertical-align:1px}
+.ru-lg{display:flex;gap:12px;margin:-2px 0 8px;font-size:12.5px;font-weight:700;color:#5E6862}
+.ru-lg[hidden]{display:none}
+.ru-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pb-t{position:relative}
+.pb-t u{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 6px 6px 0;background:#C97B5B;transition:width .7s cubic-bezier(.23,1,.32,1) var(--d,0ms)}
+.c-reg.go .pb-t u{width:var(--w)}
+@media (max-width:1280px){.dash.ru-on .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.dash.ru-on .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.ru-k{grid-column:1/-1}.ru-bar{justify-content:stretch}.ru-seg{width:100%}.ru-seg button{flex:1;padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.pb-t u{transition:none}}
+.dash[data-ru="소외지역"] .pb-t i:not(.etc){background:#C97B5B}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5110,7 +5146,8 @@ const SHORT=nm=>String(nm||'').replace(/(특별자치시|광역시|시|군)$/,''
 const DJ_GU=['동구','중구','서구','유성구','대덕구'];
 const regionOf=c=>{ c=String(c||'').trim(); if(DJ_GU.includes(c)||c.startsWith('대전')) return '대전광역시'; if(c.startsWith('세종')) return '세종특별자치시'; const r=GEO.regions.find(r=>r.name===c||SHORT(r.name)===SHORT(c)); return r?r.name:'기타'; };
 const provOf=nm=>(GEO.regions.find(r=>r.name===nm)||{}).prov||'';
-const inF=(o,key=F.region)=>{ if(key==='전체') return true; const r=regionOf(o.city); return PROVS.includes(key)?provOf(r)===key:r===key; };
+const RU_K=['전체','소외지역','일반 지역'], ruOk=o=>!F.ru||F.ru==='전체'||(F.ru==='소외지역')===!!o.rural;   /* 현황 요약 소외지역 구분 */
+const inF=(o,key=F.region)=>{ if(!ruOk(o)) return false; if(key==='전체') return true; const r=regionOf(o.city); return PROVS.includes(key)?provOf(r)===key:r===key; };
 const fLabel=k=>k==='전체'?'충청권 전체':PROV_FULL[k]||k;
 const dataRegions=()=>[...new Set(DB.ops.map(o=>regionOf(o.city)))].filter(r=>r!=='기타').sort((a,b)=>DB.ops.filter(o=>regionOf(o.city)===b).length-DB.ops.filter(o=>regionOf(o.city)===a).length);
 const chipKeys=()=>['전체',...dataRegions().map(r=>r==='대전광역시'?'대전':r==='세종특별자치시'?'세종':r)];
@@ -5151,7 +5188,7 @@ const ICON={
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 /* ───────── 계산 (화면은 모두 여기서 다시 셈) ───────── */
-const F={region:'전체',kind:UI.kind||'전체'};
+const F={region:'전체',kind:UI.kind||'전체',ru:'전체',rp:'rg'};
 /* 운영 구분: 계획서 프로그램에 구분(kind)이 있으면(방학집중형: 학교방문형 · 마을학교형 · 진로탐구형 · 거점센터형) 현황 요약을 지도 대신 구분으로 봄 */
 const KIND_NOTE={'학교방문형':'강사가 학교로 찾아가는 수업','마을학교형':'마을 공간에서 여는 수업','진로탐구형':'대학 · 현장을 찾아가는 체험','거점센터형':'거점센터에 모여서 하는 수업'};
 const nkey=v=>String(v||'').replace(/^\s*\[[^\]]*\]\s*/,'').replace(/\s/g,'');
@@ -5178,7 +5215,7 @@ const opsF=()=>{ const S=!OF.allRows&&rcIds(); return DB.ops.filter(o=>inF(o)&&i
 function stats(list){
  const orgs=new Set(list.map(o=>o.org));
  const byR={}; GEO.regions.forEach(r=>byR[r.name]={cls:0,ses:0,n:0,orgs:new Set()});
- DB.ops.forEach(o=>{ const k=regionOf(o.city); (byR[k] ||= {cls:0,ses:0,n:0,orgs:new Set()}); byR[k].cls++; byR[k].ses+=+o.ses||0; byR[k].n+=+o.n||0; byR[k].orgs.add(o.org); });
+ DB.ops.filter(ruOk).forEach(o=>{ const k=regionOf(o.city); (byR[k] ||= {cls:0,ses:0,n:0,orgs:new Set()}); byR[k].cls++; byR[k].ses+=+o.ses||0; byR[k].n+=+o.n||0; byR[k].orgs.add(o.org); });
  const byField={}; list.forEach(o=>{ byField[o.field||'기타']=(byField[o.field||'기타']||0)+1; });
  const byDay={}; list.forEach(o=>(o.dates||[]).forEach(d=>{ (byDay[d] ||= []).push(o); }));
  return {orgs:orgs.size, cls:list.length, ses:list.reduce((s,o)=>s+(+o.ses||0),0), ppl:list.reduce((s,o)=>s+(+o.n||0),0), byR, byField, byDay};
@@ -5272,26 +5309,29 @@ function drawNav(){
 }
 const VIEWS={};
 function route(){
- const id=(location.hash.slice(1)||'dash'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='dash');
+ const id=(location.hash.slice(1)||'dash'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='dash'); if(r.id!=='dash') F.ru='전체';   /* 소외지역 구분은 현황 요약에서만 */
  drawNav(); $('#pageTitle').textContent=r.label; document.title=`${r.label} · ${BIZ.short}`;
  const v=$('#view'); v.innerHTML=''; (VIEWS[r.id]||VIEWS.budget)(v); stickerPaste();
 }
 function bizPaint(){ const b=document.getElementById('bizName'); if(b&&typeof bizNm==='function') b.textContent=bizNm(); }
-function refresh(){ try{ bizPaint(); }catch(e){} if(location.hash==='#match'){ history.replaceState(null,'','#ops'); } setTimeout(()=>{ try{ if($('#schSh')&&!$('#schSh').hidden) schPaint(false); }catch(e){} },0); drawNav(); try{ ntPaint(); }catch(e){} const id=(location.hash.slice(1)||'dash'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='dash'); const v=$('#view'); const y=scrollY; v.innerHTML=''; VIEWS[r.id](v,true); scrollTo(0,y); }
+function refresh(){ try{ bizPaint(); }catch(e){} if(location.hash==='#match'){ history.replaceState(null,'','#ops'); } setTimeout(()=>{ try{ if($('#schSh')&&!$('#schSh').hidden) schPaint(false); }catch(e){} },0); drawNav(); try{ ntPaint(); }catch(e){} const id=(location.hash.slice(1)||'dash'); const r=ROUTES.find(x=>x.id===id)||ROUTES.find(x=>x.id==='dash'); if(r.id!=='dash') F.ru='전체';   /* 소외지역 구분은 현황 요약에서만 */ const v=$('#view'); const y=scrollY; v.innerHTML=''; VIEWS[r.id](v,true); scrollTo(0,y); }
 
 /* ───────── 현황 요약 ───────── */
 let prevKpi={};
 VIEWS.dash=(el)=>{
- const L=opsF(), S=stats(L), all=stats(DB.ops);
+ const L=opsF(), S=stats(L), all=stats(DB.ops.filter(ruOk));
  const used=kitUsed(), bud=+DB.kitBudget||0, pct=bud?used/bud:0;
  const tDone=DB.tasks.filter(t=>t.done).length, tAll=DB.tasks.length;
+ const ru0=F.ru; F.ru='전체'; const RB=opsF(); F.ru=ru0; const nRu=RB.filter(o=>o.rural).length, nGe=RB.length-nRu, pRu=RB.length?Math.round(nRu/RB.length*100):0;   /* 소외지역 구분 숫자는 구분을 걸기 전 학급으로 */
  el.innerHTML=`
- <div class="dash">
+ <div class="dash${KINDV()?'':' ru-on'}" data-ru="${esc(F.ru)}">
+  ${KINDV()?'':`<div class="ru-bar"><div class="seg ru-seg" role="group" aria-label="소외지역 구분">${RU_K.map(k=>`<button type="button" data-ru="${k}" aria-pressed="${F.ru===k}">${k}<em class="num">${k==='전체'?RB.length:k==='소외지역'?nRu:nGe}</em></button>`).join('')}</div></div>`}
   <div class="kpis">
    ${kpi('cls','운영 학급',S.cls,'학급',`${areaLabel()} · 신청 기준`,true)}
    ${kpi('orgs','운영 기관',S.orgs,'곳',`학교·센터·마을학교`)}
    ${kpi('ses','총 차시',S.ses,'차시',`학급당 평균 ${S.cls?(S.ses/S.cls).toFixed(1):0}차시`)}
    ${kpi('ppl','참여 인원',S.ppl,'명',`학급당 평균 ${S.cls?Math.round(S.ppl/S.cls):0}명`)}
+   ${KINDV()?'':`<div class="kpi ru-k" data-k="ru" data-v="${nRu}"><span class="ru-ring" style="--p:${pRu}" role="img" aria-label="소외지역 학급 비율 ${pRu}%"><b class="num">${pRu}%</b></span><span class="ru-kt"><span class="lb">소외지역 학급</span><span class="v"><b class="num">${n(nRu)}</b><small>학급</small></span><span class="sub">일반 지역 ${n(nGe)}학급</span></span></div>`}
   </div>
   ${KINDV()?kindCard():`
   <section class="card c-map" aria-labelledby="mapTitle">
@@ -5302,8 +5342,8 @@ VIEWS.dash=(el)=>{
   </section>`}
   <section class="card c-reg" aria-labelledby="regH">
    <div class="card-h"><h2 id="regH">${esc(areaLabel())} 운영 상황</h2><span class="sp"></span>${(KINDV()?F.kind:F.region)!=='전체'?'<button type="button" class="lnk" id="regAll">전체 보기</button>':''}</div>
-   <div class="rg-b rg-pie"><div class="reg-h"><h3>${KINDV()?'구분별 학급':'지역별 학급'}</h3><span class="sp"></span><span class="reg-m">${KINDV()?'운영 구분':'시·군'} · 학급 수</span></div><div class="dn pie"><div class="pie-c"><svg id="regPie" viewBox="-66 -66 132 132" role="img" aria-label="지역별 학급 비율"></svg></div><ul class="dn-l" id="regPieLeg"></ul></div></div>
-   <div class="rg-b"><div class="reg-h"><h3>${KINDV()?(F.kind==='전체'?'구분별 운영':`${esc(F.kind)} 프로그램`):'프로그램별 학급'}</h3><span class="sp"></span><span class="reg-m">${KINDV()&&F.kind==='전체'?'학급 · 차시 · 인원':'학급 · 인원'}</span><button type="button" class="isl-open" id="progMore" aria-haspopup="dialog">자세히 보기</button></div><div class="pb" id="progChart"></div></div>
+   <div class="rg-b rg-pie"><div class="reg-h"><h3>${KINDV()?'구분별 학급':F.rp==='ru'?'소외지역 구분':'지역별 학급'}</h3><span class="sp"></span>${KINDV()?'<span class="reg-m">운영 구분 · 학급 수</span>':`<div class="seg ru-tg" role="group" aria-label="원형 그래프 나누기"><button type="button" data-rp="rg" aria-pressed="${F.rp!=='ru'}">시·군</button><button type="button" data-rp="ru" aria-pressed="${F.rp==='ru'}">소외지역 구분</button></div>`}</div><div class="dn pie"><div class="pie-c"><svg id="regPie" viewBox="-66 -66 132 132" role="img" aria-label="지역별 학급 비율"></svg></div><ul class="dn-l" id="regPieLeg"></ul></div></div>
+   <div class="rg-b"><div class="reg-h"><h3>${KINDV()?(F.kind==='전체'?'구분별 운영':`${esc(F.kind)} 프로그램`):'프로그램별 학급'}</h3><span class="sp"></span><span class="reg-m">${KINDV()&&F.kind==='전체'?'학급 · 차시 · 인원':'학급 · 인원'}</span><button type="button" class="isl-open" id="progMore" aria-haspopup="dialog">자세히 보기</button></div><p class="ru-lg" id="progLg" hidden><span><i style="background:#C97B5B"></i>소외지역</span><span><i style="background:var(--data)"></i>일반 지역</span></p><div class="pb" id="progChart"></div></div>
   </section>
   <section class="card c-cal" aria-labelledby="calH"><div class="card-h"><h2 id="calH">수업 일정</h2><span class="sp"></span><button type="button" class="hm-tg" id="hmTg" aria-expanded="false" aria-controls="hmWrap"><span>펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="cal-go" id="calGo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>달력으로</button></div>
    <div class="hm-wrap" id="hmWrap" inert><div class="hm" id="hm"></div></div>
@@ -5322,6 +5362,8 @@ VIEWS.dash=(el)=>{
  requestAnimationFrame(()=>{ $$('.meter i',el).forEach(i=>i.style.width=i.style.getPropertyValue('--w')); $$('.ring .fg',el).forEach(c=>c.style.strokeDashoffset=c.style.getPropertyValue('--o')); });
  $$('.chip[data-r]',el).forEach(b=>b.onclick=()=>{ F.region=b.dataset.r; refresh(); });
  if(!KINDV()) drawMap(all); else $$('.kv-gw',el).forEach((w,i)=>bAnimGauge(w,140+i*70)); drawRing(); morphText($('#mapTitle'),areaLabel()); $('#mapSub').innerHTML=`<b class="num">${S.cls}</b>학급 · <b class="num">${S.orgs}</b>곳 · <b class="num">${n(S.ses)}</b>차시`; safeDraw('달력 열지도',()=>drawHeat(S)); safeDraw('그래프',()=>drawCharts(L,S)); safeDraw('다가오는 일정',drawDue); safeDraw('최근 등록',()=>drawRecent(L)); safeDraw('합계',()=>totDraw(el)); $$('.odo',el).forEach(o=>odometer(o,+o.dataset.v));
+ $$('[data-ru]',el).forEach(b=>b.onclick=()=>{ if(F.ru===b.dataset.ru) return; F.ru=b.dataset.ru; refresh(); });
+ $$('[data-rp]',el).forEach(b=>b.onclick=()=>{ if(F.rp===b.dataset.rp) return; F.rp=b.dataset.rp; $$('[data-rp]',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const h=b.closest('.reg-h').querySelector('h3'); if(h) h.textContent=F.rp==='ru'?'소외지역 구분':'지역별 학급'; drawRegPie(opsF()); });
  $('#regAll')&&($('#regAll').onclick=()=>{ if(KINDV()) F.kind='전체'; else F.region='전체'; refresh(); });
  $$('[data-kd]',el).forEach(b=>{ const go=()=>{ const k=b.dataset.kd; if(F.kind===k&&b.closest('.seg')) return; F.kind=F.kind===k&&!b.closest('.seg')?'전체':k; refresh(); }; b.onclick=go; if(b.tagName!=='BUTTON') b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
  $$('.map-pv [data-pv]',el).forEach(b=>b.onclick=()=>{ if(F.region===b.dataset.pv) return; F.region=b.dataset.pv; refresh(); });
@@ -5617,6 +5659,24 @@ function islClose(){
 document.addEventListener('keydown',e=>{ const w=$('#isl'); if(!w||w.hidden) return;
  if(e.key==='Escape'){ e.preventDefault(); islClose(); }
  if(e.key==='Tab'){ const f=[...w.querySelectorAll('button,[tabindex="0"]')]; if(!f.length) return; const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } } });
+/* 지역별 학급 원형 그래프: 시 · 군별, 또는 소외지역 구분(F.rp='ru')이면 소외지역 / 일반 지역 두 조각 */
+function drawRegPie(L){ try{
+ // 지역별 학급 (시·군, 많은 순 6곳, 나머지는 그 밖의)
+ { const KV=KINDV(), PC=['#0E7C86','#3FA7A6','#86CDB9','#F0B45E','#EC8873','#7FA4D8','#B3A3DA'], rgName=c=>{ const r=regionOf(c)||String(c||'').trim(); return r==='대전광역시'?'대전':r==='세종특별자치시'?'세종':r||'지역 미정'; }, rg={}, ru={}, RUV=!KV&&F.rp==='ru'; if(RUV){ L.forEach(o=>{ const k=o.rural?'소외지역':'일반 지역'; rg[k]=(rg[k]||0)+1; }); } else if(KV){ const LP=DB.ops.filter(o=>inF(o)); kindList().forEach(k=>{ const c=LP.filter(o=>kindOf(o)===k).length; if(c) rg[k]=c; }); } else L.forEach(o=>{ const k=rgName(o.city); rg[k]=(rg[k]||0)+1; if(o.rural) ru[k]=(ru[k]||0)+1; });
+  let ra=Object.entries(rg); if(RUV) ra.sort((a,b)=>a[0]==='소외지역'?-1:1); else if(!KV) ra.sort((a,b)=>b[1]-a[1]); const up0=KV&&F.kind!=='전체'?ra.findIndex(x=>x[0]===F.kind):-1; if(ra.length>7){ const rest=ra.slice(6); ru[`그 밖의 ${rest.length}곳`]=rest.reduce((s2,x)=>s2+(ru[x[0]]||0),0); ra=ra.slice(0,6).concat([[`그 밖의 ${rest.length}곳`,rest.reduce((s2,x)=>s2+x[1],0)]]); }
+  const PSC=(k,i)=>RUV?(k==='소외지역'?['#C97B5B','#fff']:['#7FA38E','#fff']):pieSoft(k,i,KV), anyRu=Object.keys(ru).length>0;
+  const rt=ra.reduce((s2,x)=>s2+x[1],0)||1, R=58; let a0=-Math.PI/2, g='', lab=[];
+  const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`;
+  ra.forEach(([k,c],i)=>{ const a1=a0+c/rt*Math.PI*2, mid=(a0+a1)/2, big=a1-a0>Math.PI?1:0, pc=Math.round(c/rt*100);
+   const d=ra.length===1?`M0,${-R}A${R},${R} 0 1 1 -0.01,${-R}Z`:`M0,0L${pt(R,a0)}A${R},${R} 0 ${big} 1 ${pt(R,a1)}Z`;
+   g+=`<g class="pie-s" data-i="${i}" style="--dx:${(Math.cos(mid)*6).toFixed(2)}px;--dy:${(Math.sin(mid)*6).toFixed(2)}px;--d:${i*80}ms"><path d="${d}" fill="${PSC(k,i)[0]}"/>${pc>=8?`<text x="${(Math.cos(mid)*R*.76).toFixed(1)}" y="${(Math.sin(mid)*R*.76+3).toFixed(1)}" class="pp" style="fill:${PSC(k,i)[1]}">${pc}%</text>`:''}</g>`; lab.push({i,k,c,pc,mid,right:Math.cos(mid)>=0,y:Math.sin(mid)*(R+14)}); a0=a1; });
+  $('#regPie').innerHTML=(g?g+`<circle r="${R*.52}" class="pie-hole"/><text y="-2" class="pie-ct">${n(rt)}</text><text y="10" class="pie-cu">전체 학급</text>`:`<circle r="${R}" fill="var(--card2)"/>`);   /* 가운데를 비운 도넛 · 가운데에 전체 학급 수 */
+  $('#regPieLeg').innerHTML=ra.map(([k,c],i)=>`<li data-i="${i}"><i style="background:${PSC(k,i)[0]}"></i><span>${esc(k)}${!RUV&&anyRu&&ru[k]?`<small class="ru-t">소외 ${ru[k]}</small>`:''}</span><b class="num">${c}</b><em class="num">${Math.round(c/rt*100)}%</em></li>`).join('')||'<li class="empty">운영이 없어요</li>';
+  const on=i=>{ $$('#regPie .pie-s').forEach(x=>x.classList.toggle('up',+x.dataset.i===i)); $$('#regPieLeg li').forEach(x=>x.classList.toggle('on',+x.dataset.i===i)); };
+  $$('#regPie .pie-s').forEach(x=>{ const i=+x.dataset.i; chartTip(x,`<b>${esc(ra[i][0])}</b><div><span>학급</span>${ra[i][1]}</div><div><span>비율</span>${Math.round(ra[i][1]/rt*100)}%</div>`); x.addEventListener('mouseenter',()=>on(i)); });
+  $$('#regPieLeg li[data-i]').forEach(x=>x.addEventListener('mouseenter',()=>on(+x.dataset.i)));
+  $('#regPie').addEventListener('mouseleave',()=>on(up0)); $('#regPieLeg').addEventListener('mouseleave',()=>on(up0)); on(up0); }
+ }catch(e){ console.error('[현황 요약] 지역별 학급 그리기 실패',e); } }
 /* 그래프 하나가 실패해도 나머지는 그리도록. 실패한 곳은 콘솔과 알림 한 번으로 알려 줌 */
 const SAFE_TOLD=new Set();
 function safeDraw(name,fn){ try{ fn(); }catch(e){ console.error('[현황 요약] '+name+' 그리기 실패',e); if(!SAFE_TOLD.has(name)){ SAFE_TOLD.add(name); toast(`현황 요약의 「${name}」을 그리지 못했어요. 나머지는 그대로 보여요`); } } }
@@ -5650,28 +5710,13 @@ function drawCharts(L,S){   /* 학년 · 분야 / 지역 / 프로그램 그래�
   p.addEventListener('mouseleave',()=>{ $('#donut').classList.remove('hv'); p.classList.remove('on'); $$('#donutLeg li').forEach(x=>x.classList.remove('on')); }); });
  }
  }catch(e){ console.error('[현황 요약] 학년 · 분야 그래프 그리기 실패',e); }
- try{
- // 지역별 학급 (시·군, 많은 순 6곳, 나머지는 그 밖의)
- { const KV=KINDV(), PC=['#0E7C86','#3FA7A6','#86CDB9','#F0B45E','#EC8873','#7FA4D8','#B3A3DA'], rgName=c=>{ const r=regionOf(c)||String(c||'').trim(); return r==='대전광역시'?'대전':r==='세종특별자치시'?'세종':r||'지역 미정'; }, rg={}; if(KV){ const LP=DB.ops.filter(o=>inF(o)); kindList().forEach(k=>{ const c=LP.filter(o=>kindOf(o)===k).length; if(c) rg[k]=c; }); } else L.forEach(o=>{ const k=rgName(o.city); rg[k]=(rg[k]||0)+1; });
-  let ra=Object.entries(rg); if(!KV) ra.sort((a,b)=>b[1]-a[1]); const up0=KV&&F.kind!=='전체'?ra.findIndex(x=>x[0]===F.kind):-1; if(ra.length>7){ const rest=ra.slice(6); ra=ra.slice(0,6).concat([[`그 밖의 ${rest.length}곳`,rest.reduce((s2,x)=>s2+x[1],0)]]); }
-  const rt=ra.reduce((s2,x)=>s2+x[1],0)||1, R=58; let a0=-Math.PI/2, g='', lab=[];
-  const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`;
-  ra.forEach(([k,c],i)=>{ const a1=a0+c/rt*Math.PI*2, mid=(a0+a1)/2, big=a1-a0>Math.PI?1:0, pc=Math.round(c/rt*100);
-   const d=ra.length===1?`M0,${-R}A${R},${R} 0 1 1 -0.01,${-R}Z`:`M0,0L${pt(R,a0)}A${R},${R} 0 ${big} 1 ${pt(R,a1)}Z`;
-   g+=`<g class="pie-s" data-i="${i}" style="--dx:${(Math.cos(mid)*6).toFixed(2)}px;--dy:${(Math.sin(mid)*6).toFixed(2)}px;--d:${i*80}ms"><path d="${d}" fill="${pieSoft(k,i,KV)[0]}"/>${pc>=8?`<text x="${(Math.cos(mid)*R*.76).toFixed(1)}" y="${(Math.sin(mid)*R*.76+3).toFixed(1)}" class="pp" style="fill:${pieSoft(k,i,KV)[1]}">${pc}%</text>`:''}</g>`; lab.push({i,k,c,pc,mid,right:Math.cos(mid)>=0,y:Math.sin(mid)*(R+14)}); a0=a1; });
-  $('#regPie').innerHTML=(g?g+`<circle r="${R*.52}" class="pie-hole"/><text y="-2" class="pie-ct">${n(rt)}</text><text y="10" class="pie-cu">전체 학급</text>`:`<circle r="${R}" fill="var(--card2)"/>`);   /* 가운데를 비운 도넛 · 가운데에 전체 학급 수 */
-  $('#regPieLeg').innerHTML=ra.map(([k,c],i)=>`<li data-i="${i}"><i style="background:${pieSoft(k,i,KV)[0]}"></i><span>${esc(k)}</span><b class="num">${c}</b><em class="num">${Math.round(c/rt*100)}%</em></li>`).join('')||'<li class="empty">운영이 없어요</li>';
-  const on=i=>{ $$('#regPie .pie-s').forEach(x=>x.classList.toggle('up',+x.dataset.i===i)); $$('#regPieLeg li').forEach(x=>x.classList.toggle('on',+x.dataset.i===i)); };
-  $$('#regPie .pie-s').forEach(x=>{ const i=+x.dataset.i; chartTip(x,`<b>${esc(ra[i][0])}</b><div><span>학급</span>${ra[i][1]}</div><div><span>비율</span>${Math.round(ra[i][1]/rt*100)}%</div>`); x.addEventListener('mouseenter',()=>on(i)); });
-  $$('#regPieLeg li[data-i]').forEach(x=>x.addEventListener('mouseenter',()=>on(+x.dataset.i)));
-  $('#regPie').addEventListener('mouseleave',()=>on(up0)); $('#regPieLeg').addEventListener('mouseleave',()=>on(up0)); on(up0); }
- }catch(e){ console.error('[현황 요약] 지역별 학급 그리기 실패',e); }
+ drawRegPie(L);
  try{
  // 프로그램별 학급 (많은 순 8개, 나머지는 기타)
- const pg={}; L.forEach(o=>{ const k=o.prog||'기타'; pg[k]=pg[k]||{c:0,n:0,f:o.field}; pg[k].c++; pg[k].n+=+o.n||0; });
+ const pg={}; L.forEach(o=>{ const k=o.prog||'기타'; pg[k]=pg[k]||{c:0,n:0,r:0,f:o.field}; pg[k].c++; pg[k].n+=+o.n||0; if(o.rural) pg[k].r++; }); const PRU=L.some(o=>o.rural)&&L.some(o=>!o.rural);   /* 소외지역 · 일반 지역이 섞여 있을 때만 막대를 나눔 */
  let arr=Object.entries(pg).sort((a,b)=>b[1].c-a[1].c||b[1].n-a[1].n);
  PROG_ALL={list:arr.slice(),region:fLabel(F.region),cls:L.length,n:L.reduce((s,o)=>s+(+o.n||0),0)};
- if(arr.length>8){ const rest=arr.slice(7); arr=arr.slice(0,7).concat([[`그 밖의 ${rest.length}개`,{c:rest.reduce((s,x)=>s+x[1].c,0),n:rest.reduce((s,x)=>s+x[1].n,0),f:''}]]); }
+ if(arr.length>8){ const rest=arr.slice(7); arr=arr.slice(0,7).concat([[`그 밖의 ${rest.length}개`,{c:rest.reduce((s,x)=>s+x[1].c,0),n:rest.reduce((s,x)=>s+x[1].n,0),r:rest.reduce((s,x)=>s+x[1].r,0),f:''}]]); }
  const pm=Math.max(1,...arr.map(x=>x[1].c));
  if(KINDV()&&F.kind==='전체'){ const A=DB.ops.filter(o=>inF(o)), K=kindList().map(k=>{ const l=A.filter(o=>kindOf(o)===k); return {k,c:l.length,ses:l.reduce((t,o)=>t+(+o.ses||0),0),n:l.reduce((t,o)=>t+(+o.n||0),0)}; }), km=Math.max(1,...K.map(x=>x.c));
   $('#progChart').innerHTML=`<div class="kq">${K.map((x,i)=>{ const [c,bg,ink]=kCol(x.k); return `<button type="button" class="kq-r" data-kd="${esc(x.k)}" style="--c:${c};--bg:${bg};--ink:${ink};--i:${i}" aria-label="${esc(x.k)} ${x.c}학급 ${x.ses}차시 ${x.n}명, 눌러서 프로그램 보기"><span class="kq-n"><i></i><b>${esc(x.k)}</b></span><span class="kq-b" aria-hidden="true"><i style="width:${x.c/km*100}%"></i></span><span class="kq-v num"><b>${n(x.c)}</b><small>학급</small></span><span class="kq-v num"><b>${n(x.ses)}</b><small>차시</small></span><span class="kq-v num"><b>${n(x.n)}</b><small>명</small></span><svg class="kq-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>`; }).join('')}</div>`;
@@ -5680,10 +5725,11 @@ function drawCharts(L,S){   /* 학년 · 분야 / 지역 / 프로그램 그래�
   const gm=Math.max(1,...g.flatMap(x=>x.ps.map(y=>y.c)));
   $('#progChart').innerHTML=g.map(x=>`<div class="pb-g"><div class="pb-gh"><b>${esc(x.k)}</b><em class="num">${x.c}학급 · ${x.ps.length}개</em></div>${x.ps.map((v,i)=>`<div class="pb-r"><span class="pb-n"><i style="background:${FIELD_LINE[v.f]||'#B9C5CC'}"></i><span class="pb-nt">${esc(v.t)}</span></span><span class="pb-t"><i style="--w:${v.c/gm*100}%;--d:${i*50}ms"></i></span><b class="num">${v.c}</b><em class="num">${n(v.n)}명</em></div>`).join('')}</div>`).join('')||'<p class="empty">운영이 없어요</p>';
   $('#progMore').addEventListener('click',e=>islOpen(e.currentTarget)); requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.c-reg').forEach(c=>c.classList.add('go')); })); return; }
- $('#progChart').innerHTML=arr.map(([p,v],i)=>`<div class="pb-r"><span class="pb-n"><i style="background:${FIELD_LINE[v.f]||'#B9C5CC'}"></i><span class="pb-nt">${esc(String(p).replace(/^\s*\[[^\]]*\]\s*/,''))}</span></span><span class="pb-t"><i class="${v.f?"":"etc"}" style="--w:${v.c/pm*100}%;--d:${i*50}ms"></i></span><b class="num">${v.c}</b><em class="num">${n(v.n)}명</em></div>`).join('')||'<p class="empty">운영이 없어요</p>';
+ $('#progChart').innerHTML=arr.map(([p,v],i)=>`<div class="pb-r"><span class="pb-n"><i style="background:${FIELD_LINE[v.f]||'#B9C5CC'}"></i><span class="pb-nt">${esc(String(p).replace(/^\s*\[[^\]]*\]\s*/,''))}</span></span><span class="pb-t"><i class="${v.f?"":"etc"}" style="--w:${v.c/pm*100}%;--d:${i*50}ms"></i>${PRU&&v.r?`<u style="--w:${v.r/pm*100}%;--d:${i*50+120}ms"></u>`:''}</span><b class="num">${v.c}</b><em class="num">${n(v.n)}명</em></div>`).join('')||'<p class="empty">운영이 없어요</p>';
+ $('#progLg')&&($('#progLg').hidden=!PRU);
  $('#progMore').addEventListener('click',e=>islOpen(e.currentTarget));
  $$('#progChart .pb-r').forEach((r,i)=>{ if(!arr[i][1].f){ r.classList.add('pb-etc'); r.tabIndex=0; r.setAttribute('role','button'); r.addEventListener('click',()=>islOpen($('#progMore'))); r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); islOpen($('#progMore')); } }); } });
- $$('#progChart .pb-r').forEach((r,i)=>chartTip(r,`<b>${esc(arr[i][0])}</b><div><span>학급</span>${arr[i][1].c}</div><div><span>인원</span>${n(arr[i][1].n)}명</div>${arr[i][1].f?`<div><span>분야</span>${esc(arr[i][1].f)}</div>`:''}`));
+ $$('#progChart .pb-r').forEach((r,i)=>chartTip(r,`<b>${esc(arr[i][0])}</b><div><span>학급</span>${arr[i][1].c}</div><div><span>인원</span>${n(arr[i][1].n)}명</div>${PRU?`<div><span>소외지역</span>${arr[i][1].r}학급</div>`:''}${arr[i][1].f?`<div><span>분야</span>${esc(arr[i][1].f)}</div>`:''}`));
  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.c-reg').forEach(c=>c.classList.add('go')); }));
  }catch(e){ console.error('[현황 요약] 프로그램별 학급 그리기 실패',e); }
 }
@@ -5903,6 +5949,7 @@ function mtPlan(L){ const used=new Set(), P=[];
   const wd=irMerge(o,x.dates), want={org:x.school,prog:x.prog,field:x.field,model:x.model,grade:x.grade,n:x.n,days:x.days.join(', '),t1:x.t1,t2:x.t2,start:x.s,end:x.e,dates:wd,ses:wd.length*pd};
   const ch=[]; if(o){ const lab={n:'학생 수',days:'요일',t1:'시작',t2:'종료',start:'시작일',end:'종료일',ses:'차시',grade:'학년'};
    Object.keys(lab).forEach(f=>{ const v=want[f]; if(v===''||v==null||v===0) return; const a=String(o[f]??''), b=String(v); if(a!==b) ch.push([lab[f],a||'—',b]); });
+   if(!!o.rural!==!!x.rural) ch.push(['소외지역',o.rural?'O':'X',x.rural?'O':'X']);
    if(want.dates.length&&JSON.stringify(o.dates||[])!==JSON.stringify(want.dates)&&!ch.some(c=>c[0]==='차시')) ch.push(['수업일',`${(o.dates||[]).length}일`,`${want.dates.length}일`]);
    const cur=asst?(o.asst||[]):(o.main||[]); if(I&&!cur.includes(I.id)) ch.push([asst?'보조강사':'주강사',cur.map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||'—',I.name]); else if(x.inst&&!I&&o.inst!==x.inst) ch.push(['강사',o.inst||'—',x.inst]); else if(!x.inst&&!I&&!mtKeepAsg(o)&&((o.main||[]).length||(o.asst||[]).length||o.inst)) ch.push(['강사',[...(o.main||[]),...(o.asst||[])].map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||o.inst||'—','비움']); }
   P.push({x,k,o,want,ch,I,asst,per,key:mtKey(x,k)}); } });
@@ -5918,6 +5965,7 @@ function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops), gone=mtGone(P); 
   if(!o){ o={no:++no,sent:!!x.sent,memo:'',applied:'',city:hubCity(x.addr),org:x.school,contact:x.teacher,tel:x.tel,mobile:x.mob,email:x.email,notes:x.req?[{cat:'기타',text:x.req,src:'매칭 시트'}]:[],field:x.field,prog:x.prog,grade:x.grade,n:x.n,ses:want.ses,days:want.days,start:x.s,end:x.e,t1:x.t1,t2:x.t2,per:p.per,dates:want.dates,main:[],asst:[],inst:'',cls:p.k}; DB.ops.push(o); add++; }
   else if(p.ch.length) upd++;
   Object.entries(want).forEach(([f,v])=>{ if(Array.isArray(v)?v.length:(v!==''&&v!=null&&v!==0)) o[f]=Array.isArray(v)?[...v]:v; });
+  o.rural=!!x.rural;   /* 매칭 시트 「소외지역」 칸(O) */
   if(x.t1&&x.t2) o.per=p.per; if(!o.tel&&x.tel) o.tel=x.tel; if(!o.mobile&&x.mob) o.mobile=x.mob; if(!o.email&&x.email) o.email=x.email; if(!o.contact&&x.teacher) o.contact=x.teacher;
   if(x.req&&!(o.notes||[]).some(t=>t.text===x.req)) (o.notes=o.notes||[]).push({cat:'기타',text:x.req,src:'매칭 시트'});
   if(p.I){ const k=p.asst?'asst':'main', k2=k==='main'?'asst':'main'; o[k]=mtKeepAsg(o)?[p.I.id,...(o[k]||[]).filter(id=>id!==p.I.id)]:[p.I.id]; o[k2]=(o[k2]||[]).filter(id=>id!==p.I.id); o.inst=''; o.itel=''; } else if(!mtKeepAsg(o)){ o.main=[]; o.asst=[]; o.inst=x.inst||''; o.itel=x.inst?x.itel||'':''; } else if(x.inst){ o.inst=x.inst; o.itel=x.itel||''; }   /* 강사 현황에 없는 강사는 운영시트 이름 · 번호를 함께 둠 */
@@ -10258,7 +10306,7 @@ function hubApplied(at){ const m=String(at||'').match(/20(\d{2})-(\d{2})-(\d{2})
 function hubToOps(h){ if(!h.s){ const p=hubPeriod(h.reqRaw||h.req); if(p){ h.s=p[0]; h.e=p[1]; } }
  const sl=(h.sched||[])[0]||['','09:00','10:20'], days=[...new Set((h.sched||[]).map(x=>x[0]))], mins=tmin2(sl[2])-tmin2(sl[1]), per=(mins+10)%60===0?'50분':'40분';
  const ds=h.s&&h.e?genDates(h.s,h.e,days):[]; let no=Math.max(0,...DB.ops.map(x=>+x.no||0)); const made=[];
- for(let i=0;i<Math.max(1,+h.ncls||1);i++){ const o={no:++no,sent:false,memo:'',applied:hubApplied(h.at),city:hubCity(h.addr),org:h.school,contact:'',tel:h.schoolTel||h.tel||'',mobile:h.mobile||'',email:h.email||'',notes:[...(()=>{ const t=String(h.reqRaw||'').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'').trim(); return t?[{cat:'기타',text:t,src:'학교'}]:[]; })(),...(h.place?[{cat:'수업 장소',text:h.place,src:'학교'}]:[])],field:h.field,prog:h.prog,grade:h.grade||hubGrade(h.reqRaw),n:+h.n||0,ses:+h.ses||ds.length,days:days.join(', '),start:h.s||'',end:h.e||'',t1:sl[1],t2:sl[2],per,dates:ds,main:[],asst:[],inst:'',hub:h.id,cls:i+1,fromHub:true};
+ for(let i=0;i<Math.max(1,+h.ncls||1);i++){ const o={no:++no,sent:false,memo:'',applied:hubApplied(h.at),city:hubCity(h.addr),org:h.school,rural:!!h.rural,contact:'',tel:h.schoolTel||h.tel||'',mobile:h.mobile||'',email:h.email||'',notes:[...(()=>{ const t=String(h.reqRaw||'').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'').trim(); return t?[{cat:'기타',text:t,src:'학교'}]:[]; })(),...(h.place?[{cat:'수업 장소',text:h.place,src:'학교'}]:[])],field:h.field,prog:h.prog,grade:h.grade||hubGrade(h.reqRaw),n:+h.n||0,ses:+h.ses||ds.length,days:days.join(', '),start:h.s||'',end:h.e||'',t1:sl[1],t2:sl[2],per,dates:ds,main:[],asst:[],inst:'',hub:h.id,cls:i+1,fromHub:true};
   DB.ops.push(o); made.push(o.no); }
  hubSyncOps(h); return made; }
 /* 같은 학교 · 같은 프로그램 · 같은 요일·시작 시각 학급이 이미 운영현황에 있으면 중복 (신청번호가 없던 기존 자료와도 겹침 확인) */

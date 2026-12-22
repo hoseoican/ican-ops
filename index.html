@@ -5321,7 +5321,7 @@ VIEWS.dash=(el)=>{
  $$('.kpi',el).forEach(k=>{ const key=k.dataset.k, to=+k.dataset.v, from=prevKpi[key]??0; countUp(k.querySelector('.v b'),from,to); if(prevKpi[key]!=null&&prevKpi[key]!==to) k.classList.add('bump'); prevKpi[key]=to; });
  requestAnimationFrame(()=>{ $$('.meter i',el).forEach(i=>i.style.width=i.style.getPropertyValue('--w')); $$('.ring .fg',el).forEach(c=>c.style.strokeDashoffset=c.style.getPropertyValue('--o')); });
  $$('.chip[data-r]',el).forEach(b=>b.onclick=()=>{ F.region=b.dataset.r; refresh(); });
- if(!KINDV()) drawMap(all); else $$('.kv-gw',el).forEach((w,i)=>bAnimGauge(w,140+i*70)); drawRing(); morphText($('#mapTitle'),areaLabel()); $('#mapSub').innerHTML=`<b class="num">${S.cls}</b>학급 · <b class="num">${S.orgs}</b>곳 · <b class="num">${n(S.ses)}</b>차시`; drawHeat(S); drawCharts(L,S); drawDue(); drawRecent(L); totDraw(el); $$('.odo',el).forEach(o=>odometer(o,+o.dataset.v));
+ if(!KINDV()) drawMap(all); else $$('.kv-gw',el).forEach((w,i)=>bAnimGauge(w,140+i*70)); drawRing(); morphText($('#mapTitle'),areaLabel()); $('#mapSub').innerHTML=`<b class="num">${S.cls}</b>학급 · <b class="num">${S.orgs}</b>곳 · <b class="num">${n(S.ses)}</b>차시`; safeDraw('달력 열지도',()=>drawHeat(S)); safeDraw('그래프',()=>drawCharts(L,S)); safeDraw('다가오는 일정',drawDue); safeDraw('최근 등록',()=>drawRecent(L)); safeDraw('합계',()=>totDraw(el)); $$('.odo',el).forEach(o=>odometer(o,+o.dataset.v));
  $('#regAll')&&($('#regAll').onclick=()=>{ if(KINDV()) F.kind='전체'; else F.region='전체'; refresh(); });
  $$('[data-kd]',el).forEach(b=>{ const go=()=>{ const k=b.dataset.kd; if(F.kind===k&&b.closest('.seg')) return; F.kind=F.kind===k&&!b.closest('.seg')?'전체':k; refresh(); }; b.onclick=go; if(b.tagName!=='BUTTON') b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
  $$('.map-pv [data-pv]',el).forEach(b=>b.onclick=()=>{ if(F.region===b.dataset.pv) return; F.region=b.dataset.pv; refresh(); });
@@ -5617,7 +5617,11 @@ function islClose(){
 document.addEventListener('keydown',e=>{ const w=$('#isl'); if(!w||w.hidden) return;
  if(e.key==='Escape'){ e.preventDefault(); islClose(); }
  if(e.key==='Tab'){ const f=[...w.querySelectorAll('button,[tabindex="0"]')]; if(!f.length) return; const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } } });
-function drawCharts(L,S){
+/* 그래프 하나가 실패해도 나머지는 그리도록. 실패한 곳은 콘솔과 알림 한 번으로 알려 줌 */
+const SAFE_TOLD=new Set();
+function safeDraw(name,fn){ try{ fn(); }catch(e){ console.error('[현황 요약] '+name+' 그리기 실패',e); if(!SAFE_TOLD.has(name)){ SAFE_TOLD.add(name); toast(`현황 요약의 「${name}」을 그리지 못했어요. 나머지는 그대로 보여요`); } } }
+function drawCharts(L,S){   /* 학년 · 분야 / 지역 / 프로그램 그래프는 서로 따로: 하나가 실패해도 나머지는 그림 */
+ try{
  if($('#gradeChart')){ // 학년별 참여 인원 (학급 인원을 대상 학년 수로 나눔) — 화면에서 뺌, 칸이 다시 생기면 그려짐
  const g=[0,0,0,0,0,0], gc=[0,0,0,0,0,0];
  L.forEach(o=>{ const gs=String(o.grade).split(/[^0-9]+/).map(Number).filter(x=>x>=1&&x<=6); if(!gs.length) return; gs.forEach(x=>{ g[x-1]+=(+o.n||0)/gs.length; gc[x-1]++; }); });
@@ -5645,6 +5649,8 @@ function drawCharts(L,S){
   p.addEventListener('mouseenter',()=>{ $('#donut').classList.add('hv'); p.classList.add('on'); $(`#donutLeg li[data-f="${CSS.escape(f)}"]`)?.classList.add('on'); });
   p.addEventListener('mouseleave',()=>{ $('#donut').classList.remove('hv'); p.classList.remove('on'); $$('#donutLeg li').forEach(x=>x.classList.remove('on')); }); });
  }
+ }catch(e){ console.error('[현황 요약] 학년 · 분야 그래프 그리기 실패',e); }
+ try{
  // 지역별 학급 (시·군, 많은 순 6곳, 나머지는 그 밖의)
  { const KV=KINDV(), PC=['#0E7C86','#3FA7A6','#86CDB9','#F0B45E','#EC8873','#7FA4D8','#B3A3DA'], rgName=c=>{ const r=regionOf(c)||String(c||'').trim(); return r==='대전광역시'?'대전':r==='세종특별자치시'?'세종':r||'지역 미정'; }, rg={}; if(KV){ const LP=DB.ops.filter(o=>inF(o)); kindList().forEach(k=>{ const c=LP.filter(o=>kindOf(o)===k).length; if(c) rg[k]=c; }); } else L.forEach(o=>{ const k=rgName(o.city); rg[k]=(rg[k]||0)+1; });
   let ra=Object.entries(rg); if(!KV) ra.sort((a,b)=>b[1]-a[1]); const up0=KV&&F.kind!=='전체'?ra.findIndex(x=>x[0]===F.kind):-1; if(ra.length>7){ const rest=ra.slice(6); ra=ra.slice(0,6).concat([[`그 밖의 ${rest.length}곳`,rest.reduce((s2,x)=>s2+x[1],0)]]); }
@@ -5659,6 +5665,8 @@ function drawCharts(L,S){
   $$('#regPie .pie-s').forEach(x=>{ const i=+x.dataset.i; chartTip(x,`<b>${esc(ra[i][0])}</b><div><span>학급</span>${ra[i][1]}</div><div><span>비율</span>${Math.round(ra[i][1]/rt*100)}%</div>`); x.addEventListener('mouseenter',()=>on(i)); });
   $$('#regPieLeg li[data-i]').forEach(x=>x.addEventListener('mouseenter',()=>on(+x.dataset.i)));
   $('#regPie').addEventListener('mouseleave',()=>on(up0)); $('#regPieLeg').addEventListener('mouseleave',()=>on(up0)); on(up0); }
+ }catch(e){ console.error('[현황 요약] 지역별 학급 그리기 실패',e); }
+ try{
  // 프로그램별 학급 (많은 순 8개, 나머지는 기타)
  const pg={}; L.forEach(o=>{ const k=o.prog||'기타'; pg[k]=pg[k]||{c:0,n:0,f:o.field}; pg[k].c++; pg[k].n+=+o.n||0; });
  let arr=Object.entries(pg).sort((a,b)=>b[1].c-a[1].c||b[1].n-a[1].n);
@@ -5677,6 +5685,7 @@ function drawCharts(L,S){
  $$('#progChart .pb-r').forEach((r,i)=>{ if(!arr[i][1].f){ r.classList.add('pb-etc'); r.tabIndex=0; r.setAttribute('role','button'); r.addEventListener('click',()=>islOpen($('#progMore'))); r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); islOpen($('#progMore')); } }); } });
  $$('#progChart .pb-r').forEach((r,i)=>chartTip(r,`<b>${esc(arr[i][0])}</b><div><span>학급</span>${arr[i][1].c}</div><div><span>인원</span>${n(arr[i][1].n)}명</div>${arr[i][1].f?`<div><span>분야</span>${esc(arr[i][1].f)}</div>`:''}`));
  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.c-reg').forEach(c=>c.classList.add('go')); }));
+ }catch(e){ console.error('[현황 요약] 프로그램별 학급 그리기 실패',e); }
 }
 function drawDue(){
  const list=DB.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5);

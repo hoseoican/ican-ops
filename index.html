@@ -4995,6 +4995,10 @@ body.nr .rv{display:none!important}
 .or-cl:hover{background:#F7D6CB}.or-cl:active{transform:scale(.96)}
 .or-cl:focus-visible{outline:2px solid #C2573A;outline-offset:2px}
 .or.clash .or-wd i{box-shadow:0 0 0 2px #fff,0 0 0 4px #C2573A}
+
+/* 강사 현황: 활동 지역 칸이 길어 표가 벌어지지 않게 */
+.is-t td.is-ag{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.is-t td.is-ag .is-more{font-size:12.5px;color:var(--mute);font-weight:700}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -10035,7 +10039,7 @@ function isCols(){ const ck=`${!!PII}|${BIZ.instPay}`; if(IS_CC&&IS_CK===ck) ret
  const prog=(k,l)=>({k,g:'cls',l,cls:'is-pt',td:x=>esc(x[k]||'—'),fv:x=>[x[k]||'미배정'],opts:()=>[...CATALOG.map(c=>c.name),'미배정']});
  return IS_CC=[
   {k:'fields',g:'base',l:'운영 가능 분야',td:x=>`<span class="is-fc">${(x.fields||[]).map(f=>`<i style="--fc:${isFC(f)}">${esc(f)}</i>`).join('')||'—'}</span>`,fv:x=>(x.fields||[]).length?x.fields:['미기재'],opts:()=>[...FIELD_ORDER,'미기재']},
-  {k:'area',g:'base',l:'활동 지역',td:x=>esc(x.area||'미정'),fv:isRgn},
+  {k:'area',g:'base',l:'활동 지역',cls:'is-ag',tt:x=>x.area||'',td:x=>{ const R=[...new Set(isRgs(x.area))]; return R.length?esc(R.slice(0,3).join(' · '))+(R.length>3?`<small class="is-more"> 외 ${R.length-3}</small>`:''):'미정'; },fv:isRgn},   /* 긴 주소형 지역(「충청북도 청주시, …」)은 줄여서 보여 주고 전체는 말풍선 */
   {k:'rural',g:'base',l:'소외지역 활동',td:x=>x.rural?'가능':'어려움',fv:x=>[x.rural?'가능':'어려움'],opts:()=>['가능','어려움']},
   {k:'degree',g:'base',l:'학위',td:x=>esc(x.degree||'—'),fv:x=>[x.degree||'미기재'],opts:()=>[...IS_DEG,'미기재']},
   {k:'major',g:'base',l:'전공',td:x=>esc(x.major||'—'),fv:x=>[x.major||'미기재']},

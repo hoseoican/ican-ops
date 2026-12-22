@@ -4953,6 +4953,19 @@ body.nr .rv{display:none!important}
 @media (max-width:760px){.dash.ru-on .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.ru-k{grid-column:1/-1}.ru-bar{justify-content:stretch}.ru-seg{width:100%}.ru-seg button{flex:1;padding:0 8px}}
 @media (prefers-reduced-motion:reduce){.pb-t u{transition:none}}
 .dash[data-rumode="소외지역"] .pb-t i:not(.etc){background:#C97B5B}
+
+/* 바탕 · 메뉴판 · 지도 바탕을 미색 · 세이지 톤으로 맞춤(현황 요약 · 운영 월별 현황과 같은 색) */
+:root{--canvas:#F4F1EB}
+.side{background:radial-gradient(120% 50% at 0% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(170deg,#6E9A80 0%,#4F7E66 55%,#3E6A54 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.3) inset,10px 10px 0 0 #DFE7DF,10px 10px 0 1px #CBD9CE,0 26px 40px rgba(62,106,84,.2)}
+.side .lg-brand i,.td-ic{color:#3E6A54}
+.nav a[aria-current=page],.td-go{color:#2F5E4C}
+.nav a[aria-current=page]{box-shadow:0 10px 22px rgba(40,70,55,.18)}
+.nav a[aria-current=page] svg{stroke:#4F7E66}
+.dash>.card.c-map{background:#FBFAF6;border-radius:24px;box-shadow:0 1px 2px rgba(60,50,30,.05),0 10px 24px rgba(60,50,30,.07)}
+.dash .map-stage{background:radial-gradient(90% 80% at 50% 40%,#FBF9F5 0%,#EEE9E0 100%)}
+#regPieLeg li span:has(.ru-t){white-space:normal;overflow:visible;line-height:1.25}
+#regPieLeg .ru-t{display:table;margin:3px 0 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>

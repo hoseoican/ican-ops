@@ -6048,7 +6048,7 @@ function genDates(start,end,days){ const out=[]; if(!start||!end||!days.length) 
 /* 수업 강사 배정: 강사 현황에서 '확정'된 강사만 고름 */
 const instById=id=>(DB.insts||[]).find(x=>x.id===id);
 const instOk=()=>(DB.insts||[]).filter(x=>x.status==='확정');
-const asgOf=x=>{ if(!x) return {n:0,main:0,asst:0,L:[]}; const L=(DB.ops||[]).filter(o=>(o.main||[]).includes(x.id)||(o.asst||[]).includes(x.id)||(!(o.main||[]).length&&o.inst&&o.inst===x.name)); const m=L.filter(o=>!(o.asst||[]).includes(x.id)).length; return {n:L.length,main:m,asst:L.length-m,L}; };
+const asgOf=x=>{ if(!x) return {n:0,main:0,asst:0,L:[]}; if(x.demo&&x.demoAsg&&!(DB.ops||[]).length) return {n:x.demoAsg[0]+x.demoAsg[1],main:x.demoAsg[0],asst:x.demoAsg[1],L:[]}; const L=(DB.ops||[]).filter(o=>(o.main||[]).includes(x.id)||(o.asst||[]).includes(x.id)||(!(o.main||[]).length&&o.inst&&o.inst===x.name)); const m=L.filter(o=>!(o.asst||[]).includes(x.id)).length; return {n:L.length,main:m,asst:L.length-m,L}; };
 const asgBadge=x=>{ const g=asgOf(x); return g.n?`<span class="asg-n" title="주강사 ${g.main}회 · 보조강사 ${g.asst}회"><b class="num">${g.n}</b>회</span>`:'<span class="asg-n z">처음</span>'; };
 const INST_NOT_NAME=/^(확정|미정|미배정|모집중|모집|협의|대기|없음|-+)$/;   /* 운영시트 강사명 칸에 이름 대신 적힌 상태 낱말 → 강사 없음으로 봄 */
 const opInstNames=o=>({main:(o.main||[]).map(instById).filter(Boolean),asst:(o.asst||[]).map(instById).filter(Boolean)});
@@ -8210,6 +8210,14 @@ if(!DB.insts&&!NOEX){ const P=(f,i)=>(CATALOG.filter(p=>p.field===f&&p.cap1)[i]|
 if(!NOEX&&!DB.asgDemo&&(DB.insts||[]).length&&(DB.ops||[]).length&&!(DB.ops||[]).some(o=>(o.main||[]).length)){ const I=DB.insts, O=DB.ops, plan=[[0,[0,7,15],[23]],[1,[3,11],[]],[3,[19],[27,31]]];
  plan.forEach(([ii,ms,as])=>{ const x=I[ii]; if(!x) return; ms.forEach(k=>{ const o=O[k]; if(o){ o.main=[...(o.main||[]),x.id]; } }); as.forEach(k=>{ const o=O[k]; if(o){ o.asst=[...(o.asst||[]),x.id]; } }); }); DB.asgDemo=1; }
 const IS={st:'전체',f:'전체',q:'',rg:'',cmp:[],cf:'',cp:'',cr:'',asg:'',fl:{}};
+/* 미리보기 전용 예시 강사(실제 운영 주소에서는 안 나옴 · 저장 안 함): 확정 강사가 하나도 없을 때만 화면을 채워 보여 줌. demoAsg = [주강사 횟수, 보조강사 횟수] */
+if(!LIVE&&!(DB.insts||[]).some(x=>x.status==='확정')){ const P=(f,i)=>(CATALOG.filter(p=>p.field===f)[i]||{}).name||'';
+ const E=[['김하늘','천안, 아산','창의과학',0,'컴퓨터교육','석사',true,6,[4,0]],['오지민','천안','창의과학',1,'정보통신공학','학사',false,2,[0,0]],['박서윤','공주, 논산','문화예술',0,'미술교육','학사',true,7,[3,1]],
+  ['이도윤','아산, 예산','체육',0,'체육학','학사',true,8,[2,0]],['최유나','대전, 세종','교과교육',1,'영어교육','석사',false,5,[0,2]],['정다은','홍성, 예산','기후환경',0,'환경교육','석사',true,4,[2,0]],
+  ['한소희','서산, 태안','학교적응정서',0,'상담심리','석사',true,6,[1,0]],['윤재현','당진','창의과학',2,'기계공학','학사',true,3,[0,0]],['강민서','천안, 세종','인문사회',0,'국어교육','학사',false,5,[2,1]],
+  ['서지우','보령, 서천','문화예술',1,'음악교육','학사',true,9,[3,0]],['임하린','아산','체육',1,'사회체육','전문학사',false,2,[0,0]],['조은비','공주, 부여','창의과학',3,'과학교육','석사',true,7,[1,1]],
+  ['배서진','홍성','교과교육',0,'수학교육','학사',true,4,[0,0]],['신예린','천안, 아산','학교적응정서',1,'아동학','학사',false,3,[1,0]],['문태오','논산, 계룡','기후환경',1,'산림자원학','학사',true,5,[0,0]],['장유진','서산, 당진','문화예술',2,'연극영화','학사',true,6,[2,0]]];
+ DB.insts=[...(DB.insts||[]),...E.map(([name,area,f1,pi,major,degree,rural,years,asg],i)=>({id:'demo-i'+i,demo:true,demoAsg:asg,name,area,status:'확정',fields:[f1],f1,p1:P(f1,pi),f2:'',p2:'',major,degree,rural,years,phone:`010-${String(2100+i*37).padStart(4,'0')}-${String(4100+i*53).padStart(4,'0')}`,email:'',career:`초등 방과후 ${f1} 수업 ${years}년`,note:'',docs:{}}))]; }
 /* 강사 현황은 면접까지 마쳐 확정된 「우리 강사」만 봄(신청 · 검토 · 보류는 운영 관리 강사 면접에서). 배정 받음 = 이 사업 학급에 주강사나 보조강사로 한 번이라도 들어감 */
 const isPool=()=>(DB.insts||[]).filter(x=>x.status==='확정');
 const isHasAsg=x=>asgOf(x).n>0;

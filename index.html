@@ -4776,6 +4776,20 @@ body.nr .rv{display:none!important}
 .ix-cb[aria-pressed=false]{background:#F0F2F1;color:#6F7A74;text-decoration:line-through}
 .ix-cb:active{transform:scale(.97)}.ix-cb:focus-visible{outline:2px solid #1D9E75;outline-offset:1px}
 .ix-hint{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--mute)}
+/* 운영현황 프로그램 카드: 학교 이름 · 아래로 펼침(디지털새싹처럼) */
+.spc-sch{position:relative;display:block;margin-top:8px;font-size:14.5px;font-weight:800;color:color-mix(in srgb,var(--fc) 55%,#15202B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spc-sch+.spc-pg{margin-top:2px}
+.spc[aria-expanded=true]{outline:2.5px solid var(--fc);outline-offset:2px}
+.spc[aria-expanded=true] .spc-more{background:color-mix(in srgb,var(--fc) 70%,#000);color:#fff}
+.spc[aria-expanded=false] .spc-more i{transform:rotate(90deg)}
+.spc[aria-expanded=false]:hover .spc-more i{transform:rotate(90deg) translateX(3px)}
+.spc[aria-expanded=true] .spc-more i,.spc[aria-expanded=true]:hover .spc-more i{transform:rotate(-90deg)}
+.pgx{grid-column:1/-1;position:relative;margin-top:4px;scroll-margin-top:16px}
+.pgx::before{content:"";position:absolute;top:-9px;left:calc(var(--ax) - 10px);border:10px solid transparent;border-top:0;border-bottom-color:var(--fc)}
+.pgx-c{border-radius:22px;border:2px solid var(--fc);background:#F7F9FA;overflow:hidden;box-shadow:0 10px 28px rgba(21,32,43,.08)}
+.pgx .pgm-b{overflow:visible;max-height:none}
+@media (prefers-reduced-motion:reduce){.spc .spc-more i{transition:none}}
+.pgm-days>.empty{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:10px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute);text-align:left}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -10235,9 +10249,9 @@ function schNamesHTML(L){ if(!L.length) return '<p class="empty" style="padding:
  return `<div class="sn"><nav class="sn-l" aria-label="학교 ${orgs.length}곳"><div class="sn-gh"><span>학교 <b class="num">${orgs.length}</b>곳 · 가나다 순 · 숫자는 학급</span><span class="sn-lg"><i class="sn-d"></i>모두 배정<i class="sn-d un"></i>미배정 있음</span></div><div class="sn-c2" style="--snr:${Math.ceil(orgs.length/2)||1}">${orgs.map(org=>{ const os=by[org], un=os.filter(o=>!isAsg(o)).length;
    return `<button type="button" class="sn-i" data-org="${esc(org)}" aria-current="${org===SN_SEL}" title="${esc(org)}${un?` · 미배정 ${un}학급`:''}"><i class="sn-d ${un?'un':''}"></i><span>${esc(org)}</span><small class="num">${os.length}</small></button>`; }).join('')}</div></nav>
   <section class="sn-p" id="snP" aria-live="polite">${SN_PANE}</section></div>`; }
-const SN_PANE='<div class="sch-p sn-sch" id="snSch"><header class="sch-h"></header><div class="sch-b"><p class="sch-tip">카드를 누르면 자세한 내용을 보고 강사를 배정할 수 있어요</p><div class="spc-grid"></div></div></div>';
+const SN_PANE='<div class="sch-p sn-sch" id="snSch"><header class="sch-h"></header><div class="sch-b"><p class="sch-tip">카드를 누르면 바로 아래에 자세한 내용과 강사 배정이 펼쳐져요</p><div class="spc-grid"></div></div></div>';
 function schNamesBind(box,L){ const P=$('#snP',box); if(!P) return;
- const wire=()=>{ if(matchMedia('(max-width:760px)').matches) return; SCH={org:SN_SEL,key:null,inline:true}; schPaint(true); };
+ const wire=()=>{ if(matchMedia('(max-width:760px)').matches) return; SCH={org:SN_SEL,key:SCH.org===SN_SEL?SCH.key:null,inline:true}; schPaint(true); };   /* 같은 학교를 다시 그리면 펼친 카드 유지 */
  const pick=(org,btn)=>{ SN_SEL=org; $$('.sn-i',box).forEach(x=>x.setAttribute('aria-current',String(x===btn)));
   if(matchMedia('(max-width:760px)').matches) return schSheet(org,null,btn);   /* 좁은 화면은 바로 학교 창 */
   wire(); P.firstElementChild&&P.firstElementChild.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'}); P.scrollTop=0; };
@@ -10289,7 +10303,7 @@ function pgmNotesHTML(g){ const o=g.ops[0], h=g.hub, NT=o.notes||[];
 function schClassesBind(d){ $$('[data-sent]',d).forEach(c=>c.onchange=()=>{ DB.ops.find(o=>o.no==c.dataset.sent).sent=c.checked; const t=c.closest('.pgm-sent')?.querySelector('.pgm-stx'); if(t) t.textContent=c.checked?'공문 보냄':'공문 안 보냄'; save(c.checked?'발송 완료 처리했어요':'발송 완료를 취소했어요'); drawNav(); }); }
 function pgmJump(fn){ $('#pgm')?.remove(); document.body.classList.remove('pgm-on'); const w=$('#schSh'); if(w&&!w.hidden){ w.hidden=true; document.body.classList.remove('mts-on'); } fn(); }
 function schSheet(org,key,from){ let w=$('#schSh');
- if(!w){ document.body.insertAdjacentHTML('beforeend',`<div id="schSh" class="mts" hidden><div class="mts-dim"></div><aside class="mts-p sch-p" role="dialog" aria-modal="true" aria-labelledby="schT"><header class="sch-h" id="schH"></header><div class="sch-b"><p class="sch-tip">카드를 누르면 자세한 내용을 보고 강사를 배정할 수 있어요</p><div class="spc-grid" id="schG"></div></div></aside></div>`); w=$('#schSh');
+ if(!w){ document.body.insertAdjacentHTML('beforeend',`<div id="schSh" class="mts" hidden><div class="mts-dim"></div><aside class="mts-p sch-p" role="dialog" aria-modal="true" aria-labelledby="schT"><header class="sch-h" id="schH"></header><div class="sch-b"><p class="sch-tip">카드를 누르면 바로 아래에 자세한 내용과 강사 배정이 펼쳐져요</p><div class="spc-grid" id="schG"></div></div></aside></div>`); w=$('#schSh');
   $('.mts-dim',w).onclick=schClose; document.addEventListener('keydown',e=>{ const ww=$('#schSh'); if(e.key==='Escape'&&ww&&!ww.hidden&&!$('#opcW')&&!$('#pgm')&&!$('.is-cv')&&!$('#dlg')?.open){ e.stopPropagation(); e.preventDefault(); schClose(); } },true); }
  SCH={org,key:null,from,inline:false}; w.hidden=false; document.body.classList.add('mts-on'); schPaint(true);
  const p=$('.mts-p',w); p.animate([{transform:'translateX(104%)'},{transform:'none'}],{...springEase(250,26),fill:'backwards'}); $('.mts-dim',w).animate([{opacity:0},{opacity:1}],{duration:220});
@@ -10312,25 +10326,31 @@ function schPaint(first){ const inl=SCH.inline&&$('#snSch'), w=inl||$('#schSh');
   const s0=o.start||(h&&h.s), e0=o.end||(h&&h.e);
   return `<button type="button" class="spc ${st.cls}" data-k="${esc(g.key)}" style="--fc:${FIELD_LINE[o.field]||'#8A99A3'}">
    <span class="spc-face"><span class="spc-blob" aria-hidden="true"></span><span class="spc-top"><span class="spc-f">${esc(o.field||'기타')}</span><span class="spc-st ${st.cls}">${st.txt}</span></span>
-    <b class="spc-pg">${esc(o.prog)}</b>
+    <span class="spc-sch">${esc(SCH.org)}</span><b class="spc-pg">${esc(o.prog)}</b>
     <span class="spc-wk">${WK6.map(d=>`<i class="${days.has(d)?'on':''}">${d}</i>`).join('')}</span></span>
    <span class="spc-body"><span class="spc-tm num">${esc(tm[0]||'시간 협의')}${tm.length>1?`<small>외 ${tm.length-1}개</small>`:''}</span>
     <span class="spc-pd num">${s0?`${md(s0)} – ${md(e0)}`:'<em>기간 협의</em>'}</span>
     <span class="spc-k"><span><b class="num">${g.ops.length}</b>학급</span><span>학급당 <b class="num">${o.n}</b>명</span><span><b class="num">${o.ses}</b>차시</span></span>
     <span class="spc-ins ${asg===g.ops.length?'ok':''}"><em>강사</em>${names.length?names.map(n=>`<b>${esc(n)}</b>`).join(''):'<span class="un">미배정</span>'}<small class="num">${asg}/${g.ops.length}반</small></span>
     ${A.length?`<span class="spc-ap"><em>지원</em><span class="spc-av">${A.slice(0,5).map(a=>`<i class="${a.seen?'':'nw'}" title="${esc(a.name)}">${esc(a.name.slice(0,1))}</i>`).join('')}</span><small>${esc(A.slice(0,2).map(a=>a.name).join(', '))}${A.length>2?` 외 ${A.length-2}명`:''}</small></span>`:''}</span>
-   <span class="spc-more">자세히 보기 · 강사 배정<i aria-hidden="true">›</i></span></button>`; }).join('');
- $$('.spc',GE).forEach(c=>c.onclick=()=>pgmOpen(c.dataset.k,c));
- if($('#pgm')) pgmFill(); }
-/* 프로그램 카드 → 크게 펼쳐 보기 (자세한 내용 + 강사 배정) */
-function pgmOpen(key,from){ $('#pgm')?.remove(); SCH.key=key; const {G}=schGroups(SCH.org), g=G.find(x=>x.key===key); if(!g) return; const o=g.ops[0];
- document.body.insertAdjacentHTML('beforeend',`<div id="pgm" class="pgm" role="dialog" aria-modal="true" aria-labelledby="pgmT"><div class="pgm-bg"></div><section class="pgm-c" style="--fc:${FIELD_LINE[o.field]||'#8A99A3'}" tabindex="-1"><header class="pgm-face" id="pgmH"></header><div class="pgm-b mt-d" id="pgmD"></div><footer class="pgm-ft"><button type="button" class="btn" id="pgmCal">${ic('cal')}달력에서 보기</button><span class="sp"></span><button type="button" class="btn p" id="pgmEdit">${ic('edit')}신청 수정</button></footer></section></div>`);
- document.body.classList.add('pgm-on'); const w=$('#pgm'), c=$('.pgm-c',w); pgmFill(true);
- const r0=from&&from.getBoundingClientRect(), r1=c.getBoundingClientRect(); c.style.transformOrigin='0 0';
- if(r0) c.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width},${r0.height/r1.height})`,opacity:.5},{transform:'none',opacity:1}],{...springEase(250,25)});
- $('.pgm-bg',w).animate([{opacity:0},{opacity:1}],{duration:220}); w._from=from; setTimeout(()=>c.focus(),40);
- $('.pgm-bg',w).onclick=pgmClose;
- const key2=e=>{ if(!$('#pgm')){ document.removeEventListener('keydown',key2,true); return; } if(e.key==='Escape'&&!$('#opcW')&&!$('.is-cv')&&!$('#dlg')?.open){ e.stopPropagation(); e.preventDefault(); pgmClose(); }   /* 위에 뜬 강사 카드 · 입력 창이 먼저 닫힘 */ }; document.addEventListener('keydown',key2,true); }
+   <span class="spc-more"><span>자세히 보기 · 강사 배정</span><i aria-hidden="true">›</i></span></button>`; }).join('');
+ $$('.spc',GE).forEach(c=>{ c.setAttribute('aria-expanded','false'); c.onclick=()=>pgmOpen(c.dataset.k,c); });
+ if(SCH.key){ const c=$(`.spc[data-k="${CSS.escape(SCH.key)}"]`,GE); if(c) pgmOpen(SCH.key,c,true); else SCH.key=null; } }
+/* 프로그램 카드 → 카드 줄 바로 아래에 펼쳐 보기 (자세한 내용 + 강사 배정). 같은 카드를 다시 누르면 접힘. keep = 다시 그릴 때 움직임 없이 그대로 */
+function pgmOpen(key,from,keep){ const grid=from&&from.closest('.spc-grid'); if(!grid) return;
+ const old=$('#pgm'), same=!keep&&old&&SCH.key===key; if(old) old.remove();
+ $$('.spc[aria-expanded="true"]').forEach(c=>{ c.setAttribute('aria-expanded','false'); const t=c.querySelector('.spc-more>span'); if(t) t.textContent='자세히 보기 · 강사 배정'; });
+ if(same){ SCH.key=null; from.focus({preventScroll:true}); return; }
+ SCH.key=key; const {G}=schGroups(SCH.org), g=G.find(x=>x.key===key); if(!g){ SCH.key=null; return; } const o=g.ops[0];
+ const row=$$('.spc',grid).filter(c=>c.offsetTop===from.offsetTop), last=row[row.length-1]||from, gr=grid.getBoundingClientRect(), fr=from.getBoundingClientRect();
+ last.insertAdjacentHTML('afterend',`<section id="pgm" class="pgx" aria-labelledby="pgmT" style="--fc:${FIELD_LINE[o.field]||'#8A99A3'};--ax:${Math.round(fr.left-gr.left+fr.width/2)}px"><div class="pgx-c"><header class="pgm-face" id="pgmH"></header><div class="pgm-b mt-d" id="pgmD"></div><footer class="pgm-ft"><button type="button" class="btn" id="pgmCal">${ic('cal')}달력에서 보기</button><span class="sp"></span><button type="button" class="btn p" id="pgmEdit">${ic('edit')}신청 수정</button></footer></div></section>`);
+ from.setAttribute('aria-expanded','true'); { const t=from.querySelector('.spc-more>span'); if(t) t.textContent='접기'; }
+ const w=$('#pgm'); w._from=from; pgmFill(true);
+ w.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#opcW')&&!$('.is-cv')&&!$('#dlg')?.open){ e.stopPropagation(); pgmClose(); } });
+ if(keep) return;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!calm) w.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
+ requestAnimationFrame(()=>{ const r=w.getBoundingClientRect(); if(r.top>innerHeight-140||r.top<0) w.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'}); }); }
 function pgmFill(first){ const w=$('#pgm'); if(!w) return; const {G}=schGroups(SCH.org), g=G.find(x=>x.key===SCH.key); if(!g){ pgmClose(); return; } const o=g.ops[0], h=g.hub, d=$('#pgmD',w), y=d.scrollTop;
  $('#pgmH',w).innerHTML=pgmFaceHTML(g); $('#pgmX',w).onclick=pgmClose;
  const again=()=>{ refresh(); }, blocks=pgmInfoHTML(g)+pgmClassesHTML(g.ops)+pgmInstHTML(g.ops)+pgmNotesHTML(g), bind=x=>{ schClassesBind(x); $('#pgmNote',x).onclick=()=>opDialog(o); };
@@ -10338,9 +10358,8 @@ function pgmFill(first){ const w=$('#pgm'); if(!w) return; const {G}=schGroups(S
  else { d.innerHTML=blocks+pkHTML(); bind(d); pkBind(d,pkOpsCtx(g.ops,again)); }
  $('#pgmCal',w).onclick=()=>pgmJump(()=>goCal(o)); $('#pgmEdit',w).onclick=()=>opDialog(o);
  if(!first) d.scrollTop=y; }
-function pgmClose(){ const w=$('#pgm'); if(!w) return; const c=$('.pgm-c',w), f=w._from&&document.contains(w._from)?w._from:$(`.spc[data-k="${CSS.escape(SCH.key||'')}"]`), r2=f&&f.getBoundingClientRect(), r3=c.getBoundingClientRect();
- const an=c.animate(r2?[{transform:'none',opacity:1},{transform:`translate(${r2.left-r3.left}px,${r2.top-r3.top}px) scale(${r2.width/r3.width},${r2.height/r3.height})`,opacity:0}]:[{opacity:1},{opacity:0}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
- $('.pgm-bg',w).animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}); w.id='pgmOut'; an.onfinish=()=>{ w.remove(); document.body.classList.remove('pgm-on'); f&&f.focus(); }; }
+function pgmClose(){ const w=$('#pgm'); if(!w) return; const f=w._from&&document.contains(w._from)?w._from:$(`.spc[data-k="${CSS.escape(SCH.key||'')}"]`); w.remove(); SCH.key=null;
+ if(f){ f.setAttribute('aria-expanded','false'); const t=f.querySelector('.spc-more>span'); if(t) t.textContent='자세히 보기 · 강사 배정'; f.focus({preventScroll:true}); } }
 function schClose(){ const w=$('#schSh'); if(!w||w.hidden) return; $('#pgm')?.remove(); document.body.classList.remove('pgm-on'); const p=$('.mts-p',w); const an=p.animate([{transform:'none'},{transform:'translateX(104%)'}],{duration:240,easing:'cubic-bezier(.4,0,.6,1)'}); $('.mts-dim',w).animate([{opacity:1},{opacity:0}],{duration:240});
  an.onfinish=()=>{ w.hidden=true; document.body.classList.remove('mts-on'); const f=SCH.from; if(f&&document.contains(f)) f.focus(); else { const c=$(`.scd[data-sch="${CSS.escape(SCH.org)}"]`); c&&c.focus(); } }; }
 VIEWS.match=(el)=>{

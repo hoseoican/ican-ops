@@ -4841,6 +4841,76 @@ body.nr .rv{display:none!important}
 .rc-ex{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:1px dashed #DCD6CB;background:#FCFBF8;font-size:14px;color:#4A4A44}
 .rc-ex b{color:#A4470F;margin-right:4px}
 @media (max-width:760px){.rc-sum{grid-template-columns:1fr}.rc-kp div{flex:1}}
+/* 운영 월별 현황 타일형(레퍼런스: 부드러운 카드 · 반원 게이지 · 세로 캡슐) */
+.mh{display:grid;gap:16px;margin:0 0 16px}
+.mh-r1{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.mh-r2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.mh-r3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+.mh-t{position:relative;min-width:0;padding:20px 22px;border-radius:24px;background:#FCFBF8;box-shadow:0 1px 2px rgba(40,40,30,.05),0 8px 22px rgba(40,40,30,.06)}
+.mh-t h3{margin:0;font-size:17px;font-weight:800;color:#24312C}
+.mh-mu{margin:3px 0 0;font-size:14px;font-weight:700;color:#66706B}
+.mh-hero{background:linear-gradient(150deg,#5E8E74,#3E6A54);color:#fff}
+.mh-hero h3{color:#fff}.mh-hero .mh-mu{color:#DCEBE2}
+.mh-gw{position:relative;width:min(100%,280px);margin:10px auto 0}
+.mh-g{display:block;width:100%;height:auto;overflow:visible}
+.mh-gt,.mh-gv{fill:none;stroke-width:22;stroke-linecap:round}
+.mh-gt{stroke:#ECE7DE}.mh-gt.h{stroke:rgba(255,255,255,.2)}
+.mh-gv{stroke:#1D9E75;stroke-dasharray:var(--v) 100;transition:stroke-dasharray .9s cubic-bezier(.65,0,.35,1)}
+.mh-gv.h{stroke:#fff}
+.mh-gn{position:absolute;left:0;right:0;bottom:2px;display:grid;justify-items:center;text-align:center}
+.mh-gn b{font-size:46px;font-weight:800;line-height:1;color:#24312C}.mh-gn b small{font-size:20px;margin-left:1px}
+.mh-gn span{margin-top:4px;font-size:15px;font-weight:700;color:#66706B}
+.mh-hero .mh-gn b{color:#fff}.mh-hero .mh-gn span{color:#E4F0E9}
+.mh-hs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.mh-hs div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12)}
+.mh-hs dt{font-size:13.5px;font-weight:700;color:#DCEBE2}.mh-hs dd{margin:2px 0 0;font-size:21px;font-weight:800}
+.mh-ac{display:flex;justify-content:center;margin-top:14px}
+.mh-ni{height:38px;padding:0 16px;border:0;border-radius:12px;background:#F6E3DA;color:#8E3F22;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;transition:background .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+.mh-ni:hover{background:#F0D5C8}.mh-ni:active{transform:scale(.97)}.mh-ni:focus-visible{outline:2px solid #C97B5B;outline-offset:2px}
+.mh-ni[aria-pressed=true]{background:#24312C;color:#fff}
+.mh-ok{font-size:14.5px;font-weight:800;color:#0F6E56}
+.mh-sz{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.mh-sz li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:#F1EEE7}
+.mh-sz i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-style:normal;font-weight:900;font-size:15px;color:#fff}
+.mh-sz b{font-size:27px;font-weight:800}.mh-sz small{margin-left:4px;font-size:14px;font-weight:700;color:#66706B}
+.mh-sz em{font-style:normal;font-size:14px;font-weight:700;color:#66706B;white-space:nowrap}
+.mh-tubes{position:relative;display:flex;justify-content:space-around;align-items:flex-end;gap:8px;min-height:300px;margin-top:14px;overflow-x:auto;padding:6px 4px 2px}
+.mh-sel{position:absolute;left:0;bottom:2px;border-radius:22px;box-shadow:inset 0 0 0 2.5px #24312C;background:rgba(29,158,117,.06);pointer-events:none;transition:opacity .2s ease}
+.mh-tb{position:relative;display:grid;justify-items:center;align-content:end;gap:7px;min-width:72px;padding:8px 6px 10px;border:0;border-radius:22px;background:none;font:inherit;color:#24312C;cursor:pointer}
+.mh-tb:hover .mh-tube{box-shadow:inset 0 2px 4px rgba(0,0,0,.06),0 0 0 3px rgba(29,158,117,.18)}
+.mh-tb:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
+.mh-tb b{font-size:15.5px;font-weight:800}.mh-tb small{font-size:13px;font-weight:700;color:#66706B}
+.mh-tv{font-size:15px;font-weight:800;color:#0F6E56}
+.mh-tube{position:relative;display:block;width:56px;height:calc(var(--h)*200px);border-radius:30px;background:#ECE7DE;box-shadow:inset 0 2px 4px rgba(0,0,0,.05);overflow:hidden;transform-origin:50% 100%;transition:height .6s cubic-bezier(.23,1,.32,1),box-shadow .15s ease}
+.mh-tube i{position:absolute;left:6px;right:6px;bottom:6px;height:max(0px,calc(var(--f)*(100% - 12px)));border-radius:24px;background:linear-gradient(#3FB28C,#1D9E75);transform-origin:50% 100%;transition:height .7s cubic-bezier(.23,1,.32,1)}
+.mh-ring{position:relative;width:min(100%,210px);margin:12px auto 0}
+.mh-ring svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}
+.mh-rt,.mh-rv{fill:none;stroke-width:13}
+.mh-rt{stroke:#ECE7DE}.mh-rv{stroke:#1D9E75;stroke-linecap:round;stroke-dasharray:var(--v) 100;transition:stroke-dasharray .9s cubic-bezier(.65,0,.35,1)}
+.mh-rn{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
+.mh-rn b{font-size:44px;font-weight:800;line-height:1}.mh-rn span{margin-top:4px;font-size:14.5px;font-weight:700;color:#66706B}
+.mh-c{text-align:center;margin-top:10px}
+.mh-fd{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px}
+.mh-fd li{display:grid;justify-items:center;align-content:start;gap:6px}
+.mh-fd i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--c);transform:scale(var(--s));transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.mh-fd i b{font-size:21px;font-weight:800;color:#fff;font-style:normal}
+.mh-fd span{font-size:13.5px;font-weight:700;color:#4A5550;text-align:center;word-break:keep-all}
+.mh-rg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.mh-rg li{display:grid;grid-template-columns:60px minmax(0,1fr) 30px;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.mh-rg li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-rg s{display:block;height:14px;border-radius:9px;background:#ECE7DE;overflow:hidden}
+.mh-rg s i{display:block;height:100%;width:calc(var(--w)*100%);border-radius:9px;background:#7FA38E;transform-origin:0 50%;transition:width .6s cubic-bezier(.23,1,.32,1)}
+.mh-rg b{text-align:right}
+.mh-wk{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:170px;margin-top:14px}
+.mh-wk>div{display:grid;justify-items:center;gap:6px}
+.mh-wk b{font-size:15px;font-weight:800}.mh-wk small{font-size:13.5px;font-weight:700;color:#66706B}
+.mh-tube.s{width:36px;height:110px}
+.mh-tube.s i{left:4px;right:4px;bottom:4px;height:max(0px,calc(var(--f)*(100% - 8px)));background:linear-gradient(#D9A086,#C97B5B)}
+.mh-wk .mx b{color:#A4532E}
+.mh-none{color:#66706B;font-size:14px}
+@media (max-width:1180px){.mh-r1{grid-template-columns:1fr 1fr}.mh-hero{grid-column:1/-1}.mh-r3{grid-template-columns:1fr 1fr}.mh-r3>:first-child{grid-column:1/-1}}
+@media (max-width:760px){.mh-r1,.mh-r2,.mh-r3{grid-template-columns:minmax(0,1fr)}.mh-r1>*,.mh-r3>*{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.mh-gv,.mh-rv,.mh-tube,.mh-tube i,.mh-fd i,.mh-rg s i{transition:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -9231,65 +9301,80 @@ const hsNice=v=>{ if(v<=0) return 4; const p=Math.pow(10,Math.floor(Math.log10(v
 const hsTip=html=>{ HS.tips.push(html); return HS.tips.length-1; };
 const hsBarP=(x,y,w,h,r)=>{ if(h<=0) return ''; r=Math.min(r,w/2,h); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; };
 
-/* 월별 차시: 계획(연한 막대) 위에 실시(진한 막대). 진행 중인 달은 남은 차시를 점선으로 */
-function hsBars(C,sel,W){
- const H=230, L=34, Rr=8, T=26, B=34, cw=W-L-Rr, ch=H-T-B, ms=C.ms, cnt=ms.length||1, step=cw/cnt, bw=Math.min(54,step*.56);
- const max=hsNice(Math.max(...ms.map(m=>C.M[m].ses),1)), y=v=>T+ch-(v/max)*ch;
- const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-Rr}" y1="${y(max*f)}" y2="${y(max*f)}" class="hs-gl"/><text x="${L-8}" y="${y(max*f)+4}" class="hs-ax" text-anchor="end">${n(max*f)}</text>`).join('');
- const si=Math.max(0,ms.indexOf(sel));
- const cols=ms.map((m,i)=>{ const x=C.M[m], cx=L+step*i+step/2, x0=cx-bw/2, on=m===sel, cur=x.done>0&&x.done<x.ses, fut=!x.done;
-  const t=hsTip(`<b>${m.slice(0,4)}년 ${hsML(m)}</b><span><i style="background:#0091A8"></i>실시 <b class="num">${n(x.done)}</b>차시</span><span><i style="background:#BFE3E9"></i>계획 <b class="num">${n(x.ses)}</b>차시</span><span>학급 <b class="num">${x.cls}</b> · 학생 <b class="num">${n(x.stu)}</b>명</span>`);
-  return `<g class="hs-col ${on?'on':''}" data-m="${m}" data-ti="${t}"><rect class="hs-hit" x="${L+step*i}" y="${T-18}" width="${step}" height="${ch+18+B}"/>
-   <g class="hs-grow"><path class="hs-plan ${cur||fut?'dash':''}" d="${hsBarP(x0,y(x.ses),bw,y(0)-y(x.ses),5)}"/>${x.done?`<path class="hs-done" d="${hsBarP(x0,y(x.done),bw,y(0)-y(x.done),5)}"/>`:''}</g>
-   <text class="hs-vl num" x="${cx}" y="${y(x.ses)-8}" text-anchor="middle">${n(x.ses)}</text>
-   <text class="hs-xl" x="${cx}" y="${H-B+20}" text-anchor="middle">${hsML(m)}</text>${i===0||m.slice(5)==='01'?`<text class="hs-yr num" x="${cx}" y="${H-B+33}" text-anchor="middle">${m.slice(0,4)}</text>`:''}</g>`; }).join('');
- return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="월별 계획·실시 차시"><rect class="hs-pill" x="${L+step*si+3}" y="${T-22}" width="${step-6}" height="${ch+22+B-2}" rx="12"/>${grid}<line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/>${cols}</svg>`;
-}
-/* 누적 차시: 계획 누적(점선) · 실시 누적(실선) · 전체 계획선 */
-function hsCum(C,sel,W){
- const H=230, L=40, Rr=14, T=26, B=34, cw=W-L-Rr, ch=H-T-B, ms=C.ms, n_=ms.length||1, step=cw/n_;
- const max=hsNice(C.total||1), x=i=>L+step*i+step/2, y=v=>T+ch-(v/max)*ch;
- const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-Rr}" y1="${y(max*f)}" y2="${y(max*f)}" class="hs-gl"/><text x="${L-8}" y="${y(max*f)+4}" class="hs-ax" text-anchor="end">${n(max*f)}</text>`).join('');
- const P=ms.map((m,i)=>[x(i),y(C.M[m].cumP)]), dn=ms.map((m,i)=>({i,m,v:C.M[m].cumD,live:C.M[m].done>0})).filter(p=>p.live), D=dn.map(p=>[x(p.i),y(p.v)]);
- const line=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
- const area=D.length?line(D)+`L${D[D.length-1][0]},${y(0)}L${D[0][0]},${y(0)}Z`:'';
- const last=dn[dn.length-1], pct=C.total?Math.round(C.done/C.total*100):0;
- const pts=ms.map((m,i)=>{ const X=C.M[m], t=hsTip(`<b>${hsML(m)}까지 누적</b><span><i style="background:#0091A8"></i>실시 <b class="num">${n(X.cumD)}</b>차시</span><span><i style="background:#9CCFD9"></i>계획 <b class="num">${n(X.cumP)}</b>차시</span>`);
-  return `<g class="hs-pt ${m===sel?'on':''}" data-m="${m}" data-ti="${t}"><rect class="hs-hit" x="${L+step*i}" y="${T-18}" width="${step}" height="${ch+18+B}"/><circle class="hs-pp" cx="${x(i)}" cy="${y(X.cumP)}" r="3.5"/>${X.done?`<circle class="hs-dp" cx="${x(i)}" cy="${y(X.cumD)}" r="${m===sel?6:4.5}"/>`:''}<text class="hs-xl" x="${x(i)}" y="${H-B+20}" text-anchor="middle">${hsML(m)}</text></g>`; }).join('');
- return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="누적 차시"><defs><linearGradient id="hsAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0091A8" stop-opacity=".22"/><stop offset="1" stop-color="#0091A8" stop-opacity="0"/></linearGradient></defs>${grid}
-  <line class="hs-goal" x1="${L}" x2="${W-Rr}" y1="${y(C.total)}" y2="${y(C.total)}"/><text class="hs-gt" x="${L+6}" y="${y(C.total)-7}" text-anchor="start">계획 <tspan class="num">${n(C.total)}</tspan></text>
-  <line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/>
-  <path class="hs-plp hs-fade" d="${line(P)}"/>${area?`<path class="hs-fade" d="${area}" fill="url(#hsAr)"/>`:''}${D.length?`<path class="hs-dl hs-ln" pathLength="1" d="${line(D)}"/>`:''}${pts}
-  ${last?`<g class="hs-call"><text x="${x(last.i)-10}" y="${y(last.v)+(y(last.v)-y(C.total)<34?26:-14)}" text-anchor="end"><tspan class="num">${n(C.done)}</tspan> <tspan class="hs-cs">· ${pct}%</tspan></text></g>`:''}</svg>`;
-}
-/* 작은 선 그래프 (학급 수 · 참여 학생) */
-function hsSmall(C,sel,W,key,color,unit){
- const H=150, L=12, Rr=12, T=28, B=26, cw=W-L-Rr, ch=H-T-B, ms=C.ms, step=cw/(ms.length||1);
- const vals=ms.map(m=>C.M[m][key]), max=Math.max(...vals,1)*1.15, x=i=>L+step*i+step/2, y=v=>T+ch-(v/max)*ch;
- const d=vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(''), ar=vals.length?d+`L${x(vals.length-1)},${y(0)}L${x(0)},${y(0)}Z`:'', gid='hsG'+key;
- return `<svg class="hs-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="월별 ${key==='cls'?'운영 학급':'참여 학생'}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".18"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
-  <line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" class="hs-base"/><path class="hs-fade" d="${ar}" fill="url(#${gid})"/><path class="hs-ln" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-  ${ms.map((m,i)=>`<g class="hs-pt ${m===sel?'on':''}" data-m="${m}"><rect class="hs-hit" x="${L+step*i}" y="0" width="${step}" height="${H}"/><circle cx="${x(i)}" cy="${y(vals[i])}" r="${m===sel?5.5:3.5}" fill="#fff" stroke="${color}" stroke-width="2"/><text class="hs-sv num ${m===sel?'on':''}" x="${x(i)}" y="${y(vals[i])-11}" text-anchor="middle">${n(vals[i])}</text><text class="hs-xl" x="${x(i)}" y="${H-7}" text-anchor="middle">${hsML(m)}</text></g>`).join('')}</svg>`;
-}
-/* 도넛 + 범례 */
-function hsDonut(items,label,unit){
- const tot=items.reduce((a,x)=>a+x[1],0)||1, top=items.slice(0,5), etc=items.slice(5).reduce((a,x)=>a+x[1],0), list=etc?[...top,['기타',etc]]:top;
- const R=46, C2=2*Math.PI*R, gap=list.length>1?3:0; let off=0;
- const segs=list.map((x,i)=>{ const len=x[1]/tot*C2, col=x[0]==='기타'?HS_ETC:HS_PAL[i%HS_PAL.length], s=`<circle class="hs-seg" r="${R}" cx="60" cy="60" stroke="${col}" stroke-dasharray="${Math.max(0,len-gap)} ${C2}" stroke-dashoffset="${-off}" style="--i:${i}"/>`; off+=len; return s; }).join('');
- return `<div class="hs-dn"><svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true"><g transform="rotate(-90 60 60)"><circle r="${R}" cx="60" cy="60" class="hs-trk"/>${segs}</g><text x="60" y="60" text-anchor="middle" class="hs-dnv num">${n(tot===1&&!items.length?0:tot)}</text><text x="60" y="78" text-anchor="middle" class="hs-dnl">${label}</text></svg>
-  <ul class="hs-lg">${list.map((x,i)=>`<li><i style="background:${x[0]==='기타'?HS_ETC:HS_PAL[i%HS_PAL.length]}"></i><span>${esc(x[0])}</span><b class="num">${x[1]}</b><em class="num">${Math.round(x[1]/tot*100)}%</em></li>`).join('')}</ul></div>`;
-}
-function hsRegion(S){ const max=Math.max(...S.region.map(x=>x[1]),1), top=S.region.slice(0,8), etc=S.region.slice(8).reduce((a,x)=>a+x[1],0), list=etc?[...top,['기타',etc]]:top;
- return `<ul class="hs-rg">${list.map(([k,v],i)=>`<li><span>${esc(k)}</span><span class="hs-rt"><i style="--w:${v/max};--d:${i}"></i></span><b class="num">${v}</b></li>`).join('')||'<li class="hs-none">—</li>'}</ul>`; }
-function hsWeek(S){ const lab=['일','월','화','수','목','금','토'], ord=[1,2,3,4,5,6], max=Math.max(...ord.map(i=>S.wd[i]),1), top=Math.max(...ord.map(i=>S.wd[i]));
- return `<div class="hs-wk">${ord.map((i,k)=>`<div class="${S.wd[i]&&S.wd[i]===top?'mx':''}"><b class="num">${S.wd[i]}</b><span class="hs-wt"><i style="--h:${S.wd[i]/max};--d:${k}"></i></span><em>${lab[i]}</em></div>`).join('')}</div>`; }
 function hsSpark(hist){ if(!hist||hist.length<2) return ''; const W=120,H=34, v=hist.map(h=>h.cls), mx=Math.max(...v,1), mn=Math.min(...v), x=i=>i/(v.length-1)*W, y=a=>H-3-((a-mn)/((mx-mn)||1))*(H-8);
  return `<svg class="hs-spk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${v.map((a,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(a).toFixed(1)).join('')}" fill="none" stroke="#0091A8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${W}" cy="${y(v[v.length-1])}" r="3" fill="#0091A8"/></svg>`; }
 
+/* ───────── 운영 월별 현황 대시보드(타일형): 이번 달 핵심(차시 실시 · 강사 배치 · 운영 규모) → 월별 차시 캡슐 · 누적 진행 → 분야 · 지역 · 요일 ─────────
+   달을 바꾸면 같은 칸은 값만 바꿔 게이지 · 캡슐이 늘거나 줄고(CSS 전환), 칸 구성이 다르면 그 칸만 새로 그림. 움직임 줄이기면 모두 바로 */
+const hmCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hmSign=v=>v>0?`+${n(v)}`:v<0?`−${n(-v)}`:'0';
+const hmGauge=(k,v,hero)=>`<svg class="mh-g" viewBox="0 0 260 146" aria-hidden="true"><path d="M22 134 A108 108 0 0 1 238 134" class="mh-gt${hero?' h':''}"/><path d="M22 134 A108 108 0 0 1 238 134" pathLength="100" class="mh-gv${hero?' h':''}" data-mk="${k}" style="--v:${Math.max(.01,v)}"/></svg>`;
+function hmWeek(C,S,sc){ const t=new Date(C.today+'T00:00:00'), d0=new Date(t); d0.setDate(t.getDate()-((t.getDay()+6)%7)); const a=ymd(d0), d1=new Date(d0); d1.setDate(d0.getDate()+6); const b=ymd(d1);
+ if(sc&&C.today.slice(0,7)!==sc) return null; let s=0; S.rows.forEach(r=>r.days.forEach(d=>{ if(d>=a&&d<=b&&(!sc||d.slice(0,7)===sc)) s+=r.perDay; })); return s; }
+function hmHTML(C,sc,msV){ const S=hsScope(C,sc), idx=C.ms.indexOf(sc), pv=idx>0?hsScope(C,C.ms[idx-1]):null, L=sc?hsML(sc):'전체';
+ const pct=S.ses?Math.round(S.done/S.ses*100):0, asg=S.cls-S.noInst, ap=S.cls?Math.round(asg/S.cls*100):0, wk=hmWeek(C,S,sc);
+ const cumD=sc?C.M[sc].cumD:C.done, cp=C.total?Math.round(cumD/C.total*100):0, end=C.live.flatMap(r=>r.days).sort().pop();
+ const max=Math.max(...msV.map(m=>(C.M[m]||{ses:0}).ses),1);
+ const FO=[...FIELD_ORDER,...S.field.map(x=>x[0]).filter(f=>!FIELD_ORDER.includes(f))], FM=Object.fromEntries(S.field), fl=FO.filter(f=>FM[f]), fmax=Math.max(...fl.map(f=>FM[f]),1);
+ const rgN=r=>recKey(String(r).replace(/^\S+\s+/,'')), RG=S.region.slice(0,7), etc=S.region.slice(7).reduce((a,x)=>a+x[1],0), rl=etc?[...RG,['그 밖',etc]]:RG, rmax=Math.max(...rl.map(x=>x[1]),1);
+ const wl=['일','월','화','수','목','금','토'], wmax=Math.max(...[1,2,3,4,5,6].map(i=>S.wd[i]),1);
+ return `<div class="mh-r1">
+  <section class="mh-t mh-hero" data-blk="hero"><h3 data-tx>${L} 차시 실시</h3><p class="mh-mu" data-tx>계획 ${n(S.ses)}차시 중</p>
+   <div class="mh-gw">${hmGauge('gs',pct,1)}<div class="mh-gn"><b class="num" data-tx>${pct}<small>%</small></b><span data-tx>${n(S.done)}차시 실시</span></div></div>
+   <dl class="mh-hs"><div><dt>남은 차시</dt><dd class="num" data-tx>${n(S.ses-S.done)}</dd></div><div><dt>지난달 대비</dt><dd class="num" data-tx>${pv?hmSign(S.done-pv.done):'—'}</dd></div><div><dt>이번 주</dt><dd class="num" data-tx>${wk==null?'—':n(wk)}</dd></div></dl></section>
+  <section class="mh-t" data-blk="asg"><h3>강사 배치</h3><p class="mh-mu" data-tx>운영 학급 ${S.cls}개 중</p>
+   <div class="mh-gw">${hmGauge('ga',ap)}<div class="mh-gn"><b class="num" data-tx>${ap}<small>%</small></b><span data-tx>${asg}학급 배치 완료</span></div></div>
+   <div class="mh-ac" data-tx>${S.noInst?`<button type="button" class="mh-ni" id="hmNi" aria-pressed="${!!HS.ni}">${HS.ni?'모든 학급 보기':`미배치 ${S.noInst}학급 보기`}</button>`:'<span class="mh-ok">모든 학급에 강사가 있어요</span>'}</div></section>
+  <section class="mh-t" data-blk="size"><h3 data-tx>${L} 운영 규모</h3><p class="mh-mu">${pv?'지난달과 비교':'학교 · 학급 · 학생'}</p>
+   <ul class="mh-sz">
+    <li><i style="background:#7FA38E">교</i><span><b class="num" data-tx>${S.sch}</b><small>개교</small></span><em data-tx>${S.region.length}개 시 · 군</em></li>
+    <li><i style="background:#4F86B5">반</i><span><b class="num" data-tx>${S.cls}</b><small>학급</small></span><em data-tx>${pv?(S.cls-pv.cls?`지난달보다 ${hmSign(S.cls-pv.cls)}`:'지난달과 같음'):'운영 학급'}</em></li>
+    <li><i style="background:#C97B5B">학</i><span><b class="num" data-tx>${n(S.stu)}</b><small>명</small></span><em data-tx>${pv?(S.stu-pv.stu?`지난달보다 ${hmSign(S.stu-pv.stu)}`:'지난달과 같음'):`학급당 ${S.cls?Math.round(S.stu/S.cls):0}명`}</em></li></ul></section></div>
+ <div class="mh-r2">
+  <section class="mh-t" data-blk="tubes"><h3>월별 차시</h3><p class="mh-mu">통 높이는 계획, 채워진 만큼은 실시예요 · 누르면 그 달로</p>
+   <div class="mh-tubes" role="group" aria-label="달 고르기"><span class="mh-sel" aria-hidden="true"></span>${msV.map(m=>{ const x=C.M[m]||{ses:0,done:0,cls:0,stu:0}, t=hsTip(`<b>${m.slice(0,4)}년 ${hsML(m)}</b><span>실시 <b class="num">${n(x.done)}</b> / 계획 <b class="num">${n(x.ses)}</b>차시</span><span>학급 <b class="num">${x.cls}</b> · 학생 <b class="num">${n(x.stu)}</b>명</span>`);
+     return `<button type="button" class="mh-tb" data-m="${m}" aria-pressed="${m===sc}" data-mk="tb-${m}" data-ti="${t}" aria-label="${hsML(m)} 실시 ${x.done} / 계획 ${x.ses}차시"><span class="mh-tv num">${n(x.done)}</span><span class="mh-tube" data-mk="tu-${m}" style="--h:${Math.max(.08,x.ses/max)}"><i data-mk="tf-${m}" style="--f:${x.ses?x.done/x.ses:0}"></i></span><b>${hsML(m)}</b><small class="num">${n(x.done)} / ${n(x.ses)}</small></button>`; }).join('')}</div></section>
+  <section class="mh-t" data-blk="cum"><h3>누적 진행</h3><p class="mh-mu" data-tx>${sc?`${hsML(sc)}까지 · `:''}사업 전체 ${n(C.total)}차시</p>
+   <div class="mh-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="mh-rt"/><circle cx="60" cy="60" r="50" pathLength="100" class="mh-rv" data-mk="ring" style="--v:${Math.max(.01,cp)}"/></svg><div class="mh-rn"><b class="num" data-tx>${cp}%</b><span data-tx>${n(cumD)}차시 실시</span></div></div>
+   <p class="mh-mu mh-c" data-tx>남은 차시 ${n(C.total-cumD)}${end?` · ${+end.slice(5,7)}월 ${+end.slice(8)}일 종료`:''}</p></section></div>
+ <div class="mh-r3">
+  <section class="mh-t" data-blk="fd" data-keys="${esc(fl.join('|'))}"><h3>분야별 학급</h3><p class="mh-mu">원 크기 = 학급 수</p>
+   <ul class="mh-fd">${fl.map(f=>`<li><i data-mk="fd-${esc(f)}" style="--c:${FIELD_LINE[f]||HS_ETC};--s:${(.62+.38*Math.sqrt(FM[f]/fmax)).toFixed(3)}"><b class="num" data-tx>${FM[f]}</b></i><span>${esc(f)}</span></li>`).join('')||'<li class="mh-none">—</li>'}</ul></section>
+  <section class="mh-t" data-blk="rg" data-keys="${esc(rl.map(x=>x[0]).join('|'))}"><h3>지역별 학급</h3><p class="mh-mu">많은 순</p>
+   <ul class="mh-rg">${rl.map(([k,v])=>`<li><span>${esc(k==='그 밖'?k:rgN(k))}</span><s><i data-mk="rg-${esc(k)}" style="--w:${v/rmax}"></i></s><b class="num" data-tx>${v}</b></li>`).join('')||'<li class="mh-none">—</li>'}</ul></section>
+  <section class="mh-t" data-blk="wk"><h3>요일별 수업</h3><p class="mh-mu">수업 횟수</p>
+   <div class="mh-wk">${[1,2,3,4,5,6].map(i=>`<div class="${S.wd[i]&&S.wd[i]===wmax?'mx':''}" data-mk="wd-${i}"><b class="num" data-tx>${S.wd[i]}</b><span class="mh-tube s"><i data-mk="wf-${i}" style="--f:${S.wd[i]/wmax}"></i></span><small>${wl[i]}</small></div>`).join('')}</div></section></div>`; }
+/* 고른 달 테두리: 캡슐 사이를 미끄러지듯 옮김 */
+function hmSel(el,move){ const box=$('.mh-tubes',el), s=box&&$('.mh-sel',box), on=box&&$('.mh-tb[aria-pressed="true"]',box); if(!s) return;
+ if(!on){ s.style.opacity='0'; return; } const r=on.getBoundingClientRect(), b=box.getBoundingClientRect(), x=r.left-b.left, w=r.width;
+ const from=s.style.transform; s.style.opacity='1'; s.style.width=w+'px'; s.style.height=r.height+'px'; s.style.transform=`translateX(${x}px)`;
+ if(move&&from&&!hmCalm()) s.animate([{transform:from},{transform:`translateX(${x}px)`}],{...springEase(300,24)}); }
+function hmWire(el){ const box=$('#mh',el); if(!box) return;
+ box.onclick=e=>{ const t=e.target.closest('.mh-tb'); if(t){ hsPick(el,t.dataset.m===HS.scope?'':t.dataset.m); return; }
+  if(e.target.closest('#hmNi')){ HS.ni=!HS.ni; const C=hsCalc(HS.data); el.querySelector('#hsTb').innerHTML=hsTable(C,HS.scope,hsScope(C,HS.scope)); hmMorph(el,hmHTML(C,HS.scope,HS.msV||C.ms)); const tb=el.querySelector('#hsTb'); if(HS.ni&&tb) tb.closest('.card').scrollIntoView({behavior:hmCalm()?'auto':'smooth',block:'start'}); } };
+ hmSel(el,false); }
+/* 처음 들어올 때: 타일이 차례로 떠오르고 게이지 · 원은 0부터, 캡슐 · 막대는 아래 · 왼쪽부터 차오름 */
+function hmEnter(el,d0){ if(hmCalm()) return; const sp=springEase(210,20), D=d0||0;
+ $$('.mh-t',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(16px) scale(.985)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:D+i*55,fill:'backwards'}));
+ hmFill(el,D+180); }
+function hmFill(el,d){ const E='cubic-bezier(.23,1,.32,1)';
+ $$('.mh-gv, .mh-rv',el).forEach((p,i)=>{ const v=getComputedStyle(p).getPropertyValue('--v').trim()||'0'; p.animate([{strokeDasharray:'0 100'},{strokeDasharray:`${v} 100`}],{duration:1100,easing:'cubic-bezier(.65,0,.35,1)',delay:d+i*90,fill:'backwards'}); });
+ $$('.mh-tube i',el).forEach((t,i)=>t.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:800,easing:E,delay:d+120+i*55,fill:'backwards'}));
+ $$('.mh-tube:not(.s)',el).forEach((t,i)=>t.animate([{transform:'scaleY(.2)',opacity:0},{transform:'none',opacity:1}],{...springEase(260,18),delay:d+i*55,fill:'backwards'}));
+ $$('.mh-rg s i',el).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:700,easing:E,delay:d+80+i*45,fill:'backwards'}));
+ $$('.mh-fd i',el).forEach((c,i)=>c.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{...springEase(240,14),delay:d+100+i*50,fill:'backwards'})); }
+/* 달 바꾸기: 같은 칸은 값만 바꿔 전환(CSS transition), 칸 구성이 바뀐 칸만 새로 그림 */
+function hmMorph(el,html){ const box=$('#mh',el); if(!box) return; const tmp=document.createElement('div'); tmp.innerHTML=html;
+ $$('[data-blk]',tmp).forEach(nb=>{ const ob=$(`[data-blk="${nb.dataset.blk}"]`,box); if(!ob) return;
+  const ok=ob.dataset.keys===nb.dataset.keys&&$$('[data-mk]',ob).length===$$('[data-mk]',nb).length&&$$('[data-tx]',ob).length===$$('[data-tx]',nb).length;
+  if(!ok){ ob.replaceWith(nb); if(!hmCalm()) hmFill(nb,0); return; }
+  const OM=$$('[data-mk]',ob), NM=$$('[data-mk]',nb); NM.forEach((m,i)=>{ const o=OM[i]; ['style','data-ti','aria-pressed','aria-label','class'].forEach(a=>{ const v=m.getAttribute(a); if(v==null) o.removeAttribute(a); else if(o.getAttribute(a)!==v) o.setAttribute(a,v); }); });
+  const OT=$$('[data-tx]',ob), NT=$$('[data-tx]',nb); NT.forEach((t,i)=>{ if(OT[i].innerHTML!==t.innerHTML){ OT[i].innerHTML=t.innerHTML; if(!hmCalm()) OT[i].animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'}); } }); });
+ hmSel(el,true); }
 function hsTable(C,sc,S){
  const q=HS.q.trim(), inM=d=>!sc||d.slice(0,7)===sc;
  const L=S.rows.map(r=>{ const ds=r.days.filter(inM), cum=r.days.filter(d=>d<=(sc?sc+'-31':'9999')&&d<=C.today).length*r.perDay; return {r,ds,ses:ds.length*r.perDay,done:ds.filter(d=>d<=C.today).length*r.perDay,cum}; })
-  .filter(x=>!q||[x.r.school,x.r.inst,x.r.prog,x.r.region].join(' ').includes(q)).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||'')||a.r.school.localeCompare(b.r.school));
+  .filter(x=>(!HS.ni||!x.r.inst)&&(!q||[x.r.school,x.r.inst,x.r.prog,x.r.region].join(' ').includes(q))).sort((a,b)=>(a.ds[0]||'').localeCompare(b.ds[0]||'')||a.r.school.localeCompare(b.r.school));
  const fi=Object.fromEntries(S.field.slice(0,5).map((x,i)=>[x[0],HS_PAL[i]]));
  return `<table class="hs-tb"><thead><tr><th>순번</th><th>지역</th><th>학교명</th><th>프로그램</th><th>수업 일자</th><th class="r">${sc?hsML(sc)+' 차시':'차시'}</th><th class="r">누적 차시</th><th class="r">학생 수</th><th>강사</th><th>상태</th></tr></thead><tbody>
   ${L.map((x,i)=>{ const r=x.r, col=fi[r.field||r.prog]||HS_ETC; return `<tr><td class="num">${i+1}</td><td>${esc(r.region)}</td><td class="hs-sn">${esc(r.school)}<small>${esc(r.grade||'')}</small></td><td><span class="hs-pg" style="--c:${col}"><i></i>${esc(r.prog)}</span></td><td class="num hs-dt">${x.ds.length?`${hsMd(x.ds[0])} ~ ${hsMd(x.ds[x.ds.length-1])}`:'—'}</td>
@@ -9423,91 +9508,37 @@ function hsPaint(el,anim,bare){
   ${hL?`<div class="hs-acc" data-ti="${hsTip(`<b>운영 관리에 등록된 학급</b><span>${esc(hist[0].d.slice(5).replace('-','.'))} ~ ${esc(hL.d.slice(5).replace('-','.'))} · 날마다 쌓인 값</span><span>학교 <b class="num">${hL.sch}</b> · 학급 <b class="num">${hL.cls}</b> · 학생 <b class="num">${n(hL.stu)}</b></span>`)}"><span><small>등록 학급</small><b class="num">${hL.cls}</b>${h7&&hL.cls-h7.cls?`<em class="num">+${hL.cls-h7.cls} · 7일</em>`:''}</span>${hsSpark(hist)}</div>`:''}
   <span class="sp"></span>${LIVE?(HS.err==='NO_LOGIN'?`<button class="btn sm" type="button" id="hsIn">${ic('link')}운영 관리 로그인</button>`:`<button class="btn sm" type="button" id="hsRe" ${HS.busy?'disabled':''}>${ic('swap')}새로 고침</button><button class="btn sm hs-out" type="button" id="hsOut">연결 해제</button>`):''}<button class="btn xl sm" type="button" id="hsXl">${ic('dl')}엑셀</button></section>
  ${HS.mode==='raw'?hsRawHtml():`${perBar(msAllH,L=>L.filter(m=>C.ms.includes(m)).length)}<div class="hs-tabs" role="group" aria-label="월 선택"><span class="hs-ind" aria-hidden="true"></span>${['',...msV].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sc}">${m?hsML(m):'전체'}${m&&m.slice(5)==='01'?`<small class="num">${m.slice(2,4)}</small>`:''}</button>`).join('')}</div>
- <div class="hs-k">
-  <article class="card hs-kc"><span class="hs-ki">${ic('home')}</span><small>운영 학교</small><b class="num">${S.sch}<i>개교</i></b><p>${sc?`<em>전체</em><span class="num">${new Set(C.live.map(r=>r.school)).size}개교</span>`:`<em>지역</em><span class="num">${S.region.length}곳</span>`}</p></article>
-  <article class="card hs-kc"><span class="hs-ki">${ic('list')}</span><small>운영 학급</small><b class="num">${S.cls}<i>학급</i></b><p>${S.noInst?`<span class="hs-warn" data-ti="${hsTip(`<b>강사 미배치</b>${S.rows.filter(r=>!r.inst).slice(0,8).map(r=>`<span>${esc(r.school)} · ${esc(r.prog)}</span>`).join('')}`)}">강사 미배치 <b class="num">${S.noInst}</b></span>`:pv?dl(S.cls,pv.cls,''):`<em>취소 제외</em><span class="num">${C.cancel}건</span>`}</p></article>
-  ${(()=>{ const cm=C.today.slice(0,7), k=sc||(C.M[cm]?cm:''), T=k?(k===sc?S:hsScope(C,k)):S; return `<article class="card hs-kc"><span class="hs-ki">${ic('cal')}</span><small>${k?hsML(k)+' 차시':'전체 차시'}</small><b class="num">${n(T.done)}<i>/ ${n(T.ses)}</i></b>${bar(T.done,T.ses)}<p><em>실시</em><span class="num">${T.ses?Math.round(T.done/T.ses*100):0}%</span></p></article>`; })()}
-  <article class="card hs-kc"><span class="hs-ki">${ic('check')}</span><small>누적 차시</small><b class="num">${n(cumD)}<i>/ ${n(C.total)}</i></b>${bar(cumD,C.total)}<p><em>남은 차시</em><span class="num">${n(C.total-cumD)}</span></p></article>
-  <article class="card hs-kc stu"><span class="hs-ki">${ic('inst')}</span><small>참여 학생</small><b class="num">${n(S.stu)}<i>명</i></b><p>${pv?dl(S.stu,pv.stu,''):`<em>학급당</em><span class="num">${S.cls?Math.round(S.stu/S.cls):0}명</span>`}</p></article>
- </div>
- <div class="hs-g2">
-  <section class="card"><div class="card-h"><h2>월별 차시</h2><span class="sp"></span><span class="hs-key"><i class="d"></i>실시<i class="p"></i>계획</span></div><div class="hs-ch" id="hsBars"></div></section>
-  <section class="card"><div class="card-h"><h2>누적 차시</h2><span class="sp"></span><span class="hs-key"><i class="d"></i>실시<i class="pl"></i>계획</span></div><div class="hs-ch" id="hsCum"></div></section>
-  <section class="card"><div class="card-h"><h2>월별 운영 학급</h2></div><div class="hs-ch" id="hsCls"></div></section>
-  <section class="card"><div class="card-h"><h2>월별 참여 학생</h2></div><div class="hs-ch" id="hsStu"></div></section>
- </div>
- <div class="hs-g4">
-  <section class="card"><div class="card-h"><h2>지역별 학급</h2></div><div id="hsRg">${hsRegion(S)}</div></section>
-  <section class="card"><div class="card-h"><h2>분야</h2></div><div id="hsFd">${hsDonut(S.field,'학급')}</div></section>
-  <section class="card"><div class="card-h"><h2>운영 상태</h2></div><div id="hsSt">${hsDonut(S.status,'학급')}</div></section>
-  <section class="card"><div class="card-h"><h2>요일별 수업</h2></div><div id="hsWk">${hsWeek(S)}</div></section>
- </div>
+  <div class="mh" id="mh">${hmHTML(C,sc,msV)}</div>
  <section class="card"><div class="card-h"><h2>${sc?`${hsML(sc)} 운영 학급`:'전체 운영 학급'}</h2><span class="hs-cnt num">${S.cls}</span><span class="sp"></span><label class="hs-q">${ic('list')}<input id="hsQ" type="search" placeholder="학교·강사·프로그램 검색…" value="${esc(HS.q)}" autocomplete="off" aria-label="학급 검색"></label></div><div class="hs-tw" id="hsTb">${hsTable(C,sc,S)}</div></section>
  `}
  </div>`;
  if(bare) return;
  if(HS.mode==='raw'){ hsWire(el,C,anim); hsRawWire(el); hsLoginWire(el); if(anim){ const sp=springEase(210,20); $$('.hs-hd, .hs-rw',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*60,fill:'backwards'})); } return; }
- hsCharts(el,C,sc,anim);
+ HS.msV=msV; hsInd(el,false); hmWire(el);
  hsWire(el,C,anim);
- if(anim) hsEnter(el);
-}
-function hsCharts(el,C,sc,anim){
- const w=id=>Math.max(260,(el.querySelector(id)||{}).clientWidth||600);
- el.querySelector('#hsBars').innerHTML=hsBars(C,sc,w('#hsBars'));
- el.querySelector('#hsCum').innerHTML=hsCum(C,sc,w('#hsCum'));
- el.querySelector('#hsCls').innerHTML=hsSmall(C,sc,w('#hsCls'),'cls','#0091A8');
- el.querySelector('#hsStu').innerHTML=hsSmall(C,sc,w('#hsStu'),'stu',HS_STU);
- hsInd(el,false);
- if(!anim) return;
- const sp=springEase(190,17);
- $$('#hsBars .hs-grow',el).forEach((g,i)=>g.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:120+i*60,fill:'backwards'}));
- $$('#hsBars .hs-vl',el).forEach((t,i)=>t.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.23,1,.32,1)',delay:320+i*60,fill:'backwards'}));
- $$('.hs-ln',el).forEach((g,i)=>g.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:950,easing:'cubic-bezier(.65,0,.35,1)',delay:220+i*90,fill:'backwards'}));
- $$('.hs-fade',el).forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out',delay:500+i*60,fill:'backwards'}));
- $$('.hs-pt circle, .hs-call',el).forEach((c,i)=>c.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{...springEase(260,15),delay:500+Math.min(i,20)*25,fill:'backwards'}));
+ if(anim){ hsEnter(el); hmEnter(el,120); }
 }
 function hsInd(el,move){ const tb=el.querySelector('.hs-tabs'), on=tb&&tb.querySelector('[aria-pressed=true]'), ind=tb&&tb.querySelector('.hs-ind'); if(!on||!ind) return;
  const prev=ind.getBoundingClientRect(); ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`;
  if(move&&prev.width){ const now=ind.getBoundingClientRect(); const sp=springEase(320,24); ind.animate([{transform:`translateX(${on.offsetLeft+(prev.left-now.left)}px)`,width:prev.width+'px'},{transform:`translateX(${on.offsetLeft}px)`,width:on.offsetWidth+'px'}],{duration:sp.duration,easing:sp.easing}); } }
-function hsEnter(el){
+function hsEnter(el){ if(hmCalm()) return;
  const sp=springEase(210,20);
- $$('.hs-hd, .hs-tabs',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*50,fill:'backwards'}));
- $$('.hs-kc',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:80+i*55,fill:'backwards'}));
- $$('.hs-kb i',el).forEach((c,i)=>c.animate([{transform:'scaleX(0)'},{transform:`scaleX(${getComputedStyle(c).getPropertyValue('--w')||0})`}],{...springEase(170,18),delay:380+i*80,fill:'backwards'}));
- $$('.hs-g2>.card, .hs-g4>.card',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:160+i*45,fill:'backwards'}));
- hsParts(el,260);
-}
-function hsParts(el,d0){
- $$('.hs-rt i',el).forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:`scaleX(${b.style.getPropertyValue('--w')})`}],{...springEase(180,19),delay:d0+i*40,fill:'backwards'}));
- $$('.hs-wt i',el).forEach((b,i)=>b.animate([{transform:'scaleY(0)'},{transform:`scaleY(${b.style.getPropertyValue('--h')})`}],{...springEase(200,16),delay:d0+i*45,fill:'backwards'}));
- $$('.hs-dn svg',el).forEach(s=>s.animate([{transform:'rotate(-70deg) scale(.82)',opacity:0},{transform:'none',opacity:1}],{...springEase(170,15),delay:d0,fill:'backwards'}));
- $$('.hs-lg li',el).forEach((li,i)=>li.animate([{opacity:0,transform:'translateX(8px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)',delay:d0+120+(i%6)*40,fill:'backwards'}));
-}
-/* 달 바꾸기: 위 숫자·아래 표만 다시 그리고 막대 하이라이트는 미끄러지듯 옮김 */
+ $$('.hs-hd, .hs-tabs',el).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*50,fill:'backwards'})); }
+/* 달 바꾸기: 타일은 값만 바꿔 게이지 · 캡슐이 늘거나 줄고, 아래 표만 다시 그림 */
 function hsPick(el,m){
- if(m===HS.scope) return; const C=hsCalc(HS.data), pill=el.querySelector('#hsBars .hs-pill'), from=pill&&pill.getBoundingClientRect();
+ if(m===HS.scope) return; const C=hsCalc(HS.data);
  HS.scope=m; $$('.hs-tabs button',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m))); hsInd(el,true);
  const S=hsScope(C,m), keepY=window.scrollY;
- const tmp=document.createElement('div'); hsPaint(tmp,false,true);
- ['.hs-k','#hsRg','#hsFd','#hsSt','#hsWk'].forEach(q=>{ const a=el.querySelector(q), b=tmp.querySelector(q); if(a&&b) a.innerHTML=b.innerHTML; });
  const h2=el.querySelector('#hsTb').closest('.card').querySelector('h2'); h2.textContent=m?`${hsML(m)} 운영 학급`:'전체 운영 학급'; el.querySelector('.hs-cnt').textContent=S.cls;
  el.querySelector('#hsTb').innerHTML=hsTable(C,m,S);
- hsCharts(el,C,m,false); hsWire(el,C,false);
- const np=el.querySelector('#hsBars .hs-pill');
- if(np&&from&&from.width&&m){ const to=np.getBoundingClientRect(); const sp=springEase(300,24); np.animate([{transform:`translateX(${from.left-to.left}px)`},{transform:'none'}],{duration:sp.duration,easing:sp.easing}); }
- else if(np&&!m){ np.style.opacity='0'; }
- const sp=springEase(260,19);
- $$('.hs-kc b',el).forEach((b,i)=>b.animate([{opacity:.2,transform:'translateY(8px) scale(.96)'},{opacity:1,transform:'none'}],{duration:sp.duration,easing:sp.easing,delay:i*35}));
- $$('.hs-kb i',el).forEach((c,i)=>c.animate([{transform:'scaleX(0)'},{transform:`scaleX(${c.style.getPropertyValue('--w')||0})`}],{...springEase(170,18),delay:60+i*60,fill:'backwards'}));
- $$('#hsTb tbody tr',el).forEach((tr,i)=>i<14&&tr.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)',delay:i*18,fill:'backwards'}));
- hsParts(el,40); window.scrollTo(0,keepY);
+ hmMorph(el,hmHTML(C,m,HS.msV||C.ms));
+ if(!hmCalm()) $$('#hsTb tbody tr',el).forEach((tr,i)=>i<14&&tr.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)',delay:i*18,fill:'backwards'}));
+ window.scrollTo(0,keepY);
 }
 function hsWire(el,C,first){
  $$('.hs-tabs button',el).forEach(b=>b.onclick=()=>hsPick(el,b.dataset.m));
  perWire(el,()=>{ HS.scope=PER?null:''; if(PER){ const C2=hsCalc(HS.data), A=[...new Set([...bMonthsList(),...C2.ms])].sort(), T=perTabs(A).find(t=>t.k===PER); HS.scope=(T?C2.ms.filter(m=>T.ms.includes(m)):[])[0]||''; } hsPaint(el,false); });
- $$('#hsBars .hs-col, #hsCum .hs-pt, #hsCls .hs-pt, #hsStu .hs-pt',el).forEach(g=>g.onclick=()=>hsPick(el,g.dataset.m));
- const pill=el.querySelector('#hsBars .hs-pill'); if(pill&&!HS.scope) pill.style.opacity='0';
- const q=el.querySelector('#hsQ'); if(q) q.oninput=()=>{ HS.q=q.value; el.querySelector('#hsTb').innerHTML=hsTable(C,HS.scope,hsScope(C,HS.scope)); };
+  const q=el.querySelector('#hsQ'); if(q) q.oninput=()=>{ HS.q=q.value; el.querySelector('#hsTb').innerHTML=hsTable(C,HS.scope,hsScope(C,HS.scope)); };
  const re=el.querySelector('#hsRe'); if(re) re.onclick=()=>{ re.disabled=true; hsSync(el); const ic0=re.querySelector('svg'); const a=ic0&&ic0.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:900,iterations:Infinity});
   hsFetch().then(ch=>{ if(a) a.cancel(); if(location.hash!=='#hsync') return; if(ch) { hsPaint(el,false); toast('운영 관리 자료를 새로 받았어요'); } else { re.disabled=false; hsSync(el); toast(HS.err?hsErrTxt(HS.err):'바뀐 자료가 없어요'); } }); };
  const xl=el.querySelector('#hsXl'); if(xl) xl.onclick=()=>HS.mode==='raw'?hsRawXlsx(xl):hsXlsx(xl,C);
@@ -9515,7 +9546,7 @@ function hsWire(el,C,first){
  const hi=el.querySelector('#hsIn'); if(hi) hi.onclick=()=>hsLoginDlg(el);
  const ho=el.querySelector('#hsOut'); if(ho) ho.onclick=()=>{ hsKeySet(null); HS.err='NO_LOGIN'; clearInterval(HS.timer); hsPaint(el,false); toast('운영 관리 연결을 해제했어요'); };
  if(first||!el._hsTip){ el._hsTip=1; hsTipWire(el); }
- if(!el._hsRo&&window.ResizeObserver){ let t=0, w0=el.clientWidth; el._hsRo=new ResizeObserver(()=>{ if(Math.abs(el.clientWidth-w0)<8||!el.querySelector('#hsBars')) return; w0=el.clientWidth; clearTimeout(t); t=setTimeout(()=>{ if(el.querySelector('#hsBars')) { hsCharts(el,hsCalc(HS.data),HS.scope,false); hsWire(el,hsCalc(HS.data),false); } },150); }); el._hsRo.observe(el); }
+ if(!el._hsRo&&window.ResizeObserver){ let w0=el.clientWidth; el._hsRo=new ResizeObserver(()=>{ if(Math.abs(el.clientWidth-w0)<8) return; w0=el.clientWidth; hmSel(el,false); }); el._hsRo.observe(el); }   /* 넓이가 바뀌면 고른 달 테두리 자리만 다시 */
 }
 function hsTipWire(el){
  let tip=document.querySelector('.hs-tip'); if(!tip){ tip=document.createElement('div'); tip.className='hs-tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); }

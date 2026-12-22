@@ -4914,6 +4914,9 @@ body.nr .rv{display:none!important}
 @media (max-width:1180px){.mh-r1{grid-template-columns:1fr 1fr}.mh-hero{grid-column:1/-1}.mh-r3{grid-template-columns:1fr 1fr}.mh-r3>:first-child{grid-column:1/-1}}
 @media (max-width:760px){.mh-r1,.mh-r2,.mh-r3{grid-template-columns:minmax(0,1fr)}.mh-r1>*,.mh-r3>*{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.mh-gv,.mh-rv,.mh-tube,.mh-tube i,.mh-fd i,.mh-rg s i{transition:none}}
+.mt-lg+.mt-lg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mt-new{background:#FBECEA!important;color:#B3261E!important}
+#mtUndo.warn{background:#FBECEA;color:#B3261E;border-color:#F1C6C0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5897,7 +5900,11 @@ function mtPlan(L){ const used=new Set(), P=[];
  return P; }
 /* 매칭 시트에 없는 운영 학급 = 취소된 학급. 시트를 반영하면 보관함으로 옮겨 시트와 똑같이 맞춤(되돌리기 가능). 시트 줄이 하나도 없으면 잘못 읽은 것으로 보고 건드리지 않음 */
 const mtGone=P=>P.length?DB.ops.filter(o=>!P.some(p=>p.o===o)):[];
+const mtDesc=(org,prog,grade,cls,days,row)=>({org:shortOrg(org||''),prog:String(prog||'').replace(/^\s*\[[^\]]*\]\s*/,''),grade:grade||'',cls:+cls||1,days:days||'',row:row||''});
 function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops), gone=mtGone(P); let no=Math.max(0,...DB.ops.map(x=>+x.no||0)), add=0, upd=0;
+ const LOG={at:meta.at||new Date().toISOString(),auto:!!auto,add:P.filter(p=>!p.o).map(p=>mtDesc(p.x.school,p.x.prog,p.x.grade,p.k,(p.x.days||[]).join(''),p.x.row)),
+  upd:P.filter(p=>p.o&&p.ch.length).map(p=>({...mtDesc(p.x.school,p.x.prog,p.x.grade,p.k,(p.x.days||[]).join(''),p.x.row),ch:p.ch.map(c=>c.slice(0,3))})),
+  gone:gone.map(o=>({...mtDesc(o.org,o.prog,o.grade,o.cls,o.days,''),no:o.no||''}))};
  P.forEach(p=>{ const {x,want}=p; let o=p.o;
   if(!o){ o={no:++no,sent:!!x.sent,memo:'',applied:'',city:hubCity(x.addr),org:x.school,contact:x.teacher,tel:x.tel,mobile:x.mob,email:x.email,notes:x.req?[{cat:'기타',text:x.req,src:'매칭 시트'}]:[],field:x.field,prog:x.prog,grade:x.grade,n:x.n,ses:want.ses,days:want.days,start:x.s,end:x.e,t1:x.t1,t2:x.t2,per:p.per,dates:want.dates,main:[],asst:[],inst:'',cls:p.k}; DB.ops.push(o); add++; }
   else if(p.ch.length) upd++;
@@ -5908,10 +5915,29 @@ function mtApply(P,meta,auto){ const bk=JSON.stringify(DB.ops), gone=mtGone(P); 
   o.match=p.key; o.matchAt=meta.at; o.matchRow=x.row; });
  const bkA=JSON.stringify(DB.opsArc||[]), arc=gone.filter(o=>DB.ops.includes(o)); if(arc.length){ DB.opsArc=[...(DB.opsArc||[]),...arc.map(o=>({...o,arcAt:meta.at,arcWhy:'매칭 시트에 없음(취소)'}))]; DB.ops=DB.ops.filter(o=>!arc.includes(o)); }
  DB.match={at:meta.at,title:meta.title||'',rows:P.length,iss:P.reduce((s,p)=>s+p.x.iss.length,0)};
+ if(LOG.add.length||LOG.upd.length||arc.length) DB.matchLog=[...(DB.matchLog||[]),LOG].slice(-20);   /* 최근 변경 20번 */
  save(auto?'':`매칭 시트를 반영했어요 · 새 학급 ${add} · 바뀐 학급 ${upd}`); refresh();
- setTimeout(()=>toastUndo(`${auto?'매칭 시트 자동 반영':'매칭 시트 반영'} · 새 학급 ${add} · 바뀐 학급 ${upd}${arc.length?` · 취소된 학급 ${arc.length}개 보관`:''}`,()=>{ DB.ops=JSON.parse(bk); DB.opsArc=JSON.parse(bkA); MT.skipSig=JSON.stringify(meta.rows||[]); save('매칭 시트 반영을 되돌렸어요'); refresh(); }),auto?100:400); }
-/* 자동 연동: 들어올 때 · 3분마다 · 창으로 돌아올 때. 바뀐 학급만 조용히 반영 */
-const MT={at:'',err:'',iss:[],busy:false,last:0,skipSig:'',told:false,meta:null};
+ const undo=()=>{ DB.ops=JSON.parse(bk); DB.opsArc=JSON.parse(bkA); DB.matchLog=(DB.matchLog||[]).filter(x=>x!==LOG); MT.skipSig=JSON.stringify(meta.rows||[]); save('매칭 시트 반영을 되돌렸어요'); refresh(); };
+ if(auto&&(LOG.add.length||LOG.upd.length||arc.length)) setTimeout(()=>mtNotice(LOG,undo),100);   /* 자동 연동으로 바뀐 게 있으면 창으로 알림 */
+ else setTimeout(()=>toastUndo(`${auto?'매칭 시트 자동 반영':'매칭 시트 반영'} · 새 학급 ${add} · 바뀐 학급 ${upd}${arc.length?` · 취소된 학급 ${arc.length}개 보관`:''}`,undo),auto?100:400); }
+/* 자동 연동으로 바뀐 내용 알림 창: 새 학급 · 바뀐 학급 · 취소(시트에 없음)를 보여 주고 되돌리기(두 번 확인). 다른 창을 쓰는 중이면 끝날 때까지 기다렸다 띄움 */
+function mtLogHTML(L){ const nm=x=>`<span class="mt-nm"><b>${esc(x.org)}</b> ${esc(x.prog)}<em>${esc(x.grade)}${x.grade&&!/학년$/.test(x.grade)?'학년':''}${x.cls>1?` ${x.cls}반`:''}${x.days?` · ${esc(x.days)}`:''}</em></span>`;
+ return `<div class="mt-k"><div class="nw"><b class="num">${L.add.length}</b><span>새 학급</span></div><div class="ch"><b class="num">${L.upd.length}</b><span>바뀐 학급</span></div><div class="ca"><b class="num">${L.gone.length}</b><span>취소 (시트에 없음)</span></div></div>
+  ${L.add.length?`<h4 class="mt-h nw">새 학급</h4><ul class="mt-l">${L.add.map(x=>`<li><span class="mt-row num">${x.row?x.row+'행':'—'}</span>${nm(x)}</li>`).join('')}</ul>`:''}
+  ${L.upd.length?`<h4 class="mt-h ch">바뀐 학급</h4><ul class="mt-l">${L.upd.map(x=>`<li><span class="mt-row num">${x.row?x.row+'행':'—'}</span>${nm(x)}<span class="mt-cg">${x.ch.map(([l,a,b])=>`<i><small>${esc(l)}</small>${esc(a)} → <b>${esc(b)}</b></i>`).join('')}</span></li>`).join('')}</ul>`:''}
+  ${L.gone.length?`<h4 class="mt-h ca">취소 · 보관함으로 옮김</h4><ul class="mt-l">${L.gone.map(x=>`<li><span class="mt-row num">${x.no?'연번 '+esc(x.no):'—'}</span>${nm(x)}</li>`).join('')}</ul>`:''}`; }
+function mtNotice(L,undo){ if($('#dlg').open){ MT.pend={L,undo}; $('#dlg').addEventListener('close',()=>setTimeout(()=>{ if(MT.pend&&!$('#dlg').open) mtNotice(MT.pend.L,MT.pend.undo); },250),{once:true}); const b=$('#mtBar'); if(b){ b.outerHTML=mtBar(); mtBarWire(); } return; }
+ MT.pend=null; const t=new Date(L.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+ openDlg('매칭 시트가 바뀌었어요',`<div class="mt-hd"><span class="mt-src">자동 연동으로 반영했어요</span><span class="mt-at">${esc(t)}</span></div>${mtLogHTML(L)}`,
+  `${undo?'<button type="button" class="btn" id="mtUndo">반영 되돌리기</button>':''}<span class="sp"></span><button type="button" class="btn p" id="dOk">확인</button>`);
+ dlgWide(); $('#dOk').onclick=closeDlg;
+ const u=$('#mtUndo'); if(u) u.onclick=()=>{ if(!u.dataset.arm){ u.dataset.arm=1; u.textContent='한 번 더 누르면 되돌려요'; u.classList.add('warn'); setTimeout(()=>{ if(u.isConnected){ delete u.dataset.arm; u.textContent='반영 되돌리기'; u.classList.remove('warn'); } },3000); return; } closeDlg(); undo(); };
+ const b=$('#mtBar'); if(b){ b.outerHTML=mtBar(); mtBarWire(); } }
+function mtLogDlg(){ const L=(DB.matchLog||[]).slice().reverse();
+ openDlg('매칭 시트 최근 변경',L.length?L.map(x=>`<section class="mt-lg"><div class="mt-hd"><span class="mt-src">${x.auto?'자동 연동':'직접 반영'}</span><span class="mt-at">${esc(new Date(x.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</span></div>${mtLogHTML(x)}</section>`).join(''):'<p class="empty">아직 바뀐 기록이 없어요</p>','<span class="sp"></span><button type="button" class="btn p" id="dOk">닫기</button>');
+ dlgWide(); $('#dOk').onclick=closeDlg; }
+/* 자동 연동: 들어올 때 · 3분마다 · 창으로 돌아올 때. 바뀐 학급이 있으면 반영하고 창으로 알림 */
+const MT={at:'',err:'',iss:[],busy:false,last:0,skipSig:'',told:false,meta:null,pend:null};
 async function mtAuto(force){ if(!LIVE||MT.busy) return; if(!force&&Date.now()-MT.last<55000) return; MT.busy=true; MT.last=Date.now();
  try{ const j=await opsApi({action:'matchPull'});
   if(!j){ MT.err='서버에 연결하지 못했어요'; return; }
@@ -5923,8 +5949,8 @@ async function mtAuto(force){ if(!LIVE||MT.busy) return; if(!force&&Date.now()-M
  }catch(e){ MT.err='매칭 시트를 읽지 못했어요'; }
  finally{ MT.busy=false; const b=$('#mtBar'); if(b) b.outerHTML=mtBar(); mtBarWire(); } }
 function mtBar(){ if(!LIVE) return ''; const t=MT.at?new Date(MT.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'';
- return `<div class="mt-bar ${MT.err?'err':''}" id="mtBar" role="status"><i class="mt-dot ${MT.busy?'on':''}"></i><b>매칭 시트 자동 연동</b><span>${MT.err?esc(MT.err):MT.busy?'불러오는 중…':t?`${t} 확인`:'연결 준비 중'}</span>${!MT.err&&MT.iss.length?`<button type="button" class="mt-iss" id="mtIss">확인 필요 ${MT.iss.length}줄</button>`:''}<span class="sp"></span><button type="button" class="btn sm" id="mtNow">${ic('link')}지금 불러오기</button></div>`; }
-function mtBarWire(){ const n=$('#mtNow'); if(n) n.onclick=e=>mtPull(e.currentTarget); const i=$('#mtIss'); if(i) i.onclick=()=>{ if(MT.meta) mtPreview(MT.meta.head,MT.meta.rows,MT.meta); }; }
+ return `<div class="mt-bar ${MT.err?'err':''}" id="mtBar" role="status"><i class="mt-dot ${MT.busy?'on':''}"></i><b>매칭 시트 자동 연동</b><span>${MT.err?esc(MT.err):MT.busy?'불러오는 중…':t?`${t} 확인`:'연결 준비 중'}</span>${!MT.err&&MT.iss.length?`<button type="button" class="mt-iss" id="mtIss">확인 필요 ${MT.iss.length}줄</button>`:''}${MT.pend?`<button type="button" class="mt-iss mt-new" id="mtPend">바뀐 내용 보기</button>`:''}<span class="sp"></span>${(DB.matchLog||[]).length?'<button type="button" class="btn sm" id="mtLog">최근 변경</button>':''}<button type="button" class="btn sm" id="mtNow">${ic('link')}지금 불러오기</button></div>`; }
+function mtBarWire(){ const n=$('#mtNow'); if(n) n.onclick=e=>mtPull(e.currentTarget); const pd=$('#mtPend'); if(pd) pd.onclick=()=>{ if(MT.pend) mtNotice(MT.pend.L,MT.pend.undo); }; const lg=$('#mtLog'); if(lg) lg.onclick=mtLogDlg; const i=$('#mtIss'); if(i) i.onclick=()=>{ if(MT.meta) mtPreview(MT.meta.head,MT.meta.rows,MT.meta); }; }
 function mtPreview(H,rows,meta){ const L=mtCross(mtParse(H,rows)), P=mtPlan(L), nw=P.filter(p=>!p.o), chg=P.filter(p=>p.o&&p.ch.length), same=P.filter(p=>p.o&&!p.ch.length), IS=L.filter(x=>x.iss.length);
  const GO=mtGone(P), inm=o=>[...(o.main||[]),...(o.asst||[])].map(id=>(instById(id)||{}).name||'').filter(Boolean).join(', ')||o.inst||'';
  const nm=p=>`<b>${esc(shortOrg(p.x.school))}</b> ${esc(hubNk(p.x.prog)?String(p.x.prog).replace(/^\s*\[[^\]]*\]\s*/,''):'')}<em>${esc(p.x.grade)}학년${p.x.ncls>1?` ${p.k}반`:''} · ${esc(p.x.days.join(''))} ${esc(p.x.t1)}~${esc(p.x.t2)}</em>`;

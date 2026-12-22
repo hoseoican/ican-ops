@@ -4952,7 +4952,7 @@ body.nr .rv{display:none!important}
 @media (max-width:1280px){.dash.ru-on .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.dash.ru-on .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.ru-k{grid-column:1/-1}.ru-bar{justify-content:stretch}.ru-seg{width:100%}.ru-seg button{flex:1;padding:0 8px}}
 @media (prefers-reduced-motion:reduce){.pb-t u{transition:none}}
-.dash[data-ru="소외지역"] .pb-t i:not(.etc){background:#C97B5B}
+.dash[data-rumode="소외지역"] .pb-t i:not(.etc){background:#C97B5B}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5324,7 +5324,7 @@ VIEWS.dash=(el)=>{
  const tDone=DB.tasks.filter(t=>t.done).length, tAll=DB.tasks.length;
  const ru0=F.ru; F.ru='전체'; const RB=opsF(); F.ru=ru0; const nRu=RB.filter(o=>o.rural).length, nGe=RB.length-nRu, pRu=RB.length?Math.round(nRu/RB.length*100):0;   /* 소외지역 구분 숫자는 구분을 걸기 전 학급으로 */
  el.innerHTML=`
- <div class="dash${KINDV()?'':' ru-on'}" data-ru="${esc(F.ru)}">
+ <div class="dash${KINDV()?'':' ru-on'}" data-rumode="${esc(F.ru)}">
   ${KINDV()?'':`<div class="ru-bar"><div class="seg ru-seg" role="group" aria-label="소외지역 구분">${RU_K.map(k=>`<button type="button" data-ru="${k}" aria-pressed="${F.ru===k}">${k}<em class="num">${k==='전체'?RB.length:k==='소외지역'?nRu:nGe}</em></button>`).join('')}</div></div>`}
   <div class="kpis">
    ${kpi('cls','운영 학급',S.cls,'학급',`${areaLabel()} · 신청 기준`,true)}
@@ -5362,7 +5362,7 @@ VIEWS.dash=(el)=>{
  requestAnimationFrame(()=>{ $$('.meter i',el).forEach(i=>i.style.width=i.style.getPropertyValue('--w')); $$('.ring .fg',el).forEach(c=>c.style.strokeDashoffset=c.style.getPropertyValue('--o')); });
  $$('.chip[data-r]',el).forEach(b=>b.onclick=()=>{ F.region=b.dataset.r; refresh(); });
  if(!KINDV()) drawMap(all); else $$('.kv-gw',el).forEach((w,i)=>bAnimGauge(w,140+i*70)); drawRing(); morphText($('#mapTitle'),areaLabel()); $('#mapSub').innerHTML=`<b class="num">${S.cls}</b>학급 · <b class="num">${S.orgs}</b>곳 · <b class="num">${n(S.ses)}</b>차시`; safeDraw('달력 열지도',()=>drawHeat(S)); safeDraw('그래프',()=>drawCharts(L,S)); safeDraw('다가오는 일정',drawDue); safeDraw('최근 등록',()=>drawRecent(L)); safeDraw('합계',()=>totDraw(el)); $$('.odo',el).forEach(o=>odometer(o,+o.dataset.v));
- $$('[data-ru]',el).forEach(b=>b.onclick=()=>{ if(F.ru===b.dataset.ru) return; F.ru=b.dataset.ru; refresh(); });
+ $$('button[data-ru]',el).forEach(b=>b.onclick=()=>{ if(F.ru===b.dataset.ru) return; F.ru=b.dataset.ru; refresh(); });
  $$('[data-rp]',el).forEach(b=>b.onclick=()=>{ if(F.rp===b.dataset.rp) return; F.rp=b.dataset.rp; $$('[data-rp]',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const h=b.closest('.reg-h').querySelector('h3'); if(h) h.textContent=F.rp==='ru'?'소외지역 구분':'지역별 학급'; drawRegPie(opsF()); });
  $('#regAll')&&($('#regAll').onclick=()=>{ if(KINDV()) F.kind='전체'; else F.region='전체'; refresh(); });
  $$('[data-kd]',el).forEach(b=>{ const go=()=>{ const k=b.dataset.kd; if(F.kind===k&&b.closest('.seg')) return; F.kind=F.kind===k&&!b.closest('.seg')?'전체':k; refresh(); }; b.onclick=go; if(b.tagName!=='BUTTON') b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });

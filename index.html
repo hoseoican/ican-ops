@@ -4790,6 +4790,57 @@ body.nr .rv{display:none!important}
 .pgx .pgm-b{overflow:visible;max-height:none}
 @media (prefers-reduced-motion:reduce){.spc .spc-more i{transition:none}}
 .pgm-days>.empty{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:10px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute);text-align:left}
+/* 추천 강사(운영현황 프로그램 칸) */
+.rcm .pgm-sh{flex-wrap:wrap}
+.rc-lk{height:34px;padding:0 12px;border:0;border-radius:10px;background:#E2F2EA;color:#0F6E56;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.rc-lk:hover{background:#D2EBDF}.rc-lk:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
+.rc-rule{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.rc-rule[hidden]{display:none}
+.rc-rule table{width:100%;border-collapse:collapse;font-size:14px}
+.rc-rule th{text-align:left;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+.rc-rule td{padding:7px 8px;border-bottom:1px solid #EEF1F3;vertical-align:top}.rc-rule tr:last-child td{border-bottom:0;color:var(--mute)}
+.rc-rule .r{text-align:right}
+.rc-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#EEF5F1}
+.rc-sum p{margin:0;font-size:15.5px;font-weight:600;line-height:1.6;color:#22302B;word-break:keep-all}
+.rc-sum p b{color:#0F6E56;font-weight:800}
+.rc-kp{display:flex;gap:8px}
+.rc-kp div{min-width:84px;padding:8px 12px;border-radius:12px;background:#fff;text-align:center}
+.rc-kp b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.rc-kp span{font-size:13px;font-weight:700;color:var(--mute)}
+.rc-kp .w b{color:#A4470F}
+.rc-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:4px}
+.rc-g>.rc-c{scroll-snap-align:start}
+.rc-c{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rc-c.rc-1st{border:2px solid #1D9E75;background:linear-gradient(180deg,#F1FAF6,#fff 45%)}
+.rc-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.rc-rk{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#EBEFEC;color:#3E4C57;font-weight:900;font-size:15px}
+.rc-c.rc-1st .rc-rk{background:#1D9E75;color:#fff}
+.rc-nm{min-width:0}
+.rc-who{display:block;max-width:100%;padding:0;border:0;background:none;font:inherit;font-size:19px;font-weight:800;color:var(--text);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-who:hover{color:#0F6E56;text-decoration:underline;text-underline-offset:3px}.rc-who:focus-visible{outline:2px solid #1D9E75;border-radius:6px}
+.rc-nm small{display:block;font-size:13.5px;font-weight:700;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-sc{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:conic-gradient(#1D9E75 calc(var(--p)*1%),#E4E9E6 0)}
+.rc-sc b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;font-size:21px;font-weight:900}
+.rc-stk{display:flex;gap:2px;height:12px;border-radius:8px;overflow:hidden;background:#EEF1EF}
+.rc-stk i{display:block;height:100%;min-width:0}
+.rc-pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:0}
+.rc-pt div{min-width:0}
+.rc-pt dt{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-pt dt i{flex:none;width:8px;height:8px;border-radius:3px}
+.rc-pt dd{margin:1px 0 0;font-size:16px;font-weight:800}
+.rc-na{font-size:13px;font-weight:700;color:var(--mute)}
+.rc-why{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rc-why li{display:inline-flex;flex-direction:column;max-width:100%;padding:6px 10px;border-radius:10px;background:#E2F2EA;color:#0F6E56}
+.rc-why li b{font-size:14px;font-weight:800}
+.rc-why li small{font-size:12px;font-weight:600;opacity:.85}
+.rc-why li.w{background:#FFF1E6;color:#8F3D0C}
+.rc-why li.n{background:#F1F4F6;color:#3E4C57}
+.rc-ac{display:flex;gap:8px;margin-top:auto}
+.rc-ac .btn{flex:1;justify-content:center;height:40px;font-size:14.5px}
+.rc-ac .btn:last-child{flex:0 0 90px}
+.rc-ex{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:1px dashed #DCD6CB;background:#FCFBF8;font-size:14px;color:#4A4A44}
+.rc-ex b{color:#A4470F;margin-right:4px}
+@media (max-width:760px){.rc-sum{grid-template-columns:1fr}.rc-kp div{flex:1}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -8263,7 +8314,7 @@ if(!LIVE&&!(DB.insts||[]).some(x=>x.status==='확정')){ const P=(f,i)=>(CATALOG
   ['한소희','서산, 태안','학교적응정서',0,'상담심리','석사',true,6,[1,0]],['윤재현','당진','창의과학',2,'기계공학','학사',true,3,[0,0]],['강민서','천안, 세종','인문사회',0,'국어교육','학사',false,5,[2,1]],
   ['서지우','보령, 서천','문화예술',1,'음악교육','학사',true,9,[3,0]],['임하린','아산','체육',1,'사회체육','전문학사',false,2,[0,0]],['조은비','공주, 부여','창의과학',3,'과학교육','석사',true,7,[1,1]],
   ['배서진','홍성','교과교육',0,'수학교육','학사',true,4,[0,0]],['신예린','천안, 아산','학교적응정서',1,'아동학','학사',false,3,[1,0]],['문태오','논산, 계룡','기후환경',1,'산림자원학','학사',true,5,[0,0]],['장유진','서산, 당진','문화예술',2,'연극영화','학사',true,6,[2,0]]];
- DB.insts=[...(DB.insts||[]),...E.map(([name,area,f1,pi,major,degree,rural,years,asg],i)=>({id:'demo-i'+i,demo:true,demoAsg:asg,name,area,status:'확정',fields:[f1],f1,p1:P(f1,pi),f2:'',p2:'',major,degree,rural,years,phone:`010-${String(2100+i*37).padStart(4,'0')}-${String(4100+i*53).padStart(4,'0')}`,email:'',career:`초등 방과후 ${f1} 수업 ${years}년`,note:'',docs:{}}))]; }
+ DB.insts=[...(DB.insts||[]),...E.map(([name,area,f1,pi,major,degree,rural,years,asg],i)=>({id:'demo-i'+i,demo:true,demoAsg:asg,name,area,status:'확정',fields:[f1],f1,p1:P(f1,pi),f2:'',p2:'',major,degree,rural,years,ivs:i%5===1?null:{s:68+((i*13)%28),date:'2026-12-10',org:'호서대',n:3},phone:`010-${String(2100+i*37).padStart(4,'0')}-${String(4100+i*53).padStart(4,'0')}`,email:'',career:`초등 방과후 ${f1} 수업 ${years}년`,note:'',docs:{}}))]; }
 /* 강사 현황은 면접까지 마쳐 확정된 「우리 강사」만 봄(신청 · 검토 · 보류는 운영 관리 강사 면접에서). 배정 받음 = 이 사업 학급에 주강사나 보조강사로 한 번이라도 들어감 */
 const isPool=()=>(DB.insts||[]).filter(x=>x.status==='확정');
 const isHasAsg=x=>asgOf(x).n>0;
@@ -9317,6 +9368,8 @@ function hsIvSync(list){ if(!Array.isArray(DB.insts)) return 0; const tel=v=>Str
   const x=DB.insts.find(y=>y.ivId===o.id)||DB.insts.find(y=>ph&&String(y.phone||'').replace(/\D/g,'')===ph);
   if(!x){ DB.insts.push({id:uid(),appNo:'',at:String(o.poolAt||o.at||hsToday()).slice(0,16),...v,wish:'',terms:'',f1:'',p1:'',f2:'',p2:'',rural:false,note:`운영 관리 면접 · ${v.iv}`,status:HS_IV_ST[o.status],src:'ops'}); add++; return; }
   let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)||(x.lk&&x.lk[k])) return; if(JSON.stringify(x[k])!==JSON.stringify(val)){ x[k]=val; ch=true; } });
+  { const L=Object.values(o.scores||{}).map(e=>({total:e&&e.total,date:String(o.ivDate||o.date||(e&&e.at)||'').slice(0,10),org:o.org||''})), S=ivBestOf(L)||(o.kept&&isFinite(parseFloat(o.kept.avg))?{s:+o.kept.avg,date:o.kept.date||'',org:o.kept.org||'',n:o.kept.n||0}:null);
+   if(S&&(!x.ivs||S.s>x.ivs.s)){ x.ivs=S; ch=true; } }   /* 면접 점수: 심사위원 평균, 여러 번이면 높은 점수 */
   const st=HS_IV_ST[o.status]; if(x.status!=='확정'&&x.status!==st){ x.status=st; ch=true; } const nt=`운영 관리 면접 · ${v.iv}`; if(x.src==='ops'&&x.note!==nt&&/^운영 관리/.test(x.note||'')){ x.note=nt; ch=true; } if(ch) upd++; });
  if(add||upd) save(`운영 관리 면접 신청자를 반영했어요 · 새 강사 ${add}명 · 바뀐 강사 ${upd}명`); HS.ivCh=(HS.ivCh||0)+add+upd; return n; }
 function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.insts)) return 0;
@@ -9326,9 +9379,10 @@ function hsInstSync(F){ if(!F||!Array.isArray(F.instructors)||!Array.isArray(DB.
   const x=DB.insts.find(y=>t.id&&y.opsId===t.id)||DB.insts.find(y=>ph&&tel(y.phone)===ph)||DB.insts.find(y=>!ph&&!y.opsId&&y.name===t.name);
   const pg=(Array.isArray(t.progs)?t.progs:[]).map(x=>{ const nm=typeof x==='string'?x:(x&&x.name)||'', c=progOf({prog:nm}); return c?c.name:String(nm); }).filter(Boolean);   /* 운영 관리 강사 등록의 가능 프로그램 */
   const v={opsId:t.id||'',name:String(t.name),phone:String(t.phone||''),email:String(t.email||''),fields:fl,area:Array.isArray(t.regions)?t.regions.filter(r=>typeof r==='string').join(', '):String(t.region||''),years:t.years===''||t.years==null?'':+t.years||0,p1:pg[0]||'',p2:pg[1]||''};   /* places는 출강 이력(학교 · 시기)이라 지역에 쓰지 않음 */
-  if(!x){ DB.insts.push({id:uid(),appNo:'',at:hsToday(),major:'',degree:'',wish:'',terms:'',career:'',f1:fl[0]||'',f2:fl[1]||'',rural:false,note:'운영 관리에서 받음',status:busy.has(t.id)?'확정':'신청',src:'ops',...v}); add++; return; }
+  if(!x){ DB.insts.push({id:uid(),appNo:'',at:hsToday(),major:'',degree:'',wish:'',terms:'',career:'',f1:fl[0]||'',f2:fl[1]||'',rural:false,note:'운영 관리에서 받음',status:busy.has(t.id)?'확정':'신청',src:'ops',ivs:ivBestOf(t.ivScores),...v}); add++; return; }
   /* 빈 칸만 채움: 면접 이력서 자료(hsIvSync)와 번갈아 덮어쓰지 않게 */
   let ch=false; Object.entries(v).forEach(([k,val])=>{ if(val===''||(k==='fields'&&!val.length)||(x.lk&&x.lk[k])) return; const cur=x[k], empty=cur==null||cur===''||(Array.isArray(cur)&&!cur.length)||/\[object Object\]/.test(String(cur)); if((k==='opsId'||empty)&&JSON.stringify(cur)!==JSON.stringify(val)){ x[k]=val; ch=true; } });
+  { const S=ivBestOf(t.ivScores); if(S&&(!x.ivs||S.s>=x.ivs.s)&&JSON.stringify(x.ivs)!==JSON.stringify(S)){ x.ivs=S; ch=true; } }   /* 면접 점수: 운영 관리 강사 기록(심사위원별)에서 */
   if(busy.has(t.id)&&x.status!=='확정'){ x.status='확정'; ch=true; } if(ch) upd++; });
  if(add||upd) save(`운영 관리 강사를 반영했어요 · 새 강사 ${add}명 · 바뀐 강사 ${upd}명`); return add+upd; }
 const hsKey=hsKeyGet;
@@ -9800,7 +9854,7 @@ const isGroups=()=>[
  {k:'cls',l:'수업'},
  {k:'doc',l:BIZ.instPay===false?'서류':'서류 · 강사비'},
  ...(PII?[{k:'pii',l:'인적사항'}]:[]),
- {k:'car',l:'경력 · 비고'}];
+ {k:'car',l:'경력 · 면접 · 비고'}];
 let IS_CC=null, IS_CK='';
 function isCols(){ const ck=`${!!PII}|${BIZ.instPay}`; if(IS_CC&&IS_CK===ck) return IS_CC; IS_CK=ck;
  const pi=(x,f)=>{ const P=piiOf(x.name,x.phone), v=P&&f(P); return v?esc(v):'<span class="pi-e">—</span>'; }, sh=()=>!!IS.piShow, TX=x=>TAX_K[DB.ipay.tax[x.name]||'biz'];
@@ -9826,6 +9880,7 @@ function isCols(){ const ck=`${!!PII}|${BIZ.instPay}`; if(IS_CC&&IS_CK===ck) ret
    {k:'acct',g:'pii',l:'계좌번호',cls:'num',td:x=>pi(x,P=>P.acct&&(sh()?P.acct:piMask(P.acct,4)))},
    {k:'holder',g:'pii',l:'예금주',td:x=>pi(x,P=>P.holder||(P.acct?x.name:''))}]:[]),
   {k:'years',g:'car',l:'경력',cls:'r num',td:x=>x.years===''||x.years==null?'—':esc(x.years)+'년',fv:x=>[isYrB(x)],opts:()=>['3년 미만','3~5년','6년 이상','미기재']},
+  {k:'ivs',g:'car',l:'면접 점수',cls:'r num',tt:x=>x.ivs?`${x.ivs.date||''} ${x.ivs.org||''} · 심사위원 ${x.ivs.n||'-'}명 평균`:'',td:x=>x.ivs?`<b>${esc(x.ivs.s)}</b>점`:'—',fv:x=>{ const v=x.ivs&&x.ivs.s; return [v==null?'기록 없음':v>=90?'90점 이상':v>=80?'80점대':v>=70?'70점대':'70점 미만']; },opts:()=>['90점 이상','80점대','70점대','70점 미만','기록 없음']},
   {k:'career',g:'car',l:'경력 내용',cls:'is-cr',tt:x=>x.career||'',td:x=>esc(String(x.career||'').split('\n')[0])||'—'},
   {k:'note',g:'car',l:'비고',cls:'is-cr',tt:x=>x.note||'',td:x=>esc(x.note||'')||'—'}];
 }
@@ -10336,6 +10391,84 @@ function schPaint(first){ const inl=SCH.inline&&$('#snSch'), w=inl||$('#schSh');
    <span class="spc-more"><span>자세히 보기 · 강사 배정</span><i aria-hidden="true">›</i></span></button>`; }).join('');
  $$('.spc',GE).forEach(c=>{ c.setAttribute('aria-expanded','false'); c.onclick=()=>pgmOpen(c.dataset.k,c); });
  if(SCH.key){ const c=$(`.spc[data-k="${CSS.escape(SCH.key)}"]`,GE); if(c) pgmOpen(SCH.key,c,true); else SCH.key=null; } }
+/* ───────── 추천 강사: 운영현황 프로그램 칸에서 이 학급에 맞는 확정 강사를 점수로 고름 ─────────
+   소외지역형이라 지역이 가장 큼. 지역 30 · 분야/프로그램 20 · 면접 15 · 고르게 배정 15 · 경력 10 · 서류 10.
+   면접 기록이 없으면 면접을 빼고 나머지 85점을 100점으로 바꿔 셈(규정 보완안 10번과 같은 결측 처리).
+   같은 요일 · 시간에 다른 수업이 있거나, 다른 지역에서만 활동하고 원거리도 어려우면 추천에서 빼고 이유를 보여 줌 */
+const REC_W=[['area','지역',30,'#1D9E75'],['fit','분야',20,'#4F86B5'],['iv','면접',15,'#8E7CC0'],['fair','고르게',15,'#C99A2E'],['yrs','경력',10,'#D9845F'],['doc','서류',10,'#4FA3A0']];
+const recEul=w=>{ const c=String(w||'').charCodeAt(String(w||'').length-1)-0xAC00; return c>=0&&c<11172&&c%28?'을':'를'; };
+/* 시 · 군 이웃: 지도(GEO) 경계선이 맞닿은 곳. 처음 한 번만 셈 */
+const recKey=n=>{ const t=String(n||'').replace(/(특별자치시|광역시)$/,''); return t.length>2?t.replace(/(시|군)$/,''):t; };
+let REC_ADJ=null;
+function recAdj(){ if(REC_ADJ) return REC_ADJ; const B=new Map(), A={};
+ GEO.regions.forEach(r=>{ const k=recKey(r.name); A[k]=A[k]||new Set(); const P=String(r.d).match(/-?\d+(?:\.\d+)?/g)||[];
+  for(let i=0;i+1<P.length;i+=2){ const b=`${Math.round(+P[i])},${Math.round(+P[i+1])}`; if(!B.has(b)) B.set(b,new Set()); B.get(b).add(k); } });
+ B.forEach((S,b)=>{ const [x,y]=b.split(',').map(Number), all=new Set(S); for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++){ const s=B.get(`${x+dx},${y+dy}`); if(s) s.forEach(k=>all.add(k)); } all.forEach(a=>all.forEach(c=>{ if(a!==c) A[a].add(c); })); });
+ return REC_ADJ=A; }
+/* 면접 점수: 한 번의 면접 = 심사위원 평균, 여러 번이면 가장 높은 점수 */
+function ivBestOf(L){ if(!Array.isArray(L)||!L.length) return null; const G={};
+ L.forEach(e=>{ const t=parseFloat(e&&e.total); if(!isFinite(t)) return; const k=`${e.date||''}|${e.org||''}`; (G[k]=G[k]||{date:e.date||'',org:e.org||'',v:[]}).v.push(t); });
+ const R=Object.values(G).map(g=>({s:Math.round(g.v.reduce((a,b)=>a+b,0)/g.v.length*10)/10,date:g.date,org:g.org,n:g.v.length})); if(!R.length) return null;
+ return R.sort((a,b)=>b.s-a.s||String(b.date).localeCompare(String(a.date)))[0]; }
+/* 수업 시간 칸: 요일 · 시작 · 끝(분) + 기간 */
+function recSlots(o){ const h=o.hub&&(DB.hub||[]).find(x=>x.id===o.hub);
+ const S=h&&(h.sched||[]).length?hubSlots(h):String(o.days||'').split(/[,·\s]+/).filter(Boolean).map(d=>({d,a:tmin2(o.t1),b:tmin2(o.t2)}));
+ return {S:S.filter(x=>x.b>x.a),s:o.start||(h&&h.s)||'',e:o.end||(h&&h.e)||''}; }
+function recClash(A,B){ if(A.s&&B.s&&A.e&&B.e&&(A.e<B.s||B.e<A.s)) return null; for(const x of A.S){ const y=B.S.find(y=>x.d===y.d&&x.a<y.b&&y.a<x.b); if(y) return y; } return null; }   /* 겹치는 다른 수업의 시간 칸 */
+const recHM=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+function recFor(g){ const o=g.ops[0], h=g.hub, mine=new Set(g.ops.map(x=>x.id||x.no)), on=new Set(g.ops.flatMap(x=>[...(x.main||[]),...(x.asst||[])]));
+ const SA=isRgs(o.city||(h&&h.area)||''), adj=recAdj(), near=new Set(SA.flatMap(a=>[...(adj[a]||[])])), slot=recSlots(o), docT=IS_DOCS['강의 전'].length;
+ const pool=(DB.insts||[]).filter(x=>x.status==='확정'&&!on.has(x.id)), C=[], X=[];
+ pool.forEach(x=>{ const R=isRgs(x.area), same=R.filter(r=>SA.includes(r)), nb=R.filter(r=>near.has(r)), g0=asgOf(x), docs=isDocN(x,'강의 전'), yrs=+x.years||0, iv=x.ivs&&isFinite(x.ivs.s)?x.ivs:null;
+  const cl=g0.L.filter(y=>!mine.has(y.id||y.no)).map(y=>({y,c:recClash(slot,recSlots(y))})).find(z=>z.c);
+  if(cl){ X.push({x,why:'시간 겹침',t:`${cl.c.d} ${recHM(cl.c.a)} ${cl.y.org||''} 수업`}); return; }
+  if(R.length&&!same.length&&!nb.length&&!x.rural){ X.push({x,why:'지역 맞지 않음',t:`${R.join(', ')}에서만 활동 · 원거리 어려움`}); return; }
+  const P=[x.p1,x.p2].includes(o.prog), F=(x.fields||[]).includes(o.field);
+  const S={area:same.length?1:nb.length?.6:!R.length?.15:x.rural?.25:0,fit:P?1:F?.65:0,iv:iv?Math.min(1,iv.s/100):null,fair:Math.max(0,1-g0.n/4),yrs:Math.min(1,yrs/8),doc:docT?docs/docT:0};
+  const use=REC_W.filter(([k])=>S[k]!=null), W=use.reduce((a,[,,w])=>a+w,0), pts={}; use.forEach(([k,,w])=>{ pts[k]=S[k]*w*100/W; });
+  const tot=Math.round(Object.values(pts).reduce((a,b)=>a+b,0));
+  const why=[];
+  why.push(same.length?{ok:1,t:`${same[0]}에서 활동`,s:'학교와 같은 시 · 군'}:nb.length?{ok:1,t:`${nb[0]}에서 활동`,s:`학교(${SA[0]||'-'})와 맞닿은 시 · 군`}:!R.length?{ok:0,t:'활동 지역 미정',s:'강사 현황에서 지역을 적어 주세요'}:{ok:0,t:'다른 지역 · 원거리 가능',s:`${R.join(', ')}에서 활동`});
+  why.push(P?{ok:1,t:'이 프로그램 운영 가능',s:`운영 프로그램 (${x.p1===o.prog?1:2})`}:F?{ok:1,t:`${o.field} 분야`,s:'같은 분야 · 이 프로그램은 처음'}:{ok:0,t:`${o.field||'이'} 분야 아님`,s:(x.fields||[]).join(', ')||'분야 미기재'});
+  why.push(iv?{ok:iv.s>=70?1:0,t:`면접 ${iv.s}점`,s:`${iv.date?md(iv.date)+' ':''}${iv.org||''}${iv.n?` · 심사위원 ${iv.n}명 평균`:''}`.trim()}:{ok:2,t:'면접 기록 없음',s:'면접을 빼고 셈'});
+  if(slot.S.length) why.push({ok:1,t:`${slot.S.map(z=>z.d).join(' · ')} ${recHM(slot.S[0].a)} 비어 있음`,s:'같은 시간 다른 수업 없음'});
+  why.push(g0.n?{ok:g0.n>=3?0:2,t:`이미 ${g0.n}개 학급`,s:g0.n>=3?'한 사람에게 몰리고 있어요':'주강사 '+g0.main+' · 보조 '+g0.asst}:{ok:1,t:'아직 배정 없음',s:'먼저 기회를 줄 수 있어요'});
+  why.push(docs===docT?{ok:1,t:`서류 ${docs}/${docT}`,s:'강의 전 서류 모두 냄'}:{ok:0,t:`서류 ${docs}/${docT}`,s:'강의 전 서류 덜 냄'});
+  if(yrs) why.push({ok:2,t:`경력 ${yrs}년`,s:''});
+  C.push({x,tot,pts,S,why,same:!!same.length,nb:!!nb.length,iv}); });
+ C.sort((a,b)=>b.tot-a.tot||(b.S.area-a.S.area)||((b.iv?b.iv.s:0)-(a.iv?a.iv.s:0)));
+ const local=pool.filter(x=>isRgs(x.area).some(r=>SA.includes(r))), fitLocal=local.filter(x=>(x.fields||[]).includes(o.field));
+ return {o,SA,slot,C,X,pool,local,fitLocal}; }
+function recSummary(r){ const t=r.C[0], o=r.o, A=r.SA[0]||'학교 지역';
+ if(!r.pool.length) return '강사 현황에 확정 강사가 없어서 추천할 수 없어요. 확정 강사 명단이 들어오면 바로 추천해요.';
+ if(!t) return `조건에 맞는 강사가 없어요. 확정 강사 ${r.pool.length}명 모두 시간이 겹치거나 지역이 맞지 않아요.`;
+ const good=t.why.filter(w=>w.ok===1).slice(0,3).map(w=>w.t), bestIv=r.C.filter(c=>c.iv).sort((a,b)=>b.iv.s-a.iv.s)[0];
+ let s=`<b>${esc(t.x.name)}</b> 선생님이 가장 잘 맞아요(${t.tot}점). ${esc(good.join(', '))}${bestIv&&bestIv.x===t.x&&r.C.filter(c=>c.iv).length>1?', 면접 점수도 후보 중 가장 높아요':''}.`;
+ const gap=r.C[1]?t.tot-r.C[1].tot:99; if(r.C[1]&&gap<5) s+=` ${esc(r.C[1].x.name)} 선생님과 ${gap}점 차이라 둘 다 살펴보세요.`;
+ if(r.fitLocal.length<=2) s+=` ${esc(A)}에서 ${esc(o.field||'이 분야')}${recEul(o.field||'이 분야')} 맡을 수 있는 강사가 ${r.fitLocal.length?r.fitLocal.length+'명뿐이라':'없어서'} 강사풀을 늘리면 좋아요.`;
+ return s; }
+const recBar=(pts,h)=>`<span class="rc-stk${h?' '+h:''}" aria-hidden="true">${REC_W.map(([k,,,c])=>pts[k]>0?`<i style="flex:${pts[k].toFixed(2)};background:${c}"></i>`:'').join('')}<i style="flex:${Math.max(0,100-Object.values(pts).reduce((a,b)=>a+b,0)).toFixed(2)}"></i></span>`;
+function recHTML(g){ const r=recFor(g), top=r.C.slice(0,3);
+ const card=(c,i)=>{ const x=c.x, w=c.why; return `<article class="rc-c${i===0?' rc-1st':''}" style="--p:${c.tot}">
+   <header class="rc-h"><span class="rc-rk">${i+1}</span><span class="rc-nm"><button type="button" class="rc-who" data-inst="${x.id}">${esc(x.name)}</button><small>${esc(x.area||'지역 미정')}${x.major?` · ${esc(x.major)}`:''}${x.degree?` · ${esc(x.degree)}`:''}</small></span><span class="rc-sc" role="img" aria-label="${c.tot}점"><b class="num">${c.tot}</b></span></header>
+   ${recBar(c.pts)}
+   <dl class="rc-pt">${REC_W.map(([k,l,wt,col])=>`<div><dt><i style="background:${col}"></i>${l}</dt><dd class="num">${c.S[k]==null?'<span class="rc-na">없음</span>':Math.round(c.pts[k])}</dd></div>`).join('')}</dl>
+   <ul class="rc-why">${w.map(v=>`<li class="${v.ok===1?'ok':v.ok===0?'w':'n'}"><b>${esc(v.t)}</b>${v.s?`<small>${esc(v.s)}</small>`:''}</li>`).join('')}</ul>
+   <div class="rc-ac"><button type="button" class="btn p" data-rec="${x.id}" data-as="주강사">주강사로 배정</button><button type="button" class="btn" data-rec="${x.id}" data-as="보조강사">보조</button></div></article>`; };
+ return `<section class="pgm-sec rcm" aria-labelledby="rcH"><div class="pgm-sh"><h3 id="rcH">추천 강사</h3><span class="pgm-hint">이 학급 기준으로 점수를 매겼어요</span><span class="sp"></span><button type="button" class="rc-lk" id="rcWhy" aria-expanded="false" aria-controls="rcRule">점수 기준</button></div>
+  <div class="rc-rule" id="rcRule" hidden><table><thead><tr><th>항목</th><th class="r">점수</th><th>매기는 방법</th></tr></thead><tbody>
+   <tr><td>지역</td><td class="r num">30</td><td>학교와 같은 시 · 군 30, 맞닿은 시 · 군 18, 다른 지역이지만 원거리 가능 8, 지역 미정 5</td></tr>
+   <tr><td>분야 · 프로그램</td><td class="r num">20</td><td>이 프로그램 운영 가능 20, 같은 분야 13</td></tr>
+   <tr><td>면접</td><td class="r num">15</td><td>심사위원 평균(여러 번이면 가장 높은 점수) ÷ 100 × 15. 기록이 없으면 빼고 나머지를 100점으로 바꿔 셈</td></tr>
+   <tr><td>고르게 배정</td><td class="r num">15</td><td>배정 없음 15, 학급 하나마다 줄어 4개 이상이면 0</td></tr>
+   <tr><td>경력</td><td class="r num">10</td><td>8년 이상 10, 그 아래는 비례</td></tr>
+   <tr><td>서류</td><td class="r num">10</td><td>강의 전 서류 낸 비율</td></tr>
+   <tr><td colspan="3">빼는 강사: 같은 요일 · 시간에 다른 수업이 있는 강사, 다른 지역에서만 활동하고 원거리도 어려운 강사</td></tr></tbody></table></div>
+  <div class="rc-sum"><p>${recSummary(r)}</p><div class="rc-kp"><div><b class="num">${r.C.length}</b><span>후보</span></div><div><b class="num">${r.local.length}</b><span>같은 시 · 군</span></div><div class="${r.X.length?'w':''}"><b class="num">${r.X.length}</b><span>제외</span></div></div></div>
+  ${top.length?`<div class="rc-g">${top.map(card).join('')}</div>`:''}
+  ${r.X.length?`<p class="rc-ex">${[...new Set(r.X.map(z=>z.why))].map(k=>`<span><b>${k}</b> ${r.X.filter(z=>z.why===k).map(z=>`${esc(z.x.name)} · ${esc(z.t)}`).join(' / ')}</span>`).join('')}</p>`:''}</section>`; }
+function recBind(d,ctx){ const b=$('#rcWhy',d), R=$('#rcRule',d); if(b&&R) b.onclick=()=>{ R.hidden=!R.hidden; b.setAttribute('aria-expanded',String(!R.hidden)); };
+ $$('[data-rec]',d).forEach(btn=>btn.onclick=()=>{ const x=instById(btn.dataset.rec); if(!x) return; btn.disabled=true; btn.textContent='배정 중…'; setTimeout(()=>ctx.pick(x,btn.dataset.as),120); }); }
 /* 프로그램 카드 → 카드 줄 바로 아래에 펼쳐 보기 (자세한 내용 + 강사 배정). 같은 카드를 다시 누르면 접힘. keep = 다시 그릴 때 움직임 없이 그대로 */
 function pgmOpen(key,from,keep){ const grid=from&&from.closest('.spc-grid'); if(!grid) return;
  const old=$('#pgm'), same=!keep&&old&&SCH.key===key; if(old) old.remove();
@@ -10353,7 +10486,7 @@ function pgmOpen(key,from,keep){ const grid=from&&from.closest('.spc-grid'); if(
  requestAnimationFrame(()=>{ const r=w.getBoundingClientRect(); if(r.top>innerHeight-140||r.top<0) w.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'}); }); }
 function pgmFill(first){ const w=$('#pgm'); if(!w) return; const {G}=schGroups(SCH.org), g=G.find(x=>x.key===SCH.key); if(!g){ pgmClose(); return; } const o=g.ops[0], h=g.hub, d=$('#pgmD',w), y=d.scrollTop;
  $('#pgmH',w).innerHTML=pgmFaceHTML(g); $('#pgmX',w).onclick=pgmClose;
- const again=()=>{ refresh(); }, blocks=pgmInfoHTML(g)+pgmClassesHTML(g.ops)+pgmInstHTML(g.ops)+pgmNotesHTML(g), bind=x=>{ schClassesBind(x); $('#pgmNote',x).onclick=()=>opDialog(o); };
+ const again=()=>{ refresh(); }, blocks=pgmInfoHTML(g)+pgmClassesHTML(g.ops)+pgmInstHTML(g.ops)+recHTML(g)+pgmNotesHTML(g), bind=x=>{ schClassesBind(x); recBind(x,h?pkHubCtx(h,again):pkOpsCtx(g.ops,again)); $('#pgmNote',x).onclick=()=>opDialog(o); };
  if(h) mtDetail(d,h,{anim:false,inSchool:true,noHead:true,noInfo:true,extra:blocks,bind,onChange:again});
  else { d.innerHTML=blocks+pkHTML(); bind(d); pkBind(d,pkOpsCtx(g.ops,again)); }
  $('#pgmCal',w).onclick=()=>pgmJump(()=>goCal(o)); $('#pgmEdit',w).onclick=()=>opDialog(o);

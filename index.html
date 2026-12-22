@@ -4966,6 +4966,19 @@ body.nr .rv{display:none!important}
 .dash .map-stage{background:radial-gradient(90% 80% at 50% 40%,#FBF9F5 0%,#EEE9E0 100%)}
 #regPieLeg li span:has(.ru-t){white-space:normal;overflow:visible;line-height:1.25}
 #regPieLeg .ru-t{display:table;margin:3px 0 0}
+
+/* 운영현황 목록: 날짜 · 요일 크게 */
+.or-tl{height:50px}
+.or-dt{top:24px;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.or-dt i{font-style:normal;font-size:13.5px;font-weight:700;color:var(--mute);margin-left:1px}
+.or-t{display:grid;gap:5px;justify-items:start}
+.or-t b{font-size:16px;font-weight:700;color:var(--ink)}
+.or-wd{display:flex;gap:4px}
+.or-wd i{display:grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:9px;font-style:normal;font-size:16px;font-weight:800;color:#fff;background:#3E6A54}
+.or-wd i.we{background:#C2573A}
+.or-wd.none{font-size:13px;font-weight:700;color:var(--mute)}
+.or.done .or-wd i{background:#8A9590}
+@media (max-width:1100px){.or-t{grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6091,9 +6104,9 @@ VIEWS.ops=(el)=>{
    const ov=false, dd=0;
    return `<div class="or ${ov?'done':''}" role="listitem" data-no="${o.no}" style="--rc:${rc};--fc:${fc};--ri:${ri++}"><button type="button" class="or-open" data-open="${o.no}" aria-label="${esc(o.org)} ${esc(o.prog)} 자세히 보기"></button>
     <div class="or-a"><span class="or-org"><i class="or-rg">${esc(SHORT(regionOf(o.city)))}</i><b>${esc(o.org)}</b></span><span class="or-prog"><i class="or-fd"></i>${esc(o.prog)}${o.log&&o.log.length?`<em class="chg-b">변경 ${o.log.length}</em>`:''}</span><span class="or-mt">${instChipsView(o,'or-ins',true)}${mtPill(o)}</span></div>
-    ${o.start?`<div class="or-tl"><span class="or-bar" style="left:${px(o.start)}%;width:${Math.max(1.6,px(ymd(new Date(dt(o.end).getTime()+864e5)))-px(o.start))}%"><i style="width:${tot?dn/tot*100:0}%"></i></span><span class="or-dt num" style="left:${px(o.start)}%">${md(o.start)} – ${md(o.end)}</span></div>`:'<div class="or-tl"><span class="or-tbd">기간 협의</span></div>'}
-    <div class="or-t"><b class="num">${esc(o.t1)}–${esc(o.t2)}</b><span>${esc(o.days)}</span></div>
-    <div class="or-n"><span><b class="num">${o.n}</b>명</span><span><b class="num">${tot||o.ses}</b>회</span><span class="or-gr">${o.grade?esc(String(o.grade).replace(/\s/g,''))+'학년':'학년 미정'}</span></div>
+    ${o.start?`<div class="or-tl"><span class="or-bar" style="left:${px(o.start)}%;width:${Math.max(1.6,px(ymd(new Date(dt(o.end).getTime()+864e5)))-px(o.start))}%"><i style="width:${tot?dn/tot*100:0}%"></i></span>${(()=>{ const a=px(o.start), b=px(ymd(new Date(dt(o.end).getTime()+864e5))); return `<span class="or-dt num" style="${a>62?`right:${Math.max(0,100-b)}%`:`left:${a}%`}">${md(o.start)}<i>(${'일월화수목금토'[dt(o.start).getDay()]})</i> – ${md(o.end)}<i>(${'일월화수목금토'[dt(o.end).getDay()]})</i></span>`; })()}</div>`:'<div class="or-tl"><span class="or-tbd">기간 협의</span></div>'}
+    <div class="or-t">${orWd(o.days)}<b class="num">${esc(o.t1)}–${esc(o.t2)}</b></div>
+    <div class="or-n"><span><b class="num">${o.n}</b>명</span><span><b class="num">${tot||o.ses}</b>회</span><span class="or-gr">${o.grade?esc(String(o.grade).replace(/\s/g,'').replace(/학년$/,''))+'학년':'학년 미정'}</span></div>
     <div class="or-s"><label class="tg"><input type="checkbox" data-s="${o.no}" ${o.sent?'checked':''} aria-label="${esc(o.org)} 공문 발송 완료"><span></span></label></div>
     <div class="or-x"><button class="btn sm ghost ico" type="button" data-cal="${o.no}" aria-label="${esc(o.org)} 달력에서 보기" title="달력에서 보기">${ic('cal')}</button></div></div>`; }).join('')}`).join(''):'<p class="empty" style="padding:30px">조건에 맞는 신청이 없어요</p>';
   $$('#olist [data-s]').forEach(c=>c.onchange=()=>{ DB.ops.find(o=>o.no==c.dataset.s).sent=c.checked; save(c.checked?'발송 완료 처리했어요':'발송 완료를 취소했어요'); drawNav(); });
@@ -6120,6 +6133,9 @@ VIEWS.ops=(el)=>{
  if(OPS_FOCUS!=null){ const no=OPS_FOCUS; OPS_FOCUS=null; requestAnimationFrame(()=>{ const r=$(`#olist .or[data-no="${no}"]`); if(r){ r.scrollIntoView({block:'center',behavior:'smooth'}); r.classList.add('focus'); setTimeout(()=>opCardOpen(no,r),520); } }); }
  if(OPCARD.no!=null&&$('#opc')) opCardFill(OPCARD.no);
 };
+/* 운영현황 목록: 수업 요일을 칩으로 크게(강사 겹침 확인용) */
+function orWd(days){ const W=[...new Set(String(days||'').match(/[월화수목금토일]/g)||[])].sort((a,b)=>'월화수목금토일'.indexOf(a)-'월화수목금토일'.indexOf(b));
+ return W.length?`<span class="or-wd" aria-label="수업 요일 ${W.join(', ')}">${W.map(d=>`<i class="${d==='토'||d==='일'?'we':''}">${d}</i>`).join('')}</span>`:'<span class="or-wd none">요일 미정</span>'; }
 let DOCS_SCH=null, FOLDER_OPEN=null;
 function demoOn(){
  OF.demo=true; OF.asof='2027-01-30';

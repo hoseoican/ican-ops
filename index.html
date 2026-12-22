@@ -4723,17 +4723,15 @@ body.nr .rv{display:none!important}
 .ix-vb[aria-expanded=true]{background:#E2F2EA;border-color:#9ED5BD;color:#0F6E56}
 
 .is-t{min-width:0;width:100%;font-size:15px}
-.is-t .is-nmc{position:sticky;left:0;z-index:2;background:var(--card);box-shadow:10px 0 12px -10px rgba(21,32,43,.16)}
+.is-t .is-nmc{width:150px;position:sticky;left:0;z-index:2;background:var(--card);box-shadow:10px 0 12px -10px rgba(21,32,43,.16)}
 .is-t th.is-nmc{z-index:3;background:var(--card2);font-size:14px}
 .is-t td{padding:13px 12px}
-.is-t .ix-gr th{background:var(--card);border-bottom:0;padding:10px 8px 4px}
-.is-t .ix-gr th.is-nmc,.is-t .ix-gr th.ix-edh{background:var(--card2);border-bottom:1px solid var(--line);vertical-align:bottom}
-.is-t .ix-gr th.fold{border-bottom:1px solid var(--line);vertical-align:bottom;padding-bottom:10px}
-.ix-gb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:0;border-radius:10px;background:#E2F2EA;color:#0F6E56;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
-.ix-gb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ix-gb:hover{background:#D2EBDF}.ix-gb:active{transform:scale(.97)}.ix-gb:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
-.fold .ix-gb{background:#EEF1EF;color:var(--mute)}.fold .ix-gb:hover{background:#E4E9E6;color:var(--text)}
-.is-t .ix-cr th{font-size:14px;color:var(--mute);padding:9px 12px}
+.is-t th.ix-ch{font-size:14px;color:var(--mute);padding:11px 12px}
+.ix-tabs{display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:100%;margin:0 0 10px;padding:5px;border-radius:14px;background:#E4E8E6}
+.ix-tabs button{height:42px;padding:0 18px;border:0;border-radius:11px;background:none;color:#5E6B65;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;transition:background .15s ease,color .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+.ix-tabs button:hover{color:var(--text)}
+.ix-tabs button[aria-selected=true]{background:#fff;color:#0F6E56;box-shadow:0 1px 3px rgba(20,40,30,.12)}
+.ix-tabs button:active{transform:scale(.97)}.ix-tabs button:focus-visible{outline:2px solid #1D9E75;outline-offset:1px}
 .ix-ch{cursor:grab;user-select:none}
 .ix-ch.r{text-align:right}
 .ix-cl{border-radius:6px}.ix-cl:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
@@ -4745,7 +4743,6 @@ body.nr .rv{display:none!important}
 .is-t th.ix-drag{opacity:.45}
 .is-t th.ix-ovl{box-shadow:inset 3px 0 0 #1D9E75}
 .is-t th.ix-ovr{box-shadow:inset -3px 0 0 #1D9E75}
-.is-t td.ix-fold{background:#F7F9F8;color:var(--mute);font-size:14px;font-weight:700}
 .is-t th.ix-edh,.is-t td.ix-edc{width:1%;text-align:right}
 .ix-ed{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
 .ix-ed:hover{background:#E2F2EA;border-color:#9ED5BD;color:#0F6E56}.ix-ed:active{transform:scale(.97)}.ix-ed:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
@@ -4772,11 +4769,6 @@ body.nr .rv{display:none!important}
 .ix-lk:hover{background:#E2F2EA}.ix-lk:focus-visible{outline:2px solid #1D9E75}
 .ix-lk:disabled{color:var(--mute2,#A0AAA5);background:none;cursor:default}
 .ix-lk.arm{background:#FBEAE6;color:#A63E31}
-.ix-vr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:15.5px;font-weight:700}
-.ix-sw{position:relative;flex:none;width:42px;height:24px;border:0;border-radius:12px;background:#D6DCD8;cursor:pointer;transition:background .18s ease}
-.ix-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.23,1,.32,1)}
-.ix-sw[aria-checked=true]{background:#1D9E75}.ix-sw[aria-checked=true]::after{transform:translateX(18px)}
-.ix-sw:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
 .ix-vc{margin:0 0 10px}
 .ix-vc small{display:block;margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--mute)}
 .ix-vc>div{display:flex;flex-wrap:wrap;gap:6px}
@@ -9783,18 +9775,18 @@ function ivWire(el,redraw){
  sec.onpointerleave=()=>hv(null);
 }
 
-/* ───────── 강사 현황 표: 열 묶음 접기 · 열 이름 필터 · 열 순서 끌기 · 보기 설정 ─────────
-   보기 모양(묶음 순서 · 열 순서 · 접힘 · 가린 열)은 이 컴퓨터에만 기억. 필터 값은 IS.fl[열 키] = 고른 값 목록 */
+/* ───────── 강사 현황 표: 묶음 탭 · 열 이름 필터 · 열 순서 끌기 · 보기 설정 ─────────
+   보기 모양(고른 탭 · 열 순서 · 가린 열)은 이 컴퓨터에만 기억. 필터 값은 IS.fl[열 키] = 고른 값 목록 */
 const IS_VK='ican-ops-isview';
-const isVw=()=>{ if(!IS.vw){ let v=null; try{ v=JSON.parse(localStorage.getItem(IS_VK)||'null'); }catch(e){} IS.vw={gord:[],ord:{},fold:{doc:1,pii:1,car:1},hide:{},...(v||{})}; } return IS.vw; };
+const isVw=()=>{ if(!IS.vw){ let v=null; try{ v=JSON.parse(localStorage.getItem(IS_VK)||'null'); }catch(e){} IS.vw={tab:'base',ord:{},hide:{},...(v||{})}; } return IS.vw; };
 const isVwSave=()=>{ try{ localStorage.setItem(IS_VK,JSON.stringify(IS.vw)); }catch(e){} };
 const isYrB=x=>{ const y=x.years; if(y===''||y==null) return '미기재'; return +y<3?'3년 미만':+y<6?'3~5년':'6년 이상'; };
 const isGroups=()=>[
- {k:'base',l:'기본 정보',sum:x=>esc((x.fields||[])[0]||'—')},
- {k:'cls',l:'수업',sum:x=>isHasAsg(x)?`배정 ${asgOf(x).n}회`:'못 받음'},
- {k:'doc',l:BIZ.instPay===false?'서류':'서류 · 강사비',sum:x=>`서류 ${isDocN(x,'강의 전')}/${IS_DOCS['강의 전'].length}`},
- ...(PII?[{k:'pii',l:'인적사항',sum:()=>'가림'}]:[]),
- {k:'car',l:'경력 · 비고',sum:x=>x.years===''||x.years==null?'—':esc(x.years)+'년'}];
+ {k:'base',l:'기본 정보'},
+ {k:'cls',l:'수업'},
+ {k:'doc',l:BIZ.instPay===false?'서류':'서류 · 강사비'},
+ ...(PII?[{k:'pii',l:'인적사항'}]:[]),
+ {k:'car',l:'경력 · 비고'}];
 let IS_CC=null, IS_CK='';
 function isCols(){ const ck=`${!!PII}|${BIZ.instPay}`; if(IS_CC&&IS_CK===ck) return IS_CC; IS_CK=ck;
  const pi=(x,f)=>{ const P=piiOf(x.name,x.phone), v=P&&f(P); return v?esc(v):'<span class="pi-e">—</span>'; }, sh=()=>!!IS.piShow, TX=x=>TAX_K[DB.ipay.tax[x.name]||'biz'];
@@ -9824,15 +9816,17 @@ function isCols(){ const ck=`${!!PII}|${BIZ.instPay}`; if(IS_CC&&IS_CK===ck) ret
   {k:'note',g:'car',l:'비고',cls:'is-cr',tt:x=>x.note||'',td:x=>esc(x.note||'')||'—'}];
 }
 /* 지금 보이는 표 모양: 묶음 순서대로, 묶음 안은 기억한 열 순서(새 열은 뒤에) */
-function isLayout(){ const V=isVw(), C=isCols(), G=isGroups(), gk=G.map(g=>g.k), go=[...V.gord.filter(k=>gk.includes(k)),...gk.filter(k=>!V.gord.includes(k))];
- return go.map(k=>{ const g=G.find(x=>x.k===k), all=C.filter(c=>c.g===k), o=(V.ord[k]||[]).filter(ck=>all.some(c=>c.k===ck)), cols=[...o.map(ck=>all.find(c=>c.k===ck)),...all.filter(c=>!o.includes(c.k))];
-  return {...g,cols,vis:cols.filter(c=>!V.hide[c.k]),fold:!!V.fold[k]}; }).filter(g=>g.vis.length); }
+/* 지금 보이는 표 모양: 고른 탭의 열만(「전체」는 모든 열). 탭 안 열 순서는 기억한 순서(새 열은 뒤에) */
+const isTab=()=>{ const V=isVw(); return V.tab==='all'||isGroups().some(g=>g.k===V.tab)?V.tab:'base'; };
+function isLayout(){ const V=isVw(), C=isCols(), tab=isTab();
+ return isGroups().filter(g=>tab==='all'||g.k===tab).map(g=>{ const all=C.filter(c=>c.g===g.k), o=(V.ord[g.k]||[]).filter(ck=>all.some(c=>c.k===ck)), cols=[...o.map(ck=>all.find(c=>c.k===ck)),...all.filter(c=>!o.includes(c.k))];
+  return {...g,cols,vis:cols.filter(c=>!V.hide[c.k])}; }).filter(g=>g.vis.length); }
+const ixTabs=()=>`<div class="ix-tabs" role="tablist" aria-label="표에 보일 열">${[...isGroups(),{k:'all',l:'전체'}].map(g=>`<button type="button" role="tab" data-tab="${g.k}" aria-selected="${isTab()===g.k}" tabindex="${isTab()===g.k?0:-1}">${esc(g.l)}</button>`).join('')}</div>`;
 const IX_CHEV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 6l6 6-6 6':'M6 9l6 6 6-6'}"/></svg>`;
 function isHead(Lo){
- return `<tr class="ix-gr"><th class="is-nmc" rowspan="2" scope="col">강사명</th>${Lo.map(g=>`<th ${g.fold?'rowspan="2" class="ix-gh fold"':`colspan="${g.vis.length}" class="ix-gh"`} draggable="true" data-gk="${g.k}" scope="colgroup"><button type="button" class="ix-gb" data-gf="${g.k}" aria-expanded="${!g.fold}" title="${g.fold?'펼치기':'접기'}">${esc(g.l)}${IX_CHEV(g.fold)}</button></th>`).join('')}<th class="ix-edh" rowspan="2"><span class="sr">수정</span></th></tr>
-  <tr class="ix-cr">${Lo.filter(g=>!g.fold).map(g=>g.vis.map(c=>`<th class="ix-ch${/(^| )r( |$)/.test(c.cls||'')?' r':''}" draggable="true" data-ck="${c.k}" data-cg="${g.k}" scope="col"><span class="ix-cl" tabindex="0" title="끌어서 옮기기 · Alt+←/→">${esc(c.l)}</span>${c.fv?`<button type="button" class="ix-fb${(IS.fl[c.k]||[]).length?' on':''}" data-fk="${c.k}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(c.l)} 필터">${IX_CHEV(0)}</button>`:''}</th>`).join('')).join('')}</tr>`; }
+ return `<tr><th class="is-nmc" scope="col">강사명</th>${Lo.map(g=>g.vis.map(c=>`<th class="ix-ch${/(^| )r( |$)/.test(c.cls||'')?' r':''}" draggable="true" data-ck="${c.k}" data-cg="${g.k}" scope="col"><span class="ix-cl" tabindex="0" title="끌어서 옮기기 · Alt+←/→">${esc(c.l)}</span>${c.fv?`<button type="button" class="ix-fb${(IS.fl[c.k]||[]).length?' on':''}" data-fk="${c.k}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(c.l)} 필터">${IX_CHEV(0)}</button>`:''}</th>`).join('')).join('')}<th class="ix-edh"><span class="sr">수정</span></th></tr>`; }
 function isRow(x,Lo){
- return `<tr data-id="${x.id}"><td class="is-nmc"><button type="button" class="is-nm" data-open="${x.id}">${esc(x.name)}${x.demo?'<i>예시</i>':''}</button></td>${Lo.map(g=>g.fold?`<td class="ix-fold">${g.sum(x)}</td>`:g.vis.map(c=>`<td${c.cls?` class="${c.cls}"`:''}${c.tt?` title="${esc(c.tt(x))}"`:''}>${c.td(x)}</td>`).join('')).join('')}<td class="ix-edc"><button type="button" class="ix-ed" data-edit="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></td></tr>`; }
+ return `<tr data-id="${x.id}"><td class="is-nmc"><button type="button" class="is-nm" data-open="${x.id}">${esc(x.name)}${x.demo?'<i>예시</i>':''}</button></td>${Lo.map(g=>g.vis.map(c=>`<td${c.cls?` class="${c.cls}"`:''}${c.tt?` title="${esc(c.tt(x))}"`:''}>${c.td(x)}</td>`).join('')).join('')}<td class="ix-edc"><button type="button" class="ix-ed" data-edit="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></td></tr>`; }
 function ixChips(){ const C=isCols();
  return Object.entries(IS.fl).filter(([,V])=>V&&V.length).map(([k,V])=>{ const c=C.find(c=>c.k===k); if(!c) return ''; const t=V.length>2?`${V.slice(0,2).join(', ')} 외 ${V.length-2}`:V.join(', ');
   return `<button type="button" class="ix-chip" data-unf="${k}" aria-label="${esc(c.l)} 필터 풀기"><span>${esc(c.k==='fields'?'분야':c.l)}: ${esc(t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`; }).join(''); }
@@ -9859,32 +9853,27 @@ function ixFilter(btn,redraw){ const k=btn.dataset.fk, c=isCols().find(c=>c.k===
   $('[data-clr]',el).onclick=()=>{ $$('.ix-op input',el).forEach(i=>{ i.checked=false; }); put(); }; }); }
 function ixView(btn,redraw){
  const body=()=>{ const V=isVw(), G=isGroups(), C=isCols();
-  return `<h4>열 묶음</h4>${G.map(g=>`<div class="ix-vr"><span id="ixg-${g.k}">${esc(g.l)}</span><button type="button" role="switch" class="ix-sw" data-vg="${g.k}" aria-checked="${!V.fold[g.k]}" aria-labelledby="ixg-${g.k}"></button></div>`).join('')}
-   <hr><h4>열 하나씩</h4>${G.map(g=>`<div class="ix-vc"><small>${esc(g.l)}</small><div>${C.filter(c=>c.g===g.k).map(c=>`<button type="button" class="ix-cb" data-vc="${c.k}" aria-pressed="${!V.hide[c.k]}">${esc(c.l)}</button>`).join('')}</div></div>`).join('')}
+  return `<h4>열 하나씩 가리기</h4>${G.map(g=>`<div class="ix-vc"><small>${esc(g.l)}</small><div>${C.filter(c=>c.g===g.k).map(c=>`<button type="button" class="ix-cb" data-vc="${c.k}" aria-pressed="${!V.hide[c.k]}">${esc(c.l)}</button>`).join('')}</div></div>`).join('')}
    <hr><p class="ix-hint">열 순서는 열 이름을 옆으로 끌어서 바꿔요</p><button type="button" class="ix-lk ix-rs" data-vr>처음 모양으로 되돌리기</button>`; };
  ixOpen(btn,body(),function wire(el){ el.setAttribute('aria-label','보기 설정');
-  const again=f=>{ isVwSave(); redraw(); const k=document.activeElement&&document.activeElement.dataset, s=k&&(k.vg?`[data-vg="${k.vg}"]`:k.vc?`[data-vc="${k.vc}"]`:''); el.innerHTML=body(); wire(el); IX_POP&&IX_POP.place(); s&&$(s,el)?.focus({preventScroll:true}); };
-  $$('[data-vg]',el).forEach(b=>b.onclick=()=>{ const V=isVw(), g=b.dataset.vg; V.fold[g]=!V.fold[g]; again(); });
+  const again=f=>{ isVwSave(); redraw(); const k=document.activeElement&&document.activeElement.dataset, s=k&&k.vc?`[data-vc="${k.vc}"]`:''; el.innerHTML=body(); wire(el); IX_POP&&IX_POP.place(); s&&$(s,el)?.focus({preventScroll:true}); };
   $$('[data-vc]',el).forEach(b=>b.onclick=()=>{ const V=isVw(), k=b.dataset.vc; if(V.hide[k]) delete V.hide[k]; else V.hide[k]=1; again(); });
   const rs=$('[data-vr]',el); rs.onclick=()=>{ if(!rs.dataset.arm){ rs.dataset.arm=1; rs.textContent='한 번 더 누르면 처음 모양으로 돌아가요'; rs.classList.add('arm'); clearTimeout(rs._t); rs._t=setTimeout(()=>{ if(rs.isConnected){ delete rs.dataset.arm; rs.textContent='처음 모양으로 되돌리기'; rs.classList.remove('arm'); } },3000); return; }
    IS.vw=null; try{ localStorage.removeItem(IS_VK); }catch(e){} isVw(); again(); toast('표 모양을 처음대로 되돌렸어요'); }; }); }
-/* 열 순서 옮기기(끌기 · Alt+←/→): 열은 같은 묶음 안에서, 묶음은 묶음끼리 */
-function ixMove(t,k,to,after){ const V=isVw(), Lo=isLayout();
- if(t==='g'){ const o=Lo.map(g=>g.k).concat(isGroups().map(g=>g.k).filter(x=>!Lo.some(g=>g.k===x))).filter(x=>x!==k), i=o.indexOf(to); if(i<0) return; o.splice(i+(after?1:0),0,k); V.gord=o; }
- else { const g=isCols().find(c=>c.k===k).g, o=Lo.find(x=>x.k===g).cols.map(c=>c.k).filter(x=>x!==k), i=o.indexOf(to); if(i<0) return; o.splice(i+(after?1:0),0,k); V.ord[g]=o; }
- isVwSave(); }
+/* 열 순서 옮기기(끌기 · Alt+←/→): 같은 묶음(탭) 안에서 */
+function ixMove(k,to,after){ const V=isVw(), g=isCols().find(c=>c.k===k).g, all=isCols().filter(c=>c.g===g).map(c=>c.k), o0=(V.ord[g]||[]).filter(x=>all.includes(x)), o=[...o0,...all.filter(x=>!o0.includes(x))].filter(x=>x!==k), i=o.indexOf(to); if(i<0) return; o.splice(i+(after?1:0),0,k); V.ord[g]=o; isVwSave(); }
 function ixHeadWire(head,redraw){
  let D=null; const clr=()=>$$('.ix-ovl,.ix-ovr,.ix-drag',head).forEach(t=>t.classList.remove('ix-ovl','ix-ovr','ix-drag'));
- const tgt=e=>{ const th=e.target.closest('th'); if(!D||!th) return null; if(D.t==='c'&&th.dataset.ck&&th.dataset.cg===D.g&&th.dataset.ck!==D.k) return th; if(D.t==='g'&&th.dataset.gk&&th.dataset.gk!==D.k) return th; return null; };
- head.ondragstart=e=>{ const th=e.target.closest('th[data-ck],th[data-gk]'); if(!th){ e.preventDefault(); return; } ixClose();
-  D=th.dataset.ck?{t:'c',k:th.dataset.ck,g:th.dataset.cg}:{t:'g',k:th.dataset.gk}; e.dataTransfer.setData('text/ican-col',D.k); e.dataTransfer.effectAllowed='move'; th.classList.add('ix-drag'); };
+ const tgt=e=>{ const th=e.target.closest('th'); if(!D||!th) return null; if(th.dataset.ck&&th.dataset.cg===D.g&&th.dataset.ck!==D.k) return th; return null; };
+ head.ondragstart=e=>{ const th=e.target.closest('th[data-ck]'); if(!th){ e.preventDefault(); return; } ixClose();
+  D={k:th.dataset.ck,g:th.dataset.cg}; e.dataTransfer.setData('text/ican-col',D.k); e.dataTransfer.effectAllowed='move'; th.classList.add('ix-drag'); };
  head.ondragover=e=>{ const th=tgt(e); $$('.ix-ovl,.ix-ovr',head).forEach(t=>{ if(t!==th) t.classList.remove('ix-ovl','ix-ovr'); }); if(!th) return; e.preventDefault(); e.dataTransfer.dropEffect='move';
   const r=th.getBoundingClientRect(), af=e.clientX>r.left+r.width/2; th.classList.toggle('ix-ovr',af); th.classList.toggle('ix-ovl',!af); };
- head.ondrop=e=>{ const th=tgt(e); if(!th) return; e.preventDefault(); const af=th.classList.contains('ix-ovr'); ixMove(D.t,D.k,D.t==='c'?th.dataset.ck:th.dataset.gk,af); D=null; redraw(); };
+ head.ondrop=e=>{ const th=tgt(e); if(!th) return; e.preventDefault(); const af=th.classList.contains('ix-ovr'); ixMove(D.k,th.dataset.ck,af); D=null; redraw(); };
  head.ondragend=()=>{ D=null; clr(); };
  head.onkeydown=e=>{ if(!e.altKey||!/^Arrow(Left|Right)$/.test(e.key)) return; const th=e.target.closest('th[data-ck]'); if(!th) return; e.preventDefault();
-  const k=th.dataset.ck, g=th.dataset.cg, o=isLayout().find(x=>x.k===g).vis.map(c=>c.k), i=o.indexOf(k), j=i+(e.key==='ArrowRight'?1:-1); if(j<0||j>=o.length) return;
-  ixMove('c',k,o[j],e.key==='ArrowRight'); redraw(); $(`th[data-ck="${k}"] .ix-cl`,head)?.focus(); };
+  const k=th.dataset.ck, g=th.dataset.cg, o=(isLayout().find(x=>x.k===g)||{vis:[]}).vis.map(c=>c.k), i=o.indexOf(k), j=i+(e.key==='ArrowRight'?1:-1); if(j<0||j>=o.length) return;
+  ixMove(k,o[j],e.key==='ArrowRight'); redraw(); $(`th[data-ck="${k}"] .ix-cl`,head)?.focus(); };
 }
 
 VIEWS.insts=(el)=>{
@@ -9902,20 +9891,22 @@ VIEWS.insts=(el)=>{
   ${ivHtml()}
  <div class="ix-bar"><label class="is-q">${ic('search')}<input id="isQ" type="search" placeholder="이름·전공·프로그램 찾기…" value="${esc(IS.q)}" autocomplete="off" aria-label="강사 찾기"></label><div class="ix-chips" id="ixChips"></div><button type="button" class="ix-clr" id="isFlX" hidden>필터 지우기</button>
   <span class="sp"></span><span class="ix-n num" id="isFlN" aria-live="polite"></span><button type="button" class="ix-vb" id="ixView" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>보기 설정</button></div>
- <div class="tbl-wrap is-tw"><table class="t is-t"><thead id="isHead"></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
+ <div id="ixTabs"></div><div class="tbl-wrap is-tw"><table class="t is-t"><thead id="isHead"></thead><tbody id="isBody"></tbody></table></div>${cmpDock()}<div id="cmpOut">${cmpOut()}</div>`;
  const body=$('#isBody',el), head=$('#isHead',el);
  const draw=()=>{ const L=isList(), Lo=isLayout(), on=Object.values(IS.fl).some(v=>v&&v.length)||IS.q||IS.asg;
   $('#isFlN',el).textContent=`${L.length}명 / ${A.length}명`; $('#isFlX',el).hidden=!on; $('#ixChips',el).innerHTML=ixChips();
   ivDraw(el,isList('area'));
-  head.innerHTML=isHead(Lo);
-  body.innerHTML=L.length?L.map(x=>isRow(x,Lo)).join(''):`<tr><td colspan="${2+Lo.reduce((s,g)=>s+(g.fold?1:g.vis.length),0)}" class="is-empty">조건에 맞는 강사가 없어요</td></tr>`;
+  $('#ixTabs',el).innerHTML=ixTabs(); head.innerHTML=isHead(Lo);
+  body.innerHTML=L.length?L.map(x=>isRow(x,Lo)).join(''):`<tr><td colspan="${2+Lo.reduce((s,g)=>s+g.vis.length,0)}" class="is-empty">조건에 맞는 강사가 없어요</td></tr>`;
   setTimeout(()=>cmpRows(el),0); };
  body.onclick=e=>{ const ed=e.target.closest('[data-edit]'); if(ed){ e.stopPropagation(); isEdit(ed.dataset.edit); return; }
   const op=e.target.closest('[data-open]'); if(op){ e.stopPropagation(); isCard(op.dataset.open,op); return; }
   const tr=e.target.closest('tr[data-id]'); if(!tr||e.target.closest('select,input,button,a,label')||getSelection().toString()) return; isCard(tr.dataset.id,tr.querySelector('[data-open]')); };
- head.onclick=e=>{ const gf=e.target.closest('[data-gf]'); if(gf){ const V=isVw(), g=gf.dataset.gf; V.fold[g]=!V.fold[g]; isVwSave(); draw(); $(`[data-gf="${g}"]`,head)?.focus({preventScroll:true}); return; }
+ head.onclick=e=>{
   const fb=e.target.closest('[data-fk]'); if(fb){ if(IX_POP&&IX_POP.btn===fb){ ixClose(); return; } ixFilter(fb,()=>{ draw(); const nb=$(`[data-fk="${fb.dataset.fk}"]`,head); if(nb&&IX_POP){ IX_POP.btn=nb; nb.setAttribute('aria-expanded','true'); } }); } };
  ixHeadWire(head,draw);
+ $('#ixTabs',el).onclick=e=>{ const t=e.target.closest('[data-tab]'); if(!t||t.getAttribute('aria-selected')==='true') return; isVw().tab=t.dataset.tab; isVwSave(); ixClose(); draw(); const w=$('.is-tw',el); if(w) w.scrollLeft=0; $(`#ixTabs [data-tab="${t.dataset.tab}"]`,el)?.focus({preventScroll:true}); };
+ $('#ixTabs',el).onkeydown=e=>{ if(!/^Arrow(Left|Right)$/.test(e.key)) return; const B=$$('#ixTabs [data-tab]',el), i=B.indexOf(document.activeElement); if(i<0) return; e.preventDefault(); B[(i+(e.key==='ArrowRight'?1:B.length-1))%B.length].click(); };
  $('#ixChips',el).onclick=e=>{ const c=e.target.closest('[data-unf]'); if(!c) return; delete IS.fl[c.dataset.unf]; draw(); $('#isQ',el).focus({preventScroll:true}); };
  $('#ixView',el).onclick=e=>{ const b=e.currentTarget; if(IX_POP&&IX_POP.btn===b){ ixClose(); return; } ixView(b,draw); };
  $$('.is-tb .seg button',el).forEach(b=>b.onclick=()=>{ IS.asg=b.dataset.asg; $$('.is-tb .seg button',el).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); });

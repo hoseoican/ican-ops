@@ -4979,6 +4979,14 @@ body.nr .rv{display:none!important}
 .or-wd.none{font-size:13px;font-weight:700;color:var(--mute)}
 .or.done .or-wd i{background:#8A9590}
 @media (max-width:1100px){.or-t{grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
+
+/* 강사 시간 겹침 */
+.or-cl{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;border:0;padding:3px 10px 3px 8px;border-radius:999px;background:#FBE6DF;color:#A83A1E;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .14s var(--ease-out),background .2s}
+.or-cl::before{content:"";width:7px;height:7px;border-radius:50%;background:#C2573A}
+.or-cl span{font-weight:600;color:#8A3A24;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.or-cl:hover{background:#F7D6CB}.or-cl:active{transform:scale(.96)}
+.or-cl:focus-visible{outline:2px solid #C2573A;outline-offset:2px}
+.or.clash .or-wd i{box-shadow:0 0 0 2px #fff,0 0 0 4px #C2573A}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6099,17 +6107,18 @@ VIEWS.ops=(el)=>{
   const groups=[]; L.forEach(o=>{ const k=o.start?wk(o.start):'tbd'; let g=groups[groups.length-1]; if(!g||g.k!==k){ g={k,items:[]}; groups.push(g); } g.items.push(o); });
   const wkLabel=k=>{ if(k==='tbd') return '기간 협의'; const d=dt(k); const nth=Math.ceil((d.getDate()+((new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7))/7); return `${d.getMonth()+1}월 ${nth}주 시작`; };
   const done=o=>(o.dates||[]).filter(d=>d<asOf()).length;
-  let ri=0;
+  let ri=0; const CM=clashMap();
   $('#olist').innerHTML=groups.length?groups.map(g=>`<div class="ol-g" role="presentation"><span class="ol-gl"><b>${wkLabel(g.k)}</b>${g.k==='tbd'?'<span>학교와 운영 기간을 정하면 수정에서 넣어 주세요</span>':`<span class="num">${md(g.k)}(월) ~ ${md(ymd(new Date(dt(g.k).getTime()+6*864e5)))}</span>`}<em class="num">${g.items.length}학급</em></span></div>${g.items.map(o=>{ const rc=regionColor(o.city), fc=FIELD_LINE[o.field]||'#9aa', tot=(o.dates||[]).length, dn=done(o);
    const ov=false, dd=0;
-   return `<div class="or ${ov?'done':''}" role="listitem" data-no="${o.no}" style="--rc:${rc};--fc:${fc};--ri:${ri++}"><button type="button" class="or-open" data-open="${o.no}" aria-label="${esc(o.org)} ${esc(o.prog)} 자세히 보기"></button>
-    <div class="or-a"><span class="or-org"><i class="or-rg">${esc(SHORT(regionOf(o.city)))}</i><b>${esc(o.org)}</b></span><span class="or-prog"><i class="or-fd"></i>${esc(o.prog)}${o.log&&o.log.length?`<em class="chg-b">변경 ${o.log.length}</em>`:''}</span><span class="or-mt">${instChipsView(o,'or-ins',true)}${mtPill(o)}</span></div>
+   return `<div class="or ${ov?'done':''} ${CM.has(o.no)?'clash':''}" role="listitem" data-no="${o.no}" style="--rc:${rc};--fc:${fc};--ri:${ri++}"><button type="button" class="or-open" data-open="${o.no}" aria-label="${esc(o.org)} ${esc(o.prog)} 자세히 보기"></button>
+    <div class="or-a"><span class="or-org"><i class="or-rg">${esc(SHORT(regionOf(o.city)))}</i><b>${esc(o.org)}</b></span><span class="or-prog"><i class="or-fd"></i>${esc(o.prog)}${o.log&&o.log.length?`<em class="chg-b">변경 ${o.log.length}</em>`:''}</span><span class="or-mt">${instChipsView(o,'or-ins',true)}${clashChip(CM.get(o.no))}${mtPill(o)}</span></div>
     ${o.start?`<div class="or-tl"><span class="or-bar" style="left:${px(o.start)}%;width:${Math.max(1.6,px(ymd(new Date(dt(o.end).getTime()+864e5)))-px(o.start))}%"><i style="width:${tot?dn/tot*100:0}%"></i></span>${(()=>{ const a=px(o.start), b=px(ymd(new Date(dt(o.end).getTime()+864e5))); return `<span class="or-dt num" style="${a>62?`right:${Math.max(0,100-b)}%`:`left:${a}%`}">${md(o.start)}<i>(${'일월화수목금토'[dt(o.start).getDay()]})</i> – ${md(o.end)}<i>(${'일월화수목금토'[dt(o.end).getDay()]})</i></span>`; })()}</div>`:'<div class="or-tl"><span class="or-tbd">기간 협의</span></div>'}
     <div class="or-t">${orWd(o.days)}<b class="num">${esc(o.t1)}–${esc(o.t2)}</b></div>
     <div class="or-n"><span><b class="num">${o.n}</b>명</span><span><b class="num">${tot||o.ses}</b>회</span><span class="or-gr">${o.grade?esc(String(o.grade).replace(/\s/g,'').replace(/학년$/,''))+'학년':'학년 미정'}</span></div>
     <div class="or-s"><label class="tg"><input type="checkbox" data-s="${o.no}" ${o.sent?'checked':''} aria-label="${esc(o.org)} 공문 발송 완료"><span></span></label></div>
     <div class="or-x"><button class="btn sm ghost ico" type="button" data-cal="${o.no}" aria-label="${esc(o.org)} 달력에서 보기" title="달력에서 보기">${ic('cal')}</button></div></div>`; }).join('')}`).join(''):'<p class="empty" style="padding:30px">조건에 맞는 신청이 없어요</p>';
   $$('#olist [data-s]').forEach(c=>c.onchange=()=>{ DB.ops.find(o=>o.no==c.dataset.s).sent=c.checked; save(c.checked?'발송 완료 처리했어요':'발송 완료를 취소했어요'); drawNav(); });
+  $$('#olist [data-clash]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const r=$(`#olist .or[data-no="${b.dataset.clash}"]`); if(!r) return toast('겹치는 학급이 지금 조건에서 가려져 있어요. 필터를 전체로 바꿔 주세요'); r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); r.classList.remove('focus'); void r.offsetWidth; r.classList.add('focus'); setTimeout(()=>r.classList.remove('focus'),1800); r.querySelector('.or-open')?.focus({preventScroll:true}); });
   $$('#olist [data-cal]').forEach(b=>b.onclick=()=>{ OPS_BACK=null; goCal(DB.ops.find(o=>o.no==b.dataset.cal)); });
   $$('#olist [data-open]').forEach(b=>b.onclick=()=>opCardOpen(+b.dataset.open,b.closest('.or')));
  };
@@ -6133,6 +6142,14 @@ VIEWS.ops=(el)=>{
  if(OPS_FOCUS!=null){ const no=OPS_FOCUS; OPS_FOCUS=null; requestAnimationFrame(()=>{ const r=$(`#olist .or[data-no="${no}"]`); if(r){ r.scrollIntoView({block:'center',behavior:'smooth'}); r.classList.add('focus'); setTimeout(()=>opCardOpen(no,r),520); } }); }
  if(OPCARD.no!=null&&$('#opc')) opCardFill(OPCARD.no);
 };
+/* 강사 시간 겹침: 같은 강사가 기간이 겹치는 두 학급에서 같은 요일 · 같은 시간대에 수업하면 서로 표시 */
+function clashMap(){ const M=new Map(), put=(o,v)=>{ const k=o.no; if(!M.has(k)) M.set(k,[]); M.get(k).push(v); };
+ (DB.insts||[]).forEach(x=>{ const L=asgOf(x).L; if(L.length<2) return; const S=L.map(o=>recSlots(o));
+  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const c=recClash(S[i],S[j]); if(!c) continue;
+   put(L[i],{name:x.name,o:L[j],d:c.d,a:c.a,b:c.b}); put(L[j],{name:x.name,o:L[i],d:c.d,a:c.a,b:c.b}); } });
+ return M; }
+function clashChip(C){ if(!C||!C.length) return ''; const c=C[0], t=C.map(v=>`${v.name} · ${v.d} ${recHM(v.a)}–${recHM(v.b)} ${v.o.org} ${v.o.prog}`).join('\n');
+ return `<button type="button" class="or-cl" data-clash="${c.o.no}" title="${esc(t)}" aria-label="시간 겹침: ${esc(t)}. 누르면 겹치는 학급으로 이동">시간 겹침<span>${esc(c.name)} · ${esc(c.o.org)}${C.length>1?` 외 ${C.length-1}`:''}</span></button>`; }
 /* 운영현황 목록: 수업 요일을 칩으로 크게(강사 겹침 확인용) */
 function orWd(days){ const W=[...new Set(String(days||'').match(/[월화수목금토일]/g)||[])].sort((a,b)=>'월화수목금토일'.indexOf(a)-'월화수목금토일'.indexOf(b));
  return W.length?`<span class="or-wd" aria-label="수업 요일 ${W.join(', ')}">${W.map(d=>`<i class="${d==='토'||d==='일'?'we':''}">${d}</i>`).join('')}</span>`:'<span class="or-wd none">요일 미정</span>'; }

@@ -1600,7 +1600,7 @@ body.pg-dragging{cursor:grabbing;user-select:none}
 .pc-vs{align-self:center;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--lime);font-family:var(--num);font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(21,32,43,.2)}
 .pc-tip{font-size:13.5px;color:var(--mute2);margin-left:6px}
 .pc-slot{position:relative;display:flex;flex-direction:column;gap:12px;min-height:220px;padding:20px 22px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(21,32,43,.06),0 10px 26px rgba(21,32,43,.08);border-top:6px solid var(--fc);transition:transform .25s var(--ease-out),box-shadow .25s}
-.pc-slot.empty{border:2.5px dashed #C3D2D8;background:rgba(255,255,255,.5);box-shadow:none;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--mute);text-align:center}
+.pc-slot.empty{border:2.5px dashed #CFC7B8;background:rgba(255,255,255,.5);box-shadow:none;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--mute);text-align:center}
 .pc-slot.empty b{font-size:16px;color:var(--ink)}
 .pc-plus{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card2);margin-bottom:4px}
 .pc-plus svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round}
@@ -5000,6 +5000,49 @@ body.nr .rv{display:none!important}
 /* 강사 현황: 활동 지역 칸이 길어 표가 벌어지지 않게 */
 .is-t td.is-ag{max-width:220px;overflow:hidden;text-overflow:ellipsis}
 .is-t td.is-ag .is-more{font-size:12.5px;color:var(--mute);font-weight:700}
+
+/* 프로그램 화면: 현황 요약과 같은 미색 · 세이지 톤(구성은 그대로) */
+.pg-sum{gap:10px;align-items:stretch}
+.pg-sum>b{align-self:center;margin-right:6px;font-size:19px}
+.pg-sum>span:not(.sp):not(.pg-tip){display:flex;align-items:baseline;gap:5px;padding:9px 16px;border-radius:16px;background:#FBFAF6;box-shadow:0 1px 2px rgba(50,45,30,.05),0 6px 16px rgba(50,45,30,.05);font-size:13.5px;color:var(--mute)}
+.pg-sum>span:not(.sp):not(.pg-tip) b{font-size:19px;color:var(--ink);font-weight:800}
+.pg-tip{align-self:center}
+.pg-zone.in{padding:22px;border-radius:28px;background:#ECE7DD;box-shadow:none}
+.pg-zh h2{font-size:18px}
+.pg-grid{gap:16px}
+.pg-c{border-radius:22px;background:#FDFCF9;box-shadow:0 1px 2px rgba(50,45,30,.05),0 10px 24px rgba(50,45,30,.07);transition:box-shadow .25s,transform .25s var(--ease-out),opacity .25s,filter .25s}
+.pg-c:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(50,45,30,.06),0 18px 36px rgba(50,45,30,.12)}
+.pg-c:focus-visible{outline:3px solid #4F7E66}
+.pg-hd{height:58px;background:color-mix(in srgb,var(--fc) 13%,#FDFCF9)}
+.pg-dots{display:none}
+.pg-hf{display:flex;align-items:center;gap:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:16px;font-weight:800;color:color-mix(in srgb,var(--fc) 72%,#1E2A25)}
+.pg-hf::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.pg-hd .pg-ai{top:50%;transform:translateY(-50%);background:#FDFCF9;color:#2F5E4C;font-size:12.5px;padding:3px 10px;box-shadow:inset 0 0 0 1px #C9D8CD}
+.pg-b{gap:8px;padding:14px 16px 16px}
+.pg-b h3{font-size:17.5px;font-weight:800}
+.pg-m span{padding:2px 8px;border-radius:8px;background:#F3EFE7;color:var(--mute);font-weight:600}
+.pg-bud{margin-top:2px}.pg-bud b{font-size:19px;font-weight:700}
+.pg-pr i{height:6px;border-radius:999px;background:#E8E3D9}
+.pg-pr i.on{background:#4F7E66}
+.pg-c.sm .pg-hd{height:46px}.pg-c.sm .pg-hf{font-size:14.5px}
+.pg-zone.out .pg-c{background:#FBFAF6}
+.pg-ph{border-color:#A9C4B2;background:rgba(79,126,102,.06)}
+.pg-empty{border-color:#CFC7B8}
+.pg-ts span{color:#2F5E4C;background:#E3ECE5}
+.pg-c:not(.sm) .pg-b{flex:1;display:flex;flex-direction:column}
+.pg-c:not(.sm) .pg-bud{margin-top:auto}
+.pg-m{flex-wrap:nowrap;overflow:hidden}.pg-m span{flex:none;white-space:nowrap}.pg-m span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pg-b h3{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pg-c.sm .pg-b h3{min-height:0}
+.pg-c .pg-dat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:9px 4px;border-radius:12px;background:#F3EFE7;font-size:12.5px}
+.pg-c .pg-dat span{display:grid;justify-items:center;gap:1px;white-space:nowrap}
+.pg-c .pg-dat span+span{border-left:1px solid #E3DDD1}
+.pg-c .pg-dat small{font-size:12px;color:var(--mute);font-weight:600}
+.pg-c .pg-dat b{font-size:15px;font-weight:800;color:var(--ink)}
+.pg-c .pg-dat.none b{color:var(--mute2);font-weight:600}
+.pg-c .pg-dat b i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);margin-left:2px}
+.pg-c:not(.sm) .pg-m{gap:4px}.pg-c:not(.sm) .pg-m span{padding:2px 7px}
+@media (prefers-reduced-motion:reduce){.pg-c:hover{transform:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -6816,7 +6859,8 @@ VIEWS.prog=(el)=>{
  const card=(p,small)=>{ const pr=prepOf(p.name), dn=PREP_STEPS.filter(([k])=>prepOn(pr,k)).length, ts=termsOf(p.no);
   return `<article class="pg-c ${small?'sm':''} ${q&&!hit(p)?'dim':''}" data-no="${p.no}" style="--fc:${FIELD_LINE[p.field]||'#9aa'}" tabindex="0" role="button" aria-label="${esc(p.name)} 자세히 보기">
    <div class="pg-hd"><span class="pg-hf">${esc(p.field)}</span>${p.ai?'<span class="pg-ai">AI 융합</span>':''}${(()=>{ const C=linChain(p); if(C.length<2) return ''; const k=C.indexOf(p)+1, last=k===C.length; return `<span class="pg-lin ${last?'':'old'}" title="${last?'최신 버전':'다음 버전이 있어요'}">${k}단계${last?'':' · 지난 버전'}</span>`; })()}<i class="pg-dots" aria-hidden="true"></i></div>
-   <div class="pg-b"><h3>${esc(p.name)}</h3><div class="pg-m"><span>${esc(p.grade)}</span><span>${p.sesTxt||p.ses}차시</span><span>확정 강사 ${instOf(p)}명</span></div>${(()=>{ const D=small?null:pdata(p); return D&&D.cls?`<div class="pg-dat"><span>운영 <b class="num">${D.cls}</b>학급</span><span>학생 <b class="num">${n(D.ppl)}</b>명</span><span>교구비 <b class="num">${man(D.kit)}</b></span></div>`:''; })()}
+   <div class="pg-b"><h3>${esc(p.name)}</h3><div class="pg-m"><span>${esc(p.grade)}</span><span>${p.sesTxt||p.ses}차시</span><span>확정 강사 ${instOf(p)}명</span></div>${(()=>{ const D=small?null:pdata(p); if(small) return ''; const has=D&&D.cls; /* 카드 높이를 맞추려고 운영 자료가 없어도 같은 칸을 둠 */
+    return `<div class="pg-dat${has?'':' none'}"><span><small>운영</small><b class="num">${has?`${D.cls}<i>학급</i>`:'—'}</b></span><span><small>학생</small><b class="num">${has?`${n(D.ppl)}<i>명</i>`:'—'}</b></span><span><small>교구비</small><b class="num">${has?man(D.kit):'—'}</b></span></div>`; })()}
    ${small?'':`<div class="pg-bud"><span>학급당</span><b class="num">${n(budSum(p))}</b>원</div><div class="pg-pr" title="준비 ${dn}/4"><span>${PREP_STEPS.map(([k,l])=>`<i class="${prepOn(pr,k)?'on':''}" title="${l}"></i>`).join('')}</span><em class="num">준비 ${dn}/4</em></div>`}
    ${all&&ts.length?`<div class="pg-ts">${ts.map(k=>`<span>${termLabel(k)}</span>`).join('')}</div>`:''}</div></article>`; };
  el.innerHTML=`<div class="pg-top">

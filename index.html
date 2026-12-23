@@ -4959,7 +4959,7 @@ body.nr .rv{display:none!important}
  /* 전체 톤: 미색 바탕 · 세이지 녹색 · 테라코타 강조 (현황 요약과 같은 색) */
  --ink:#1E2A25; --ink2:#26352E; --ink3:#33453C; --text:#1E2A25;
  --card:#FDFCF9; --card2:#F5F2EC; --line:#E8E3D9; --line2:#D9D2C5;
- --mute:#5F6862; --mute2:#6E7670;
+ --mute:#5F6862; --mute2:#626A65;
  --bad:#B33D22; --badT:#FBE7E1;
  --accent:#B5552F; --accent2:#9E4429; --accentT:rgba(200,97,63,.12);
  --data:#3E6A54; --data2:#6E9A80; --dataT:#E3ECE5;
@@ -5015,7 +5015,7 @@ body.nr .rv{display:none!important}
 .pg-c:focus-visible{outline:3px solid #4F7E66}
 .pg-hd{height:58px;background:color-mix(in srgb,var(--fc) 13%,#FDFCF9)}
 .pg-dots{display:none}
-.pg-hf{display:flex;align-items:center;gap:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:16px;font-weight:800;color:color-mix(in srgb,var(--fc) 72%,#1E2A25)}
+.pg-hf{display:flex;align-items:center;gap:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:16px;font-weight:800;color:color-mix(in srgb,var(--fc) 48%,#1E2A25)}
 .pg-hf::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--fc)}
 .pg-hd .pg-ai{top:50%;transform:translateY(-50%);background:#FDFCF9;color:#2F5E4C;font-size:12.5px;padding:3px 10px;box-shadow:inset 0 0 0 1px #C9D8CD}
 .pg-b{gap:8px;padding:14px 16px 16px}
@@ -6864,7 +6864,7 @@ VIEWS.prog=(el)=>{
    ${small?'':`<div class="pg-bud"><span>학급당</span><b class="num">${n(budSum(p))}</b>원</div><div class="pg-pr" title="준비 ${dn}/4"><span>${PREP_STEPS.map(([k,l])=>`<i class="${prepOn(pr,k)?'on':''}" title="${l}"></i>`).join('')}</span><em class="num">준비 ${dn}/4</em></div>`}
    ${all&&ts.length?`<div class="pg-ts">${ts.map(k=>`<span>${termLabel(k)}</span>`).join('')}</div>`:''}</div></article>`; };
  el.innerHTML=`<div class="pg-top">
-   <div class="seg slide" role="tablist" aria-label="연도"><i class="seg-th" aria-hidden="true"></i>${years.map(y=>`<button type="button" role="tab" class="seg-b" data-y="${y}" aria-selected="${PT.y===y}">${y}년</button>`).join('')}<button type="button" class="seg-b add" id="pgAddY" aria-label="다음 연도 추가">${ic('plus')}</button></div>
+   <div class="seg slide"><i class="seg-th" aria-hidden="true"></i><span role="tablist" aria-label="연도" style="display:contents">${years.map(y=>`<button type="button" role="tab" class="seg-b" data-y="${y}" aria-selected="${PT.y===y}">${y}년</button>`).join('')}</span><button type="button" class="seg-b add" id="pgAddY" aria-label="다음 연도 추가">${ic('plus')}</button></div>
    <div class="seg slide" role="tablist" aria-label="학기"><i class="seg-th" aria-hidden="true"></i>${TO.map(t=>`<button type="button" role="tab" class="seg-b" data-t="${t}" aria-selected="${PT.t===t}">${tN(t)}<span class="num">${t==='all'?CATALOG.length:(DB.terms[`${PT.y}-${t}`]||[]).length}</span></button>`).join('')}</div>
    <span class="sp"></span><label class="search"><span class="sr">검색</span>${ic('search')}<input id="pq" type="search" placeholder="프로그램·분야 검색…" value="${esc(PT.q)}" autocomplete="off"></label></div>
   <div class="pg-sum"><b>${all?'전체 프로그램':`${PT.y}년 ${tN(PT.t)}`}</b><span><b class="num">${S.n}</b>개</span><span>AI 융합 <b class="num">${S.ai}</b></span><span>1~2학년 <b class="num">${S.low}</b></span>${all?'':`<span>운영 가능 <b class="num">${S.cap}</b>학급</span><span>예산 <b class="num">${n(inTerm.reduce((s,p)=>s+budSum(p)*capOf(p,PT.t),0))}</b>원</span>`}<span class="sp"></span><span class="pg-tip">${all?'카드를 비교 칸으로 끌어 두 개를 나란히 볼 수 있어요':'카드를 끌어서 순서를 바꾸고, 비교 칸에 올려 두 개를 나란히 볼 수 있어요'}</span></div>

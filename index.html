@@ -5409,6 +5409,24 @@ body:not([data-rt="dash"]) .ac-todo.ak2 .ak-art{grid-column:2;grid-row:1/4;align
 .bd-h2 .bd-mb:hover .bd-mbt{background:#E9E7E2}
 @media (max-width:1100px){.bh-subs{grid-template-columns:1fr}}
 @media (max-width:640px){.bh-top .bd-ha{width:100%}.bd-h2 .bd-ha .btn{flex:1}.bd-h2 .bh-p{padding:18px 16px}}
+
+/* 교구비 카드: 신용카드 모양 그대로, 색만 ANCHOR 결(옅은 분야 색 · 진한 글씨) */
+.kd-c.kd2{color:#2C2A28!important;background:linear-gradient(125deg,color-mix(in srgb,var(--fc) 22%,#FFFDF8) 0%,color-mix(in srgb,var(--fc) 36%,#FFFDF8) 55%,color-mix(in srgb,var(--fc) 50%,#FFF8EE) 100%)!important;box-shadow:0 1px 2px rgba(50,46,40,.06),0 16px 32px rgba(50,46,40,.14),inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.35)!important}
+.kd-c.kd2::before{background:radial-gradient(120% 90% at 110% -10%,rgba(255,255,255,.55),transparent 55%),repeating-radial-gradient(circle at 120% 130%,color-mix(in srgb,var(--fc) 34%,transparent) 0 1.2px,transparent 1.2px 13px)!important;opacity:.7;-webkit-mask-image:linear-gradient(100deg,transparent 0 52%,#000 78%);mask-image:linear-gradient(100deg,transparent 0 52%,#000 78%)}   /* 물결선은 오른쪽에만: 글씨 위로 지나가 깨져 보이지 않게 */
+.kd-c.kd2::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 55%)!important;background-size:250% 100%!important}
+.kd-c.kd2.ctr{box-shadow:0 2px 4px rgba(50,46,40,.08),0 26px 48px rgba(50,46,40,.2),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.kd-c.kd2.on{outline:3px solid #24524A;outline-offset:4px}
+.kd2 .kd-brand{color:color-mix(in srgb,var(--fc) 70%,#1d1d1b)}
+.kd2 .kd-top .kd-fd{background:rgba(255,255,255,.7);color:color-mix(in srgb,var(--fc) 72%,#1d1d1b)}
+.kd2 .kd-nfc{stroke:color-mix(in srgb,var(--fc) 65%,#1d1d1b)!important;opacity:.8}
+.kd-c.kd2 strong{text-shadow:none!important;color:#2C2A28}
+.kd-c.kd2 .kd-m{color:#4B453E;opacity:1}
+.kd2 .kd-bt small{color:#5E584F;opacity:1}
+.kd-c.kd2 .kd-v{text-shadow:none!important;color:#2C2A28;font-weight:800}
+/* 글씨가 흐려지지 않게: 카드 높이를 정수로(가운데 맞춤이 반 픽셀에 걸리지 않게), 가운데 카드는 평면 변환 */
+.kd-c.kd2{height:190px!important;aspect-ratio:auto!important;-webkit-font-smoothing:antialiased}
+@media (max-width:760px){.kd-c.kd2{height:158px!important}}
+.kd2 .kd-net{color:color-mix(in srgb,var(--fc) 70%,#1d1d1b)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7821,15 +7839,16 @@ function kxDraw(anim,dir){
 }
 /* 프로그램 엽서 덱: 손으로 밀면 엽서가 부채처럼 넘어가고(관성·스프링), 가운데 멈춘 엽서가 선택돼 아래 창이 바뀜 */
 const KD={pos:0,v:0,raf:0,target:0,then:null,n:0,drag:null,wheelT:0};
-const kdGap=()=>{ const w=$('#kxDeck')?.clientWidth||900; return Math.min(250,Math.max(150,w*.22)); };
+const kdGap=()=>{ const w=$('#kxDeck')?.clientWidth||900; return Math.min(330,Math.max(160,w*.3)); };   /* 옆 카드의 프로그램 이름이 가운데 카드에 가리지 않을 만큼 띄움 */
 function kxDeckRender(first){
  const tr=$('#kxTrack'); if(!tr) return; const P=kitProgs(); KD.n=P.length;
  if(!KD.drag&&!KD.raf){ const i=P.findIndex(x=>x.p===KS.p); if(i>=0) KD.pos=KD.target=i; }
  tr.innerHTML=P.map((x,i)=>{ const fd=kitField(x.p), fc=FIELD_LINE[fd]||'#11788C', orgs=new Set(x.rows.map(k=>k.org)).size, cls=x.rows.reduce((s,k)=>s+(+k.cls||0),0);
-  return `<div class="kd-c ${x.p===KS.p?'on':''}" role="option" aria-selected="${x.p===KS.p}" data-i="${i}" data-p="${esc(x.p)}" style="--fc:${fc}">
+  const its=kHas(x.p)?kcOf(x.p).items:[];
+  return `<div class="kd-c kd2 ${x.p===KS.p?'on':''}" role="option" aria-selected="${x.p===KS.p}" data-i="${i}" data-p="${esc(x.p)}" style="--fc:${fc}">
    <span class="kd-top"><b class="kd-brand">I CAN</b><span class="kd-fd">${esc(fd||'분야 미정')}</span><svg class="kd-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5a6.5 6.5 0 0 1 0 9M12 5a10 10 0 0 1 0 14M15.5 2.8a13.5 13.5 0 0 1 0 18.4"/></svg></span>
    <span class="kd-chip" aria-hidden="true"></span><strong>${esc(x.label)}</strong>
-   <span class="kd-m">${String(orgs).padStart(2,'0')}곳  ${String(cls).padStart(2,'0')}학급${kHas(x.p)?`  구성 ${String(kcOf(x.p).items.length).padStart(2,'0')}`:''}</span>
+   <span class="kd-m">${String(orgs).padStart(2,'0')}곳  ${String(cls).padStart(2,'0')}학급${its.length?`  구성 ${String(its.length).padStart(2,'0')}`:''}</span>
    <span class="kd-bt"><span><small>교구비</small><span class="kd-v num">${x.cost?n(x.cost):'-'}<em>원</em></span></span><em class="kd-net">${esc((fd||'교구').slice(0,2))}</em></span></div>`; }).join('');
  $('#kdDots').innerHTML=P.map((x,i)=>`<i data-i="${i}"></i>`).join('');
  kxDeckLay();
@@ -7837,7 +7856,7 @@ function kxDeckRender(first){
 }
 function kxDeckLay(){ const g=kdGap(); const ri=Math.round(KD.pos);
  $$('#kxTrack .kd-c').forEach((c,i)=>{ const d=i-KD.pos, a=Math.abs(d), vis=a<4.6;
-  c.style.transform=`translate(-50%,-50%) translateX(${(d*g).toFixed(1)}px) translateZ(${(-a*110).toFixed(1)}px) rotateY(${(-d*14).toFixed(2)}deg) rotateZ(${(d*3).toFixed(2)}deg) scale(${(1-Math.min(a,4)*.05).toFixed(3)})`;
+  c.style.transform=a<.004?'translate(-50%,-50%)':`translate(-50%,-50%) translateX(${(d*g).toFixed(1)}px) translateZ(${(-a*110).toFixed(1)}px) rotateY(${(-d*14).toFixed(2)}deg) rotateZ(${(d*3).toFixed(2)}deg) scale(${(1-Math.min(a,4)*.05).toFixed(3)})`;
   c.style.zIndex=String(200-Math.round(a*20)); c.style.opacity=vis?Math.min(1,Math.max(0,1-(a-2.6)*.55)).toFixed(3):'0'; c.style.visibility=vis?'':'hidden';
   c.classList.toggle('ctr',i===ri); });
  $$('#kdDots i').forEach((d,i)=>d.classList.toggle('on',i===ri)); }

@@ -5043,6 +5043,79 @@ body.nr .rv{display:none!important}
 .pg-c .pg-dat b i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);margin-left:2px}
 .pg-c:not(.sm) .pg-m{gap:4px}.pg-c:not(.sm) .pg-m span{padding:2px 7px}
 @media (prefers-reduced-motion:reduce){.pg-c:hover{transform:none}}
+
+/* ── 교구 관리(km-): 미색 바탕 · 세이지 · 부드러운 카드, 카드 크기는 줄마다 같게 ── */
+.km{display:grid;gap:18px}
+.km-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.km-k{display:grid;gap:4px;text-align:left;padding:16px 18px;border:0;border-radius:22px;background:#FBFAF6;box-shadow:0 1px 2px rgba(50,45,30,.05),0 8px 20px rgba(50,45,30,.06);font:inherit;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s}
+.km-k:hover{box-shadow:0 2px 4px rgba(50,45,30,.06),0 14px 28px rgba(50,45,30,.1)}.km-k:active{transform:scale(.98)}
+.km-k:focus-visible{outline:3px solid #4F7E66;outline-offset:2px}
+.km-k span{font-size:13.5px;font-weight:700;color:var(--mute)}
+.km-k b{font-size:30px;font-weight:800;color:var(--ink);line-height:1.1}
+.km-k small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-k:first-child{background:linear-gradient(150deg,#E6EEE5,#D8E5D9)}
+.km-k.bad{background:#FBEDE6}.km-k.bad b{color:#A83A1E}
+.km-tabs{margin:0;justify-self:start}
+.km-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.km-f{margin:0}.km-f .seg-b span{margin-left:6px;font-size:12.5px;color:var(--mute2)}
+.km-f .seg-b[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(50,45,30,.1)}
+.km-sel,.km-q{height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
+.km-q{flex:1;min-width:180px;max-width:320px}
+.km-warn{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#FBF3DF;color:#7A5A12;font-size:14px}
+.km-warn svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}.km-warn span{flex:1}
+.km-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;align-items:stretch}
+.km-c{display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border-radius:22px;background:#FDFCF9;box-shadow:0 1px 2px rgba(50,45,30,.05),0 10px 24px rgba(50,45,30,.07);border-top:4px solid color-mix(in srgb,var(--fc) 55%,#FDFCF9);min-width:0}
+.km-c header{display:flex;align-items:center;gap:10px;min-width:0}
+.km-av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E3ECE5;color:#2F5E4C;font-weight:800;font-size:16px}
+.km-who{display:grid;min-width:0;flex:1}.km-who b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-who small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-st{flex:none;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:#F1EEE6;color:#5E5C50}
+.km-c.out .km-st{background:#E6EAEE;color:#3E5068}.km-c.done .km-st{background:#E3ECE5;color:#2F5E4C}
+.km-pg{display:flex;align-items:center;gap:7px;margin:0;font-size:14.5px;font-weight:800;color:color-mix(in srgb,var(--fc) 70%,#1E2A25);min-width:0}
+.km-pg i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--fc)}
+.km-mt{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:12.5px;color:var(--mute)}
+.km-mt span{padding:2px 8px;border-radius:8px;background:#F3EFE7}.km-mt b{color:var(--ink)}
+.km-it{list-style:none;margin:0;padding:8px 10px;border-radius:14px;background:#F6F3EC;display:grid;gap:4px;flex:1;align-content:start;min-height:96px}
+.km-it li{display:flex;align-items:center;gap:6px;font-size:13.5px;min-width:0}
+.km-it li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-it li b{font-size:14.5px}.km-it em,.km-cons{font-style:normal;font-size:11.5px;font-weight:700;color:#8A877C;padding:0 6px;border-radius:6px;background:#ECE7DD}
+.km-it em.warn{color:#A83A1E;background:#FBE6DF}
+.km-none{margin:0;flex:1;display:grid;place-items:center;min-height:96px;border-radius:14px;border:1.5px dashed #CFC7B8;color:var(--mute);font-size:13.5px;text-align:center;padding:10px}
+.km-c footer{display:flex;align-items:center;gap:6px}.km-c footer small{font-size:12.5px;color:var(--mute)}
+.km-empty{padding:40px 10px;text-align:center;color:var(--mute);background:#FBFAF6;border-radius:22px}
+.km-pv{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}
+.km-pl{display:grid;gap:8px;padding:10px;border-radius:24px;background:#ECE7DD;max-height:70vh;overflow:auto}
+.km-pi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:16px;background:transparent;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.km-pi:hover{background:rgba(253,252,249,.6)}.km-pi[aria-current=true]{background:#FDFCF9;box-shadow:0 1px 2px rgba(50,45,30,.06),0 6px 14px rgba(50,45,30,.06)}
+.km-pi:focus-visible{outline:3px solid #4F7E66;outline-offset:1px}
+.km-pi i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.km-pi span{display:grid;flex:1;min-width:0}.km-pi b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-pi small{font-size:12.5px;color:var(--mute)}
+.km-pi em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;color:#7A5A12;background:#FBF3DF;padding:1px 7px;border-radius:6px}
+.km-ed,.km-st-c{border-radius:24px;background:#FDFCF9}
+.km-sub{font-size:13px;color:var(--mute)}
+.km-tw{overflow-x:auto}
+.km-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.km-t th,.km-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.km-t thead th{font-size:12.5px;color:var(--mute);font-weight:700;border-bottom-color:var(--line2);white-space:nowrap}
+.km-ps span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.km-t .r{text-align:right}.km-t tbody th{font-weight:700}
+.km-in{height:36px;width:100%;border:1px solid var(--line2);border-radius:10px;background:#fff;padding:0 10px;font:inherit;font-size:14px;color:var(--ink)}
+.km-in.num{text-align:right;max-width:110px;margin-left:auto;display:block}
+.km-t td:first-child .km-in{min-width:160px}
+.km-tg{height:32px;min-width:64px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:#ECE7DD;color:#6E6B5E;transition:background .2s,color .2s}
+.km-tg[aria-pressed=true]{background:#DCE7DE;color:#2F5E4C}
+.km-tg:focus-visible,.km-del:focus-visible{outline:2px solid #4F7E66;outline-offset:2px}
+.km-del.arm{background:#FBE6DF;color:#A83A1E;border-color:#F0C4B6}
+.km-edf{display:flex;align-items:center;gap:8px;margin-top:14px}
+.km-stt tr.bad th,.km-stt tr.bad td b{color:#A83A1E}.km-stt tr.bad{background:#FDF4EF}
+.km-ps{color:var(--mute);font-size:13px;max-width:260px}
+.km-dh{display:grid;gap:2px;margin-bottom:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--fc) 12%,#FDFCF9)}
+.km-dh b{font-size:17px}.km-dh span{font-weight:800;color:color-mix(in srgb,var(--fc) 70%,#1E2A25)}.km-dh small{color:var(--mute);font-size:12.5px}
+.km-dt{margin-bottom:12px}.km-calc{color:var(--mute);font-size:12.5px}
+.km-dr{display:flex;gap:12px;flex-wrap:wrap}.km-dr .fld{flex:1;min-width:160px}
+.km-log{margin:0;font-size:13px;color:var(--mute)}
+@media (max-width:900px){.km-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.km-pv{grid-template-columns:1fr}.km-pl{max-height:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.km-k,.km-k:active{transition:none;transform:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -5372,6 +5445,7 @@ const ROUTES=[
  {id:'hsync',label:'운영 월별 현황',icon:'chart',parent:'op'},
  {id:'cal',label:'수업 일정',icon:'cal',parent:'op'},
  {id:'insts',label:'강사 현황',icon:'inst',parent:'op'},
+ {id:'kitm',label:'교구 관리',icon:'kit',parent:'op'},
  {grp:'bud',label:'회계',icon:'won'},
  {id:'budget',label:'예산 현황',icon:'won',parent:'bud'},
  {id:'vouch',label:'달력',icon:'cal',parent:'bud'},
@@ -7143,6 +7217,157 @@ function pqRuleDlg(){ const R=DB.proc.rules;
  $('#dRst').onclick=()=>{ $$('[data-rt]').forEach(t=>t.value=(PQ_RULE0[t.dataset.rt]||[]).join('\n')); };
  $('#dOk').onclick=()=>{ $$('[data-rt]').forEach(t=>R[t.dataset.rt]=[...new Set(t.value.split('\n').map(x=>x.trim()).filter(Boolean))]); save('필요 서류를 저장했어요'); closeDlg(); pqDraw(false); };
 }
+/* ── 교구 관리: 프로그램별 구성 → 강사별 배부 · 회수 → 재고 ──
+   자료 DB.kitm = { set:{프로그램:[{id,name,by,per,back}]}, stock:{교구명:보유 수}, hand:[{key,inst,p,date,q:{id:수},ret:{id:수},lost:{id:수},retDate,memo}] }
+   한 강사 × 한 프로그램 = 배부 한 묶음(key = 강사|프로그램). 필요 수량은 그 강사가 맡은 학급 · 학생 수로 계산. */
+if(!DB.kitm) DB.kitm={set:{},stock:{},hand:[]};
+['set','stock'].forEach(k=>{ if(!DB.kitm[k]) DB.kitm[k]={}; }); if(!DB.kitm.hand) DB.kitm.hand=[];
+const KM={tab:'inst',f:'all',p:'',q:'',sel:''};
+const KM_BY={cls:'학급당',stu:'학생당',inst:'강사당'};
+const kmKey=o=>{ const c=progOf(o); return c?(plinkOf(c)||c.name):String(o.prog||'').trim(); };
+const kmCat=p=>CATALOG.find(c=>(plinkOf(c)||c.name)===p)||progOf({prog:p});
+const kmField=p=>{ const c=kmCat(p); return c?fieldsOf(c.field)[0]||'':''; };
+const kmSet=p=>DB.kitm.set[p]||[];
+const kmInst=id=>String(id).startsWith('n:')?{id,name:String(id).slice(2)}:(DB.insts||[]).find(x=>x.id===id)||{id,name:'(지운 강사)'};
+const kmHand=key=>DB.kitm.hand.find(h=>h.key===key);
+const kmN=v=>Math.max(0,Math.round(+v||0));
+/* 강사 × 프로그램 묶음과 강사 없는 학급 */
+function kmRows(){ const M=new Map(), un=[];
+ (DB.ops||[]).forEach(o=>{ const p=kmKey(o); if(!p) return; const ids=(o.main||[]).length?o.main:(o.inst?['n:'+o.inst]:[]); if(!ids.length){ un.push(o); return; }
+  ids.forEach(id=>{ const k=id+'|'+p; if(!M.has(k)) M.set(k,{key:k,inst:id,p,ops:[]}); M.get(k).ops.push(o); }); });
+ const R=[...M.values()]; R.forEach(r=>{ r.who=kmInst(r.inst); r.cls=r.ops.reduce((s,o)=>s+Math.max(1,+o.cls||1),0); r.stu=r.ops.reduce((s,o)=>s+(+o.n||0),0);
+  r.start=r.ops.map(o=>o.start).filter(Boolean).sort()[0]||''; r.end=r.ops.map(o=>o.end).filter(Boolean).sort().pop()||''; r.h=kmHand(r.key); r.st=kmSt(r); });
+ const SO={todo:0,out:1,done:2}; R.sort((a,b)=>SO[a.st]-SO[b.st]||(a.start||'9').localeCompare(b.start||'9')||a.who.name.localeCompare(b.who.name,'ko')); return {R,un}; }   /* 할 일(배부 전 → 회수 대기 → 끝남) 순서
+/* 한 묶음에 필요한 교구 수 */
+function kmNeed(r,it){ const per=+it.per||0; return Math.ceil(it.by==='stu'?per*r.stu:it.by==='inst'?per:per*r.cls); }
+function kmSt(r){ const h=r.h; if(!h) return 'todo'; const back=kmSet(r.p).some(it=>it.back&&kmN((h.q||{})[it.id])>0); return h.retDate||!back?'done':'out'; }
+const KM_ST={todo:['배부 전','todo'],out:['회수 대기','out'],done:['끝남','done']};
+/* 교구 이름별 재고: 보유 · 나가 있음(반납형) · 써서 없어짐(소모형) · 분실 · 앞으로 필요 */
+function kmStock(R){ const S={}, get=n=>S[n]||(S[n]={name:n,own:kmN(DB.kitm.stock[n]),out:0,used:0,lost:0,need:0,progs:new Set(),back:false});
+ Object.entries(DB.kitm.set).forEach(([p,L])=>L.forEach(it=>{ const s=get(it.name); s.progs.add(p); if(it.back) s.back=true; }));
+ Object.keys(DB.kitm.stock).forEach(n=>get(n));
+ R.forEach(r=>{ const L=kmSet(r.p); if(!r.h){ L.forEach(it=>{ get(it.name).need+=kmNeed(r,it); }); return; }
+  L.forEach(it=>{ const s=get(it.name), q=kmN((r.h.q||{})[it.id]), rt=kmN((r.h.ret||{})[it.id]), ls=kmN((r.h.lost||{})[it.id]);
+   if(!it.back) s.used+=q; else { s.lost+=ls; if(!r.h.retDate) s.out+=q; else s.out+=Math.max(0,q-rt-ls); } }); });
+ return Object.values(S).map(s=>({...s,left:s.own-s.out-s.used-s.lost,progs:[...s.progs]})).map(s=>({...s,short:Math.max(0,s.need-s.left)})).sort((a,b)=>b.short-a.short||a.name.localeCompare(b.name,'ko')); }
+function kmProgList(R,un){ const P=new Map(); const add=p=>{ if(!P.has(p)) P.set(p,{p,field:kmField(p),cls:0,insts:new Set()}); return P.get(p); };
+ R.forEach(r=>{ const x=add(r.p); x.cls+=r.cls; x.insts.add(r.inst); }); un.forEach(o=>{ add(kmKey(o)).cls+=Math.max(1,+o.cls||1); }); Object.keys(DB.kitm.set).forEach(add);
+ const fo=f=>{ const i=FIELD_ORDER.indexOf(f); return i<0?99:i; };
+ return [...P.values()].sort((a,b)=>fo(a.field)-fo(b.field)||a.p.localeCompare(b.p,'ko')); }
+/* 미리보기 예시: 구성이 하나도 없을 때만 */
+function kmDemo(){ if(LIVE||Object.keys(DB.kitm.set).length) return; const {R}=kmRows(); if(!R.length) return;
+ const byF={창의과학:[['코딩 로봇 키트','stu',1,true],['태블릿','stu',0.5,true]],문화예술:[['만들기 재료 꾸러미','stu',1,false],['작품 보관 파일','stu',1,false]],체육:[['뉴스포츠 용품 세트','cls',1,true],['조끼(색깔별)','stu',1,true]],
+  교과교육:[['활동지 묶음','stu',1,false],['보드게임 세트','cls',2,true]],기후환경:[['환경 실험 키트','stu',1,false],['돋보기','stu',0.5,true]],학교적응정서:[['감정 카드','cls',2,true],['활동지 묶음','stu',1,false]],인문사회:[['역사 카드 게임','cls',2,true],['태블릿','stu',0.5,true]]};
+ kmProgList(R,[]).forEach(x=>{ const L=(byF[x.field]||[['교재','stu',1,false]]).map(([name,by,per,back])=>({id:uid(),name,by,per,back})); L.push({id:uid(),name:'강사용 교구 상자',by:'inst',per:1,back:true}); DB.kitm.set[x.p]=L; });
+ const st=kmStock(kmRows().R); st.forEach(s=>{ DB.kitm.stock[s.name]=Math.max(0,s.need-(s.name==='태블릿'?6:s.name.includes('보드')?3:0)); });
+ kmRows().R.slice(0,7).forEach((r,i)=>{ const q={}; kmSet(r.p).forEach(it=>{ q[it.id]=kmNeed(r,it); }); const h={key:r.key,inst:r.inst,p:r.p,date:'2027-02-2'+(i%8),q,ret:{},lost:{},retDate:'',memo:''};
+  if(i<2){ h.retDate='2027-02-27'; kmSet(r.p).forEach(it=>{ if(it.back) h.ret[it.id]=q[it.id]; }); } DB.kitm.hand.push(h); }); }
+
+VIEWS.kitm=(el)=>{ kmDemo(); const {R,un}=kmRows(), S=kmStock(R), N=k=>R.filter(r=>r.st===k).length, short=S.filter(s=>s.short>0);
+ el.innerHTML=`<div class="km">
+  <section class="km-kpi" aria-label="교구 관리 요약">
+   <button type="button" class="km-k" data-go="todo"><span>배부 전</span><b class="num">${N('todo')}</b><small>강사 · 프로그램</small></button>
+   <button type="button" class="km-k" data-go="out"><span>회수 대기</span><b class="num">${N('out')}</b><small>반납 교구가 나가 있음</small></button>
+   <button type="button" class="km-k" data-go="done"><span>끝남</span><b class="num">${N('done')}</b><small>회수까지 마침</small></button>
+   <button type="button" class="km-k ${short.length?'bad':''}" data-tab="stock"><span>부족 교구</span><b class="num">${short.length}</b><small>${short.length?esc(short.slice(0,2).map(s=>s.name).join(' · '))+(short.length>2?' 외':''):'모자란 교구 없음'}</small></button>
+  </section>
+  <div class="seg km-tabs" role="tablist" aria-label="교구 관리 보기">${[['inst','강사별 배부'],['prog','프로그램별 구성'],['stock','재고']].map(([k,l])=>`<button type="button" role="tab" class="seg-b" data-t="${k}" aria-selected="${KM.tab===k}">${l}</button>`).join('')}</div>
+  <div id="kmBody"></div></div>`;
+ const body=$('#kmBody',el), draw=()=>{ body.innerHTML=KM.tab==='prog'?kmProgHTML(R,un):KM.tab==='stock'?kmStockHTML(S):kmInstHTML(R,un); kmWire(el,body,R,un,S); };
+ segInit($('.km-tabs',el),t=>{ KM.tab=t; draw(); },'t');
+ el.querySelectorAll('.km-k').forEach(b=>b.onclick=()=>{ if(b.dataset.tab) KM.tab=b.dataset.tab; else { KM.tab='inst'; KM.f=b.dataset.go; } VIEWS.kitm(el); });
+ draw(); };
+
+/* 강사별 배부 카드 */
+function kmInstHTML(R,un){ const P=[...new Set(R.map(r=>r.p))], q=KM.q.trim();
+ const L=R.filter(r=>(KM.f==='all'||r.st===KM.f)&&(!KM.p||r.p===KM.p)&&(!q||(r.who.name+' '+r.p+' '+r.ops.map(o=>o.org).join(' ')).includes(q)));
+ const card=r=>{ const set=kmSet(r.p), st=KM_ST[r.st], d=r.end?dday(r.end):null, f=kmField(r.p), orgs=[...new Set(r.ops.map(o=>o.org))];
+  const items=set.map(it=>{ const n=r.h?kmN((r.h.q||{})[it.id]):kmNeed(r,it), back=r.h&&r.h.retDate?kmN((r.h.ret||{})[it.id]):null; return `<li><span>${esc(it.name)}</span><b class="num">${n}</b>${it.back?'':'<em>소모</em>'}${back!=null&&it.back&&back<n?`<em class="warn">${n-back} 덜 받음</em>`:''}</li>`; }).join('');
+  return `<article class="km-c ${st[1]}" style="--fc:${FIELD_LINE[f]||'#8E968F'}">
+   <header><span class="km-av" aria-hidden="true">${esc((r.who.name||'?').slice(0,1))}</span><div class="km-who"><b>${esc(r.who.name)}</b><small>${esc(orgs.slice(0,2).join(' · '))}${orgs.length>2?` 외 ${orgs.length-2}`:''}</small></div><span class="km-st">${st[0]}</span></header>
+   <p class="km-pg"><i></i>${esc(r.p)}</p>
+   <p class="km-mt"><span>학급 <b class="num">${r.cls}</b></span><span>학생 <b class="num">${r.stu}</b></span><span class="num">${r.start?r.start.slice(5).replace('-','/'):''}${r.end?' ~ '+r.end.slice(5).replace('-','/'):''}</span></p>
+   ${set.length?`<ul class="km-it">${items}</ul>`:`<p class="km-none">교구 구성이 아직 없어요</p>`}
+   <footer>${r.h?`<small class="num">${r.h.retDate?`회수 ${r.h.retDate.slice(5).replace('-','/')}`:`배부 ${String(r.h.date||'').slice(5).replace('-','/')}${r.st==='out'&&d!=null?` · 수업 끝 ${d>=0?'D-'+d:'지남'}`:''}`}</small>`:'<small>아직 안 나눠 줌</small>'}<span class="sp"></span>
+   ${!set.length?`<button type="button" class="btn sm" data-setp="${esc(r.p)}">구성 정하기</button>`:r.st==='todo'?`<button type="button" class="btn sm p" data-give="${esc(r.key)}">배부하기</button>`:r.st==='out'?`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록</button><button type="button" class="btn sm p" data-ret="${esc(r.key)}">회수하기</button>`:`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록 보기</button>`}</footer></article>`; };
+ return `<div class="km-bar"><div class="seg km-f" role="group" aria-label="상태로 고르기">${[['all','전체',R.length],['todo','배부 전',R.filter(r=>r.st==='todo').length],['out','회수 대기',R.filter(r=>r.st==='out').length],['done','끝남',R.filter(r=>r.st==='done').length]].map(([k,l,n])=>`<button type="button" class="seg-b" data-f="${k}" aria-pressed="${KM.f===k}">${l}<span class="num">${n}</span></button>`).join('')}</div>
+  <select class="km-sel" id="kmP" aria-label="프로그램으로 고르기"><option value="">모든 프로그램</option>${P.sort((a,b)=>a.localeCompare(b,'ko')).map(p=>`<option ${KM.p===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+  <input class="km-q" id="kmQ" type="search" placeholder="강사 · 학교 찾기…" value="${esc(KM.q)}" aria-label="강사 · 학교 찾기" autocomplete="off"></div>
+  ${un.length?`<p class="km-warn">${ic('inst')}<span>강사가 정해지지 않은 학급 <b class="num">${un.length}</b>개는 배부 목록에 없어요. 운영현황에서 강사를 배정하면 여기에 나타나요.</span><a class="btn sm" href="#ops">운영현황</a></p>`:''}
+  ${L.length?`<div class="km-grid">${L.map(card).join('')}</div>`:`<p class="km-empty">${R.length?'조건에 맞는 강사가 없어요':'운영현황에 강사가 배정된 학급이 없어요'}</p>`}`; }
+
+/* 프로그램별 구성 */
+function kmProgHTML(R,un){ const P=kmProgList(R,un); if(!KM.sel||!P.find(x=>x.p===KM.sel)) KM.sel=(P[0]||{}).p||'';
+ const cur=P.find(x=>x.p===KM.sel), set=kmSet(KM.sel), rs=R.filter(r=>r.p===KM.sel);
+ const total=it=>rs.reduce((s,r)=>s+kmNeed(r,it),0);
+ return `<div class="km-pv"><nav class="km-pl" aria-label="프로그램">${P.map(x=>`<button type="button" class="km-pi" data-sel="${esc(x.p)}" aria-current="${x.p===KM.sel}" style="--fc:${FIELD_LINE[x.field]||'#8E968F'}"><i></i><span><b>${esc(x.p)}</b><small>학급 ${x.cls} · 강사 ${x.insts.size}명${kmSet(x.p).length?` · 교구 ${kmSet(x.p).length}종`:''}</small></span>${kmSet(x.p).length?'':'<em>구성 없음</em>'}</button>`).join('')||'<p class="km-empty">프로그램이 없어요</p>'}</nav>
+  ${cur?`<section class="card km-ed" aria-labelledby="kmEdT"><div class="card-h"><h2 id="kmEdT">${esc(cur.p)}</h2><span class="km-sub">학급 ${cur.cls} · 학생 ${rs.reduce((s,r)=>s+r.stu,0)} · 강사 ${cur.insts.size}명</span></div>
+   <div class="km-tw"><table class="km-t"><thead><tr><th>교구 이름</th><th>기준</th><th class="r">수량</th><th>돌려받기</th><th class="r">이 프로그램에 필요</th><th><span class="sr">빼기</span></th></tr></thead>
+   <tbody id="kmRowsT">${set.map(it=>kmEdRow(it,total(it))).join('')}</tbody></table></div>
+   ${set.length?'':'<p class="km-none">교구를 넣으면 강사별로 나눠 줄 수량이 자동으로 계산돼요</p>'}
+   <div class="km-edf"><button type="button" class="btn sm" id="kmAdd">${ic('plus')}교구 넣기</button><span class="sp"></span><button type="button" class="btn p" id="kmSave">저장</button></div></section>`:''}</div>`; }
+const kmEdRow=(it,tot)=>`<tr data-id="${it.id}"><td><input class="km-in" data-k="name" value="${esc(it.name)}" placeholder="예: 코딩 로봇 키트" aria-label="교구 이름" autocomplete="off"></td>
+ <td><select class="km-in" data-k="by" aria-label="기준">${Object.entries(KM_BY).map(([k,l])=>`<option value="${k}" ${it.by===k?'selected':''}>${l}</option>`).join('')}</select></td>
+ <td class="r"><input class="km-in num" data-k="per" type="number" min="0" step="0.5" inputmode="decimal" value="${+it.per||0}" aria-label="수량"></td>
+ <td><button type="button" class="km-tg" data-k="back" aria-pressed="${!!it.back}">${it.back?'반납':'소모'}</button></td>
+ <td class="r num">${tot}</td><td><button type="button" class="btn sm ghost km-del" aria-label="${esc(it.name||'교구')} 빼기">빼기</button></td></tr>`;
+
+/* 재고 */
+function kmStockHTML(S){ return S.length?`<section class="card km-st-c" aria-labelledby="kmStT"><div class="card-h"><h2 id="kmStT">교구 재고</h2><span class="km-sub">보유 수만 고치면 남은 수와 부족이 다시 계산돼요</span></div>
+ <div class="km-tw"><table class="km-t km-stt"><thead><tr><th>교구</th><th>쓰는 프로그램</th><th class="r">보유</th><th class="r">나가 있음</th><th class="r">써서 없어짐</th><th class="r">남음</th><th class="r">아직 줄 수</th><th class="r">부족</th></tr></thead>
+ <tbody>${S.map(s=>`<tr class="${s.short?'bad':''}"><th scope="row">${esc(s.name)}${s.back?'':' <em class="km-cons">소모</em>'}</th><td class="km-ps"><span title="${esc(s.progs.join(' · '))}">${esc(s.progs.join(' · '))||'—'}</span></td>
+  <td class="r"><input class="km-in num km-own" data-n="${esc(s.name)}" type="number" min="0" inputmode="numeric" value="${s.own}" aria-label="${esc(s.name)} 보유 수"></td>
+  <td class="r num">${s.out}</td><td class="r num">${s.back?(s.lost?`분실 ${s.lost}`:'—'):s.used}</td><td class="r num">${s.left}</td><td class="r num">${s.need}</td><td class="r num">${s.short?`<b>${s.short}</b>`:'—'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="km-edf"><span class="sp"></span><button type="button" class="btn p" id="kmOwnSave">보유 수 저장</button></div></section>`:`<p class="km-empty">프로그램별 구성에 교구를 넣으면 재고가 여기에 모여요</p>`; }
+
+function kmSaving(b,fn){ b.disabled=true; const t=b.textContent; b.textContent='저장 중…'; setTimeout(()=>{ fn(); },60); return t; }
+function kmWire(el,body,R,un,S){
+ body.querySelectorAll('.km-f [data-f]').forEach(b=>b.onclick=()=>{ KM.f=b.dataset.f; VIEWS.kitm(el); });
+ const p=$('#kmP',body); if(p) p.onchange=()=>{ KM.p=p.value; VIEWS.kitm(el); };
+ const q=$('#kmQ',body); if(q) q.oninput=()=>{ KM.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ const pos=q.selectionStart; VIEWS.kitm(el); const n=$('#kmQ'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } },250); };
+ body.querySelectorAll('[data-setp]').forEach(b=>b.onclick=()=>{ KM.tab='prog'; KM.sel=b.dataset.setp; VIEWS.kitm(el); });
+ body.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>kmGiveDlg(R.find(r=>r.key===b.dataset.give),el));
+ body.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>kmRetDlg(R.find(r=>r.key===b.dataset.ret),el));
+ body.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>kmViewDlg(R.find(r=>r.key===b.dataset.view),el));
+ /* 구성 편집 */
+ body.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{ if(kmDirty(body)&&!b.dataset.arm){ b.dataset.arm='1'; toast('저장하지 않은 구성이 있어요. 한 번 더 누르면 저장하지 않고 옮겨요'); setTimeout(()=>delete b.dataset.arm,3000); return; } KM.sel=b.dataset.sel; VIEWS.kitm(el); });
+ const tb=$('#kmRowsT',body);
+ const bindRow=tr=>{ const tg=tr.querySelector('.km-tg'); tg.onclick=()=>{ const on=tg.getAttribute('aria-pressed')!=='true'; tg.setAttribute('aria-pressed',String(on)); tg.textContent=on?'반납':'소모'; tr.dataset.dirty='1'; };
+  tr.querySelectorAll('input,select').forEach(i=>i.oninput=()=>{ tr.dataset.dirty='1'; });
+  const del=tr.querySelector('.km-del'); del.onclick=()=>{ if(!del.dataset.arm){ del.dataset.arm='1'; del.textContent='한 번 더'; del.classList.add('arm'); setTimeout(()=>{ if(del.isConnected){ delete del.dataset.arm; del.textContent='빼기'; del.classList.remove('arm'); } },3000); return; } tr.remove(); tb.dataset.dirty='1'; }; };
+ if(tb){ tb.querySelectorAll('tr').forEach(bindRow);
+  $('#kmAdd',body).onclick=()=>{ tb.insertAdjacentHTML('beforeend',kmEdRow({id:uid(),name:'',by:'stu',per:1,back:true},0)); const tr=tb.lastElementChild; tr.dataset.dirty='1'; bindRow(tr); tr.querySelector('input').focus(); };
+  $('#kmSave',body).onclick=e=>{ const b=e.currentTarget; const L=[...tb.querySelectorAll('tr')].map(tr=>({id:tr.dataset.id,name:tr.querySelector('[data-k=name]').value.trim(),by:tr.querySelector('[data-k=by]').value,per:Math.max(0,+tr.querySelector('[data-k=per]').value||0),back:tr.querySelector('[data-k=back]').getAttribute('aria-pressed')==='true'})).filter(x=>x.name);
+   const dup=L.map(x=>x.name).find((n,i,a)=>a.indexOf(n)!==i); if(dup){ toast(`「${dup}」이 두 번 들어 있어요. 하나로 합쳐 주세요`); return; }
+   kmSaving(b,()=>{ if(L.length) DB.kitm.set[KM.sel]=L; else delete DB.kitm.set[KM.sel]; save(`${KM.sel} 교구 구성을 저장했어요`); VIEWS.kitm(el); }); }; }
+ const os=$('#kmOwnSave',body); if(os) os.onclick=e=>{ const b=e.currentTarget; kmSaving(b,()=>{ body.querySelectorAll('.km-own').forEach(i=>{ DB.kitm.stock[i.dataset.n]=kmN(i.value); }); save('보유 수를 저장했어요'); VIEWS.kitm(el); }); };
+}
+const kmDirty=body=>!!(body.querySelector('#kmRowsT[data-dirty],#kmRowsT tr[data-dirty]'));
+
+/* 배부 · 회수 창 */
+function kmHead(r){ return `<div class="km-dh" style="--fc:${FIELD_LINE[kmField(r.p)]||'#8E968F'}"><b>${esc(r.who.name)}</b><span>${esc(r.p)}</span><small>학급 ${r.cls} · 학생 ${r.stu} · ${esc([...new Set(r.ops.map(o=>o.org))].join(', '))}</small></div>`; }
+function kmGiveDlg(r,el){ if(!r) return; const set=kmSet(r.p), h=r.h;
+ openDlg('교구 배부',`${kmHead(r)}<table class="km-t km-dt"><thead><tr><th>교구</th><th class="r">계산</th><th class="r">나눠 줄 수</th></tr></thead><tbody>${set.map(it=>`<tr><th scope="row">${esc(it.name)}${it.back?'':' <em class="km-cons">소모</em>'}</th><td class="r num km-calc">${KM_BY[it.by]} ${+it.per} → ${kmNeed(r,it)}</td><td class="r"><input class="km-in num" type="number" min="0" inputmode="numeric" data-id="${it.id}" value="${h?kmN((h.q||{})[it.id]):kmNeed(r,it)}" aria-label="${esc(it.name)} 나눠 줄 수"></td></tr>`).join('')}</tbody></table>
+  <div class="km-dr"><label class="fld"><span>배부한 날</span><input type="date" id="kmD" value="${h&&h.date||ymd(TODAY)}"></label><label class="fld w"><span>메모</span><input id="kmM" value="${esc(h&&h.memo||'')}" placeholder="예: 택배로 보냄" autocomplete="off"></label></div>`,
+  `<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn p" id="kmGo">배부 완료</button>`);
+ $('#kmGo').onclick=e=>{ const b=e.currentTarget, q={}; $('#dlgBody').querySelectorAll('[data-id]').forEach(i=>{ q[i.dataset.id]=kmN(i.value); }); const d=$('#kmD').value||ymd(TODAY);
+  kmSaving(b,()=>{ const x=kmHand(r.key)||{key:r.key,inst:r.inst,p:r.p,ret:{},lost:{},retDate:''}; Object.assign(x,{q,date:d,memo:$('#kmM').value.trim()}); if(!DB.kitm.hand.includes(x)) DB.kitm.hand.push(x); save(`${r.who.name} 강사에게 배부했어요`); closeDlg(); VIEWS.kitm(el); }); }; }
+function kmRetDlg(r,el){ if(!r||!r.h) return; const set=kmSet(r.p).filter(it=>it.back&&kmN((r.h.q||{})[it.id])>0), h=r.h;
+ openDlg('교구 회수',`${kmHead(r)}<table class="km-t km-dt"><thead><tr><th>반납 교구</th><th class="r">나간 수</th><th class="r">돌려받은 수</th><th class="r">분실</th></tr></thead><tbody>${set.map(it=>{ const g=kmN(h.q[it.id]); return `<tr><th scope="row">${esc(it.name)}</th><td class="r num">${g}</td><td class="r"><input class="km-in num" type="number" min="0" max="${g}" data-r="${it.id}" value="${h.ret&&h.ret[it.id]!=null?kmN(h.ret[it.id]):g}" aria-label="${esc(it.name)} 돌려받은 수"></td><td class="r"><input class="km-in num" type="number" min="0" max="${g}" data-l="${it.id}" value="${kmN((h.lost||{})[it.id])}" aria-label="${esc(it.name)} 분실 수"></td></tr>`; }).join('')}</tbody></table>
+  <div class="km-dr"><label class="fld"><span>회수한 날</span><input type="date" id="kmD" value="${h.retDate||ymd(TODAY)}"></label></div>`,
+  `<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn p" id="kmGo">회수 완료</button>`);
+ $('#kmGo').onclick=e=>{ const b=e.currentTarget, ret={}, lost={}; let bad='';
+  set.forEach(it=>{ const g=kmN(h.q[it.id]), rv=kmN($(`[data-r="${it.id}"]`).value), lv=kmN($(`[data-l="${it.id}"]`).value); if(rv+lv>g) bad=it.name; ret[it.id]=rv; lost[it.id]=lv; });
+  if(bad){ toast(`「${bad}」 돌려받은 수와 분실을 합치면 나간 수보다 많아요`); return; }
+  kmSaving(b,()=>{ Object.assign(h,{ret,lost,retDate:$('#kmD').value||ymd(TODAY)}); save(`${r.who.name} 강사 교구를 회수했어요`); closeDlg(); VIEWS.kitm(el); }); }; }
+function kmViewDlg(r,el){ if(!r||!r.h) return; const h=r.h, set=kmSet(r.p);
+ openDlg('교구 기록',`${kmHead(r)}<table class="km-t km-dt"><thead><tr><th>교구</th><th class="r">배부</th><th class="r">회수</th><th class="r">분실</th></tr></thead><tbody>${set.map(it=>`<tr><th scope="row">${esc(it.name)}${it.back?'':' <em class="km-cons">소모</em>'}</th><td class="r num">${kmN((h.q||{})[it.id])}</td><td class="r num">${it.back&&h.retDate?kmN((h.ret||{})[it.id]):'—'}</td><td class="r num">${it.back&&h.retDate?kmN((h.lost||{})[it.id]):'—'}</td></tr>`).join('')}</tbody></table>
+  <p class="km-log">배부 ${esc(h.date||'')}${h.retDate?` · 회수 ${esc(h.retDate)}`:''}${h.memo?` · ${esc(h.memo)}`:''}</p>`,
+  `<button type="button" class="btn danger ghost left" id="kmUndo">${h.retDate?'회수 되돌리기':'배부 되돌리기'}</button><button type="button" class="btn" id="kmEdit">수량 고치기</button><button type="button" class="btn p" id="dCancel">닫기</button>`);
+ const u=$('#kmUndo'); u.onclick=()=>{ if(!u.dataset.arm){ u.dataset.arm='1'; u.textContent='한 번 더 누르면 되돌려요'; setTimeout(()=>{ if(u.isConnected){ delete u.dataset.arm; u.textContent=h.retDate?'회수 되돌리기':'배부 되돌리기'; } },3000); return; }
+  if(h.retDate){ h.retDate=''; h.ret={}; h.lost={}; save('회수를 되돌렸어요'); } else { DB.kitm.hand=DB.kitm.hand.filter(x=>x!==h); save('배부를 되돌렸어요'); } closeDlg(); VIEWS.kitm(el); };
+ $('#kmEdit').onclick=()=>{ closeDlg(); setTimeout(()=>(h.retDate?kmRetDlg:kmGiveDlg)(r,el),60); }; }
+
 VIEWS.kit=(el)=>{
  if(kitOpsSync()) save();
  const P=kitProgs(); if(!KS.p||!P.find(x=>x.p===KS.p)) KS.p=P[0]&&P[0].p;

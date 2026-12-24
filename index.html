@@ -6308,7 +6308,7 @@ VIEWS.ops=(el)=>{
   <label class="asof"><span>기준일</span><input type="date" id="oasof" value="${asOf()}"></label>
   <label><span class="sr">공문</span><select class="sel" id="os">${['전체','발송 전','발송 완료'].map(f=>`<option value="${f}" ${OF.sent===f?'selected':''}>${f==='전체'?'공문 전체':f}</option>`).join('')}</select></label>
   <span style="flex:1"></span><span class="pill data" id="ocnt"></span>
-  ${LIVE?'':'<button class="btn" type="button" id="omatch" title="매칭 시트를 엑셀로 내려받아 올리기">'+ic('link')+'매칭 시트 불러오기</button>'}<label class="btn" for="ohub" title="늘봄허브 My 프로그램 모집 현황 엑셀">${ic('up')||''}늘봄허브 엑셀 올리기<input id="ohub" type="file" accept=".xlsx" hidden></label><button class="btn xl" type="button" id="ocsv" title="재단 수행실적표 양식으로 내려받기">${ic('dl')}엑셀 다운로드</button><button class="btn a" type="button" id="oadd">${ic('plus')}신청 등록</button></div>
+  ${LIVE?'':'<button class="btn" type="button" id="omatch" title="매칭 시트를 엑셀로 내려받아 올리기">'+ic('link')+'매칭 시트 불러오기</button>'}<button class="btn xl" type="button" id="ocsv" title="재단 수행실적표 양식으로 내려받기">${ic('dl')}엑셀 다운로드</button><button class="btn a" type="button" id="oadd">${ic('plus')}신청 등록</button></div>
  <section class="card ol-card"><div class="ol-head" aria-hidden="true"><span>기관 · 프로그램</span><span class="ol-tl-h" id="olTlH"></span><span>시간 · 요일</span><span class="r">학급 정보</span><span>공문</span><span></span></div><div class="ol" id="olist"></div></section>`;
  const draw=()=>{
   const q=OF.q.trim(); const L=opsF().filter(o=>!isOver(o)&&(OF.sch==='전체'||o.org===OF.sch)&&(!q||(o.org+o.prog).includes(q))&&(OF.field==='전체'||o.field===OF.field)&&(OF.prog==='전체'||o.prog===OF.prog)&&(OF.sent==='전체'||(OF.sent==='발송 완료')===!!o.sent)&&(OF.st==='전체'||(OF.st==='진행 전'&&(o.dates||[])[0]>=asOf())||(OF.st==='진행 중'&&!isOver(o)&&(o.dates||[])[0]<asOf())))
@@ -6350,7 +6350,7 @@ VIEWS.ops=(el)=>{
  $('#ost').onchange=e=>{ OF.st=e.target.value; draw(); }; $('#oasof').onchange=e=>{ const before=new Map($$('#olist .or').map(r=>[r.dataset.no,r.getBoundingClientRect()])); OF.asof=e.target.value===ymd(TODAY)?'':e.target.value; const gone=[...before.keys()].filter(no=>isOver(DB.ops.find(o=>o.no==no))); if(gone.length) flyToDone(gone.map(no=>({no,r:before.get(no)}))); draw(); updTabs(el); };
  $('#oadd').onclick=()=>opDialog();
  $$('#oview button').forEach(b=>b.onclick=()=>{ if(OF.view===b.dataset.v) return; OF.view=b.dataset.v; $$('#oview button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); const l=$('#olist'); l.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],springEase(260,24)); });
- $('#ohub').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) hubImport(f); }; $('#omatch')&&($('#omatch').onclick=e=>mtPull(e.currentTarget)); mtBarWire(); mtAuto();
+ $('#omatch')&&($('#omatch').onclick=e=>mtPull(e.currentTarget)); mtBarWire(); mtAuto();
  $('#mzAll')&&($('#mzAll').onclick=()=>{ OF.batch=null; refresh(); });
  $('#mzShow')&&($('#mzShow').onclick=()=>{ OF.allRows=!OF.allRows; refresh(); });
  $('#mzDel')&&($('#mzDel').onclick=()=>{ const S=rcIds(); const gone=DB.ops.filter(o=>!rcIn(o,S)); if(!gone.length) return; const keepO=DB.ops.slice(), keepH=(DB.hub||[]).slice();

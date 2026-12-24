@@ -5126,6 +5126,49 @@ body.nr .rv{display:none!important}
 .km-log{margin:0;font-size:13px;color:var(--mute)}
 @media (max-width:900px){.km-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.km-pv{grid-template-columns:1fr}.km-pl{max-height:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto}}
 @media (prefers-reduced-motion:reduce){.km-k,.km-k:active{transition:none;transform:none}}
+
+/* 교구 관리 2차: 큰 탭 · 큰 숫자 · 카드 자세히 · 문장형 교구 설정 */
+.km-tabs .seg-b{height:46px;padding:0 22px;font-size:16px}
+.km-f .seg-b{height:42px;padding:0 16px;font-size:15px}.km-f .seg-b span{font-size:14px}
+.km-sel,.km-q{height:44px;font-size:15px}
+.km-mt{gap:8px}
+.km-mt span{display:grid;gap:1px;padding:6px 10px;border-radius:12px;background:#F3EFE7;min-width:58px}
+.km-mt small{font-size:11.5px;font-weight:700;color:var(--mute)}
+.km-mt b{font-size:18px;font-weight:800;color:var(--ink);line-height:1.15}
+.km-mt .km-pd{flex:1;min-width:0}.km-mt .km-pd b{font-size:16px;white-space:nowrap}
+.km-c{cursor:pointer;transition:box-shadow .2s,transform .16s var(--ease-out)}
+.km-c:hover{box-shadow:0 2px 4px rgba(50,45,30,.06),0 16px 32px rgba(50,45,30,.11)}
+.km-c:focus-visible{outline:3px solid #4F7E66;outline-offset:3px}
+.km-c[aria-expanded=true]{box-shadow:0 0 0 2px color-mix(in srgb,var(--fc) 60%,#fff),0 16px 32px rgba(50,45,30,.11)}
+.km-x{grid-column:1/-1;position:relative;animation:kmIn .22s var(--ease-out)}
+.km-x::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,40px) - 9px);width:18px;height:18px;transform:rotate(45deg);background:#FDFCF9;border-radius:4px}
+.km-xc{position:relative;padding:18px 20px;border-radius:24px;background:#FDFCF9;box-shadow:0 2px 4px rgba(50,45,30,.06),0 18px 40px rgba(50,45,30,.12);border-top:4px solid color-mix(in srgb,var(--fc) 55%,#FDFCF9)}
+.km-xh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.km-xh .km-who b{font-size:18px}
+.km-xb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.km-xb h3{margin:0 0 8px;font-size:14.5px}.km-xb h3 .num{color:var(--mute);margin-left:4px}
+.km-xl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.km-xl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#F6F3EC;font-size:14px}
+.km-xl li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-xl li span{color:var(--mute);white-space:nowrap}
+.km-xf{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+@keyframes kmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.km-how{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 12px;padding:0}
+.km-how li{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:999px;background:#F3EFE7;font-size:13px;font-weight:700;color:#5E5C50}
+.km-how b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#4F7E66;color:#fff;font-size:11.5px}
+.km-rows{display:grid;gap:10px}
+.km-row{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(0,1.6fr) auto auto;gap:12px 14px;align-items:end;padding:14px;border-radius:18px;background:#F8F6F0;border:1px solid #ECE7DD}
+.km-row>label>span,.km-f2>span,.km-f3>span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:5px}
+.km-f2r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.km-byg{display:inline-flex;padding:3px;border-radius:12px;background:#ECE7DD;gap:2px}
+.km-by{height:34px;padding:0 12px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#6E6B5E;cursor:pointer;transition:background .18s,color .18s}
+.km-by[aria-pressed=true]{background:#FDFCF9;color:#2F5E4C;box-shadow:0 1px 3px rgba(50,45,30,.12)}
+.km-by:focus-visible{outline:2px solid #4F7E66;outline-offset:1px}
+.km-perw{display:inline-flex;align-items:center;gap:6px}.km-perw .km-in{width:84px;margin:0}.km-perw span{font-size:14px;font-weight:700;color:#5E5C50}
+.km-row .km-tg{height:40px;min-width:72px}
+.km-row .km-del{align-self:end;height:40px}
+.km-ex{grid-column:1/-1;margin:0;font-size:13.5px;color:#5E5C50}.km-ex b{color:#2F5E4C;font-size:15px}
+@media (max-width:1100px){.km-row{grid-template-columns:1fr auto}.km-f2{grid-column:1/-1}}
+@media (max-width:700px){.km-xb{grid-template-columns:1fr}.km-xl li{grid-template-columns:1fr auto}}
+@media (prefers-reduced-motion:reduce){.km-x{animation:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7232,8 +7275,8 @@ function pqRuleDlg(){ const R=DB.proc.rules;
    한 강사 × 한 프로그램 = 배부 한 묶음(key = 강사|프로그램). 필요 수량은 그 강사가 맡은 학급 · 학생 수로 계산. */
 if(!DB.kitm) DB.kitm={set:{},stock:{},hand:[]};
 ['set','stock'].forEach(k=>{ if(!DB.kitm[k]) DB.kitm[k]={}; }); if(!DB.kitm.hand) DB.kitm.hand=[];
-const KM={tab:'inst',f:'all',p:'',q:'',sel:''};
-const KM_BY={cls:'학급당',stu:'학생당',inst:'강사당'};
+const KM={tab:'inst',f:'all',p:'',q:'',sel:'',open:''};
+const KM_BY={cls:'학급마다',stu:'학생마다',inst:'강사마다'};
 const kmKey=o=>{ const c=progOf(o); return c?(plinkOf(c)||c.name):String(o.prog||'').trim(); };
 const kmCat=p=>CATALOG.find(c=>(plinkOf(c)||c.name)===p)||progOf({prog:p});
 const kmField=p=>{ const c=kmCat(p); return c?fieldsOf(c.field)[0]||'':''; };
@@ -7290,7 +7333,7 @@ VIEWS.kitm=(el)=>{ kmDemo(); const {R,un}=kmRows(), S=kmStock(R), N=k=>R.filter(
    <button type="button" class="km-k" data-go="done"><span>끝남</span><b class="num">${N('done')}</b><small>회수까지 마침</small></button>
    <button type="button" class="km-k ${short.length?'bad':''}" data-tab="stock"><span>부족 교구</span><b class="num">${short.length}</b><small>${short.length?esc(short.slice(0,2).map(s=>s.name).join(' · '))+(short.length>2?' 외':''):'모자란 교구 없음'}</small></button>
   </section>
-  <div class="seg km-tabs" role="tablist" aria-label="교구 관리 보기">${[['inst','강사별 배부'],['prog','프로그램별 구성'],['stock','재고']].map(([k,l])=>`<button type="button" role="tab" class="seg-b" data-t="${k}" aria-selected="${KM.tab===k}">${l}</button>`).join('')}</div>
+  <div class="seg km-tabs" role="tablist" aria-label="교구 관리 보기">${[['inst','강사별 배부'],['prog','교구 설정'],['stock','재고']].map(([k,l])=>`<button type="button" role="tab" class="seg-b" data-t="${k}" aria-selected="${KM.tab===k}">${l}</button>`).join('')}</div>
   <div id="kmBody"></div></div>`;
  const body=$('#kmBody',el), draw=()=>{ body.innerHTML=KM.tab==='prog'?kmProgHTML(R,un):KM.tab==='stock'?kmStockHTML(S):kmInstHTML(R,un); kmWire(el,body,R,un,S); };
  segInit($('.km-tabs',el),t=>{ KM.tab=t; draw(); },'t');
@@ -7302,28 +7345,46 @@ function kmInstHTML(R,un){ const P=[...new Set(R.map(r=>r.p))], q=KM.q.trim();
  const L=R.filter(r=>(KM.f==='all'||r.st===KM.f)&&(!KM.p||r.p===KM.p)&&(!q||(r.who.name+' '+r.p+' '+r.ops.map(o=>o.org).join(' ')).includes(q)));
  const card=r=>{ const set=kmSet(r.p), st=KM_ST[r.st], d=r.end?dday(r.end):null, f=kmField(r.p), orgs=[...new Set(r.ops.map(o=>o.org))];
   const items=set.map(it=>{ const n=r.h?kmN((r.h.q||{})[it.id]):kmNeed(r,it), back=r.h&&r.h.retDate?kmN((r.h.ret||{})[it.id]):null; return `<li><span>${esc(it.name)}</span><b class="num">${n}</b>${it.back?'':'<em>소모</em>'}${back!=null&&it.back&&back<n?`<em class="warn">${n-back} 덜 받음</em>`:''}</li>`; }).join('');
-  return `<article class="km-c ${st[1]}" style="--fc:${FIELD_LINE[f]||'#8E968F'}">
+  return `<article class="km-c ${st[1]}" data-key="${esc(r.key)}" tabindex="0" role="button" aria-expanded="${KM.open===r.key}" aria-label="${esc(r.who.name)} ${esc(r.p)} 자세히 보기" style="--fc:${FIELD_LINE[f]||'#8E968F'}">
    <header><span class="km-av" aria-hidden="true">${esc((r.who.name||'?').slice(0,1))}</span><div class="km-who"><b>${esc(r.who.name)}</b><small>${esc(orgs.slice(0,2).join(' · '))}${orgs.length>2?` 외 ${orgs.length-2}`:''}</small></div><span class="km-st">${st[0]}</span></header>
    <p class="km-pg"><i></i>${esc(r.p)}</p>
-   <p class="km-mt"><span>학급 <b class="num">${r.cls}</b></span><span>학생 <b class="num">${r.stu}</b></span><span class="num">${r.start?r.start.slice(5).replace('-','/'):''}${r.end?' ~ '+r.end.slice(5).replace('-','/'):''}</span></p>
+   <div class="km-mt"><span><small>학급</small><b class="num">${r.cls}</b></span><span><small>학생</small><b class="num">${r.stu}</b></span><span class="km-pd"><small>수업 기간</small><b class="num">${r.start?r.start.slice(5).replace('-','/'):'—'}${r.end?' ~ '+r.end.slice(5).replace('-','/'):''}</b></span></div>
    ${set.length?`<ul class="km-it">${items}</ul>`:`<p class="km-none">교구 구성이 아직 없어요</p>`}
    <footer>${r.h?`<small class="num">${r.h.retDate?`회수 ${r.h.retDate.slice(5).replace('-','/')}`:`배부 ${String(r.h.date||'').slice(5).replace('-','/')}${r.st==='out'&&d!=null?` · 수업 끝 ${d>=0?'D-'+d:'지남'}`:''}`}</small>`:'<small>아직 안 나눠 줌</small>'}<span class="sp"></span>
-   ${!set.length?`<button type="button" class="btn sm" data-setp="${esc(r.p)}">구성 정하기</button>`:r.st==='todo'?`<button type="button" class="btn sm p" data-give="${esc(r.key)}">배부하기</button>`:r.st==='out'?`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록</button><button type="button" class="btn sm p" data-ret="${esc(r.key)}">회수하기</button>`:`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록 보기</button>`}</footer></article>`; };
+   ${!set.length?`<button type="button" class="btn sm" data-setp="${esc(r.p)}">교구 설정</button>`:r.st==='todo'?`<button type="button" class="btn sm p" data-give="${esc(r.key)}">배부하기</button>`:r.st==='out'?`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록</button><button type="button" class="btn sm p" data-ret="${esc(r.key)}">회수하기</button>`:`<button type="button" class="btn sm" data-view="${esc(r.key)}">기록 보기</button>`}</footer></article>`; };
  return `<div class="km-bar"><div class="seg km-f" role="group" aria-label="상태로 고르기">${[['all','전체',R.length],['todo','배부 전',R.filter(r=>r.st==='todo').length],['out','회수 대기',R.filter(r=>r.st==='out').length],['done','끝남',R.filter(r=>r.st==='done').length]].map(([k,l,n])=>`<button type="button" class="seg-b" data-f="${k}" aria-pressed="${KM.f===k}">${l}<span class="num">${n}</span></button>`).join('')}</div>
   <select class="km-sel" id="kmP" aria-label="프로그램으로 고르기"><option value="">모든 프로그램</option>${P.sort((a,b)=>a.localeCompare(b,'ko')).map(p=>`<option ${KM.p===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
   <input class="km-q" id="kmQ" type="search" placeholder="강사 · 학교 찾기…" value="${esc(KM.q)}" aria-label="강사 · 학교 찾기" autocomplete="off"></div>
   ${un.length?`<p class="km-warn">${ic('inst')}<span>강사가 정해지지 않은 학급 <b class="num">${un.length}</b>개는 배부 목록에 없어요. 운영현황에서 강사를 배정하면 여기에 나타나요.</span><a class="btn sm" href="#ops">운영현황</a></p>`:''}
   ${L.length?`<div class="km-grid">${L.map(card).join('')}</div>`:`<p class="km-empty">${R.length?'조건에 맞는 강사가 없어요':'운영현황에 강사가 배정된 학급이 없어요'}</p>`}`; }
 
+/* 카드를 누르면 그 줄 아래에 자세히(담당 학급 · 교구 수량 · 할 일) */
+function kmDetailHTML(r){ const set=kmSet(r.p), h=r.h, st=KM_ST[r.st], wk=o=>[o.days,o.t1&&o.t2?o.t1+'–'+o.t2:''].filter(Boolean).join(' ');
+ return `<section class="km-x" id="kmX" aria-labelledby="kmXT" style="--fc:${FIELD_LINE[kmField(r.p)]||'#8E968F'}"><div class="km-xc">
+  <header class="km-xh"><span class="km-av" aria-hidden="true">${esc((r.who.name||'?').slice(0,1))}</span><div class="km-who"><b id="kmXT">${esc(r.who.name)}</b><small>${esc(r.p)}</small></div><span class="km-pill ${r.st}">${st[0]}</span><span class="sp"></span><button type="button" class="btn sm ghost" id="kmXClose" aria-label="자세히 닫기">닫기</button></header>
+  <div class="km-xb"><div><h3>담당 학급 <span class="num">${r.ops.length}</span></h3><ul class="km-xl">${r.ops.slice().sort((a,b)=>String(a.start).localeCompare(String(b.start))).map(o=>`<li><b>${esc(o.org)}</b><span class="num">${o.start?o.start.slice(5).replace('-','/'):''}${o.end?' ~ '+o.end.slice(5).replace('-','/'):''}</span><span>${esc(wk(o))}</span><span class="num">학생 ${+o.n||0}</span></li>`).join('')}</ul></div>
+  <div><h3>교구 ${h?'(나눠 준 수)':'(나눠 줄 수)'}</h3>${set.length?`<table class="km-t"><thead><tr><th>교구</th><th>기준</th><th class="r">${h?'배부':'나눠 줄 수'}</th>${h&&h.retDate?'<th class="r">회수</th>':''}</tr></thead><tbody>${set.map(it=>`<tr><th scope="row">${esc(it.name)}${it.back?'':' <em class="km-cons">소모</em>'}</th><td class="km-calc">${KM_BY[it.by]} ${+it.per}개</td><td class="r num">${h?kmN((h.q||{})[it.id]):kmNeed(r,it)}</td>${h&&h.retDate?`<td class="r num">${it.back?kmN((h.ret||{})[it.id]):'—'}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="km-none">이 프로그램의 교구가 아직 설정되지 않았어요</p>'}
+   ${h?`<p class="km-log">배부 ${esc(h.date||'')}${h.retDate?` · 회수 ${esc(h.retDate)}`:''}${h.memo?` · ${esc(h.memo)}`:''}</p>`:''}</div></div>
+  <footer class="km-xf"><button type="button" class="btn" data-setp="${esc(r.p)}">${ic('kit')}교구 설정 고치기</button><span class="sp"></span>${!set.length?'':r.st==='todo'?`<button type="button" class="btn p" data-give="${esc(r.key)}">배부하기</button>`:r.st==='out'?`<button type="button" class="btn" data-view="${esc(r.key)}">기록 · 되돌리기</button><button type="button" class="btn p" data-ret="${esc(r.key)}">회수하기</button>`:`<button type="button" class="btn" data-view="${esc(r.key)}">기록 · 되돌리기</button>`}</footer></div></section>`; }
+function kmOpen(card,R,el,keep){ const grid=card.closest('.km-grid'); const old=$('#kmX'); if(old) old.remove(); grid.querySelectorAll('.km-c[aria-expanded="true"]').forEach(c=>c.setAttribute('aria-expanded','false'));
+ const key=card.dataset.key; if(!keep&&KM.open===key){ KM.open=''; card.focus({preventScroll:true}); return; }
+ const r=R.find(x=>x.key===key); if(!r){ KM.open=''; return; } KM.open=key; card.setAttribute('aria-expanded','true');
+ const row=[...grid.querySelectorAll('.km-c')].filter(c=>c.offsetTop===card.offsetTop), last=row[row.length-1]||card, gr=grid.getBoundingClientRect(), cr=card.getBoundingClientRect();
+ last.insertAdjacentHTML('afterend',kmDetailHTML(r)); const x=$('#kmX'); x.style.setProperty('--ax',Math.round(cr.left-gr.left+cr.width/2)+'px');
+ x.querySelectorAll('[data-setp]').forEach(b=>b.onclick=()=>{ KM.tab='prog'; KM.sel=b.dataset.setp; VIEWS.kitm(el); });
+ x.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>kmGiveDlg(r,el)); x.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>kmRetDlg(r,el)); x.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>kmViewDlg(r,el));
+ $('#kmXClose').onclick=()=>kmOpen(card,R,el);
+ if(!keep){ const b=x.getBoundingClientRect(); if(b.bottom>innerHeight) x.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } }
+
 /* 프로그램별 구성 */
 function kmProgHTML(R,un){ const P=kmProgList(R,un); if(!KM.sel||!P.find(x=>x.p===KM.sel)) KM.sel=(P[0]||{}).p||'';
  const cur=P.find(x=>x.p===KM.sel), set=kmSet(KM.sel), rs=R.filter(r=>r.p===KM.sel);
  const total=it=>rs.reduce((s,r)=>s+kmNeed(r,it),0);
  return `<div class="km-pv"><nav class="km-pl" aria-label="프로그램">${P.map(x=>`<button type="button" class="km-pi" data-sel="${esc(x.p)}" aria-current="${x.p===KM.sel}" style="--fc:${FIELD_LINE[x.field]||'#8E968F'}"><i></i><span><b>${esc(x.p)}</b><small>학급 ${x.cls} · 강사 ${x.insts.size}명${kmSet(x.p).length?` · 교구 ${kmSet(x.p).length}종`:''}</small></span>${kmSet(x.p).length?'':'<em>구성 없음</em>'}</button>`).join('')||'<p class="km-empty">프로그램이 없어요</p>'}</nav>
-  <div class="km-rc">${cur?`<section class="card km-ed" aria-labelledby="kmEdT"><div class="card-h"><h2 id="kmEdT">${esc(cur.p)}</h2><span class="km-sub">학급 ${cur.cls} · 학생 ${rs.reduce((s,r)=>s+r.stu,0)} · 강사 ${cur.insts.size}명</span></div>
-   <div class="km-tw"><table class="km-t"><thead><tr><th>교구 이름</th><th>기준</th><th class="r">수량</th><th>돌려받기</th><th class="r">이 프로그램에 필요</th><th><span class="sr">빼기</span></th></tr></thead>
-   <tbody id="kmRowsT">${set.map(it=>kmEdRow(it,total(it))).join('')}</tbody></table></div>
-   ${set.length?'<p class="km-hint">학급당 = 강사가 맡은 학급 수만큼 · 학생당 = 학생 수만큼(2인 1대는 0.5) · 강사당 = 강사 한 명에 그 수만큼</p>':'<p class="km-none">교구를 넣으면 강사별로 나눠 줄 수량이 자동으로 계산돼요</p>'}
+  <div class="km-rc">${cur?`<section class="card km-ed" aria-labelledby="kmEdT"><div class="card-h"><h2 id="kmEdT">${esc(cur.p)} 교구 설정</h2><span class="km-sub">학급 ${cur.cls} · 학생 ${rs.reduce((s,r)=>s+r.stu,0)} · 강사 ${cur.insts.size}명</span></div>
+   <ol class="km-how" aria-label="설정 순서"><li><b>1</b>교구 이름</li><li><b>2</b>무엇마다 · 몇 개씩</li><li><b>3</b>돌려받을지</li><li><b>4</b>저장</li></ol>
+   <div class="km-rows" id="kmRowsT" data-ex="${esc(JSON.stringify(kmExample(rs)))}">${set.map(it=>kmEdRow(it,total(it),kmExample(rs))).join('')}</div>
+   ${set.length?'':'<p class="km-none" id="kmEmpty">아래 「교구 넣기」로 첫 교구를 넣어 주세요. 저장하면 강사별로 나눠 줄 수가 자동으로 계산돼요</p>'}
    <div class="km-edf"><button type="button" class="btn sm" id="kmAdd">${ic('plus')}교구 넣기</button><span class="sp"></span><button type="button" class="btn p" id="kmSave">저장</button></div></section>`:''}
   ${cur&&set.length?kmMatrixHTML(cur,rs,set):''}</div></div>`; }
 /* 강사별로 나눠 줄 수량(구성을 저장하면 자동으로 계산) */
@@ -7332,11 +7393,17 @@ function kmMatrixHTML(cur,rs,set){ const tot=set.map(it=>rs.reduce((s,r)=>s+(r.h
   ${rs.length?`<div class="km-tw"><table class="km-t km-mxt"><thead><tr><th>강사</th><th class="r">학급</th><th class="r">학생</th>${set.map(it=>`<th class="r" title="${esc(KM_BY[it.by]+' '+(+it.per))}">${esc(it.name)}</th>`).join('')}<th>상태</th></tr></thead>
   <tbody>${rs.map(r=>`<tr><th scope="row">${esc(r.who.name)}<small>${esc([...new Set(r.ops.map(o=>o.org))].slice(0,2).join(' · '))}</small></th><td class="r num">${r.cls}</td><td class="r num">${r.stu}</td>${set.map(it=>{ const n=r.h?kmN((r.h.q||{})[it.id]):kmNeed(r,it); return `<td class="r num">${n}</td>`; }).join('')}<td><span class="km-pill ${r.st}">${KM_ST[r.st][0]}</span></td></tr>`).join('')}</tbody>
   <tfoot><tr><th scope="row">합계</th><td class="r num">${rs.reduce((s,r)=>s+r.cls,0)}</td><td class="r num">${rs.reduce((s,r)=>s+r.stu,0)}</td>${tot.map(n=>`<td class="r num"><b>${n}</b></td>`).join('')}<td></td></tr></tfoot></table></div>`:'<p class="km-none">이 프로그램에 강사가 배정된 학급이 아직 없어요</p>'}</section>`; }
-const kmEdRow=(it,tot)=>`<tr data-id="${it.id}"><td><input class="km-in" data-k="name" value="${esc(it.name)}" placeholder="예: 코딩 로봇 키트" aria-label="교구 이름" autocomplete="off"></td>
- <td><select class="km-in" data-k="by" aria-label="기준">${Object.entries(KM_BY).map(([k,l])=>`<option value="${k}" ${it.by===k?'selected':''}>${l}</option>`).join('')}</select></td>
- <td class="r"><input class="km-in num" data-k="per" type="number" min="0" step="0.5" inputmode="decimal" value="${+it.per||0}" aria-label="수량"></td>
- <td><button type="button" class="km-tg" data-k="back" aria-pressed="${!!it.back}">${it.back?'반납':'소모'}</button></td>
- <td class="r num">${tot}</td><td><button type="button" class="btn sm ghost km-del" aria-label="${esc(it.name||'교구')} 빼기">빼기</button></td></tr>`;
+/* 예시 강사: 이 프로그램에서 학급이 가장 많은 강사(없으면 학급 1 · 학생 15) */
+const kmExample=rs=>{ const r=rs.slice().sort((a,b)=>b.cls-a.cls||b.stu-a.stu)[0]; return r?{name:r.who.name,cls:r.cls,stu:r.stu}:{name:'',cls:1,stu:15}; };
+const kmExN=(by,per,ex)=>Math.ceil(by==='stu'?per*ex.stu:by==='inst'?per:per*ex.cls);
+const kmExTxt=(by,per,ex)=>`예: ${ex.name?esc(ex.name)+' 강사':'한 강사'}(학급 ${ex.cls} · 학생 ${ex.stu})에게 <b class="num">${kmExN(by,+per||0,ex)}</b>개`;
+const kmEdRow=(it,tot,ex)=>`<div class="km-row" data-id="${it.id}">
+ <label class="km-f1"><span>교구 이름</span><input class="km-in" data-k="name" value="${esc(it.name)}" placeholder="예: 코딩 로봇 키트" autocomplete="off"></label>
+ <div class="km-f2" role="group" aria-label="무엇마다 몇 개씩"><span>무엇마다 · 몇 개씩</span><div class="km-f2r"><div class="km-byg">${Object.entries(KM_BY).map(([k,l])=>`<button type="button" class="km-by" data-by="${k}" aria-pressed="${it.by===k}">${l}</button>`).join('')}</div>
+  <div class="km-perw"><input class="km-in num" data-k="per" type="number" min="0" step="0.5" inputmode="decimal" value="${+it.per||0}" aria-label="몇 개씩"><span>개씩</span></div></div></div>
+ <div class="km-f3"><span>돌려받기</span><button type="button" class="km-tg" data-k="back" aria-pressed="${!!it.back}">${it.back?'반납':'소모'}</button></div>
+ <button type="button" class="btn sm ghost km-del" aria-label="${esc(it.name||'교구')} 빼기">빼기</button>
+ <p class="km-ex">${kmExTxt(it.by,it.per,ex||{name:'',cls:1,stu:15})} · 이 프로그램 전체 <b class="num km-tot">${tot}</b>개</p></div>`;
 
 /* 재고 */
 function kmStockHTML(S){ return S.length?`<section class="card km-st-c" aria-labelledby="kmStT"><div class="card-h"><h2 id="kmStT">교구 재고</h2><span class="km-sub">보유 수만 고치면 남은 수와 부족이 다시 계산돼요</span></div>
@@ -7351,24 +7418,28 @@ function kmWire(el,body,R,un,S){
  body.querySelectorAll('.km-f [data-f]').forEach(b=>b.onclick=()=>{ KM.f=b.dataset.f; VIEWS.kitm(el); });
  const p=$('#kmP',body); if(p) p.onchange=()=>{ KM.p=p.value; VIEWS.kitm(el); };
  const q=$('#kmQ',body); if(q) q.oninput=()=>{ KM.q=q.value; clearTimeout(q._t); q._t=setTimeout(()=>{ const pos=q.selectionStart; VIEWS.kitm(el); const n=$('#kmQ'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } },250); };
- body.querySelectorAll('[data-setp]').forEach(b=>b.onclick=()=>{ KM.tab='prog'; KM.sel=b.dataset.setp; VIEWS.kitm(el); });
- body.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>kmGiveDlg(R.find(r=>r.key===b.dataset.give),el));
- body.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>kmRetDlg(R.find(r=>r.key===b.dataset.ret),el));
- body.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>kmViewDlg(R.find(r=>r.key===b.dataset.view),el));
+ body.querySelectorAll('[data-setp]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); KM.tab='prog'; KM.sel=b.dataset.setp; VIEWS.kitm(el); });
+ body.querySelectorAll('.km-c').forEach(c=>{ c.onclick=e=>{ if(e.target.closest('button,a,input,select')) return; kmOpen(c,R,el); }; c.onkeydown=e=>{ if(e.target!==c||(e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); kmOpen(c,R,el); }; });
+ if(KM.open){ const c=body.querySelector(`.km-c[data-key="${CSS.escape(KM.open)}"]`); if(c) kmOpen(c,R,el,true); else KM.open=''; }
+ body.querySelectorAll('.km-c [data-give]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); kmGiveDlg(R.find(r=>r.key===b.dataset.give),el); });
+ body.querySelectorAll('.km-c [data-ret]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); kmRetDlg(R.find(r=>r.key===b.dataset.ret),el); });
+ body.querySelectorAll('.km-c [data-view]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); kmViewDlg(R.find(r=>r.key===b.dataset.view),el); });
  /* 구성 편집 */
  body.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{ if(kmDirty(body)&&!b.dataset.arm){ b.dataset.arm='1'; toast('저장하지 않은 구성이 있어요. 한 번 더 누르면 저장하지 않고 옮겨요'); setTimeout(()=>delete b.dataset.arm,3000); return; } KM.sel=b.dataset.sel; VIEWS.kitm(el); });
  const tb=$('#kmRowsT',body);
  const bindRow=tr=>{ const tg=tr.querySelector('.km-tg'); tg.onclick=()=>{ const on=tg.getAttribute('aria-pressed')!=='true'; tg.setAttribute('aria-pressed',String(on)); tg.textContent=on?'반납':'소모'; tr.dataset.dirty='1'; };
-  tr.querySelectorAll('input,select').forEach(i=>i.oninput=()=>{ tr.dataset.dirty='1'; });
+  const ex=JSON.parse(tb.dataset.ex||'{}'), upd=()=>{ const by=(tr.querySelector('.km-by[aria-pressed=true]')||{dataset:{by:'cls'}}).dataset.by, per=+tr.querySelector('[data-k=per]').value||0; tr.querySelector('.km-ex').innerHTML=kmExTxt(by,per,ex)+' · 저장하면 전체 수량이 다시 계산돼요'; };
+  tr.querySelectorAll('.km-by').forEach(b=>b.onclick=()=>{ tr.querySelectorAll('.km-by').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); tr.dataset.dirty='1'; upd(); });
+  tr.querySelectorAll('input').forEach(i=>i.oninput=()=>{ tr.dataset.dirty='1'; if(i.dataset.k==='per') upd(); });
   const del=tr.querySelector('.km-del'); del.onclick=()=>{ if(!del.dataset.arm){ del.dataset.arm='1'; del.textContent='한 번 더'; del.classList.add('arm'); setTimeout(()=>{ if(del.isConnected){ delete del.dataset.arm; del.textContent='빼기'; del.classList.remove('arm'); } },3000); return; } tr.remove(); tb.dataset.dirty='1'; }; };
- if(tb){ tb.querySelectorAll('tr').forEach(bindRow);
-  $('#kmAdd',body).onclick=()=>{ tb.insertAdjacentHTML('beforeend',kmEdRow({id:uid(),name:'',by:'stu',per:1,back:true},0)); const tr=tb.lastElementChild; tr.dataset.dirty='1'; bindRow(tr); tr.querySelector('input').focus(); };
-  $('#kmSave',body).onclick=e=>{ const b=e.currentTarget; const L=[...tb.querySelectorAll('tr')].map(tr=>({id:tr.dataset.id,name:tr.querySelector('[data-k=name]').value.trim(),by:tr.querySelector('[data-k=by]').value,per:Math.max(0,+tr.querySelector('[data-k=per]').value||0),back:tr.querySelector('[data-k=back]').getAttribute('aria-pressed')==='true'})).filter(x=>x.name);
+ if(tb){ tb.querySelectorAll('.km-row').forEach(bindRow);
+  $('#kmAdd',body).onclick=()=>{ $('#kmEmpty',body)?.remove(); tb.insertAdjacentHTML('beforeend',kmEdRow({id:uid(),name:'',by:'cls',per:1,back:true},0,JSON.parse(tb.dataset.ex||'{}'))); const tr=tb.lastElementChild; tr.dataset.dirty='1'; bindRow(tr); tr.querySelector('input').focus(); };
+  $('#kmSave',body).onclick=e=>{ const b=e.currentTarget; const L=[...tb.querySelectorAll('.km-row')].map(tr=>({id:tr.dataset.id,name:tr.querySelector('[data-k=name]').value.trim(),by:(tr.querySelector('.km-by[aria-pressed=true]')||{dataset:{by:'cls'}}).dataset.by,per:Math.max(0,+tr.querySelector('[data-k=per]').value||0),back:tr.querySelector('[data-k=back]').getAttribute('aria-pressed')==='true'})).filter(x=>x.name);
    const dup=L.map(x=>x.name).find((n,i,a)=>a.indexOf(n)!==i); if(dup){ toast(`「${dup}」이 두 번 들어 있어요. 하나로 합쳐 주세요`); return; }
    kmSaving(b,()=>{ if(L.length) DB.kitm.set[KM.sel]=L; else delete DB.kitm.set[KM.sel]; save(`${KM.sel} 교구 구성을 저장했어요`); VIEWS.kitm(el); }); }; }
  const os=$('#kmOwnSave',body); if(os) os.onclick=e=>{ const b=e.currentTarget; kmSaving(b,()=>{ body.querySelectorAll('.km-own').forEach(i=>{ DB.kitm.stock[i.dataset.n]=kmN(i.value); }); save('보유 수를 저장했어요'); VIEWS.kitm(el); }); };
 }
-const kmDirty=body=>!!(body.querySelector('#kmRowsT[data-dirty],#kmRowsT tr[data-dirty]'));
+const kmDirty=body=>!!(body.querySelector('#kmRowsT[data-dirty],#kmRowsT .km-row[data-dirty]'));
 
 /* 배부 · 회수 창 */
 function kmHead(r){ return `<div class="km-dh" style="--fc:${FIELD_LINE[kmField(r.p)]||'#8E968F'}"><b>${esc(r.who.name)}</b><span>${esc(r.p)}</span><small>학급 ${r.cls} · 학생 ${r.stu} · ${esc([...new Set(r.ops.map(o=>o.org))].join(', '))}</small></div>`; }

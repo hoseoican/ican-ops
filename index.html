@@ -8917,7 +8917,7 @@ const IS_DOCS={'강의 전':['강사 서류','건강검진 확인서','잠복결
 DB.insts.forEach(x=>{ if(x.demo&&!x.docChk) x.docChk=x.status==='확정'?Object.fromEntries(IS_DOCS['강의 전'].slice(0,x.name==='김하늘'?5:3).map(d=>[d,true])):{}; });
 const isDoc=(x,doc)=>{ const rec=DB.docs.filter(d=>d.name===x.name&&d.doc===doc).at(-1); if(rec) return {s:rec.status==='보완요청'?'fix':/완료/.test(rec.status)?'ok':'in',rec}; return {s:x.docChk&&x.docChk[doc]?'ok':'none',man:true}; };
 const isDocN=(x,ph)=>IS_DOCS[ph].filter(d=>isDoc(x,d).s!=='none').length;
-const isList=skip=>isPool().filter(x=>(!IS.asg||(IS.asg==='y')===isHasAsg(x))&&isFlOk(x,skip)&&(!IS.q||[x.name,x.major,x.phone,x.p1,x.p2,x.area,x.career].join(' ').toLowerCase().includes(IS.q.toLowerCase())));
+const isList=skip=>isPool().filter(x=>(!IS.asg||(IS.asg==='y')===isHasAsg(x))&&isFlOk(x,skip)&&(!IS.q||[x.name,x.major,x.phone,x.p1,x.p2,x.area,x.career].join(' ').toLowerCase().includes(IS.q.toLowerCase()))).sort((a,b)=>(!(a.fields||[]).length)-(!(b.fields||[]).length));   /* 운영 가능 분야를 안 적은 강사는 맨 아래로(나머지 순서는 그대로) */
 const isPill=s=>`<span class="is-st is-${({신청:'new',검토:'rev',확정:'ok',보류:'hold'})[s]||'new'}">${esc(s)}</span>`;
 /* ───────── 회계: 지출결의·증빙 · 집행 방법 · 거래처 · 예산 변경 · 월 마감 · 정산보고 ───────── */
 const ACC_ME=()=>{ try{ return sessionStorage.getItem('ican-ops-user')||''; }catch(e){ return ''; } };

@@ -5044,6 +5044,16 @@ body.nr .rv{display:none!important}
 .pg-c:not(.sm) .pg-m{gap:4px}.pg-c:not(.sm) .pg-m span{padding:2px 7px}
 @media (prefers-reduced-motion:reduce){.pg-c:hover{transform:none}}
 
+
+.km-rc{display:grid;gap:16px;min-width:0}
+.km-t select.km-in{min-width:104px}
+.km-mx{border-radius:24px;background:#FDFCF9}
+.km-mxt tbody th small{display:block;font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.km-mxt thead th.r{max-width:120px;white-space:normal;line-height:1.3}
+.km-mxt tfoot th,.km-mxt tfoot td{border-bottom:0;border-top:1.5px solid var(--line2);background:#F6F3EC}
+.km-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#F1EEE6;color:#5E5C50;white-space:nowrap}
+.km-pill.out{background:#E6EAEE;color:#3E5068}.km-pill.done{background:#E3ECE5;color:#2F5E4C}
+.km-hint{margin:10px 2px 0;font-size:12.5px;color:var(--mute)}
 /* ── 교구 관리(km-): 미색 바탕 · 세이지 · 부드러운 카드, 카드 크기는 줄마다 같게 ── */
 .km{display:grid;gap:18px}
 .km-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -7232,8 +7242,17 @@ const kmInst=id=>String(id).startsWith('n:')?{id,name:String(id).slice(2)}:(DB.i
 const kmHand=key=>DB.kitm.hand.find(h=>h.key===key);
 const kmN=v=>Math.max(0,Math.round(+v||0));
 /* 강사 × 프로그램 묶음과 강사 없는 학급 */
-function kmRows(){ const M=new Map(), un=[];
- (DB.ops||[]).forEach(o=>{ const p=kmKey(o); if(!p) return; const ids=(o.main||[]).length?o.main:(o.inst?['n:'+o.inst]:[]); if(!ids.length){ un.push(o); return; }
+/* 미리보기에서 운영현황이 비어 있으면 예시 학급(화면에만, 저장 안 함)으로 보여 줌 */
+let KM_DOPS=null;
+function kmOps(){ if(LIVE||(DB.ops||[]).length) return DB.ops||[]; if(KM_DOPS) return KM_DOPS;
+ let P=[]; try{ P=kitProgs().map(x=>x.p); }catch(e){} if(!P.length) P=CATALOG.map(c=>plinkOf(c)||c.name); P=P.slice(0,6);
+ const S=['천안 성환초','아산 배방초','당진 합덕초','서산 해미초','홍성 갈산초','예산 덕산초','공주 유구초','논산 연무초','청양 정산초','태안 안면초'];
+ KM_DOPS=[]; P.forEach((p,i)=>{ for(let j=0;j<4;j++){ const no=9000+i*10+j; KM_DOPS.push({no,prog:p,org:S[(i*3+j)%S.length],n:12+((i*7+j*5)%13),cls:1,start:'2027-03-0'+(2+j%3),end:'2027-06-2'+(j%9),main:[]}); } }); return KM_DOPS; }
+function kmDemoAsg(){ if(LIVE||kmOps().some(o=>(o.main||[]).length||o.inst)) return null; const pool=(DB.insts||[]).filter(x=>x.status==='확정'); const I=pool.length?pool:(DB.insts||[]); if(!I.length) return null;
+ const A=new Map(), byP={}; kmOps().forEach(o=>{ (byP[kmKey(o)]=byP[kmKey(o)]||[]).push(o); }); let k=0;
+ Object.values(byP).forEach(L=>{ L.sort((a,b)=>String(a.start).localeCompare(String(b.start))||a.no-b.no).forEach((o,i)=>{ if(i%7!==6) A.set(o.no,I[(k+Math.floor(i/2))%I.length].id); }); k+=3; }); return A; }   /* 학급 2개마다 강사 한 명, 일곱 번째 학급은 미배정으로 남겨 예시를 보여 줌 */
+function kmRows(){ const M=new Map(), un=[], DA=kmDemoAsg();
+ kmOps().forEach(o=>{ const p=kmKey(o); if(!p) return; const ids=(o.main||[]).length?o.main:(o.inst?['n:'+o.inst]:(DA&&DA.has(o.no)?[DA.get(o.no)]:[])); if(!ids.length){ un.push(o); return; }
   ids.forEach(id=>{ const k=id+'|'+p; if(!M.has(k)) M.set(k,{key:k,inst:id,p,ops:[]}); M.get(k).ops.push(o); }); });
  const R=[...M.values()]; R.forEach(r=>{ r.who=kmInst(r.inst); r.cls=r.ops.reduce((s,o)=>s+Math.max(1,+o.cls||1),0); r.stu=r.ops.reduce((s,o)=>s+(+o.n||0),0);
   r.start=r.ops.map(o=>o.start).filter(Boolean).sort()[0]||''; r.end=r.ops.map(o=>o.end).filter(Boolean).sort().pop()||''; r.h=kmHand(r.key); r.st=kmSt(r); });
@@ -7251,7 +7270,7 @@ function kmStock(R){ const S={}, get=n=>S[n]||(S[n]={name:n,own:kmN(DB.kitm.stoc
    if(!it.back) s.used+=q; else { s.lost+=ls; if(!r.h.retDate) s.out+=q; else s.out+=Math.max(0,q-rt-ls); } }); });
  return Object.values(S).map(s=>({...s,left:s.own-s.out-s.used-s.lost,progs:[...s.progs]})).map(s=>({...s,short:Math.max(0,s.need-s.left)})).sort((a,b)=>b.short-a.short||a.name.localeCompare(b.name,'ko')); }
 function kmProgList(R,un){ const P=new Map(); const add=p=>{ if(!P.has(p)) P.set(p,{p,field:kmField(p),cls:0,insts:new Set()}); return P.get(p); };
- R.forEach(r=>{ const x=add(r.p); x.cls+=r.cls; x.insts.add(r.inst); }); un.forEach(o=>{ add(kmKey(o)).cls+=Math.max(1,+o.cls||1); }); Object.keys(DB.kitm.set).forEach(add);
+ R.forEach(r=>{ const x=add(r.p); x.cls+=r.cls; x.insts.add(r.inst); }); un.forEach(o=>{ add(kmKey(o)).cls+=Math.max(1,+o.cls||1); }); Object.keys(DB.kitm.set).forEach(add); try{ kitProgs().forEach(x=>add(x.p)); }catch(e){}
  const fo=f=>{ const i=FIELD_ORDER.indexOf(f); return i<0?99:i; };
  return [...P.values()].sort((a,b)=>fo(a.field)-fo(b.field)||a.p.localeCompare(b.p,'ko')); }
 /* 미리보기 예시: 구성이 하나도 없을 때만 */
@@ -7301,11 +7320,18 @@ function kmProgHTML(R,un){ const P=kmProgList(R,un); if(!KM.sel||!P.find(x=>x.p=
  const cur=P.find(x=>x.p===KM.sel), set=kmSet(KM.sel), rs=R.filter(r=>r.p===KM.sel);
  const total=it=>rs.reduce((s,r)=>s+kmNeed(r,it),0);
  return `<div class="km-pv"><nav class="km-pl" aria-label="프로그램">${P.map(x=>`<button type="button" class="km-pi" data-sel="${esc(x.p)}" aria-current="${x.p===KM.sel}" style="--fc:${FIELD_LINE[x.field]||'#8E968F'}"><i></i><span><b>${esc(x.p)}</b><small>학급 ${x.cls} · 강사 ${x.insts.size}명${kmSet(x.p).length?` · 교구 ${kmSet(x.p).length}종`:''}</small></span>${kmSet(x.p).length?'':'<em>구성 없음</em>'}</button>`).join('')||'<p class="km-empty">프로그램이 없어요</p>'}</nav>
-  ${cur?`<section class="card km-ed" aria-labelledby="kmEdT"><div class="card-h"><h2 id="kmEdT">${esc(cur.p)}</h2><span class="km-sub">학급 ${cur.cls} · 학생 ${rs.reduce((s,r)=>s+r.stu,0)} · 강사 ${cur.insts.size}명</span></div>
+  <div class="km-rc">${cur?`<section class="card km-ed" aria-labelledby="kmEdT"><div class="card-h"><h2 id="kmEdT">${esc(cur.p)}</h2><span class="km-sub">학급 ${cur.cls} · 학생 ${rs.reduce((s,r)=>s+r.stu,0)} · 강사 ${cur.insts.size}명</span></div>
    <div class="km-tw"><table class="km-t"><thead><tr><th>교구 이름</th><th>기준</th><th class="r">수량</th><th>돌려받기</th><th class="r">이 프로그램에 필요</th><th><span class="sr">빼기</span></th></tr></thead>
    <tbody id="kmRowsT">${set.map(it=>kmEdRow(it,total(it))).join('')}</tbody></table></div>
-   ${set.length?'':'<p class="km-none">교구를 넣으면 강사별로 나눠 줄 수량이 자동으로 계산돼요</p>'}
-   <div class="km-edf"><button type="button" class="btn sm" id="kmAdd">${ic('plus')}교구 넣기</button><span class="sp"></span><button type="button" class="btn p" id="kmSave">저장</button></div></section>`:''}</div>`; }
+   ${set.length?'<p class="km-hint">학급당 = 강사가 맡은 학급 수만큼 · 학생당 = 학생 수만큼(2인 1대는 0.5) · 강사당 = 강사 한 명에 그 수만큼</p>':'<p class="km-none">교구를 넣으면 강사별로 나눠 줄 수량이 자동으로 계산돼요</p>'}
+   <div class="km-edf"><button type="button" class="btn sm" id="kmAdd">${ic('plus')}교구 넣기</button><span class="sp"></span><button type="button" class="btn p" id="kmSave">저장</button></div></section>`:''}
+  ${cur&&set.length?kmMatrixHTML(cur,rs,set):''}</div></div>`; }
+/* 강사별로 나눠 줄 수량(구성을 저장하면 자동으로 계산) */
+function kmMatrixHTML(cur,rs,set){ const tot=set.map(it=>rs.reduce((s,r)=>s+(r.h?kmN((r.h.q||{})[it.id]):kmNeed(r,it)),0));
+ return `<section class="card km-mx" aria-labelledby="kmMxT"><div class="card-h"><h2 id="kmMxT">강사별 나눠 줄 수량</h2><span class="km-sub">강사 ${rs.length}명 · 구성을 저장하면 학급 · 학생 수에 맞춰 자동으로 계산돼요</span></div>
+  ${rs.length?`<div class="km-tw"><table class="km-t km-mxt"><thead><tr><th>강사</th><th class="r">학급</th><th class="r">학생</th>${set.map(it=>`<th class="r" title="${esc(KM_BY[it.by]+' '+(+it.per))}">${esc(it.name)}</th>`).join('')}<th>상태</th></tr></thead>
+  <tbody>${rs.map(r=>`<tr><th scope="row">${esc(r.who.name)}<small>${esc([...new Set(r.ops.map(o=>o.org))].slice(0,2).join(' · '))}</small></th><td class="r num">${r.cls}</td><td class="r num">${r.stu}</td>${set.map(it=>{ const n=r.h?kmN((r.h.q||{})[it.id]):kmNeed(r,it); return `<td class="r num">${n}</td>`; }).join('')}<td><span class="km-pill ${r.st}">${KM_ST[r.st][0]}</span></td></tr>`).join('')}</tbody>
+  <tfoot><tr><th scope="row">합계</th><td class="r num">${rs.reduce((s,r)=>s+r.cls,0)}</td><td class="r num">${rs.reduce((s,r)=>s+r.stu,0)}</td>${tot.map(n=>`<td class="r num"><b>${n}</b></td>`).join('')}<td></td></tr></tfoot></table></div>`:'<p class="km-none">이 프로그램에 강사가 배정된 학급이 아직 없어요</p>'}</section>`; }
 const kmEdRow=(it,tot)=>`<tr data-id="${it.id}"><td><input class="km-in" data-k="name" value="${esc(it.name)}" placeholder="예: 코딩 로봇 키트" aria-label="교구 이름" autocomplete="off"></td>
  <td><select class="km-in" data-k="by" aria-label="기준">${Object.entries(KM_BY).map(([k,l])=>`<option value="${k}" ${it.by===k?'selected':''}>${l}</option>`).join('')}</select></td>
  <td class="r"><input class="km-in num" data-k="per" type="number" min="0" step="0.5" inputmode="decimal" value="${+it.per||0}" aria-label="수량"></td>

@@ -5174,6 +5174,39 @@ body.nr .rv{display:none!important}
 .km-c .km-who b{font-size:19px;font-weight:800;letter-spacing:-.01em}
 .km-c .km-av{width:44px;height:44px;font-size:18px}
 .km-xh .km-who b{font-size:21px}
+
+/* 재고: 현황 센터 교구대장 모양 */
+.km-skpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.km-sk{display:grid;gap:4px;padding:18px 20px;border-radius:24px;background:#FBFAF6;box-shadow:0 1px 2px rgba(50,45,30,.05),0 8px 20px rgba(50,45,30,.06)}
+.km-sk span{font-size:14px;font-weight:700;color:var(--mute)}.km-sk b{font-size:40px;font-weight:800;line-height:1.05;color:var(--ink)}
+.km-sk small{font-size:13px;color:var(--mute)}.km-sk em{font-style:normal;color:#A83A1E;font-weight:700}
+.km-sk.w b{color:#3E6A54}.km-sk.o b{color:#3E5068}
+.km-sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:16px;align-items:start}
+.km-sc{border-radius:24px;background:#FDFCF9}.km-cnt{padding:2px 9px;border-radius:999px;background:#F1EEE6;font-size:12.5px;font-weight:800;color:#5E5C50}
+.km-sc .km-f{margin:0}
+.km-sh,.km-sr{display:grid;grid-template-columns:minmax(0,1.6fr) 80px 90px 80px minmax(140px,1fr) 64px;gap:10px;align-items:center}
+.km-sh{padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--mute)}.km-sh span:not(:first-child){text-align:right}
+.km-sh i,.km-sb i{display:inline-block}.km-sh i{width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.km-sh i.o,.km-sb i.o{background:#5B7189}.km-sh i.g,.km-sb i.g{background:#C8613F}.km-sh i.w,.km-sb i.w{background:#4F7E66}
+.km-srs{display:grid;gap:8px}
+.km-sr{padding:12px 14px;border-radius:18px;background:#F8F6F0;transition:background .2s}
+.km-sr:hover{background:#F3F0E8}.km-sr.bad{background:linear-gradient(90deg,#FBEDE6,#F8F6F0 60%)}
+.km-sn{display:grid;gap:4px;min-width:0}.km-sn b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-sn small{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.km-kd{padding:1px 8px;border-radius:7px;border:1px solid #D9D2C5;background:#FDFCF9;font-weight:700;color:#5E5C50}.km-kd.c{border-style:dashed}
+.km-sp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.km-short{padding:1px 8px;border-radius:7px;background:#FBE6DF;color:#A83A1E;font-weight:800}
+.km-sv{text-align:right;font-size:19px;font-weight:800;color:var(--ink)}.km-sv.o{color:#3E5068}.km-sv.g{color:#A8432A}
+.km-sl{display:grid;justify-items:end;gap:4px}.km-sl b{font-size:21px;font-weight:800;color:#2F5E4C}.km-sl small{font-size:11.5px;color:var(--mute)}
+.km-sb{display:flex;width:100%;height:7px;border-radius:999px;background:#ECE7DD;overflow:hidden;gap:2px}.km-sb i{height:100%;border-radius:999px}
+.km-ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.km-ol li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:12px 14px;border-radius:16px;background:#F3F5F7}
+.km-ol li.late{background:#FBEDE6}.km-ol li div{display:grid;min-width:0}.km-ol li b{font-size:15.5px}
+.km-ol li small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-od{font-size:12.5px;font-weight:800;color:#3E5068;white-space:nowrap}.km-ol li.late .km-od{color:#A83A1E}
+.km-ol li p{grid-column:1/-1;margin:0;font-size:13px;color:#5E5C50}.km-ol li p b{color:var(--ink)}
+@media (max-width:1100px){.km-sg{grid-template-columns:1fr}}
+@media (max-width:760px){.km-skpi{grid-template-columns:1fr}.km-sh{display:none}.km-sr{grid-template-columns:1fr auto;grid-auto-flow:row}.km-sr .km-sv{display:none}.km-sl{grid-column:1/-1}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7341,7 +7374,7 @@ VIEWS.kitm=(el)=>{ kmDemo(); const {R,un}=kmRows(), S=kmStock(R), N=k=>R.filter(
   </section>
   <div class="seg km-tabs" role="tablist" aria-label="교구 관리 보기">${[['inst','강사별 배부'],['prog','교구 설정'],['stock','재고']].map(([k,l])=>`<button type="button" role="tab" class="seg-b" data-t="${k}" aria-selected="${KM.tab===k}">${l}</button>`).join('')}</div>
   <div id="kmBody"></div></div>`;
- const body=$('#kmBody',el), draw=()=>{ body.innerHTML=KM.tab==='prog'?kmProgHTML(R,un):KM.tab==='stock'?kmStockHTML(S):kmInstHTML(R,un); kmWire(el,body,R,un,S); };
+ const body=$('#kmBody',el), draw=()=>{ body.innerHTML=KM.tab==='prog'?kmProgHTML(R,un):KM.tab==='stock'?kmStockHTML(S,R):kmInstHTML(R,un); kmWire(el,body,R,un,S); };
  segInit($('.km-tabs',el),t=>{ KM.tab=t; draw(); },'t');
  el.querySelectorAll('.km-k').forEach(b=>b.onclick=()=>{ if(b.dataset.tab) KM.tab=b.dataset.tab; else { KM.tab='inst'; KM.f=b.dataset.go; } VIEWS.kitm(el); });
  draw(); };
@@ -7411,15 +7444,33 @@ const kmEdRow=(it,tot,ex)=>`<div class="km-row" data-id="${it.id}">
  <button type="button" class="btn sm ghost km-del" aria-label="${esc(it.name||'교구')} 빼기">빼기</button>
  <p class="km-ex">${kmExTxt(it.by,it.per,ex||{name:'',cls:1,stu:15})} · 이 프로그램 전체 <b class="num km-tot">${tot}</b>개</p></div>`;
 
-/* 재고 */
-function kmStockHTML(S){ return S.length?`<section class="card km-st-c" aria-labelledby="kmStT"><div class="card-h"><h2 id="kmStT">교구 재고</h2><span class="km-sub">보유 수만 고치면 남은 수와 부족이 다시 계산돼요</span></div>
- <div class="km-tw"><table class="km-t km-stt"><thead><tr><th>교구</th><th>쓰는 프로그램</th><th class="r">보유</th><th class="r">나가 있음</th><th class="r">써서 없어짐</th><th class="r">남음</th><th class="r">아직 줄 수</th><th class="r">부족</th></tr></thead>
- <tbody>${S.map(s=>`<tr class="${s.short?'bad':''}"><th scope="row">${esc(s.name)}${s.back?'':' <em class="km-cons">소모</em>'}</th><td class="km-ps"><span title="${esc(s.progs.join(' · '))}">${esc(s.progs.join(' · '))||'—'}</span></td>
-  <td class="r"><input class="km-in num km-own" data-n="${esc(s.name)}" type="number" min="0" inputmode="numeric" value="${s.own}" aria-label="${esc(s.name)} 보유 수"></td>
-  <td class="r num">${s.out}</td><td class="r num">${s.back?(s.lost?`분실 ${s.lost}`:'—'):s.used}</td><td class="r num">${s.left}</td><td class="r num">${s.need}</td><td class="r num">${s.short?`<b>${s.short}</b>`:'—'}</td></tr>`).join('')}</tbody></table></div>
- <div class="km-edf"><span class="sp"></span><button type="button" class="btn p" id="kmOwnSave">보유 수 저장</button></div></section>`:`<p class="km-empty">프로그램별 구성에 교구를 넣으면 재고가 여기에 모여요</p>`; }
-
-function kmSaving(b,fn){ b.disabled=true; const t=b.textContent; b.textContent='저장 중…'; setTimeout(()=>{ fn(); },60); return t; }
+/* 재고: 현황 센터 교구대장과 같은 모양(총 보유량 · 지금 보유 · 밖에 나가 있음 + 교구별 줄 + 나가 있는 곳) */
+if(!KM.sf) KM.sf='all';
+function kmStockHTML(S,R){ const own=S.reduce((a,s)=>a+s.own,0), left=S.reduce((a,s)=>a+Math.max(0,s.left),0), out=S.reduce((a,s)=>a+s.out,0);
+ const O=(R||[]).filter(r=>r.st==='out'), late=O.filter(r=>r.end&&dday(r.end)<0).length;
+ const L=S.filter(s=>KM.sf==='all'||(KM.sf==='back'?s.back:KM.sf==='cons'?!s.back:s.short>0));
+ const row=s=>{ const gone=s.used+s.lost, tot=Math.max(1,s.own), w=n=>Math.max(0,Math.min(100,n/tot*100)).toFixed(1);
+  return `<div class="km-sr ${s.short?'bad':''}"><div class="km-sn"><b>${esc(s.name)}</b><small><span class="km-kd ${s.back?'':'c'}">${s.back?'반납형':'소모형'}</span>${s.progs.length?`<span class="km-sp">${esc(s.progs.slice(0,2).join(' · '))}${s.progs.length>2?` 외 ${s.progs.length-2}`:''}</span>`:''}${s.short?`<span class="km-short">부족 ${s.short}</span>`:''}</small></div>
+   <span class="num km-sv">${s.own}</span><span class="num km-sv o">${s.out||'—'}</span><span class="num km-sv g">${gone||'—'}</span>
+   <div class="km-sl"><b class="num">${Math.max(0,s.left)}</b><span class="km-sb" aria-hidden="true"><i class="w" style="width:${w(Math.max(0,s.left))}%"></i><i class="o" style="width:${w(s.out)}%"></i><i class="g" style="width:${w(gone)}%"></i></span><small>아직 줄 수 ${s.need}</small></div>
+   <button type="button" class="btn sm km-ed1" data-own="${esc(s.name)}" aria-label="${esc(s.name)} 보유 수 고치기">수정</button></div>`; };
+ return S.length?`<section class="km-skpi" aria-label="재고 요약">
+   <div class="km-sk"><span>총 보유량</span><b class="num">${own}</b><small>품목 ${S.length}종</small></div>
+   <div class="km-sk w"><span>지금 보유</span><b class="num">${left}</b><small>창고에 있어 바로 줄 수 있어요</small></div>
+   <div class="km-sk o"><span>밖에 나가 있음</span><b class="num">${out}</b><small>강사 ${O.length}명${late?` · <em>수업 끝나고 회수 전 ${late}명</em>`:''}</small></div></section>
+  <div class="km-sg"><section class="card km-sc" aria-labelledby="kmScT"><div class="card-h"><h2 id="kmScT">교구별</h2><span class="km-cnt num">${S.length}종</span><span class="sp"></span>
+    <div class="seg km-f" role="group" aria-label="교구 고르기">${[['all','전체'],['back','반납형'],['cons','소모형'],['short','부족']].map(([k,l])=>`<button type="button" class="seg-b" data-sf="${k}" aria-pressed="${KM.sf===k}">${l}</button>`).join('')}</div></div>
+   <div class="km-sh" aria-hidden="true"><span>교구</span><span>총 보유량</span><span><i class="o"></i>나가 있음</span><span><i class="g"></i>사라짐</span><span><i class="w"></i>지금 보유</span><span></span></div>
+   <div class="km-srs">${L.map(row).join('')||'<p class="km-none">조건에 맞는 교구가 없어요</p>'}</div></section>
+  <aside class="card km-sc km-out" aria-labelledby="kmOutT"><div class="card-h"><h2 id="kmOutT">밖에 나가 있는 곳</h2><span class="km-cnt num">${O.length}명</span></div>
+   ${O.length?`<ul class="km-ol">${O.slice().sort((a,b)=>(a.end||'9').localeCompare(b.end||'9')).map(r=>{ const d=r.end?dday(r.end):null, items=kmSet(r.p).filter(it=>it.back&&kmN((r.h.q||{})[it.id])>0);
+    return `<li class="${d!=null&&d<0?'late':''}"><div><b>${esc(r.who.name)}</b><small>${esc(r.p)}</small></div><span class="km-od">${d==null?'':d<0?'회수할 때':'수업 끝 D-'+d}</span><p>${items.map(it=>`${esc(it.name)} <b class="num">${kmN(r.h.q[it.id])}</b>`).join(' · ')}</p></li>`; }).join('')}</ul>`:'<p class="km-none">지금 나가 있는 반납 교구가 없어요</p>'}</aside></div>`
+ :`<p class="km-empty">교구 설정에 교구를 넣으면 재고가 여기에 모여요</p>`; }
+function kmOwnDlg(name,el){ const cur=kmN(DB.kitm.stock[name]);
+ openDlg('보유 수 고치기',`<div class="km-dh"><b>${esc(name)}</b><small>센터가 가진 전체 수(창고 + 나가 있는 것)를 적어 주세요</small></div><label class="fld"><span>총 보유량</span><input id="kmOwnN" type="number" min="0" inputmode="numeric" value="${cur}"></label>`,
+  `<button type="button" class="btn" id="dCancel">닫기</button><button type="button" class="btn p" id="kmOwnGo">저장</button>`);
+ $('#kmOwnGo').onclick=e=>{ const b=e.currentTarget, v=kmN($('#kmOwnN').value); kmSaving(b,()=>{ DB.kitm.stock[name]=v; save(`${name} 보유 수를 저장했어요`); closeDlg(); VIEWS.kitm(el); }); }; }
+function kmSaving(b,fn){ b.disabled=true; const t=b.textContent; b.textContent='저장 중…'; setTimeout(()=>{ fn(); try{ hubAuto(); }catch(e){} },60); return t; }   /* 교구를 저장하면 현황 센터에도 곧 보냄(연결돼 있을 때) */
 function kmWire(el,body,R,un,S){
  body.querySelectorAll('.km-f [data-f]').forEach(b=>b.onclick=()=>{ KM.f=b.dataset.f; VIEWS.kitm(el); });
  const p=$('#kmP',body); if(p) p.onchange=()=>{ KM.p=p.value; VIEWS.kitm(el); };
@@ -7443,7 +7494,8 @@ function kmWire(el,body,R,un,S){
   $('#kmSave',body).onclick=e=>{ const b=e.currentTarget; const L=[...tb.querySelectorAll('.km-row')].map(tr=>({id:tr.dataset.id,name:tr.querySelector('[data-k=name]').value.trim(),by:(tr.querySelector('.km-by[aria-pressed=true]')||{dataset:{by:'cls'}}).dataset.by,per:Math.max(0,+tr.querySelector('[data-k=per]').value||0),back:tr.querySelector('[data-k=back]').getAttribute('aria-pressed')==='true'})).filter(x=>x.name);
    const dup=L.map(x=>x.name).find((n,i,a)=>a.indexOf(n)!==i); if(dup){ toast(`「${dup}」이 두 번 들어 있어요. 하나로 합쳐 주세요`); return; }
    kmSaving(b,()=>{ if(L.length) DB.kitm.set[KM.sel]=L; else delete DB.kitm.set[KM.sel]; save(`${KM.sel} 교구 구성을 저장했어요`); VIEWS.kitm(el); }); }; }
- const os=$('#kmOwnSave',body); if(os) os.onclick=e=>{ const b=e.currentTarget; kmSaving(b,()=>{ body.querySelectorAll('.km-own').forEach(i=>{ DB.kitm.stock[i.dataset.n]=kmN(i.value); }); save('보유 수를 저장했어요'); VIEWS.kitm(el); }); };
+ body.querySelectorAll('[data-own]').forEach(b=>b.onclick=()=>kmOwnDlg(b.dataset.own,el));
+ body.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{ KM.sf=b.dataset.sf; VIEWS.kitm(el); });
 }
 const kmDirty=body=>!!(body.querySelector('#kmRowsT[data-dirty],#kmRowsT .km-row[data-dirty]'));
 
@@ -7468,7 +7520,7 @@ function kmViewDlg(r,el){ if(!r||!r.h) return; const h=r.h, set=kmSet(r.p);
   <p class="km-log">배부 ${esc(h.date||'')}${h.retDate?` · 회수 ${esc(h.retDate)}`:''}${h.memo?` · ${esc(h.memo)}`:''}</p>`,
   `<button type="button" class="btn danger ghost left" id="kmUndo">${h.retDate?'회수 되돌리기':'배부 되돌리기'}</button><button type="button" class="btn" id="kmEdit">수량 고치기</button><button type="button" class="btn p" id="dCancel">닫기</button>`);
  const u=$('#kmUndo'); u.onclick=()=>{ if(!u.dataset.arm){ u.dataset.arm='1'; u.textContent='한 번 더 누르면 되돌려요'; setTimeout(()=>{ if(u.isConnected){ delete u.dataset.arm; u.textContent=h.retDate?'회수 되돌리기':'배부 되돌리기'; } },3000); return; }
-  if(h.retDate){ h.retDate=''; h.ret={}; h.lost={}; save('회수를 되돌렸어요'); } else { DB.kitm.hand=DB.kitm.hand.filter(x=>x!==h); save('배부를 되돌렸어요'); } closeDlg(); VIEWS.kitm(el); };
+  if(h.retDate){ h.retDate=''; h.ret={}; h.lost={}; save('회수를 되돌렸어요'); } else { DB.kitm.hand=DB.kitm.hand.filter(x=>x!==h); save('배부를 되돌렸어요'); } try{ hubAuto(); }catch(e){} closeDlg(); VIEWS.kitm(el); };
  $('#kmEdit').onclick=()=>{ closeDlg(); setTimeout(()=>(h.retDate?kmRetDlg:kmGiveDlg)(r,el),60); }; }
 
 VIEWS.kit=(el)=>{
@@ -8051,6 +8103,8 @@ function hubSummary(){ const grpOf=k=>{ const x=secOf(k); return x.g===x.s?x.s:`
   sched:(()=>{ const from=ymd(new Date(Date.now()-90*864e5)), ok=x=>x&&x.date&&(x.end||x.date)>=from;
    return [...(DB.events||[]).filter(e=>ok(e)&&!e.hub).map(e=>({id:'ev'+(e.id||e.title),kind:'행사',title:e.title||e.name||'행사',date:e.date,end:e.end&&e.end>e.date?e.end:'',time:e.t1||'',place:e.place||''})),
     ...(DB.staff||[]).filter(ok).map(x=>({id:'st'+x.id,kind:'팀 일정',title:`${x.who||''} ${x.kind||''}`.trim(),date:x.date,end:x.end&&x.end>x.date?x.end:'',time:'',place:''}))].slice(0,400); })(),
+  /* 교구 재고(교구 관리 > 재고): 현황 센터 교구대장 「이 사업」 칸에 그대로 뜸 */
+  kit:(()=>{ try{ if(!Object.keys(DB.kitm.set).length&&!Object.keys(DB.kitm.stock).length) return []; const {R}=kmRows(); return kmStock(R).slice(0,300).map(x=>({name:x.name,back:!!x.back,own:x.own,out:x.out,gone:x.used+x.lost,lost:x.lost,left:Math.max(0,x.left),need:x.need,short:x.short,progs:x.progs.slice(0,8)})); }catch(e){ return []; } })(),
   kpi:[{name:'운영 학급',done:S.cls,unit:'학급',memo:'신청 기준'},{name:'운영 기관',done:S.orgs,unit:'곳',memo:'학교·센터·마을학교'},{name:'총 차시',done:S.ses,unit:'차시',memo:`학급당 평균 ${S.cls?(S.ses/S.cls).toFixed(1):0}차시`},{name:'참여 인원',done:S.ppl,unit:'명',memo:`학급당 평균 ${S.cls?Math.round(S.ppl/S.cls):0}명`}] }; }
 let HUB_T=0;
 /* 현황 센터 일정(이 사업 + 센터 공통)을 받아 행사로 보여 줌. 읽기 전용(hub:true), 현황 센터로 다시 보내지 않음 */

@@ -5169,6 +5169,11 @@ body.nr .rv{display:none!important}
 @media (max-width:1100px){.km-row{grid-template-columns:1fr auto}.km-f2{grid-column:1/-1}}
 @media (max-width:700px){.km-xb{grid-template-columns:1fr}.km-xl li{grid-template-columns:1fr auto}}
 @media (prefers-reduced-motion:reduce){.km-x{animation:none}}
+
+/* 강사 이름 크게 */
+.km-c .km-who b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.km-c .km-av{width:44px;height:44px;font-size:18px}
+.km-xh .km-who b{font-size:21px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#11788C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
@@ -7299,7 +7304,8 @@ function kmRows(){ const M=new Map(), un=[], DA=kmDemoAsg();
   ids.forEach(id=>{ const k=id+'|'+p; if(!M.has(k)) M.set(k,{key:k,inst:id,p,ops:[]}); M.get(k).ops.push(o); }); });
  const R=[...M.values()]; R.forEach(r=>{ r.who=kmInst(r.inst); r.cls=r.ops.reduce((s,o)=>s+Math.max(1,+o.cls||1),0); r.stu=r.ops.reduce((s,o)=>s+(+o.n||0),0);
   r.start=r.ops.map(o=>o.start).filter(Boolean).sort()[0]||''; r.end=r.ops.map(o=>o.end).filter(Boolean).sort().pop()||''; r.h=kmHand(r.key); r.st=kmSt(r); });
- const SO={todo:0,out:1,done:2}; R.sort((a,b)=>SO[a.st]-SO[b.st]||(a.start||'9').localeCompare(b.start||'9')||a.who.name.localeCompare(b.who.name,'ko')); return {R,un}; }   /* 할 일(배부 전 → 회수 대기 → 끝남) 순서
+ const SO={todo:0,out:1,done:2}, fo=p=>{ const i=FIELD_ORDER.indexOf(kmField(p)); return i<0?99:i; };
+ R.sort((a,b)=>fo(a.p)-fo(b.p)||a.p.localeCompare(b.p,'ko')||SO[a.st]-SO[b.st]||a.who.name.localeCompare(b.who.name,'ko')); return {R,un}; }   /* 프로그램 순서(분야 순서 → 프로그램 이름) → 할 일 → 강사 이름   /* 할 일(배부 전 → 회수 대기 → 끝남) 순서
 /* 한 묶음에 필요한 교구 수 */
 function kmNeed(r,it){ const per=+it.per||0; return Math.ceil(it.by==='stu'?per*r.stu:it.by==='inst'?per:per*r.cls); }
 function kmSt(r){ const h=r.h; if(!h) return 'todo'; const back=kmSet(r.p).some(it=>it.back&&kmN((h.q||{})[it.id])>0); return h.retDate||!back?'done':'out'; }
